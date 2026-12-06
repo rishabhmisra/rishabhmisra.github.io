@@ -355,7 +355,7 @@ last_modified_at: 2026-11-17
       <details class="cs-faq-item">
         <summary>Who is in your LinkedIn and technical readership audience?</summary>
         <div class="cs-faq-body">
-          <p>My audience is concentrated among senior technical practitioners and engineering buyers: across <b>8,280+ LinkedIn followers</b> (<b>193,200+ annual organic impressions</b>, <b>70,100+ unique members reached</b>), <b>66% hold Senior+, Staff, Director, VP, CXO, Partner, or Founder roles</b> (45% Senior IC + 21% Leadership), and <b>56% work at enterprises with 1,000–10,000+ employees</b> - led by readers at <b>Amazon, Meta, Google, Microsoft, AWS, Apple, NVIDIA, LinkedIn, and Google DeepMind</b> in the <b>SF Bay Area (24%)</b>, Bengaluru, Seattle, and NYC. Long-form articles have earned <b>135,000+ views on Towards Data Science</b> and <b>85,000+ website visits</b>.</p>
+          <p>My audience is concentrated among senior technical practitioners and engineering buyers: across <b>8,700+ LinkedIn followers</b> (<b>193,200+ annual organic impressions</b>, <b>70,100+ unique members reached</b>), <b>66% hold Senior+, Staff, Director, VP, CXO, Partner, or Founder roles</b> (45% Senior IC + 21% Leadership), and <b>56% work at enterprises with 1,000–10,000+ employees</b> - led by readers at <b>Amazon, Meta, Google, Microsoft, AWS, Apple, NVIDIA, LinkedIn, and Google DeepMind</b> in the <b>SF Bay Area (24%)</b>, Bengaluru, Seattle, and NYC. Long-form articles have earned <b>135,000+ views on Towards Data Science</b> and <b>85,000+ website visits</b>.</p>
         </div>
       </details>
 
@@ -404,7 +404,7 @@ last_modified_at: 2026-11-17
       <dd>Countries Across North America &amp; Europe</dd>
     </div>
     <div class="cs-stat-cell">
-      <dt>1,290+</dt>
+      <dt>1,300+</dt>
       <dd>Research Citations · Top 1% Global Impact</dd>
     </div>
     <div class="cs-stat-cell">

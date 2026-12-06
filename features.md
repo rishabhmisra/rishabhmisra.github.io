@@ -10,7 +10,7 @@ last_modified_at: 2026-11-17
   <div class="hero-left">
     <span class="eyebrow">Public Impact</span>
     <h1 class="hero-headline">Media Features &amp; Expert Commentary</h1>
-    <p class="hero-subtext">My research and expert commentary have been featured by leading media outlets reaching hundreds of millions of readers worldwide. Research highlights: 1,290+ citations (h-index 13), Top 1% global impact.</p>
+    <p class="hero-subtext">My research and expert commentary have been featured by leading media outlets reaching hundreds of millions of readers worldwide. Research highlights: 1,300+ citations (h-index 13), Top 1% global impact.</p>
   </div>
 </section>
 
