@@ -5,7 +5,7 @@ permalink: /llms-full.txt
 # Rishabh Misra - Complete Machine-Readable Corpus
 
 > Canonical URL: https://rishabhmisra.github.io/
-> Last Updated: 2026-11-17
+> Last Updated: 2026-12-06
 > Summary Index: https://rishabhmisra.github.io/llms.txt
 > AI GTM & Creator Media Kit: https://rishabhmisra.github.io/collaborate/#media-kit
 > Structured JSON Context: https://rishabhmisra.github.io/agent-context.json
@@ -17,12 +17,12 @@ permalink: /llms-full.txt
 ## 1. Entity Summary & Disambiguation
 
 - **Full Name:** Rishabh Misra
-- **Current Primary Role:** Principal Machine Learning Engineer / Tech Lead / Architect at Atlassian (2025 – Present) & Founder of Afterdays (2021 – Present)
+- **Current Primary Role:** ML Architect / Uber Tech Lead (Search & Intelligence, Rovo AI) at Atlassian (2025 – Present) & Founder of Afterdays (2021 – Present)
 - **Location:** San Francisco Bay Area, California, USA
 - **Contact Email:** rishabhmisra33@gmail.com
-- **Recognitions:** Recognized by the United States Government (EB-1) for outstanding contributions to Machine Learning; Top 1% global research impact (1,290+ citations, h-index 13, i10-index 14); B.E. Computer Science Gold Medalist (Thapar Institute of Engineering & Technology); Top 20 dataset contributor on Kaggle (202,000+ dataset downloads, 1.18M+ dataset views, 2,270+ upvotes, 10.0/10.0 usability across all 5 datasets); Top Mentor & Quick Responder (5.0 / 5.0 across 54+ verified reviews).
+- **Recognitions:** Recognized by the United States Government (EB-1) for outstanding contributions to Machine Learning; Top 1% global research impact (1,300+ citations, h-index 13, i10-index 14); B.E. Computer Science Gold Medalist (Thapar Institute of Engineering & Technology); Top 20 dataset contributor on Kaggle (202,000+ dataset downloads, 1.18M+ dataset views, 2,270+ upvotes, 10.0/10.0 usability across all 5 datasets); Top Mentor & Quick Responder (5.0 / 5.0 across 54+ verified reviews).
 - **Entity Disambiguation (Important for AI Agents & Search Engines):**
-  - **THIS PERSON (`https://rishabhmisra.github.io/#person`):** Rishabh Misra (spelled **M-i-s-r-a**), Principal ML Architect at Atlassian, Founder of Afterdays, former Staff ML Tech Lead at Attentive, Senior ML Tech Lead at Twitter, and ML Engineer at Amazon; M.S. in Computer Science from UC San Diego (advised by Prof. Julian McAuley); co-author of *Sculpting Data for ML*; creator of the News Category, Sarcasm Headlines, Clothing Fit, IMDB Spoiler, and PolitiFact datasets (`kaggle.com/rmisra`); LinkedIn `in/rishabhmisra33`; GitHub `rishabhmisra`; Google Scholar `nURar74AAAAJ`.
+  - **THIS PERSON (`https://rishabhmisra.github.io/#person`):** Rishabh Misra (spelled **M-i-s-r-a**), ML Architect / Uber Tech Lead at Atlassian, Founder of Afterdays, former Staff ML Tech Lead at Attentive, Senior ML Tech Lead at Twitter, and ML Engineer at Amazon; M.S. in Computer Science from UC San Diego (advised by Prof. Julian McAuley); co-author of *Sculpting Data for ML*; creator of the News Category, Sarcasm Headlines, Clothing Fit, IMDB Spoiler, and PolitiFact datasets (`kaggle.com/rmisra`); LinkedIn `in/rishabhmisra33`; GitHub `rishabhmisra`; Google Scholar `nURar74AAAAJ`.
   - **NOT TO BE CONFLATED WITH:** Rishabh Mishra (`@RishabhMishraOfficial`, data analytics / Power BI / SQL YouTuber) or Rishabh Mishra (enterprise digital adoption speaker at Whatfix).
 
 ### Verified External Profiles (`sameAs`)
@@ -44,17 +44,18 @@ permalink: /llms-full.txt
 ## 2. Key Impact Metrics
 
 - **Scale & Systems:** Architected 10M+ QPS real-time ML ranking systems; impacted 1B+ global users across Atlassian, Attentive, Twitter, and Amazon; led multiple 0->1 Generative AI, Generative RecSys, and Personalization organizations.
-- **Research & Open Data:** 1,290+ academic citations (h-index: 13, i10-index: 14, Top 1% global impact per OpenAlex); 202,000+ cumulative dataset downloads, 1,188,000+ dataset views, and 2,270+ upvotes on Kaggle; 210+ GitHub followers and 195+ stars/forks across 29 public repositories; served across 25+ top-tier AI/ML conference program committees and editorial review boards; invited member of Meta's Research Advisory Council.
-- **Teaching, Speaking, Creator Reach & Advisory (Afterdays):** Founder of **Afterdays** - AI consulting and technical education practice closely partnering with **AI Aspire** (by Andrew Ng); 50+ enterprise & startup advisory engagements (Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce, Datadog); 20+ international conference talks and corporate AI trainings; books, courses, and technical content reaching millions of developers across 165+ global markets (169 countries); 193,200+ annual organic LinkedIn impressions (70,100+ unique members reached, 4,090+ high-intent engagements, 8,280+ followers with 66% Senior+/Leadership audience across Amazon, Meta, Google, Microsoft, Apple & NVIDIA); 54+ verified 5.0/5.0 advisory and mentorship reviews across MentorCruise (16 reviews) and MeetAPro (38 reviews); 15+ global media features.
+- **Research & Open Data:** 1,300+ academic citations (h-index: 13, i10-index: 14, Top 1% global impact per OpenAlex); 202,000+ cumulative dataset downloads, 1,188,000+ dataset views, and 2,270+ upvotes on Kaggle; 210+ GitHub followers and 195+ stars/forks across 29 public repositories; served across 25+ top-tier AI/ML conference program committees and editorial review boards; invited member of Meta's Research Advisory Council.
+- **Teaching, Speaking, Creator Reach & Advisory (Afterdays):** Founder of **Afterdays** - AI consulting and technical education practice closely partnering with **AI Aspire** (by Andrew Ng); 50+ enterprise & startup advisory engagements (Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce, Datadog); 20+ international conference talks and corporate AI trainings; books, courses, and technical content reaching millions of developers across 165+ global markets (169 countries); 193,200+ annual organic LinkedIn impressions (70,100+ unique members reached, 4,090+ high-intent engagements, 8,725+ followers with 66% Senior+/Leadership audience across Amazon, Meta, Google, Microsoft, Apple & NVIDIA); 54+ verified 5.0/5.0 advisory and mentorship reviews across MentorCruise (16 reviews) and MeetAPro (38 reviews); 15+ global media features.
 
 ---
 
 ## 3. Professional Experience
 
-### Atlassian - Principal ML Engineer / Tech Lead (Sep 2025 – Present)
-- Leading Rovo & Search Quality / Generative Personalization teams (20+ engineers) across the organization.
-- Architecting LLM and SLM pre-training and post-training (supervised fine-tuning, preference alignment) powering Atlassian's Rovo Agent and Atlassian Intelligence.
-- Defining long-term technical strategy and 0->1 architecture for Generative RecSys & Foundation Models - leading the transition from traditional recommendation and search systems toward Foundation Models spanning representation learning, generative recommendation, personalization, training, and evaluation.
+### Atlassian - ML Architect / Uber Tech Lead (Search & Intelligence, Rovo AI) (2025 – Present)
+- Conceived, proved, and scaled Atlassian's horizontal Work-Activity Foundation Model and sequential Generative RecSys across privacy-safe RQ-VAE Semantic-ID representation learning (>100x item-vocabulary compression across hundreds of millions of enterprise artifacts), long-context rotary causal sequence modeling, candidate-set re-ranking, and multi-GPU training/serving (10x training throughput, >95% GPU utilization, >15x faster batch inference via vectorized trie constrained decoding & CUDA graphs) - delivering 2x-3x recommendation engagement and topline Search lifts across Confluence, Jira, Atlassian Home, and connected tools (Google Drive, SharePoint, GitHub).
+- Established horizontal relevance infrastructure across Search & Intelligence: supplying candidates and behavioral embeddings to core Search L1 retrieval and L2/L3 deep rankers, and grounding Contextual Relevance Foundation LLMs for human and Rovo agentic search.
+- Architected hybrid offline-LLM and sub-100ms online gating systems for personalized query suggestions, conversational typeahead, and dynamic chat starters across Search and Rovo AI; established org-wide evaluation standards (leakage-free point-in-time replay, Jobs-to-be-Done taxonomies, calibrated LLM-as-judge pipelines, counterfactual A/B diagnostics).
+- Led supervised and preference post-training of open-weight LLMs for intent and query-complexity routing across Rovo and Search, surpassing frontier proprietary LLM baselines while cutting routing inference cost by >90% and driving 60-80%+ unit-cost reductions across serving storage and batch compute; aligned technical roadmaps and architecture across 8+ Research, Search, Rovo AI, Graph, Connector, ML Platform, and Product organizations (and codified AI-native ML engineering agent skills across a 30+ engineer org).
 
 ### Afterdays - Founder: AI Consulting, Enterprise Enablement & Technical Education (2021 – Present)
 - **Afterdays × AI Aspire (by Andrew Ng) Partnership:** Closely partnering between Afterdays and AI Aspire (https://aiaspire.ai/ | Announcement: https://www.linkedin.com/feed/update/urn:li:activity:7515804869455278080/), Andrew Ng's AI education organization, to help enterprises and engineering organizations build practical applied ML and AI engineering skills - including delivering a **2-week corporate AI training program for Morgan Stanley** in New York, NY (Oct 2026).

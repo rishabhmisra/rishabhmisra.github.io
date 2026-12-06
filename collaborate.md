@@ -119,7 +119,7 @@ last_modified_at: 2026-11-17
         </li>
         <li>
           <strong>Technical Governance &amp; Evaluation Rigor</strong>
-          <span>Grounded in leading 20+ ML engineers at Atlassian, serving on <b>Meta's Research Advisory Council</b>, and reviewing across 25+ top AI conferences (ACL, SIGIR, RecSys, ICML, KDD).</span>
+          <span>Grounded in driving Foundation Models, Generative RecSys &amp; evaluation standards across 8+ orgs at Atlassian, serving on <b>Meta's Research Advisory Council</b>, and reviewing across 25+ top AI conferences (ACL, SIGIR, RecSys, ICML, KDD).</span>
         </li>
       </ul>
       <div class="cs-panel-foot">
@@ -184,7 +184,7 @@ last_modified_at: 2026-11-17
     </div>
     <div class="cs-stat-cell">
       <dt>66%</dt>
-      <dd>Senior+, Directors, VPs, CXOs &amp; Founders (8.2K+ Followers)</dd>
+      <dd>Senior+, Directors, VPs, CXOs &amp; Founders (8.7K+ Followers)</dd>
     </div>
     <div class="cs-stat-cell">
       <dt>51K+</dt>

@@ -2,7 +2,7 @@
 
 **Live Website:** [https://rishabhmisra.github.io/](https://rishabhmisra.github.io/?utm_source=github&utm_medium=repo_readme)
 
-Principal Machine Learning Architect & Tech Lead at **Atlassian** (ex-**Twitter**, **Attentive**, **Amazon**), Founder of **Afterdays** (Enterprise AI Training, Strategic Advisory & B2B AI Go-To-Market Creator Practice partnering with **AI Aspire by Andrew Ng**, **Udacity**, **LinkedIn Learning**, and **50+ organizations**), co-author of ***Sculpting Data for ML***, and Top 1% cited researcher (**1,290+ citations** · **200,000+ Kaggle dataset downloads** · **1.18M+ dataset views**).
+ML Architect / Uber Tech Lead at **Atlassian** (Search & Intelligence, Rovo AI; ex-**Twitter**, **Attentive**, **Amazon**), Founder of **Afterdays** (Enterprise AI Training, Strategic Advisory & B2B AI Go-To-Market Creator Practice partnering with **AI Aspire by Andrew Ng**, **Udacity**, **LinkedIn Learning**, and **50+ organizations**), co-author of ***Sculpting Data for ML***, and Top 1% cited researcher (**1,300+ citations** · **200,000+ Kaggle dataset downloads** · **1.18M+ dataset views**).
 
 ---
 

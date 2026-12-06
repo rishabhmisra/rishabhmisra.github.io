@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Professional Experience
-description: "Career track record of Rishabh Misra across Atlassian (Principal ML Engineer), Afterdays (Founder - AI Consulting & Education, partnering with AI Aspire by Andrew Ng, Udacity & LinkedIn Learning), Attentive (Staff ML Tech Lead), Twitter (10M+ QPS ranking), Amazon, UC San Diego, and Arcesium."
+description: "Career track record of Rishabh Misra across Atlassian (ML Architect / Uber Tech Lead - Search & Intelligence, Rovo AI: Work-Activity Foundation Model, Generative RecSys & Agentic AI Routing), Afterdays (Founder - AI Consulting & Education, partnering with AI Aspire by Andrew Ng, Udacity & LinkedIn Learning), Attentive (Staff ML Tech Lead), Twitter (10M+ QPS ranking), Amazon, UC San Diego, and Arcesium."
 permalink: /experience/
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-06
 ---
 
 <section class="hero-split hero-page">
@@ -24,20 +24,23 @@ last_modified_at: 2026-11-17
         <img src="{{ site.baseurl }}/images/logos/atlassian.svg" alt="" width="44" height="44" decoding="async" class="org-logo">
         <div class="te-title-group">
           <h2 class="te-company">Atlassian</h2>
-          <span class="te-role">Principal ML Engineer / Tech Lead</span>
+          <span class="te-role">ML Architect / Uber Tech Lead (Search &amp; Intelligence, Rovo AI)</span>
         </div>
       </div>
+      <p style="margin: 0.35rem 0 0.75rem; color: var(--ink-muted, #4b5563); font-style: italic;">Defining the next generation of personalized search, discovery, and agentic experiences across Atlassian through Generative Recommender Systems and Foundation Models.</p>
       <ul>
-        <li>Defining and driving long-term technical strategy and <b>0→1 architecture for Generative RecSys &amp; Foundation Models</b> across multiple product surfaces, providing technical leadership across <b>20+ engineers</b></li>
-        <li>Leading <b>Natural Language Personalization for Search &amp; Chat</b> - combining LLMs, user preferences, behavioral signals, and contextual understanding to personalize query suggestions and responses across surfaces serving <b>millions of enterprise users</b></li>
-        <li>Contributing to <b>Agentic AI architecture</b> through LLM/SLM pre-training and post-training (fine-tuning, preference alignment, intent &amp; query-complexity understanding) to enable intelligent routing and handling in Rovo Agents</li>
+        <li><b>Work-Activity Foundation Model &amp; Generative RecSys (0→1 → Horizontal Platform):</b> Conceived, proved, and scaled Atlassian's <b>Work-Activity Foundation Model</b> and sequential recommendation stack across privacy-safe <b>RQ-VAE Semantic-ID</b> representation learning (<b>&gt;100x</b> item-vocabulary compression across hundreds of millions of enterprise artifacts), long-context causal sequence modeling, candidate-set re-ranking, and high-efficiency multi-GPU training/serving (<b>10x training throughput</b>, <b>&gt;95% GPU utilization</b>, <b>&gt;15x faster inference</b> via vectorized trie constrained decoding &amp; CUDA graphs) - delivering <b>2x–3x recommendation engagement</b> and measurable topline Search gains across millions of enterprise users</li>
+        <li><b>Horizontal Relevance Infrastructure Across Search &amp; Intelligence:</b> Powering discovery across Confluence, Jira, Bitbucket, Atlassian Home, and connected tools (Google Drive, SharePoint, GitHub), supplying candidates and behavioral embeddings to core <b>Search L1 retrieval</b> and <b>L2/L3 ranking</b>, and grounding next-generation <b>Contextual Relevance Foundation LLMs</b> for human and agentic search</li>
+        <li><b>Natural Language &amp; Contextual Personalization for Search &amp; Rovo Chat:</b> Architected hybrid offline-LLM and <b>sub-100ms</b> online gating systems personalizing query suggestions, conversational typeahead, and dynamic AI chat starters across Search and Rovo AI; established org-wide evaluation standards (leakage-free point-in-time replay, calibrated LLM-as-judge pipelines, counterfactual A/B diagnostics) adopted across Search, Knowledge Graph, and Conversational AI teams</li>
+        <li><b>Agentic AI Routing, Open-Weight Post-Training &amp; Cross-Org Leadership:</b> Led supervised and preference post-training of open-weight LLMs for intent and query-complexity routing across Rovo and Search - surpassing frontier proprietary LLM baselines while cutting routing inference cost by <b>&gt;90%</b> and driving <b>60–80%+ unit-cost reductions</b> across serving and compute; aligned technical roadmaps and architecture across <b>8+ Research, Search, Rovo AI, Graph, Connector, ML Platform, and Product organizations</b></li>
       </ul>
       <div class="tech-pills">
-        <span class="tag-badge">Foundation Models</span>
-        <span class="tag-badge">Generative RecSys</span>
-        <span class="tag-badge">LLM / SLM Post-Training</span>
+        <span class="tag-badge">Work-Activity Foundation Models</span>
+        <span class="tag-badge">Generative RecSys (RQ-VAE / Semantic IDs)</span>
+        <span class="tag-badge">Open-Weight LLM Post-Training</span>
         <span class="tag-badge">Agentic AI Routing</span>
-        <span class="tag-badge">NL Search &amp; Chat Personalization</span>
+        <span class="tag-badge">NL Search &amp; Rovo Chat Personalization</span>
+        <span class="tag-badge">PyTorch FSDP / CUDA Graphs / Constrained Decoding</span>
       </div>
     </div>
   </article>
@@ -59,7 +62,7 @@ last_modified_at: 2026-11-17
         <li><b>Enterprise AI Consulting &amp; Advisory</b>: Led <b>50+ high-impact consulting and advisory engagements</b> with leaders across Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce, and Datadog; certified <b>Top Mentor (5.0 / 5.0, 54+ verified reviews)</b> coaching engineers into Senior+/FAANG ML &amp; GenAI roles</li>
         <li><b>Udacity Partnership</b>: Authored <a href="https://www.udacity.com/course/llm-inference-optimization--cd14455" target="_blank" rel="noopener"><em>Advanced LLM Inference Optimization Techniques</em></a> (KV-cache mechanics, quantization, speculative decoding, model parallelism, DeepSpeed, TensorRT-LLM, Triton) and <a href="https://www.udacity.com/course/java-developer-nanodegree--nd035" target="_blank" rel="noopener"><em>Intelligent Backends with RAG &amp; Chat Models</em></a> (Spring AI, LangChain4j, modular RAG pipelines, HNSW &amp; HyDE vector search)</li>
         <li><b>LinkedIn Learning Partnership</b>: Authored <a href="https://www.linkedin.com/learning/building-llm-powered-recommendation-systems" target="_blank" rel="noopener"><em>Building LLM-Powered Recommendation Systems</em></a> (<a href="https://github.com/LinkedInLearning/hands-on-AI-building-LLM-powered-recommendation-systems-4014214" target="_blank" rel="noopener">GitHub</a>) - production-ready recommender systems using GenAI; featured in the <a href="https://careerhub.ufl.edu/classes/building-llm-powered-recommendation-systems/" target="_blank" rel="noopener">University of Florida Career Hub</a></li>
-        <li><b>Interview Kickstart &amp; Technical Creator Partnerships</b>: Featured Instructor for <a href="https://interviewkickstart.com/courses/applied-agentic-ai-tech-pathway#instructors" target="_blank" rel="noopener"><em>Applied Agentic AI</em></a>, <a href="https://interviewkickstart.com/masterclass/vertical-ai-agents-impact" target="_blank" rel="noopener"><em>Building Vertical AI Agents</em></a>, <a href="https://interviewkickstart.com/masterclass/retail-ai-agent" target="_blank" rel="noopener"><em>Building AI Agent for Retail</em></a>, and <a href="https://interviewkickstart.com/ai-glossary/agentic-rag" target="_blank" rel="noopener"><em>Agentic RAG</em></a>; B2B AI/DevTools creator (<a href="https://naano.com/creators/rishabh-misra" target="_blank" rel="noopener">Naano</a>) with <b>193K+ annual LinkedIn impressions</b> across <b>8.2K+ followers (66% Senior+)</b> and <b>135K+ Towards Data Science views</b></li>
+        <li><b>Interview Kickstart &amp; Technical Creator Partnerships</b>: Featured Instructor for <a href="https://interviewkickstart.com/courses/applied-agentic-ai-tech-pathway#instructors" target="_blank" rel="noopener"><em>Applied Agentic AI</em></a>, <a href="https://interviewkickstart.com/masterclass/vertical-ai-agents-impact" target="_blank" rel="noopener"><em>Building Vertical AI Agents</em></a>, <a href="https://interviewkickstart.com/masterclass/retail-ai-agent" target="_blank" rel="noopener"><em>Building AI Agent for Retail</em></a>, and <a href="https://interviewkickstart.com/ai-glossary/agentic-rag" target="_blank" rel="noopener"><em>Agentic RAG</em></a>; B2B AI/DevTools creator (<a href="https://naano.com/creators/rishabh-misra" target="_blank" rel="noopener">Naano</a>) with <b>193K+ annual LinkedIn impressions</b> across <b>8.7K+ followers (66% Senior+)</b> and <b>135K+ Towards Data Science views</b></li>
       </ul>
       <div class="tech-pills">
         <span class="tag-badge">Enterprise AI Enablement</span>
@@ -121,7 +124,7 @@ last_modified_at: 2026-11-17
       <ul>
         <li>Invited Member of <b>Meta's Research Advisory Council</b> (2025 – Present) and Research Committee Member / Reviewer across <b>25+ leading AI conference committees</b></li>
         <li>Conferences: ACL Rolling Review (2025), SIGIR (4x: 2022–2025), RecSys (3x: 2022, 2024, 2025), CIKM (3x: 2022–2024), ICWSM (3x: 2022–2024), ECML-PKDD (3x), TheWebConf (2x: 2023, 2024), SIGKDD (2x: 2022, 2023), ICDM (2x), ICML, ACM TORS, DBKDA, and SciPy</li>
-        <li>Published author in LLMs (NLP and GenAI) and Recommender Systems domains, amassing <b>1,290+ citations</b> (h-index 13, Top 1% global impact)</li>
+        <li>Published author in LLMs (NLP and GenAI) and Recommender Systems domains, amassing <b>1,300+ citations</b> (h-index 13, Top 1% global impact)</li>
       </ul>
     </div>
   </article>
