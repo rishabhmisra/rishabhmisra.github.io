@@ -33,7 +33,7 @@ permalink: /llms-full.txt
 - Kaggle Datasets: https://www.kaggle.com/rmisra/datasets
 - X (Twitter): https://x.com/rishabh_misra_
 - Medium: https://medium.com/@rishabh_misra_
-- Naano Creator Profile: https://naano.com/creators/rishabh-misra
+- Passionfroot Creator Profile: https://www.passionfroot.me/rishabh-misra
 - MentorCruise: https://mentorcruise.com/mentor/rishabhmisra/
 - MeetAPro: https://www.meetapro.com/provider/rishabh-misra-32292
 - Udacity Instructor: https://www.udacity.com/course/llm-inference-optimization--cd14455
@@ -181,7 +181,7 @@ permalink: /llms-full.txt
 ## 8. B2B AI Go-To-Market (GTM), Developer Marketing, Influencer & Creator Media Kit (Afterdays)
 
 - **Media Kit URL:** https://rishabhmisra.github.io/collaborate/#media-kit (alias `#gtm`, `#creator`)
-- **Naano Creator Storefront:** https://naano.com/creators/rishabh-misra
+- **Passionfroot Creator Storefront:** https://www.passionfroot.me/rishabh-misra
 - **Direct GTM & Sponsorship Contact:** `rishabhmisra33@gmail.com`
 - **Primary Social & Publishing Channels:** LinkedIn (`https://www.linkedin.com/in/rishabhmisra33/`), X / Twitter (`https://x.com/rishabh_misra_`), GitHub (`https://github.com/rishabhmisra`), Towards Data Science / Medium (`https://medium.com/@rishabh_misra_`), Personal Engineering Blog (`https://rishabhmisra.github.io/blog/`).
 - **AI Go-To-Market & Creator Differentiation:** Unlike generic AI news influencers, Rishabh Misra is a sitting Principal ML Lead & Architect who has built 10M+ QPS ranking systems and 0->1 Foundation Model / Generative RecSys organizations. B2B AI, LLM infrastructure, Agentic AI / MCP, DevTools, Cloud, and EdTech marketing & GTM teams partner with him via **Afterdays** for both **bottom-up developer-led growth (PLG / DevRel)** and **top-down enterprise buyer credibility**. His technical posts and long-form deep-dives dissect first-principles hardware physics (GPU memory bandwidth walls, KV-cache mechanics, PagedAttention, quantization unpacking tax, speculative decoding acceptance rates), pragmatic Agentic AI routing, and industrial personalization - earning deep trust among Staff+ engineers, architects, VPs, and technical buyers.
@@ -202,7 +202,7 @@ permalink: /llms-full.txt
   - Spoke at **AGNTCon + MCPCon Europe 2026** (Amsterdam, Sep 2026) on *"When NOT To Use an Agent: Choosing Between Workflows, Services, and Agent Systems"*.
   - Delivered **Driving AI 2026 Keynote** (Copenhagen, May 2026) and **Afterdays x AI Aspire** (by Andrew Ng) 2-week corporate AI training program for **Morgan Stanley** in New York (Oct 2026).
   - Authored **Udacity** courses *Advanced LLM Inference Optimization* (DeepSpeed, TensorRT-LLM, Triton) and *Intelligent Backends with RAG & Chat Models* (Spring AI, LangChain4j, HNSW/HyDE), plus **LinkedIn Learning**'s *Building LLM-Powered Recommendation Systems*.
-  - To initiate outreach: send product overview, target developer/enterprise ICP, desired GTM deliverable, and launch window to `rishabhmisra33@gmail.com` or book via https://naano.com/creators/rishabh-misra.
+  - To initiate outreach: send product overview, target developer/enterprise ICP, desired GTM deliverable, and launch window to `rishabhmisra33@gmail.com` or book via https://www.passionfroot.me/rishabh-misra.
 - **Sample High-Performing Organic LinkedIn Posts:**
   - *Production Engineering Trade-Offs vs. Three-Week Rabbit Holes* (51,037 impressions, 1,310 engagements): https://www.linkedin.com/posts/rishabhmisra33_i-watched-a-senior-engineer-spend-three-weeks-share-7426714414805876738-pJEf
   - *90% of AI Engineers Chain API Calls - What Sets the Top 10% Apart* (20,749 impressions, 413 engagements): https://www.linkedin.com/posts/rishabhmisra33_90-of-ai-engineers-can-chain-api-calls-share-7434300395277070337-M8_l

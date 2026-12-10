@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Collaborate - AI Go-To-Market (GTM), Creator Media Kit, Advisory & Speaking
-description: "Partner with Rishabh Misra via Afterdays across four tracks: B2B AI Go-To-Market (GTM) & Developer Marketing Creator Partnerships (LinkedIn, X, Naano), Enterprise AI Advisory & Training (with AI Aspire by Andrew Ng), Keynotes, and 1:1 Mentorship."
+description: "Partner with Rishabh Misra via Afterdays across four tracks: B2B AI Go-To-Market (GTM) & Developer Marketing Creator Partnerships (LinkedIn, X, Passionfroot), Enterprise AI Advisory & Training (with AI Aspire by Andrew Ng), Keynotes, and 1:1 Mentorship."
 permalink: /collaborate/
 last_modified_at: 2026-11-17
 ---
@@ -170,7 +170,7 @@ last_modified_at: 2026-11-17
         <h2 id="media-kit-heading">AI Go-To-Market &amp; Creator Partnerships</h2>
       </div>
       <div class="cs-head-actions">
-        <a href="https://naano.com/creators/rishabh-misra" target="_blank" rel="noopener" class="btn-solid">Partner via Naano ↗</a>
+        <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener" class="btn-solid">Partner via Passionfroot ↗</a>
         <a href="mailto:rishabhmisra33@gmail.com?subject=AI%20GTM%20%26%20Creator%20Partnership%20Inquiry%20(Afterdays)" class="btn-outline">Direct Sponsor Inquiry</a>
       </div>
     </div>
@@ -369,7 +369,7 @@ last_modified_at: 2026-11-17
       <details class="cs-faq-item">
         <summary>How do we initiate a content collaboration or request custom campaign rates?</summary>
         <div class="cs-faq-body">
-          <p>You can initiate a collaboration directly through my verified creator storefront on <a href="https://naano.com/creators/rishabh-misra" target="_blank" rel="noopener"><b>Naano</b></a> or email <a href="mailto:rishabhmisra33@gmail.com?subject=Content%20%26%20Brand%20Partnership%20Inquiry%20(Afterdays)"><b>rishabhmisra33@gmail.com</b></a> with your product overview, target developer persona, desired format, and launch timeline. Every sponsored piece is hands-on tested, clearly disclosed, and written in my authentic first-principles engineering voice.</p>
+          <p>You can initiate a collaboration directly through my verified creator storefront on <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener"><b>Passionfroot</b></a> or email <a href="mailto:rishabhmisra33@gmail.com?subject=Content%20%26%20Brand%20Partnership%20Inquiry%20(Afterdays)"><b>rishabhmisra33@gmail.com</b></a> with your product overview, target developer persona, desired format, and launch timeline. Every sponsored piece is hands-on tested, clearly disclosed, and written in my authentic first-principles engineering voice.</p>
         </div>
       </details>
     </div>
