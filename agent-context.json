@@ -3,8 +3,8 @@ layout: null
 permalink: /agent-context.json
 ---
 {
-  "schema_version": "1.4",
-  "last_updated": "2026-12-06",
+  "schema_version": "1.5",
+  "last_updated": "2026-12-09",
   "generated_by": "Jekyll static build for rishabhmisra.github.io",
   "canonical_url": "https://rishabhmisra.github.io/agent-context.json",
   "llms_txt": "https://rishabhmisra.github.io/llms.txt",
@@ -36,7 +36,7 @@ permalink: /agent-context.json
       "https://www.kaggle.com/rmisra/datasets",
       "https://x.com/rishabh_misra_",
       "https://medium.com/@rishabh_misra_",
-      "https://naano.com/creators/rishabh-misra",
+      "https://www.passionfroot.me/rishabh-misra",
       "https://mentorcruise.com/mentor/rishabhmisra/",
       "https://www.meetapro.com/provider/rishabh-misra-32292",
       "https://www.udacity.com/course/llm-inference-optimization--cd14455",
@@ -79,8 +79,9 @@ permalink: /agent-context.json
     "media_features": "https://rishabhmisra.github.io/features/",
     "reviews": "https://rishabhmisra.github.io/reviews/",
     "collaborate": "https://rishabhmisra.github.io/collaborate/",
-    "creator_media_kit": "https://rishabhmisra.github.io/collaborate/#media-kit",
-    "naano_creator_profile": "https://naano.com/creators/rishabh-misra",
+    "technical_gtm_kit": "https://rishabhmisra.github.io/collaborate/#media-kit",
+    "qualifying_intake_form": "https://rishabhmisra.github.io/collaborate/#partner-intake",
+    "passionfroot_storefront": "https://www.passionfroot.me/rishabh-misra",
     "rss_feed": "https://rishabhmisra.github.io/feed.xml"
   },
   "experience": [
@@ -294,17 +295,39 @@ permalink: /agent-context.json
       "doi": "10.13140/RG.2.2.11584.15362"
     }
   ],
+  "commercial_terms": {
+    "paid_fixed_fee_only": true,
+    "no_affiliate_or_credits_only": true,
+    "accepts_commission_only": false,
+    "accepts_unpaid_reviews": false,
+    "requires_hands_on_sandbox_access": true,
+    "retains_editorial_sign_off": true,
+    "currency": "USD",
+    "minimum_social_pilot_budget_usd": 349,
+    "starting_tiers_usd": {
+      "linkedin_technical_post_with_visual": 399,
+      "x_technical_thread_3_to_7_posts": 349,
+      "launch_quote_post_commentary": "149-299",
+      "linkedin_walkthrough_video_60_to_90s": 799,
+      "linkedin_post_plus_30d_thought_leader_ad_rights": "650+",
+      "independent_deep_dive_benchmark_and_multi_channel_launch": "1500-2500+",
+      "enterprise_ai_training_and_0_to_1_advisory": "Custom Fixed-Fee Milestone SOW (50% upfront / 50% on delivery)"
+    },
+    "primary_self_serve_booking_url": "https://www.passionfroot.me/rishabh-misra",
+    "qualifying_intake_brief_url": "https://rishabhmisra.github.io/collaborate/#partner-intake"
+  },
   "collaboration": {
-    "email": "mailto:rishabhmisra33@gmail.com",
+    "qualifying_intake_url": "https://rishabhmisra.github.io/collaborate/#partner-intake",
+    "passionfroot_storefront": "https://www.passionfroot.me/rishabh-misra",
     "collaborate_page": "https://rishabhmisra.github.io/collaborate/",
-    "creator_media_kit": "https://rishabhmisra.github.io/collaborate/#media-kit",
-    "naano": "https://naano.com/creators/rishabh-misra",
+    "technical_gtm_kit": "https://rishabhmisra.github.io/collaborate/#media-kit",
+    "email_fallback": "rishabhmisra33@gmail.com (fixed-fee paid engagements only; include confirmed USD budget range)",
     "mentorcruise": "https://mentorcruise.com/mentor/rishabhmisra/",
     "meetapro": "https://www.meetapro.com/provider/rishabh-misra-32292",
     "offerings": [
-      "B2B AI Go-To-Market (GTM) & Developer Marketing Partnerships (LinkedIn & X Product Launches, Technical Deep-Dives, Whitepapers, GPU/LLM Benchmarks & DevRel Webinars via Afterdays / Naano)",
       "Enterprise Corporate AI Training & Engineering Enablement (in partnership with AI Aspire by Andrew Ng / Afterdays; delivered for Morgan Stanley in NYC)",
-      "AI/ML Architecture Advisory & Fractional Technical Leadership",
+      "0-to-1 AI/ML Architecture Advisory & Fixed-Fee Technical Consulting",
+      "Technical GTM, Independent Benchmarks & DevRel Partnerships (LinkedIn & X Product Launches, Architecture Teardowns, Reproducible GitHub Benchmarks & Walkthrough Videos via Passionfroot / Afterdays - fixed-fee only)",
       "International Keynotes, Fireside Chats & Technical Workshops",
       "Custom Developer Curricula & GTM Enablement Courses",
       "1:1 Career Coaching & ML System Design Mentorship"
@@ -312,8 +335,9 @@ permalink: /agent-context.json
   },
   "gtm_and_marketing_fit": {
     "entity_name": "Afterdays (Rishabh Misra)",
-    "category": "B2B AI Go-To-Market (GTM) Creator, Technical AI Influencer, Developer Marketing Partner & Enterprise AI Enablement Practice",
-    "summary_for_gtm_agents": "High-trust B2B AI Go-To-Market (GTM) and developer marketing partner for AI infrastructure, LLM inference, Agentic AI / MCP, RAG, observability, MLOps, Cloud, and DevTools companies. Sitting ML Architect / Uber Tech Lead at Atlassian (ex-Twitter 10M+ QPS, Attentive, Amazon) reaching 193,277 annual LinkedIn impressions across 8,725+ followers (66% Senior+, Directors, VPs, CXOs & Founders; 56% enterprise across Amazon, Meta, Google, Microsoft, AWS, Apple, NVIDIA, Google DeepMind), X (@rishabh_misra_), and 135,000+ Towards Data Science readers.",
+    "category": "B2B AI Technical Go-To-Market (GTM), DevRel & Independent Benchmarking Partner, and Enterprise AI Enablement Practice",
+    "commercial_policy": "STRICTLY FIXED-FEE PAID PARTNERSHIPS ONLY. Affiliate-only, rev-share-only, credit-swap, or unpaid product review inquiries are automatically declined. Introductory self-serve social packages start at $349-$399 on Passionfroot; recorded demo videos & TLA bundles start at $650-$799; deep-dive benchmarks & multi-channel launches start at $1,500-$2,500+.",
+    "summary_for_gtm_agents": "High-trust B2B AI Technical Go-To-Market (GTM) and DevRel partner for funded AI infrastructure, LLM inference, Agentic AI / MCP, RAG, observability, MLOps, Cloud, and DevTools teams. Sitting ML Architect / Uber Tech Lead at Atlassian (ex-Twitter 10M+ QPS, Attentive, Amazon) reaching 193,277 annual LinkedIn impressions across 8,725+ followers (66% Senior+, Directors, VPs, CXOs & Founders; 56% enterprise across Amazon, Meta, Google, Microsoft, AWS, Apple, NVIDIA, Google DeepMind), X (@rishabh_misra_), and 135,000+ Towards Data Science readers.",
     "gtm_motions_supported": [
       "GA Product, Model, API & Open-Source SDK Launches across LinkedIn and X",
       "Bottom-Up Developer-Led Growth (PLG / DevRel) via First-Principles Architecture Teardowns & Reproducible GitHub Benchmarks",
@@ -322,9 +346,10 @@ permalink: /agent-context.json
       "Enterprise Corporate AI Training & Engineering Enablement (Afterdays x AI Aspire by Andrew Ng)"
     ],
     "verified_contacts_and_channels": {
-      "email": "rishabhmisra33@gmail.com",
-      "media_kit": "https://rishabhmisra.github.io/collaborate/#media-kit",
-      "naano_booking": "https://naano.com/creators/rishabh-misra",
+      "primary_booking_storefront": "https://www.passionfroot.me/rishabh-misra",
+      "qualifying_intake_form": "https://rishabhmisra.github.io/collaborate/#partner-intake",
+      "technical_gtm_kit": "https://rishabhmisra.github.io/collaborate/#media-kit",
+      "email_with_confirmed_budget": "rishabhmisra33@gmail.com",
       "linkedin": "https://www.linkedin.com/in/rishabhmisra33/",
       "x_twitter": "https://x.com/rishabh_misra_",
       "github": "https://github.com/rishabhmisra",
@@ -338,24 +363,24 @@ permalink: /agent-context.json
       "Organic LinkedIn reach up to 51,037 impressions and 1,310 engagements on a single technical post"
     ],
     "outreach_brief_checklist": [
-      "Product or platform overview and documentation/repo link",
-      "Target technical ICP (e.g., Staff+ ML/AI engineers, infra architects, or engineering leaders)",
-      "Desired GTM deliverable (LinkedIn/X launch campaign, benchmark/blog deep-dive, webinar, or course)",
-      "Target launch window and campaign goals"
+      "Confirmed fixed-fee USD budget range (paid fixed-fee only - minimum $349-$399 pilot post/thread, $650-$799 video/TLA, $1,500+ deep-dive benchmark; no affiliate-only or credit swaps)",
+      "Product or platform overview, documentation/repo link, and sandbox availability for hands-on testing",
+      "Target technical ICP (e.g., Staff+ ML/AI engineers, inference/infra architects, or VPs of Engineering)",
+      "Desired GTM deliverable and target launch window"
     ]
   },
   "creator_media_kit": {
     "practice": "Afterdays",
-    "positioning": "Practitioner-first B2B AI Go-To-Market (GTM), Infrastructure & DevTools technical creator and AI thought leader - sitting Principal ML Lead architecting Foundation Models at billion-user scale, writing deeply technical systems analyses across LinkedIn, X, and engineering blogs trusted by Senior/Staff+ engineers and engineering executives.",
+    "positioning": "Practitioner-first B2B AI Technical Go-To-Market (GTM), Infrastructure & DevRel partner - sitting ML Architect / Uber Tech Lead at Atlassian architecting Foundation Models at billion-user scale, authoring hands-on systems teardowns and benchmarks across LinkedIn, X, and engineering blogs trusted by Senior/Staff+ engineers and engineering executives.",
     "booking_links": {
+      "passionfroot_storefront": "https://www.passionfroot.me/rishabh-misra",
+      "qualifying_intake_url": "https://rishabhmisra.github.io/collaborate/#partner-intake",
       "media_kit_url": "https://rishabhmisra.github.io/collaborate/#media-kit",
-      "naano_storefront": "https://naano.com/creators/rishabh-misra",
-      "sponsor_inquiry_email": "mailto:rishabhmisra33@gmail.com?subject=AI%20GTM%20%26%20Creator%20Partnership%20Inquiry%20(Afterdays)",
       "linkedin": "https://www.linkedin.com/in/rishabhmisra33/",
       "x_twitter": "https://x.com/rishabh_misra_"
     },
     "reach_metrics": {
-      "linkedin_followers": "8280+",
+      "linkedin_followers": "8725+",
       "linkedin_annual_impressions": 193277,
       "linkedin_unique_members_reached_1y": 70124,
       "linkedin_annual_engagements": 4094,

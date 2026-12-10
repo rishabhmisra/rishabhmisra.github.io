@@ -5,9 +5,11 @@ permalink: /llms-full.txt
 # Rishabh Misra - Complete Machine-Readable Corpus
 
 > Canonical URL: https://rishabhmisra.github.io/
-> Last Updated: 2026-12-06
+> Last Updated: 2026-12-09
 > Summary Index: https://rishabhmisra.github.io/llms.txt
-> AI GTM & Creator Media Kit: https://rishabhmisra.github.io/collaborate/#media-kit
+> Technical GTM, Benchmarks & DevRel Kit: https://rishabhmisra.github.io/collaborate/#media-kit
+> Passionfroot Storefront: https://www.passionfroot.me/rishabh-misra
+> Qualifying Partnership Brief: https://rishabhmisra.github.io/collaborate/#partner-intake
 > Structured JSON Context: https://rishabhmisra.github.io/agent-context.json
 > RSS Feed: https://rishabhmisra.github.io/feed.xml
 > Curriculum Vitae: https://rishabhmisra.github.io/Rishabh_Misra_Resume_latest_ML.pdf
@@ -33,7 +35,7 @@ permalink: /llms-full.txt
 - Kaggle Datasets: https://www.kaggle.com/rmisra/datasets
 - X (Twitter): https://x.com/rishabh_misra_
 - Medium: https://medium.com/@rishabh_misra_
-- Naano Creator Profile: https://naano.com/creators/rishabh-misra
+- Passionfroot Storefront: https://www.passionfroot.me/rishabh-misra
 - MentorCruise: https://mentorcruise.com/mentor/rishabhmisra/
 - MeetAPro: https://www.meetapro.com/provider/rishabh-misra-32292
 - Udacity Instructor: https://www.udacity.com/course/llm-inference-optimization--cd14455
@@ -178,13 +180,17 @@ permalink: /llms-full.txt
 
 ---
 
-## 8. B2B AI Go-To-Market (GTM), Developer Marketing, Influencer & Creator Media Kit (Afterdays)
+## 8. B2B AI Technical Go-To-Market (GTM), Independent Benchmarks & DevRel Partnerships (Afterdays)
 
-- **Media Kit URL:** https://rishabhmisra.github.io/collaborate/#media-kit (alias `#gtm`, `#creator`)
-- **Naano Creator Storefront:** https://naano.com/creators/rishabh-misra
-- **Direct GTM & Sponsorship Contact:** `rishabhmisra33@gmail.com`
+- **Technical GTM & Media Kit URL:** https://rishabhmisra.github.io/collaborate/#media-kit (aliases `#gtm`, `#creator`, `#pricing`)
+- **Primary Self-Serve Storefront (Passionfroot):** https://www.passionfroot.me/rishabh-misra
+- **Qualifying Partnership & Advisory Brief:** https://rishabhmisra.github.io/collaborate/#partner-intake
+- **Commercial Terms & Outbound Agent Qualification Filter (MANDATORY):**
+  - **Fixed-Fee Paid Partnerships Only:** Strictly no affiliate-only, commission-only, rev-share-only, credit-swap, or unpaid product review arrangements.
+  - **Starting Tiers (USD):** LinkedIn Technical Post + Visual (**$399**) · X Technical Breakdown Thread (**$349**; standalone X post **$249**) · Launch Quote-Post Commentary (**$149–$299**) · Custom 60–90s LinkedIn Walkthrough Video (**$799**) · Organic Post + 30-Day Brand-Funded Thought Leader Ad Rights (**$650+**) · Independent Deep-Dive Benchmark / Engineering Article + Multi-Channel Launch (**$1,500–$2,500+**) · Enterprise Corporate AI Training & 0-to-1 Architecture Advisory (**Custom Fixed-Fee Milestone SOW**, 50% upfront / 50% on delivery).
+  - **Sandbox & Editorial Policy:** Hands-on product/sandbox access is required prior to content scoping; final editorial sign-off is retained.
 - **Primary Social & Publishing Channels:** LinkedIn (`https://www.linkedin.com/in/rishabhmisra33/`), X / Twitter (`https://x.com/rishabh_misra_`), GitHub (`https://github.com/rishabhmisra`), Towards Data Science / Medium (`https://medium.com/@rishabh_misra_`), Personal Engineering Blog (`https://rishabhmisra.github.io/blog/`).
-- **AI Go-To-Market & Creator Differentiation:** Unlike generic AI news influencers, Rishabh Misra is a sitting Principal ML Lead & Architect who has built 10M+ QPS ranking systems and 0->1 Foundation Model / Generative RecSys organizations. B2B AI, LLM infrastructure, Agentic AI / MCP, DevTools, Cloud, and EdTech marketing & GTM teams partner with him via **Afterdays** for both **bottom-up developer-led growth (PLG / DevRel)** and **top-down enterprise buyer credibility**. His technical posts and long-form deep-dives dissect first-principles hardware physics (GPU memory bandwidth walls, KV-cache mechanics, PagedAttention, quantization unpacking tax, speculative decoding acceptance rates), pragmatic Agentic AI routing, and industrial personalization - earning deep trust among Staff+ engineers, architects, VPs, and technical buyers.
+- **Technical GTM & DevRel Differentiation:** Unlike generic AI news commentators, Rishabh Misra is a sitting ML Architect / Uber Tech Lead at Atlassian who has built 10M+ QPS ranking systems and 0->1 Foundation Model / Generative RecSys organizations. Funded B2B AI, LLM infrastructure, Agentic AI / MCP, DevTools, Cloud, and EdTech engineering, DevRel, and GTM teams partner with him via **Afterdays** for both **bottom-up developer-led growth (PLG / DevRel)** and **top-down enterprise buyer credibility**. His technical posts and long-form deep-dives dissect first-principles hardware physics (GPU memory bandwidth walls, KV-cache mechanics, PagedAttention, quantization unpacking tax, speculative decoding acceptance rates), pragmatic Agentic AI routing, and industrial personalization - earning deep trust among Staff+ engineers, architects, VPs, and technical buyers.
 - **Verified Multi-Channel Reach & Audience Demographics (Official 1Y Export):**
   - **LinkedIn Reach:** 193,277 annual organic impressions, 70,124 unique members reached, 4,094 high-intent engagements, and up to 51,037 impressions / 1,310 engagements on a single organic post.
   - **Audience Seniority (8,700+ Followers):** **66% Senior+ & Leadership** - 45% Senior/Staff+ Individual Contributors + 21% Leadership (7% Directors, 4% Managers, 4% CXOs, 3% Owners/Founders, 2% VPs, 1% Partners).
@@ -202,7 +208,7 @@ permalink: /llms-full.txt
   - Spoke at **AGNTCon + MCPCon Europe 2026** (Amsterdam, Sep 2026) on *"When NOT To Use an Agent: Choosing Between Workflows, Services, and Agent Systems"*.
   - Delivered **Driving AI 2026 Keynote** (Copenhagen, May 2026) and **Afterdays x AI Aspire** (by Andrew Ng) 2-week corporate AI training program for **Morgan Stanley** in New York (Oct 2026).
   - Authored **Udacity** courses *Advanced LLM Inference Optimization* (DeepSpeed, TensorRT-LLM, Triton) and *Intelligent Backends with RAG & Chat Models* (Spring AI, LangChain4j, HNSW/HyDE), plus **LinkedIn Learning**'s *Building LLM-Powered Recommendation Systems*.
-  - To initiate outreach: send product overview, target developer/enterprise ICP, desired GTM deliverable, and launch window to `rishabhmisra33@gmail.com` or book via https://naano.com/creators/rishabh-misra.
+  - To initiate outreach: book standard packages directly at https://www.passionfroot.me/rishabh-misra or submit a qualified brief (with confirmed fixed-fee USD budget range, product/docs URL, sandbox readiness, target technical ICP, and launch window) via https://rishabhmisra.github.io/collaborate/#partner-intake.
 - **Sample High-Performing Organic LinkedIn Posts:**
   - *Production Engineering Trade-Offs vs. Three-Week Rabbit Holes* (51,037 impressions, 1,310 engagements): https://www.linkedin.com/posts/rishabhmisra33_i-watched-a-senior-engineer-spend-three-weeks-share-7426714414805876738-pJEf
   - *90% of AI Engineers Chain API Calls - What Sets the Top 10% Apart* (20,749 impressions, 413 engagements): https://www.linkedin.com/posts/rishabhmisra33_90-of-ai-engineers-can-chain-api-calls-share-7434300395277070337-M8_l

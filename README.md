@@ -2,7 +2,7 @@
 
 **Live Website:** [https://rishabhmisra.github.io/](https://rishabhmisra.github.io/?utm_source=github&utm_medium=repo_readme)
 
-ML Architect / Uber Tech Lead at **Atlassian** (Search & Intelligence, Rovo AI; ex-**Twitter**, **Attentive**, **Amazon**), Founder of **Afterdays** (Enterprise AI Training, Strategic Advisory & B2B AI Go-To-Market Creator Practice partnering with **AI Aspire by Andrew Ng**, **Udacity**, **LinkedIn Learning**, and **50+ organizations**), co-author of ***Sculpting Data for ML***, and Top 1% cited researcher (**1,300+ citations** · **200,000+ Kaggle dataset downloads** · **1.18M+ dataset views**).
+ML Architect / Uber Tech Lead at **Atlassian** (Search & Intelligence, Rovo AI; ex-**Twitter**, **Attentive**, **Amazon**), Founder of **Afterdays** (Enterprise AI Training, Strategic Advisory & Technical GTM / DevRel Partnerships partnering with **AI Aspire by Andrew Ng**, **Udacity**, **LinkedIn Learning**, and **50+ organizations**), co-author of ***Sculpting Data for ML***, and Top 1% cited researcher (**1,300+ citations** · **200,000+ Kaggle dataset downloads** · **1.18M+ dataset views**).
 
 ---
 
@@ -10,7 +10,7 @@ ML Architect / Uber Tech Lead at **Atlassian** (Search & Intelligence, Rovo AI; 
 
 - **Official Website & Portfolio:** [rishabhmisra.github.io](https://rishabhmisra.github.io/?utm_source=github&utm_medium=repo_readme)
 - **Enterprise AI Training, Advisory & Keynotes:** [rishabhmisra.github.io/collaborate](https://rishabhmisra.github.io/collaborate/?utm_source=github&utm_medium=repo_readme)
-- **B2B AI Go-To-Market (GTM) & Creator Media Kit:** [rishabhmisra.github.io/collaborate/#media-kit](https://rishabhmisra.github.io/collaborate/?utm_source=github&utm_medium=repo_readme#media-kit)
+- **Technical GTM, Benchmarks & DevRel Kit:** [rishabhmisra.github.io/collaborate/#media-kit](https://rishabhmisra.github.io/collaborate/?utm_source=github&utm_medium=repo_readme#media-kit) · [Passionfroot Storefront](https://www.passionfroot.me/rishabh-misra)
 - **Research Papers, Authored Book & Datasets:** [rishabhmisra.github.io/publications](https://rishabhmisra.github.io/publications/?utm_source=github&utm_medium=repo_readme)
 - **Engineering Blog (20 Technical Deep-Dives):** [rishabhmisra.github.io/blog](https://rishabhmisra.github.io/blog/?utm_source=github&utm_medium=repo_readme)
 - **54+ Verified 5.0/5.0 Reviews:** [rishabhmisra.github.io/reviews](https://rishabhmisra.github.io/reviews/?utm_source=github&utm_medium=repo_readme)
