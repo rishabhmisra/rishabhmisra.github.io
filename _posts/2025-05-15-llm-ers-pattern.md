@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "The LLM-ERS Pattern: Where LLMs Actually Belong in RecSys"
 comments: true
-mathjax: true
+mathjax: false
 summary: "Why using massive LLMs for real-time ranking fails in production, and how the LLM-ERS pattern offers a scalable blueprint by keeping retrieval fast and utilizing LLMs for offline augmentation."
 image: "/images/blog/llm-ers-pattern.svg"
 show_hero: true

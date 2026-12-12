@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Why Your Team Built the Wrong Recommender"
 comments: true
-mathjax: true
+mathjax: false
 summary: "Traditional Retrieve-and-Rank models treat user history like a grocery list. Learn why the industry is shifting toward 'Encode and Generate' paradigms to capture temporal user intent."
 image: "/images/blog/encode-vs-generate.svg"
 show_hero: true

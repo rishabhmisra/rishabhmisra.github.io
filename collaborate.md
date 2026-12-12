@@ -3,7 +3,7 @@ layout: default
 title: Collaborate - AI Go-To-Market (GTM), Creator Media Kit, Advisory & Speaking
 description: "Partner with Rishabh Misra via Afterdays across four tracks: B2B AI Go-To-Market (GTM) & Developer Marketing Creator Partnerships (LinkedIn, X, Passionfroot), Enterprise AI Advisory & Training (with AI Aspire by Andrew Ng), Keynotes, and 1:1 Mentorship."
 permalink: /collaborate/
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-11
 ---
 
 <section class="collab-page-intro" aria-label="Collaboration Overview">
@@ -174,7 +174,7 @@ last_modified_at: 2026-11-17
         <a href="mailto:rishabhmisra33@gmail.com?subject=AI%20GTM%20%26%20Creator%20Partnership%20Inquiry%20(Afterdays)" class="btn-outline">Direct Sponsor Inquiry</a>
       </div>
     </div>
-    <p class="cs-lead">Most AI influencers summarize headlines for general audiences. As a sitting <b>Principal ML Lead</b> architecting Foundation Models at billion-user scale, I partner selectively with <b>B2B AI infrastructure, LLM/Agentic AI, DevTools, Cloud, and EdTech</b> Go-To-Market (GTM) and developer marketing teams across <b>LinkedIn, X (@rishabh_misra_), engineering blogs, and live launches</b> to produce first-principles technical content that Staff+ engineers, architects, and VPs actually read, bookmark, and trust.</p>
+    <p class="cs-lead">Most AI influencers summarize headlines for general audiences. As a sitting <b>ML Architect / Uber Tech Lead</b> architecting Foundation Models at billion-user scale, I partner selectively with <b>B2B AI infrastructure, LLM/Agentic AI, DevTools, Cloud, and EdTech</b> Go-To-Market (GTM) and developer marketing teams across <b>LinkedIn, X (@rishabh_misra_), engineering blogs, and live launches</b> to produce first-principles technical content that Staff+ engineers, architects, and VPs actually read, bookmark, and trust.</p>
   </div>
 
   <dl class="cs-stats-strip" aria-label="Verified Creator Reach and Audience Metrics">

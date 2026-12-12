@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "The Visual Cold-Start Trap in Recommender Systems"
 comments: true
-mathjax: true
+mathjax: false
 summary: "Uncover the 'Visual Cold-Start Trap' in recommendation systems and learn how to use Contrastive Learning and Cross-Attention to ensure new products get the visibility they deserve."
 image: "/images/blog/visual-cold-start.svg"
 show_hero: true

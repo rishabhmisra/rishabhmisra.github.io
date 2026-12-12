@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Quantization Tradeoffs in LLMs: The Unpacking Tax"
 comments: true
-mathjax: true
+mathjax: false
 summary: "Quantizing an LLM to 4-bit doesn't guarantee faster latency. Understand the hidden 'Unpacking Tax' and learn how batch sizes dictate whether quantization helps or hurts your performance."
 image: "/images/blog/quantization-unpacking.svg"
 show_hero: true

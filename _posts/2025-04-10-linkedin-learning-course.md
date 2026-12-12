@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Building LLM-Powered Recommendation Systems: My LinkedIn Learning Course"
 comments: true
-mathjax: true
+mathjax: false
 summary: "An exclusive sneak peek into my upcoming LinkedIn Learning course, which explores the paradigm shift of integrating Large Language Models into massive-scale personalization pipelines."
 image: "/images/work/linkedin-llm-recsys.jpg"
 show_hero: true

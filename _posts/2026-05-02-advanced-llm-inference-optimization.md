@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Advanced LLM Inference Optimization Techniques"
 comments: true
-mathjax: true
+mathjax: false
 summary: "An overview of advanced LLM inference optimization techniques, detailing how model parallelism, Grouped-Query Attention, and specialized serving engines overcome the Memory Wall."
 image: "/images/work/udacity-llm-inference.jpg"
 show_hero: true

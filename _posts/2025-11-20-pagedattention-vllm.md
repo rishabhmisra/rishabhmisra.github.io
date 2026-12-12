@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "You Don't Need More H100s: Understanding PagedAttention"
 comments: true
-mathjax: true
+mathjax: false
 summary: "Stop buying more GPUs. Learn how PagedAttention and vLLM decouple physical from logical memory to eliminate fragmentation and unlock continuous batching for massive throughput gains."
 image: "/images/blog/paged-attention.svg"
 show_hero: true

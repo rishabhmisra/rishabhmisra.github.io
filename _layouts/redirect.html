@@ -16,6 +16,12 @@ layout: null
       if (!baseDest) return;
       try {
         window.sessionStorage.setItem('rm_legacy_redirect', window.location.pathname);
+        if (document.referrer) {
+          var refUrl = new URL(document.referrer);
+          if (refUrl.hostname && refUrl.hostname !== window.location.hostname) {
+            window.sessionStorage.setItem('rm_ext_referrer', document.referrer);
+          }
+        }
       } catch (_) {}
       var query = window.location.search || '';
       var hash = baseDest.indexOf('#') === -1 ? (window.location.hash || '') : '';

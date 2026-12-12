@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Unlock Hyper-Personalized Advertising with Generative AI"
 comments: true
-mathjax: true
+mathjax: false
 summary: "Explore how Generative AI is moving digital marketing from broad segmentation to hyper-personalization by dynamically synthesizing visual and textual ad creatives in real-time."
 image: "/images/features/attentive-genai.jpg"
 show_hero: true

@@ -3,7 +3,7 @@ layout: post
 type: blog
 title: "Common Pitfalls in ML Interviews and How to Avoid Them"
 comments: true
-mathjax: true
+mathjax: false
 summary: "Discover the five critical mistakes candidates make in Machine Learning interviews - from neglecting fundamentals to ignoring production reality - and learn how to overcome them."
 image: "/images/blog/ml-interviews.svg"
 show_hero: true

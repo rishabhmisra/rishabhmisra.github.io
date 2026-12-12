@@ -17,10 +17,19 @@
 {% assign seo_description = raw_desc | strip_html | strip_newlines | strip | truncate: 220 %}
 {% assign canonical_path = page.url | replace: "index.html", "" %}
 {% capture canonical_url %}{{ site.url }}{{ canonical_path }}{% endcapture %}
+{% assign seo_image_is_og_card = false %}
 {% if page.image %}
-  {% capture seo_image %}{{ site.url }}{{ page.image }}{% endcapture %}
+  {% assign page_img_ext = page.image | slice: -4, 4 | downcase %}
+  {% if page_img_ext == ".svg" %}
+    {% assign og_rel_image = page.image | replace: "/images/blog/", "/images/blog/og/" | replace: ".svg", ".png" %}
+    {% assign seo_image_is_og_card = true %}
+  {% else %}
+    {% assign og_rel_image = page.image %}
+  {% endif %}
+  {% capture seo_image %}{{ site.url }}{{ og_rel_image }}{% endcapture %}
 {% else %}
-  {% capture seo_image %}{{ site.url }}/images/Headshot.jpg{% endcapture %}
+  {% capture seo_image %}{{ site.url }}/images/og-default.png{% endcapture %}
+  {% assign seo_image_is_og_card = true %}
 {% endif %}
 
   <title>{{ seo_title | escape }}</title>
@@ -51,6 +60,10 @@
   <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:image" content="{{ seo_image }}">
+  <meta property="og:image:alt" content="{{ seo_title | escape }}">
+  {% if seo_image_is_og_card %}<meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">{% endif %}
   {% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
   <meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
   <meta property="article:author" content="https://rishabhmisra.github.io/#person">{% endif %}
@@ -61,6 +74,7 @@
   <meta name="twitter:title" content="{{ seo_title | escape }}">
   <meta name="twitter:description" content="{{ seo_description | escape }}">
   <meta name="twitter:image" content="{{ seo_image }}">
+  <meta name="twitter:image:alt" content="{{ seo_title | escape }}">
 
   <script type="application/ld+json">
   {

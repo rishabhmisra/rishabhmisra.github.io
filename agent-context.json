@@ -4,7 +4,7 @@ permalink: /agent-context.json
 ---
 {
   "schema_version": "1.4",
-  "last_updated": "2026-12-06",
+  "last_updated": "2026-12-11",
   "generated_by": "Jekyll static build for rishabhmisra.github.io",
   "canonical_url": "https://rishabhmisra.github.io/agent-context.json",
   "llms_txt": "https://rishabhmisra.github.io/llms.txt",
@@ -337,16 +337,19 @@ permalink: /agent-context.json
       "Udacity courses: 'Advanced LLM Inference Optimization' (DeepSpeed, TensorRT-LLM, Triton) and 'Intelligent Backends with RAG & Chat Models' (Spring AI, LangChain4j, HNSW/HyDE)",
       "Organic LinkedIn reach up to 51,037 impressions and 1,310 engagements on a single technical post"
     ],
+    "commercial_policy": "Paid fixed-fee partnerships only (no affiliate-only or credit-swap arrangements)",
     "outreach_brief_checklist": [
       "Product or platform overview and documentation/repo link",
       "Target technical ICP (e.g., Staff+ ML/AI engineers, infra architects, or engineering leaders)",
       "Desired GTM deliverable (LinkedIn/X launch campaign, benchmark/blog deep-dive, webinar, or course)",
+      "Confirmed fixed-fee budget range",
       "Target launch window and campaign goals"
     ]
   },
   "creator_media_kit": {
     "practice": "Afterdays",
-    "positioning": "Practitioner-first B2B AI Go-To-Market (GTM), Infrastructure & DevTools technical creator and AI thought leader - sitting Principal ML Lead architecting Foundation Models at billion-user scale, writing deeply technical systems analyses across LinkedIn, X, and engineering blogs trusted by Senior/Staff+ engineers and engineering executives.",
+    "positioning": "Practitioner-first B2B AI Go-To-Market (GTM), Infrastructure & DevTools technical creator and AI thought leader - sitting ML Architect / Uber Tech Lead architecting Foundation Models at billion-user scale, writing deeply technical systems analyses across LinkedIn, X, and engineering blogs trusted by Senior/Staff+ engineers and engineering executives.",
+    "commercial_policy": "Paid fixed-fee partnerships only (no affiliate-only or credit-swap arrangements)",
     "booking_links": {
       "media_kit_url": "https://rishabhmisra.github.io/collaborate/#media-kit",
       "passionfroot_storefront": "https://www.passionfroot.me/rishabh-misra",
@@ -355,7 +358,7 @@ permalink: /agent-context.json
       "x_twitter": "https://x.com/rishabh_misra_"
     },
     "reach_metrics": {
-      "linkedin_followers": "8280+",
+      "linkedin_followers": "8725+",
       "linkedin_annual_impressions": 193277,
       "linkedin_unique_members_reached_1y": 70124,
       "linkedin_annual_engagements": 4094,

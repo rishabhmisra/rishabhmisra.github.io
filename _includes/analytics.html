@@ -36,8 +36,27 @@
       host.endsWith('.local');
     if (isLocal) return;
 
+    // Filter automated headless browsers & crawlers before loading gtag.js
+    var nav = window.navigator || {};
+    var ua = nav.userAgent || '';
+    var isAutomatedBot =
+      nav.webdriver === true ||
+      (/HeadlessChrome|PhantomJS|Nightmare|SlimerJS|Cypress|Playwright|Puppeteer|Lighthouse|PTST|PageSpeed|GTmetrix|Pingdom|UptimeRobot|StatusCake|DatadogSynthetics|Screaming Frog|meta-externalagent|ia_archiver|\b[a-z0-9_-]*(?:bot|spider|crawler)\b/i.test(ua) &&
+        !/\bcubot\b/i.test(ua));
+    if (isAutomatedBot) return;
+
     var is404 = scriptEl.getAttribute('data-is-404') === 'true';
     var pageTitle = scriptEl.getAttribute('data-page-title') || document.title;
+
+    var savedReferrer = '';
+    if (!is404) {
+      try {
+        savedReferrer = window.sessionStorage.getItem('rm_ext_referrer') || '';
+        if (savedReferrer) {
+          window.sessionStorage.removeItem('rm_ext_referrer');
+        }
+      } catch (_) {}
+    }
 
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
@@ -49,12 +68,17 @@
     gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
     document.head.appendChild(gtagScript);
 
-    gtag('js', new Date());
-    gtag('config', measurementId, {
+    var configOpts = {
       page_title: pageTitle,
       page_path: is404 ? '/404.html' : window.location.pathname,
       transport_type: 'beacon'
-    });
+    };
+    if (savedReferrer) {
+      configOpts.page_referrer = savedReferrer;
+    }
+
+    gtag('js', new Date());
+    gtag('config', measurementId, configOpts);
 
     // Log exact broken URL on unrecovered 404s without polluting the main Pages report
     if (is404) {
