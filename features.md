@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Media Features
-description: "Global media coverage and expert AI commentary featuring Rishabh Misra across TechCrunch, NBC, Gizmodo, The Sun, Times of India, Lifewire, BuiltIn, and Interesting Engineering."
+description: "Global media coverage, Stanford AI policy citations, and expert AI commentary featuring Rishabh Misra across Yahoo Finance, Stanford Cyber Policy Center, TechCrunch, NBC, Gizmodo, The Sun, Times of India, Lifewire, BuiltIn, and Interesting Engineering."
 permalink: /features/
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-12
 ---
 
 <section class="hero-split hero-page">
@@ -15,8 +15,24 @@ last_modified_at: 2026-11-17
 </section>
 
 <div class="feature-grid">
+  <a href="https://finance.yahoo.com/news/interview-kickstart-launches-faang-led-195200843.html" target="_blank" rel="noopener" class="feature-article-card">
+    <img src="{{ site.baseurl }}/images/features/yahoo-finance-ik.jpg" alt="Yahoo Finance feature spotlighting Rishabh Misra as a FAANG ML Tech Lead AI Agents instructor" width="800" height="450" fetchpriority="high" decoding="async" class="fac-thumb">
+    <span class="fac-outlet">Yahoo Finance · Sep 2025</span>
+    <div class="fac-headline">Interview Kickstart Launches FAANG-Led Masterclasses in AI, Data Engineering, and System Design</div>
+    <p class="fac-excerpt">GlobeNewswire press feature spotlighting Rishabh Misra as a featured FAANG ML Tech Lead instructor teaching applied AI Agents masterclasses.</p>
+    <span class="fac-link">Read article ↗</span>
+  </a>
+
+  <a href="https://fsi9-prod.s3.us-west-1.amazonaws.com/s3fs-public/2024-12/GenAI_Report_REV2_Chapter4%20as%20of%20Dec%2012.pdf" target="_blank" rel="noopener" class="feature-article-card">
+    <img src="{{ site.baseurl }}/images/features/stanford-fsi-genai.jpg" alt="Stanford Cyber Policy Center GenAI Governance Report citing Rishabh Misra's Springer chapter on Privacy-Preserving ML" width="800" height="450" fetchpriority="high" decoding="async" class="fac-thumb">
+    <span class="fac-outlet">Stanford Cyber Policy Center · Dec 2024</span>
+    <div class="fac-headline">Regulating Under Uncertainty: Governance Options for Generative AI</div>
+    <p class="fac-excerpt">Stanford Freeman Spogli Institute (FSI) policy report citing Rishabh Misra &amp; Jigyasa Grover's Springer chapter 3x on privacy-preserving ML and synthetic data governance.</p>
+    <span class="fac-link">Read report (PDF) ↗</span>
+  </a>
+
   <a href="https://techcrunch.com/2019/07/09/spoiler-warning-this-neural-network-spots-dangerous-reviews-before-you-read-them/" target="_blank" rel="noopener" class="feature-article-card">
-    <img src="{{ site.baseurl }}/images/features/techcrunch-spoilernet.jpg" alt="Cinema auditorium screen representing SpoilerNet entertainment review research" width="800" height="450" fetchpriority="high" decoding="async" class="fac-thumb">
+    <img src="{{ site.baseurl }}/images/features/techcrunch-spoilernet.jpg" alt="Cinema auditorium screen representing SpoilerNet entertainment review research" width="800" height="450" loading="lazy" decoding="async" class="fac-thumb">
     <span class="fac-outlet">TechCrunch</span>
     <div class="fac-headline">Spoiler warning: this neural network spots dangerous reviews before you read them</div>
     <p class="fac-excerpt">Coverage of the SpoilerNet research on detecting entertainment spoilers in online reviews using deep learning.</p>
@@ -103,10 +119,10 @@ last_modified_at: 2026-11-17
     <span class="fac-link">Read article ↗</span>
   </a>
 
-  <a href="https://builtin.com/big-data/data-as-a-service-daas" target="_blank" rel="noopener" class="feature-article-card">
+  <a href="https://builtin.com/articles/data-as-a-service-daas" target="_blank" rel="noopener" class="feature-article-card">
     <img src="{{ site.baseurl }}/images/features/builtin-datasets.jpg" alt="BuiltIn illustration on cloud data infrastructure and Data as a Service" width="800" height="450" loading="lazy" decoding="async" class="fac-thumb">
     <span class="fac-outlet">BuiltIn</span>
-    <div class="fac-headline">The Importance of Data as a Service</div>
+    <div class="fac-headline">What Is Data-as-a-Service (DaaS)?</div>
     <p class="fac-excerpt">Thoughts on why Data-as-a-Service is becoming critical for modern business intelligence and ML applications.</p>
     <span class="fac-link">Read article ↗</span>
   </a>
@@ -121,9 +137,9 @@ last_modified_at: 2026-11-17
 
   <a href="https://tech.attentive.com/articles/evolving-attentives-personalized-recommendations" target="_blank" rel="noopener" class="feature-article-card">
     <img src="{{ site.baseurl }}/images/features/attentive-genai.jpg" alt="Attentive Engineering Blog graphic on personalized product recommendations" width="800" height="450" loading="lazy" decoding="async" class="fac-thumb">
-    <span class="fac-outlet">Attentive Engineering Blog</span>
+    <span class="fac-outlet">Attentive Engineering Blog · Oct 2024</span>
     <div class="fac-headline">Evolving Attentive's Personalized Recommendations</div>
-    <p class="fac-excerpt">Technical blog post detailing the personalization ML work led over the past year at Attentive.</p>
+    <p class="fac-excerpt">Sole-authored deep dive on scaling a real-time two-tower deep learning recommender across 500M+ subscribers (>2x user coverage, double-digit revenue-per-send &amp; conversion lifts).</p>
     <span class="fac-link">Read article ↗</span>
   </a>
 </div>

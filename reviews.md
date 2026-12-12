@@ -3,7 +3,7 @@ layout: default
 title: Reviews & Testimonials
 description: "54+ verified 5.0/5.0 testimonials and reviews from engineers, researchers, and clients mentored or advised by Rishabh Misra on MentorCruise and MeetAPro."
 permalink: /reviews/
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-12
 ---
 
 <section class="hero-split hero-page">
@@ -18,10 +18,11 @@ last_modified_at: 2026-11-17
   <div class="rating-main">
     <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
     <span class="rating-score">5.0</span>
-    <span class="rating-text">54+ Verified Reviews · Top Mentor &amp; Quick Responder on MentorCruise</span>
+    <span class="rating-text">54+ Verified Reviews · Top 7% Mentor Globally (MentorCruise 2025)</span>
   </div>
   <div class="rating-actions">
     <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener">MentorCruise ↗</a>
+    <a href="https://mentorcruise.com/blog/rishabh-misra-c1277/" target="_blank" rel="noopener">Mentor Spotlight ↗</a>
     <a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank" rel="noopener">MeetAPro ↗</a>
   </div>
 </div>

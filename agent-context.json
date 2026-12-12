@@ -4,7 +4,7 @@ permalink: /agent-context.json
 ---
 {
   "schema_version": "1.4",
-  "last_updated": "2026-12-11",
+  "last_updated": "2026-12-12",
   "generated_by": "Jekyll static build for rishabhmisra.github.io",
   "canonical_url": "https://rishabhmisra.github.io/agent-context.json",
   "llms_txt": "https://rishabhmisra.github.io/llms.txt",
@@ -33,11 +33,16 @@ permalink: /agent-context.json
       "https://www.linkedin.com/in/rishabhmisra33/",
       "https://github.com/rishabhmisra",
       "https://scholar.google.com/citations?user=nURar74AAAAJ",
+      "https://orcid.org/0000-0001-7169-2815",
+      "https://www.semanticscholar.org/author/Rishabh-Misra/20187203",
+      "https://openalex.org/A5084918696",
+      "https://www.alphaxiv.org/@rishabh-misra",
       "https://www.kaggle.com/rmisra/datasets",
       "https://x.com/rishabh_misra_",
       "https://medium.com/@rishabh_misra_",
       "https://www.passionfroot.me/rishabh-misra",
       "https://mentorcruise.com/mentor/rishabhmisra/",
+      "https://mentorcruise.com/blog/rishabh-misra-c1277/",
       "https://www.meetapro.com/provider/rishabh-misra-32292",
       "https://www.udacity.com/course/llm-inference-optimization--cd14455",
       "https://www.linkedin.com/learning/building-llm-powered-recommendation-systems"
@@ -101,11 +106,12 @@ permalink: /agent-context.json
       "period": "2021 - Present",
       "highlights": [
         "Afterdays x AI Aspire (by Andrew Ng, https://aiaspire.ai/ | https://www.linkedin.com/feed/update/urn:li:activity:7515804869455278080/): Strategic partnership on enterprise AI enablement, including delivering a 2-week corporate AI training program for Morgan Stanley in New York, NY",
-        "50+ enterprise AI consulting & advisory engagements across Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce, and Datadog; 54+ verified 5.0/5.0 reviews",
+        "50+ enterprise AI consulting & advisory engagements across Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce, and Datadog; Top 7% Global Mentor on MentorCruise (2025, Featured Mentor Spotlight) with 54+ verified 5.0/5.0 reviews",
         "Udacity partnership: Advanced LLM Inference Optimization (DeepSpeed, TensorRT-LLM, Triton Inference Server)",
         "Udacity partnership: Intelligent Backends with RAG & Chat Models (Spring AI, LangChain4j agents, modular RAG, HNSW/HyDE vector search)",
         "LinkedIn Learning partnership: Building LLM-Powered Recommendation Systems (featured in University of Florida Career Hub)",
-        "Interview Kickstart featured instructor: Applied Agentic AI, Building Vertical AI Agents, Building AI Agent for Retail, Agentic RAG"
+        "Interview Kickstart featured instructor (spotlit in Yahoo Finance, Sep 2025): Applied Agentic AI pathway and 3 free on-demand masterclasses (Build AI Agents from Scratch, Build Vertical AI Agents, Building a Retail AI Agent with LangGraph)",
+        "B2B AI & technical publishing creator partnerships via Passionfroot, including Hopsworks & O'Reilly feature-store book early-access co-promotion (Feb 2026)"
       ]
     },
     {
@@ -114,7 +120,7 @@ permalink: /agent-context.json
       "period": "2023 - 2025",
       "highlights": [
         "Founded and led Personalization ML team (0->1) overseeing 15+ engineers across 5+ products",
-        "Deployed deep learning and generative personalization (RAG, PEFT LLM fine-tuning) across hundreds of millions of end-users and 8,000+ leading brands"
+        "Deployed deep learning and generative personalization (RAG, PEFT LLM fine-tuning) across 500M+ subscribers and 8,000+ leading brands; sole-authored Attentive's Oct 2024 engineering blog documenting >2x user coverage and double-digit % revenue-per-send & conversion lifts"
       ]
     },
     {
@@ -165,10 +171,21 @@ permalink: /agent-context.json
     "isbn": "979-8585463570",
     "url": "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
     "adopted_by": [
+      "Cornell University / Cornell Tech Machine Learning course reading list (Prof. Angelique Taylor, Ph.D.)",
       "DeepLearning.AI Natural Language Processing in TensorFlow (Coursera)",
-      "Google TensorFlow Developer Professional Certificate preparation"
+      "Google TensorFlow Developer Professional Certificate preparation",
+      "NSF-funded StoryQ curriculum"
     ]
   },
+  "policy_citations": [
+    {
+      "institution": "Stanford Cyber Policy Center / Freeman Spogli Institute (FSI)",
+      "document": "Regulating Under Uncertainty: Governance Options for Generative AI (Chapter 4: Industry Initiatives, Dec 2024)",
+      "cited_work": "Keeping it Low-Key: Modern-Day Approaches to Privacy-Preserving Machine Learning (Springer Nature, 2023)",
+      "detail": "Cited 3x (footnotes 706, 712, 714) on privacy-preserving ML and synthetic data governance",
+      "url": "https://fsi9-prod.s3.us-west-1.amazonaws.com/s3fs-public/2024-12/GenAI_Report_REV2_Chapter4%20as%20of%20Dec%2012.pdf"
+    }
+  ],
   "courses": [
     {
       "title": "Advanced LLM Inference Optimization",
