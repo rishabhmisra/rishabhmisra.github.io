@@ -4,7 +4,8 @@ type: blog
 title: "Inference using EM algorithm"
 comments: true
 mathjax: true
-summary: "A deep dive into the mathematical derivation of the Expectation-Maximization (EM) algorithm, demonstrating how to tackle inference problems involving latent variables."
+summary: "Step-by-step derivation of the Expectation-Maximization (EM) algorithm, ELBO lower-bound optimization, KL divergence, and Variational Inference."
+last_modified_at: 2026-12-16
 image: "/images/blog/em-lower-bound.jpg"
 ---
 

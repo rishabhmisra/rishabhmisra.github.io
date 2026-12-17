@@ -4,7 +4,8 @@ type: blog
 title: "Machine Learning Glossary"
 comments: true
 mathjax: true
-summary: "A comprehensive, easy-to-digest glossary designed to quickly clarify popular concepts, evaluation metrics, and algorithms encountered in Machine Learning interviews and literature."
+summary: "Clear, practical definitions of core Machine Learning, Deep Learning, and evaluation terms for ML interviews and production engineering."
+last_modified_at: 2026-12-16
 image: "/images/blog/ml-glossary.svg"
 show_hero: true
 ---

@@ -37,13 +37,13 @@
         </a>
 
         <nav class="primary-nav" aria-label="Primary">
-          <a href="{{ site.baseurl }}/publications" {% if current_path == '/publications/' or current_path == '/publications' %}aria-current="page" class="is-active"{% elsif current_path contains 'foreword-by-' %}class="is-active"{% endif %}>Research</a>
-          <a href="{{ site.baseurl }}/experience" {% if current_path == '/experience/' or current_path == '/experience' %}aria-current="page" class="is-active"{% endif %}>Experience</a>
-          <a href="{{ site.baseurl }}/blog" {% if current_path == '/blog/' or current_path == '/blog' %}aria-current="page" class="is-active"{% elsif page.layout == 'post' %}class="is-active"{% endif %}>Blog</a>
-          <a href="{{ site.baseurl }}/features" {% if current_path == '/features/' or current_path == '/features' %}aria-current="page" class="is-active"{% endif %}>Features</a>
-          <a href="{{ site.baseurl }}/reviews" {% if current_path == '/reviews/' or current_path == '/reviews' %}aria-current="page" class="is-active"{% endif %}>Reviews</a>
-          <a href="{{ site.baseurl }}/aboutme" {% if current_path == '/aboutme/' or current_path == '/aboutme' %}aria-current="page" class="is-active"{% endif %}>About</a>
-          <a href="{{ site.baseurl }}/collaborate" class="nav-cta{% if current_path == '/collaborate/' or current_path == '/collaborate' %} is-active{% endif %}" {% if current_path == '/collaborate/' or current_path == '/collaborate' %}aria-current="page"{% endif %}>Collaborate</a>
+          <a href="{{ site.baseurl }}/publications/" {% if current_path == '/publications/' or current_path == '/publications' %}aria-current="page" class="is-active"{% elsif current_path contains 'foreword-by-' or page.layout == 'dataset' %}class="is-active"{% endif %}>Research</a>
+          <a href="{{ site.baseurl }}/experience/" {% if current_path == '/experience/' or current_path == '/experience' %}aria-current="page" class="is-active"{% endif %}>Experience</a>
+          <a href="{{ site.baseurl }}/blog/" {% if current_path == '/blog/' or current_path == '/blog' %}aria-current="page" class="is-active"{% elsif page.layout == 'post' %}class="is-active"{% endif %}>Blog</a>
+          <a href="{{ site.baseurl }}/features/" {% if current_path == '/features/' or current_path == '/features' %}aria-current="page" class="is-active"{% endif %}>Features</a>
+          <a href="{{ site.baseurl }}/reviews/" {% if current_path == '/reviews/' or current_path == '/reviews' %}aria-current="page" class="is-active"{% endif %}>Reviews</a>
+          <a href="{{ site.baseurl }}/aboutme/" {% if current_path == '/aboutme/' or current_path == '/aboutme' %}aria-current="page" class="is-active"{% endif %}>About</a>
+          <a href="{{ site.baseurl }}/collaborate/" class="nav-cta{% if current_path == '/collaborate/' or current_path == '/collaborate' %} is-active{% endif %}" {% if current_path == '/collaborate/' or current_path == '/collaborate' %}aria-current="page"{% endif %}>Collaborate</a>
         </nav>
 
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-controls="mobileNavDialog" aria-expanded="false">
@@ -64,15 +64,15 @@
       </div>
       <nav class="mobile-nav-links" aria-label="Mobile Primary">
         <a href="{{ site.baseurl }}/" {% if current_path == '/' %}aria-current="page" class="is-active"{% endif %}>Home</a>
-        <a href="{{ site.baseurl }}/publications" {% if current_path == '/publications/' or current_path == '/publications' %}aria-current="page" class="is-active"{% endif %}>Research &amp; Book</a>
-        <a href="{{ site.baseurl }}/experience" {% if current_path == '/experience/' or current_path == '/experience' %}aria-current="page" class="is-active"{% endif %}>Experience</a>
-        <a href="{{ site.baseurl }}/blog" {% if current_path == '/blog/' or current_path == '/blog' %}aria-current="page" class="is-active"{% elsif page.layout == 'post' %}class="is-active"{% endif %}>Blog &amp; Articles</a>
-        <a href="{{ site.baseurl }}/features" {% if current_path == '/features/' or current_path == '/features' %}aria-current="page" class="is-active"{% endif %}>Media Features</a>
-        <a href="{{ site.baseurl }}/reviews" {% if current_path == '/reviews/' or current_path == '/reviews' %}aria-current="page" class="is-active"{% endif %}>Reviews (5.0★)</a>
-        <a href="{{ site.baseurl }}/aboutme" {% if current_path == '/aboutme/' or current_path == '/aboutme' %}aria-current="page" class="is-active"{% endif %}>About</a>
+        <a href="{{ site.baseurl }}/publications/" {% if current_path == '/publications/' or current_path == '/publications' %}aria-current="page" class="is-active"{% elsif page.layout == 'dataset' %}class="is-active"{% endif %}>Research &amp; Book</a>
+        <a href="{{ site.baseurl }}/experience/" {% if current_path == '/experience/' or current_path == '/experience' %}aria-current="page" class="is-active"{% endif %}>Experience</a>
+        <a href="{{ site.baseurl }}/blog/" {% if current_path == '/blog/' or current_path == '/blog' %}aria-current="page" class="is-active"{% elsif page.layout == 'post' %}class="is-active"{% endif %}>Blog &amp; Articles</a>
+        <a href="{{ site.baseurl }}/features/" {% if current_path == '/features/' or current_path == '/features' %}aria-current="page" class="is-active"{% endif %}>Media Features</a>
+        <a href="{{ site.baseurl }}/reviews/" {% if current_path == '/reviews/' or current_path == '/reviews' %}aria-current="page" class="is-active"{% endif %}>Reviews (5.0★)</a>
+        <a href="{{ site.baseurl }}/aboutme/" {% if current_path == '/aboutme/' or current_path == '/aboutme' %}aria-current="page" class="is-active"{% endif %}>About</a>
       </nav>
       <div class="mobile-nav-footer">
-        <a href="{{ site.baseurl }}/collaborate" class="btn-solid mobile-cta-full">Collaborate &amp; Book</a>
+        <a href="{{ site.baseurl }}/collaborate/" class="btn-solid mobile-cta-full">Collaborate &amp; Book</a>
         {% include svg-icons.html %}
       </div>
     </div>
@@ -95,20 +95,20 @@
           <div class="footer-col">
             <span class="footer-heading">Explore</span>
             <ul class="footer-links">
-              <li><a href="{{ site.baseurl }}/publications">Research &amp; Book</a></li>
-              <li><a href="{{ site.baseurl }}/experience">Experience</a></li>
-              <li><a href="{{ site.baseurl }}/blog">Blog &amp; Articles</a></li>
-              <li><a href="{{ site.baseurl }}/features">Media Features</a></li>
-              <li><a href="{{ site.baseurl }}/reviews">Verified Reviews</a></li>
-              <li><a href="{{ site.baseurl }}/aboutme">About</a></li>
+              <li><a href="{{ site.baseurl }}/publications/">Research &amp; Book</a></li>
+              <li><a href="{{ site.baseurl }}/experience/">Experience</a></li>
+              <li><a href="{{ site.baseurl }}/blog/">Blog &amp; Articles</a></li>
+              <li><a href="{{ site.baseurl }}/features/">Media Features</a></li>
+              <li><a href="{{ site.baseurl }}/reviews/">Verified Reviews</a></li>
+              <li><a href="{{ site.baseurl }}/aboutme/">About</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
             <span class="footer-heading">Engage &amp; Profiles</span>
             <ul class="footer-links">
-              <li><a href="{{ site.baseurl }}/collaborate">Advisory, Training &amp; Speaking</a></li>
-              <li><a href="{{ site.baseurl }}/collaborate#media-kit">Creator Media Kit</a></li>
+              <li><a href="{{ site.baseurl }}/collaborate/">Advisory, Training &amp; Speaking</a></li>
+              <li><a href="{{ site.baseurl }}/collaborate/#media-kit">Creator Media Kit</a></li>
               <li><a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener">Passionfroot Creator Profile <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener">MentorCruise <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank" rel="noopener">MeetAPro <span aria-hidden="true">↗</span></a></li>

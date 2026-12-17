@@ -7,7 +7,7 @@ layout: default
 
 <article class="post-article">
   <div class="post-back-row">
-    <a href="{{ site.baseurl }}/blog" class="post-back-link"><span aria-hidden="true">←</span> Back to All Articles</a>
+    <a href="{{ site.baseurl }}/blog/" class="post-back-link"><span aria-hidden="true">←</span> Back to All Articles</a>
   </div>
 
   <header class="post-header">
@@ -55,9 +55,9 @@ layout: default
       <div class="post-author-name">Written by {{ site.name }}</div>
       <p class="post-author-bio">ML Architect / Uber Tech Lead at Atlassian (ex-Attentive, Twitter, Amazon), Founder of Afterdays (AI advisory, corporate AI training &amp; technical education partnering with AI Aspire by Andrew Ng), and co-author of <em>Sculpting Data for ML</em>.</p>
       <div class="post-author-links">
-        <a href="{{ site.baseurl }}/collaborate#media-kit">Brand &amp; Content Kit →</a>
-        <a href="{{ site.baseurl }}/collaborate">Advisory &amp; Speaking →</a>
-        <a href="{{ site.baseurl }}/publications">Research &amp; Book →</a>
+        <a href="{{ site.baseurl }}/collaborate/#media-kit">Brand &amp; Content Kit →</a>
+        <a href="{{ site.baseurl }}/collaborate/">Advisory &amp; Speaking →</a>
+        <a href="{{ site.baseurl }}/publications/">Research &amp; Book →</a>
       </div>
     </div>
   </footer>
@@ -79,43 +79,47 @@ layout: default
   </div>
 
   <div class="related-posts-grid">
-    {% assign picked = 0 %}
-    {% for rel in site.posts %}
-      {% if rel.url != page.url and picked < 3 %}
-        {% assign rel_slug = rel.url | downcase %}
-        {% if rel_slug contains 'llm-inference' or rel_slug contains 'kv-cache' or rel_slug contains 'pagedattention' or rel_slug contains 'quantization' or rel_slug contains 'speculative' or rel_slug contains 'gpu-profiling' %}
-          {% assign rel_cluster = 'inference' %}
-        {% elsif rel_slug contains 'llm-ers' or rel_slug contains 'cold-start' or rel_slug contains 'recommender' or rel_slug contains 'linkedin-learning' or rel_slug contains 'advertising' or rel_slug contains 'clothing-product-fit' %}
-          {% assign rel_cluster = 'recsys' %}
-        {% else %}
-          {% assign rel_cluster = 'foundations' %}
-        {% endif %}
-        {% if rel_cluster == current_cluster %}
-          {% assign picked = picked | plus: 1 %}
-          {% assign rel_words = rel.content | strip_html | number_of_words %}
-          {% assign rel_minutes = rel_words | divided_by: 200 | plus: 1 %}
-          <article class="related-post-card">
-            {% if rel.image %}
-            <img src="{{ site.baseurl }}{{ rel.image }}" alt="{{ rel.title | strip_html | escape }}" width="800" height="450" loading="lazy" decoding="async" class="rpc-thumb">
+    {% if current_cluster == 'foundations' %}
+      {% assign target_clusters = "inference,recsys,foundations" | split: "," %}
+      {% for tc in target_clusters %}
+        {% assign found_tc = false %}
+        {% for rel in site.posts %}
+          {% if rel.url != page.url and found_tc == false %}
+            {% assign rel_slug = rel.url | downcase %}
+            {% if rel_slug contains 'llm-inference' or rel_slug contains 'kv-cache' or rel_slug contains 'pagedattention' or rel_slug contains 'quantization' or rel_slug contains 'speculative' or rel_slug contains 'gpu-profiling' %}
+              {% assign rel_cluster = 'inference' %}
+            {% elsif rel_slug contains 'llm-ers' or rel_slug contains 'cold-start' or rel_slug contains 'recommender' or rel_slug contains 'linkedin-learning' or rel_slug contains 'advertising' or rel_slug contains 'clothing-product-fit' %}
+              {% assign rel_cluster = 'recsys' %}
+            {% else %}
+              {% assign rel_cluster = 'foundations' %}
             {% endif %}
-            <header class="rpc-header">
-              <div class="rpc-meta">
-                <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%b %-d, %Y" }}</time>
-                <span class="meta-sep" aria-hidden="true">·</span>
-                <span>{{ rel_minutes }} min read</span>
-              </div>
-              <h3 class="rpc-title"><a href="{{ site.baseurl }}{{ rel.url }}" class="card-link">{{ rel.title | strip_html }}</a></h3>
-            </header>
-            <p class="rpc-excerpt">{% if rel.summary %}{{ rel.summary }}{% else %}{{ rel.excerpt | strip_html | truncate: 150 }}{% endif %}</p>
-            <footer class="rpc-footer">
-              <span class="rpc-cta" aria-hidden="true">Read article <span class="arrow-glyph">→</span></span>
-            </footer>
-          </article>
-        {% endif %}
-      {% endif %}
-    {% endfor %}
-
-    {% if picked < 3 %}
+            {% if rel_cluster == tc %}
+              {% assign found_tc = true %}
+              {% assign rel_words = rel.content | strip_html | number_of_words %}
+              {% assign rel_minutes = rel_words | divided_by: 200 | plus: 1 %}
+              <article class="related-post-card">
+                {% if rel.image %}
+                <img src="{{ site.baseurl }}{{ rel.image }}" alt="{{ rel.title | strip_html | escape }}" width="800" height="450" loading="lazy" decoding="async" class="rpc-thumb">
+                {% endif %}
+                <header class="rpc-header">
+                  <div class="rpc-meta">
+                    <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%b %-d, %Y" }}</time>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span>{{ rel_minutes }} min read</span>
+                  </div>
+                  <h3 class="rpc-title"><a href="{{ site.baseurl }}{{ rel.url }}" class="card-link">{{ rel.title | strip_html }}</a></h3>
+                </header>
+                <p class="rpc-excerpt">{% if rel.summary %}{{ rel.summary }}{% else %}{{ rel.excerpt | strip_html | truncate: 150 }}{% endif %}</p>
+                <footer class="rpc-footer">
+                  <span class="rpc-cta" aria-hidden="true">Read article <span class="arrow-glyph">→</span></span>
+                </footer>
+              </article>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% else %}
+      {% assign picked = 0 %}
       {% for rel in site.posts %}
         {% if rel.url != page.url and picked < 3 %}
           {% assign rel_slug = rel.url | downcase %}
@@ -126,7 +130,7 @@ layout: default
           {% else %}
             {% assign rel_cluster = 'foundations' %}
           {% endif %}
-          {% if rel_cluster != current_cluster %}
+          {% if rel_cluster == current_cluster %}
             {% assign picked = picked | plus: 1 %}
             {% assign rel_words = rel.content | strip_html | number_of_words %}
             {% assign rel_minutes = rel_words | divided_by: 200 | plus: 1 %}
@@ -150,7 +154,57 @@ layout: default
           {% endif %}
         {% endif %}
       {% endfor %}
+
+      {% if picked < 3 %}
+        {% for rel in site.posts %}
+          {% if rel.url != page.url and picked < 3 %}
+            {% assign rel_slug = rel.url | downcase %}
+            {% if rel_slug contains 'llm-inference' or rel_slug contains 'kv-cache' or rel_slug contains 'pagedattention' or rel_slug contains 'quantization' or rel_slug contains 'speculative' or rel_slug contains 'gpu-profiling' %}
+              {% assign rel_cluster = 'inference' %}
+            {% elsif rel_slug contains 'llm-ers' or rel_slug contains 'cold-start' or rel_slug contains 'recommender' or rel_slug contains 'linkedin-learning' or rel_slug contains 'advertising' or rel_slug contains 'clothing-product-fit' %}
+              {% assign rel_cluster = 'recsys' %}
+            {% else %}
+              {% assign rel_cluster = 'foundations' %}
+            {% endif %}
+            {% if rel_cluster != current_cluster %}
+              {% assign picked = picked | plus: 1 %}
+              {% assign rel_words = rel.content | strip_html | number_of_words %}
+              {% assign rel_minutes = rel_words | divided_by: 200 | plus: 1 %}
+              <article class="related-post-card">
+                {% if rel.image %}
+                <img src="{{ site.baseurl }}{{ rel.image }}" alt="{{ rel.title | strip_html | escape }}" width="800" height="450" loading="lazy" decoding="async" class="rpc-thumb">
+                {% endif %}
+                <header class="rpc-header">
+                  <div class="rpc-meta">
+                    <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%b %-d, %Y" }}</time>
+                    <span class="meta-sep" aria-hidden="true">·</span>
+                    <span>{{ rel_minutes }} min read</span>
+                  </div>
+                  <h3 class="rpc-title"><a href="{{ site.baseurl }}{{ rel.url }}" class="card-link">{{ rel.title | strip_html }}</a></h3>
+                </header>
+                <p class="rpc-excerpt">{% if rel.summary %}{{ rel.summary }}{% else %}{{ rel.excerpt | strip_html | truncate: 150 }}{% endif %}</p>
+                <footer class="rpc-footer">
+                  <span class="rpc-cta" aria-hidden="true">Read article <span class="arrow-glyph">→</span></span>
+                </footer>
+              </article>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
     {% endif %}
+  </div>
+
+  <div class="topic-directory-card">
+    <div class="tdc-row">
+      <span class="tdc-label">Open Benchmarks</span>
+      <ul class="tdc-pills" role="list">
+        <li><a href="{{ site.baseurl }}/datasets/news-category-dataset/">News Category (210K)</a></li>
+        <li><a href="{{ site.baseurl }}/datasets/sarcasm-headlines-dataset/">Sarcasm Headlines (28.6K)</a></li>
+        <li><a href="{{ site.baseurl }}/datasets/imdb-spoiler-dataset/">IMDb Spoiler (573K)</a></li>
+        <li><a href="{{ site.baseurl }}/datasets/clothing-fit-dataset/">Clothing Fit</a></li>
+        <li><a href="{{ site.baseurl }}/datasets/politifact-fact-check-dataset/">PolitiFact (21K)</a></li>
+      </ul>
+    </div>
   </div>
 </aside>
 

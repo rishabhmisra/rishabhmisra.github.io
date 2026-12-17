@@ -1,0 +1,286 @@
+---
+layout: default
+---
+{% assign ds = site.data.datasets.items | where: "slug", page.dataset_slug | first %}
+
+<nav class="dataset-breadcrumb" aria-label="Breadcrumb">
+  <a href="{{ site.baseurl }}/">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="{{ site.baseurl }}/publications/#datasets">Research &amp; Datasets</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ ds.name }}</span>
+</nav>
+
+<section class="hero-split hero-page dataset-hero">
+  <div class="hero-left">
+    <span class="eyebrow">{{ ds.eyebrow }}</span>
+    <h1 class="hero-headline">{{ ds.headline }}</h1>
+    <p class="hero-subtext">{{ ds.subtext }}</p>
+    <div class="cta-row">
+      <a href="{{ ds.kaggle_url }}" target="_blank" rel="noopener" class="btn-solid">Download on Kaggle ↗</a>
+      <a href="{{ ds.paper_url }}" target="_blank" rel="noopener" class="btn-outline">{{ ds.paper_label }}</a>
+      {% if ds.pdf_url != "" and ds.pdf_url != ds.paper_url %}
+      <a href="{{ ds.pdf_url }}" target="_blank" rel="noopener" class="btn-outline">{{ ds.pdf_label }}</a>
+      {% endif %}
+      {% if ds.mirror_url != "" %}
+      <a href="{{ ds.mirror_url }}" target="_blank" rel="noopener" class="btn-outline">{{ ds.mirror_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="dataset-overview-section" aria-label="Dataset summary metrics and adoption">
+  <dl class="dataset-stats-strip">
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Corpus Scale</dt>
+      <dd class="ds-stat-value">{{ ds.records_display }}</dd>
+      <dd class="ds-stat-sub">{{ ds.classes_display }}</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Kaggle Adoption</dt>
+      <dd class="ds-stat-value">{{ ds.downloads_display }}</dd>
+      <dd class="ds-stat-sub">{{ ds.views_display }}</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Research Impact</dt>
+      <dd class="ds-stat-value">{{ ds.citations_display }}</dd>
+      <dd class="ds-stat-sub">{{ ds.timespan_display }}</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Format &amp; License</dt>
+      <dd class="ds-stat-value">{{ ds.format_label }}</dd>
+      <dd class="ds-stat-sub"><a href="{{ ds.license_url }}" target="_blank" rel="noopener">{{ ds.license_label }} ↗</a></dd>
+    </div>
+  </dl>
+
+  {% if ds.adoptions.size > 0 %}
+  <div class="dataset-adoptions-card" role="region" aria-labelledby="adoptionsHeading">
+    <span id="adoptionsHeading" class="dataset-card-kicker">Institutional &amp; Benchmark Adoption</span>
+    <ul class="dataset-adoptions-list">
+      {% for item in ds.adoptions %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+
+<section class="dataset-spec-section" aria-labelledby="specSectionHeading">
+  <div class="section-heading-row dataset-spec-heading">
+    <h2 id="specSectionHeading" class="section-kicker">Technical Specification &amp; Quickstart</h2>
+    <span class="dataset-spec-badge">{{ ds.format_meta }}</span>
+  </div>
+
+  <div class="dataset-schema-card">
+    <div class="dataset-card-toolbar">
+      <h3 id="schemaHeading" class="dataset-toolbar-title">Record Schema &amp; Field Definitions</h3>
+      <span class="dataset-toolbar-meta">{{ ds.fields.size }} fields</span>
+    </div>
+    <div tabindex="0" role="region" aria-labelledby="schemaHeading" class="dataset-table-wrap">
+      <table class="dataset-schema-table">
+        <caption class="visually-hidden">{{ ds.name }} field schema and descriptions</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-field">Field</th>
+            <th scope="col" class="col-type">Type</th>
+            <th scope="col" class="col-desc">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in ds.fields %}
+          <tr>
+            <th scope="row"><code>{{ f.name }}</code></th>
+            <td data-col="Type"><span class="ds-type-pill">{{ f.type }}</span></td>
+            <td data-col="Description">{{ f.description }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="dataset-code-card">
+    <div class="dataset-card-toolbar">
+      <div class="dataset-toolbar-left">
+        <h3 id="sampleHeading" class="dataset-toolbar-title">Representative Record</h3>
+        <span class="dataset-toolbar-meta">Stored as 1 JSON object per line (.json)</span>
+      </div>
+      <span class="ds-copy-wrap">
+        <span class="ds-copy-tip" role="status"></span>
+        <button type="button" class="ds-copy-btn" command="--copy" commandfor="sampleJsonCode">Copy JSON</button>
+      </span>
+    </div>
+    <pre class="dataset-code-pre" tabindex="0" role="region" aria-labelledby="sampleHeading"><code id="sampleJsonCode">{{ ds.sample_json | strip | escape }}</code></pre>
+  </div>
+
+  <div class="dataset-two-col">
+    <div class="dataset-code-card">
+      <div class="dataset-card-toolbar">
+        <div class="dataset-toolbar-left">
+          <h3 id="quickstartHeading" class="dataset-toolbar-title">Python Quickstart</h3>
+          <span class="dataset-toolbar-meta">kagglehub · pandas</span>
+        </div>
+        <span class="ds-copy-wrap">
+          <span class="ds-copy-tip" role="status"></span>
+          <button type="button" class="ds-copy-btn" command="--copy" commandfor="pythonQuickstartCode">Copy Python</button>
+        </span>
+      </div>
+      <pre class="dataset-code-pre" tabindex="0" role="region" aria-labelledby="quickstartHeading"><code id="pythonQuickstartCode">{{ ds.python_snippet | strip | escape }}</code></pre>
+    </div>
+
+    <div class="dataset-code-card">
+      <div class="dataset-card-toolbar">
+        <div class="dataset-toolbar-left">
+          <h3 id="bibtexHeading" class="dataset-toolbar-title">Citation</h3>
+          <span class="dataset-toolbar-meta">BibTeX</span>
+        </div>
+        <span class="ds-copy-wrap">
+          <span class="ds-copy-tip" role="status"></span>
+          <button type="button" class="ds-copy-btn" command="--copy" commandfor="bibtexCitationCode">Copy BibTeX</button>
+        </span>
+      </div>
+      <pre class="dataset-code-pre" tabindex="0" role="region" aria-labelledby="bibtexHeading"><code id="bibtexCitationCode">{{ ds.bibtex | strip | escape }}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="dataset-funnel-panel" aria-labelledby="funnelHeading">
+  <div class="dataset-funnel-head">
+    <span class="eyebrow">Created by Rishabh Misra · ML Architect at Atlassian</span>
+    <h2 id="funnelHeading">Go Beyond the Benchmark: Courses, Book &amp; Production AI</h2>
+    <p>Move from static benchmark experimentation to curating proprietary datasets and serving low-latency LLMs &amp; recommender systems in production.</p>
+  </div>
+
+  <div class="dataset-funnel-grid">
+    <article class="dataset-funnel-card">
+      <span class="df-kicker">{{ ds.course_cta.kicker }}</span>
+      <h3>{{ ds.course_cta.title }}</h3>
+      <p>{{ ds.course_cta.desc }}</p>
+      <a href="{% if ds.course_cta.url contains 'http' %}{{ ds.course_cta.url }}{% else %}{{ site.baseurl }}{{ ds.course_cta.url }}{% endif %}" {% if ds.course_cta.url contains 'http' %}target="_blank" rel="noopener"{% endif %} class="btn-solid">{{ ds.course_cta.btn }}</a>
+    </article>
+
+    <article class="dataset-funnel-card">
+      <span class="df-kicker">{{ ds.book_cta.kicker }}</span>
+      <h3>{{ ds.book_cta.title }}</h3>
+      <p>{{ ds.book_cta.desc }}</p>
+      <a href="{% if ds.book_cta.url contains 'http' %}{{ ds.book_cta.url }}{% else %}{{ site.baseurl }}{{ ds.book_cta.url }}{% endif %}" {% if ds.book_cta.url contains 'http' %}target="_blank" rel="noopener"{% endif %} class="btn-outline">{{ ds.book_cta.btn }}</a>
+    </article>
+  </div>
+
+  <div class="topic-directory-card is-embedded">
+    {% if ds.related_posts.size > 0 %}
+    <div class="tdc-row">
+      <span class="tdc-label">Related Deep-Dives</span>
+      <ul class="tdc-pills" role="list">
+        {% for rp in ds.related_posts %}
+        <li><a href="{{ site.baseurl }}{{ rp.url }}">{{ rp.title }} →</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    <div class="tdc-row tdc-b2b-row">
+      <span class="tdc-label">Enterprise &amp; DevRel</span>
+      <div class="tdc-b2b-content">
+        <p><strong>Building production LLM inference, RAG, or recommender systems?</strong> Partner with <strong>Afterdays</strong> on architecture advisory, technical teardowns, and corporate AI training.</p>
+        <a href="{{ site.baseurl }}/collaborate/" class="tdc-action-link">Explore Partnerships →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="dataset-other-nav" aria-labelledby="otherDatasetsHeading">
+  <div class="section-heading-row">
+    <h2 id="otherDatasetsHeading" class="section-kicker">Other Open-Source Benchmarks (200K+ Downloads)</h2>
+    <a href="{{ site.baseurl }}/publications/" class="archive-toggle-btn">All Research &amp; Book →</a>
+  </div>
+  <div class="dataset-other-pills">
+    {% for other in site.data.datasets.items %}
+      {% if other.slug != ds.slug %}
+      <a href="{{ site.baseurl }}/datasets/{{ other.slug }}/" class="dataset-other-pill">
+        <span class="dop-name">{{ other.name }}</span>
+        <span class="dop-meta">
+          <span class="dop-stat">{{ other.downloads_display }} downloads</span>
+          <span class="dop-arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</nav>
+
+<script>
+(function () {
+  const timers = new WeakMap();
+  let lastMessage = '';
+
+  function legacyCopy(text) {
+    const previousFocus = document.activeElement;
+    const field = Object.assign(document.createElement('textarea'), { value: text });
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+    document.body.appendChild(field);
+    field.select();
+    try {
+      return document.execCommand('copy');
+    } finally {
+      field.remove();
+      if (previousFocus && typeof previousFocus.focus === 'function') {
+        previousFocus.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function report(button, ok) {
+    const wrap = button.closest('.ds-copy-wrap');
+    const tip = wrap ? wrap.querySelector('.ds-copy-tip') : null;
+    clearTimeout(timers.get(button));
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    let message = ok ? 'Copied' : 'Copy failed';
+    if (message === lastMessage) message += '\u00A0';
+    lastMessage = message;
+    if (tip) tip.textContent = '';
+    button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+    requestAnimationFrame(function () {
+      if (tip) tip.textContent = message;
+    });
+    timers.set(button, setTimeout(function () {
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      if (tip) tip.textContent = '';
+    }, 2000));
+  }
+
+  async function copyFromTarget(button, target) {
+    const text = (target.innerText || target.textContent || '').trim();
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch (_) {
+      if (legacyCopy(text)) {
+        report(button, true);
+      } else {
+        report(button, false);
+      }
+    }
+  }
+
+  if ('CommandEvent' in window) {
+    document.addEventListener('command', function (event) {
+      if (event.command && event.command.indexOf('--copy') === 0) {
+        copyFromTarget(event.source, event.target);
+      }
+    }, true);
+  } else {
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented) return;
+      const button = event.target.closest('button[command="--copy"]');
+      if (!button) return;
+      const targetId = button.getAttribute('commandfor');
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (target) copyFromTarget(button, target);
+    });
+  }
+})();
+</script>

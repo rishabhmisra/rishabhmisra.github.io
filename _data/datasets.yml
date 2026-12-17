@@ -1,0 +1,574 @@
+items:
+  - slug: "news-category-dataset"
+    name: "News Category Dataset"
+    short_name: "News Category Dataset"
+    seo_title: "News Category Dataset (210K HuffPost Headlines, 42 Classes)"
+    seo_description: "Open-source NLP benchmark of ~210,000 HuffPost news headlines and short descriptions across 42 categories (2012-2022) by Rishabh Misra. Schema, Python loader & BibTeX."
+    eyebrow: "Benchmark Dataset · NLP & LLM Evaluation"
+    headline: "News Category Dataset"
+    subtext: "Approximately 210,000 authentic HuffPost news headlines, short descriptions, authors, and publication dates across 42 categories (2012-2022) - a standard benchmark for multi-class text classification, zero-shot LLM evaluation, and temporal distribution shift."
+    records_display: "209,527"
+    classes_display: "headlines · 42 categories"
+    timespan_display: "citations · 2012 - 2022"
+    temporal_coverage: "2012/2022"
+    downloads_display: "110,900+"
+    views_display: "downloads · 585K+ views"
+    citations_display: "270+"
+    license_label: "CC BY 4.0 License"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    format_label: "JSON Lines"
+    format_meta: "UTF-8 JSONL (.json)"
+    encoding_format: "application/json"
+    kaggle_url: "https://www.kaggle.com/rmisra/news-category-dataset/"
+    paper_url: "https://arxiv.org/abs/2209.11429"
+    paper_label: "arXiv Paper (2209.11429) ↗"
+    pdf_url: "https://rishabhmisra.github.io/NewsCategoryDataset.pdf"
+    pdf_label: "Dataset Spec (PDF) ↗"
+    mirror_url: "https://huggingface.co/datasets/heegyu/news-category-dataset"
+    mirror_label: "Hugging Face Mirror ↗"
+    identifier: "arXiv:2209.11429"
+    keywords:
+      - "news category dataset"
+      - "huffpost news dataset"
+      - "text classification benchmark"
+      - "multi-class NLP dataset"
+      - "temporal distribution shift"
+      - "LLM headline generation"
+    adoptions:
+      - "Capstone benchmark dataset in Udacity's Advanced LLM Inference Optimization course (UdaciHeadline project)."
+      - "Adopted in Stanford University & UCL news-trustworthiness research (Oct 2024) and the Wild-Time temporal shift benchmark."
+      - "Mirrored on Hugging Face and MIT Zenodo (Embedded HuffPost News Category Dataset)."
+    fields:
+      - name: "category"
+        type: "string"
+        description: "One of 42 editorial categories (e.g., POLITICS, WELLNESS, ENTERTAINMENT, TECH, SCIENCE)."
+      - name: "headline"
+        type: "string"
+        description: "Published news article headline."
+      - name: "authors"
+        type: "string"
+        description: "Comma-separated author credit line as published on HuffPost."
+      - name: "link"
+        type: "string (URL)"
+        description: "Canonical URL to the original HuffPost article."
+      - name: "short_description"
+        type: "string"
+        description: "Editorial deck / abstract summarizing the news story."
+      - name: "date"
+        type: "string (YYYY-MM-DD)"
+        description: "Publication date between 2012-01-28 and 2022-09-23."
+    sample_json: |
+      {
+        "category": "U.S. NEWS",
+        "headline": "Over 4 Million Americans Roll Up Sleeves For Omicron-Targeted COVID Boosters",
+        "authors": "Carla K. Johnson, AP",
+        "link": "https://www.huffpost.com/entry/covid-boosters-uptake-us_n_632d719ee4b087fae6feaac9",
+        "short_description": "Health experts said it is too early to predict whether demand would match the 171M doses.",
+        "date": "2022-09-23"
+      }
+    python_snippet: |
+      import kagglehub
+      import pandas as pd
+      from pathlib import Path
+
+      slug = "rmisra/news-category-dataset"
+      path = Path(kagglehub.dataset_download(slug))
+      df = pd.read_json(
+          path / "News_Category_Dataset_v3.json",
+          lines=True,
+      )
+
+      print(df.shape)  # (209527, 6)
+      print(df["category"].value_counts().head(10))
+    bibtex: |
+      @article{misra2022news,
+        title={News Category Dataset},
+        author={Misra, Rishabh},
+        journal={arXiv preprint arXiv:2209.11429},
+        year={2022}
+      }
+
+      @book{misra2021sculpting,
+        title={Sculpting Data for ML:
+          The First Act of Machine Learning},
+        author={Misra, Rishabh and Grover, Jigyasa},
+        year={2021},
+        isbn={9798585463570}
+      }
+    course_cta:
+      kicker: "Hands-On LLM Course Built on This Dataset"
+      title: "Advanced LLM Inference Optimization (Udacity)"
+      desc: "Accelerate a fine-tuned headline-generation LLM trained on this exact News Category Dataset across KV caching, quantization, speculative decoding, TensorRT-LLM, and vLLM."
+      url: "https://www.udacity.com/course/llm-inference-optimization--cd14455"
+      btn: "Explore Udacity Course ↗"
+    book_cta:
+      kicker: "Dataset Curation Playbook"
+      title: "Sculpting Data for ML"
+      desc: "Learn the end-to-end extraction, de-biasing, and signal-design methodology behind this benchmark - adopted by Cornell Tech, DeepLearning.AI, and Google TensorFlow prep."
+      url: "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T"
+      btn: "Get the Book on Amazon ↗"
+    related_posts:
+      - title: "Advanced LLM Inference Optimization"
+        url: "/advanced-llm-inference-optimization/"
+      - title: "Understanding PagedAttention (vLLM)"
+        url: "/pagedattention-vllm/"
+      - title: "4-Bit Quantization Unpacking Tax"
+        url: "/quantization-tradeoffs-unpacking-tax/"
+
+  - slug: "sarcasm-headlines-dataset"
+    name: "News Headlines Dataset for Sarcasm Detection"
+    short_name: "Sarcasm Headlines Dataset"
+    seo_title: "News Headlines Dataset for Sarcasm Detection (The Onion vs. HuffPost)"
+    seo_description: "Clean 28,619-headline sarcasm detection dataset pairing satirical The Onion headlines with authentic HuffPost news by Rishabh Misra. Schema, Python loader & BibTeX."
+    eyebrow: "Benchmark Dataset · Sarcasm & Pragmatic NLP"
+    headline: "News Headlines Dataset for Sarcasm Detection"
+    subtext: "28,619 noise-free, professional headlines pairing satirical stories from The Onion with authentic news reports from HuffPost - overcoming the label noise, informal slang, and missing reply context of hashtag-scraped Twitter datasets."
+    records_display: "28,619"
+    classes_display: "headlines · Binary (0 / 1)"
+    timespan_display: "citations · AI Open '23"
+    temporal_coverage: "2014/2019"
+    downloads_display: "64,500+"
+    views_display: "downloads · 379K+ views"
+    citations_display: "350+"
+    license_label: "CC BY 4.0 License"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    format_label: "JSON Lines"
+    format_meta: "UTF-8 JSONL (.json)"
+    encoding_format: "application/json"
+    kaggle_url: "https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection/"
+    paper_url: "https://doi.org/10.1016/j.aiopen.2023.01.001"
+    paper_label: "AI Open Journal Paper ↗"
+    pdf_url: "https://rishabhmisra.github.io/NewsHeadlinesDataset.pdf"
+    pdf_label: "Dataset Spec (PDF) ↗"
+    mirror_url: "https://github.com/rishabhmisra/News-Headlines-Dataset-For-Sarcasm-Detection"
+    mirror_label: "GitHub Repository ↗"
+    identifier: "doi:10.1016/j.aiopen.2023.01.001"
+    keywords:
+      - "news headlines dataset for sarcasm detection"
+      - "news headlines dataset"
+      - "sarcasm detection dataset"
+      - "the onion huffpost dataset"
+      - "satire detection NLP benchmark"
+    adoptions:
+      - "Official hands-on lab dataset in DeepLearning.AI's Coursera Natural Language Processing in TensorFlow specialization (300,000+ learners)."
+      - "Featured in O'Reilly's AI and Machine Learning for Coders by Laurence Moroney (Google AI Lead)."
+      - "Top 10% most-cited Computer Science paper (AI Open 2023, 350+ combined citations)."
+    fields:
+      - name: "is_sarcastic"
+        type: "integer (0 | 1)"
+        description: "Ground-truth binary label: 1 for satirical headlines from The Onion, 0 for non-sarcastic HuffPost headlines."
+      - name: "headline"
+        type: "string"
+        description: "Self-contained professional headline authored by editors and staff writers."
+      - name: "article_link"
+        type: "string (URL)"
+        description: "Source URL to the original article for optional full-body context retrieval."
+    sample_json: |
+      {
+        "is_sarcastic": 1,
+        "headline": "thirtysomething scientist unveils doomsday clock of hair loss",
+        "article_link": "https://www.theonion.com/thirtysomething-scientist-unveils-doomsday-clock-of-hai-1819586205"
+      }
+    python_snippet: |
+      import kagglehub
+      import pandas as pd
+      from pathlib import Path
+
+      slug = "rmisra/news-headlines-dataset-for-sarcasm-detection"
+      path = Path(kagglehub.dataset_download(slug))
+      df = pd.read_json(
+          path / "Sarcasm_Headlines_Dataset_v2.json",
+          lines=True,
+      )
+
+      print(df.shape)  # (28619, 3)
+      print(df["is_sarcastic"].value_counts(normalize=True))
+    bibtex: |
+      @article{misra2023sarcasm,
+        title={Sarcasm Detection using News Headlines Dataset},
+        author={Misra, Rishabh and Arora, Prahal},
+        journal={AI Open},
+        volume={4},
+        pages={13--18},
+        year={2023},
+        publisher={Elsevier}
+      }
+
+      @book{misra2021sculpting,
+        title={Sculpting Data for ML:
+          The First Act of Machine Learning},
+        author={Misra, Rishabh and Grover, Jigyasa},
+        year={2021},
+        isbn={9798585463570}
+      }
+    course_cta:
+      kicker: "Dataset Curation & Signal Design"
+      title: "Sculpting Data for ML (Book)"
+      desc: "Walks step-by-step through how this Onion vs. HuffPost corpus was scraped, cleaned, and modeled - featuring a foreword by Google AI Lead Laurence Moroney."
+      url: "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T"
+      btn: "View Book on Amazon ↗"
+    book_cta:
+      kicker: "Production LLM Serving"
+      title: "Advanced LLM Inference Optimization (Udacity)"
+      desc: "Move from NLP classification benchmarks to serving low-latency LLMs in production with PagedAttention, FP8/AWQ quantization, and speculative decoding."
+      url: "https://www.udacity.com/course/llm-inference-optimization--cd14455"
+      btn: "Explore Udacity Course ↗"
+    related_posts:
+      - title: "KV Cache Memory Budget"
+        url: "/kv-cache-silent-killer/"
+      - title: "Speculative Decoding Acceptance Math"
+        url: "/speculative-decoding-acceptance-rate/"
+      - title: "Machine Learning Glossary"
+        url: "/Machine-Learning-Glossary/"
+
+  - slug: "imdb-spoiler-dataset"
+    name: "IMDb Spoiler Dataset"
+    short_name: "IMDb Spoiler Dataset"
+    seo_title: "IMDb Spoiler Dataset (573K+ Annotated Movie & TV Reviews)"
+    seo_description: "573,913 annotated IMDb user reviews paired with movie and TV metadata for spoiler detection and review modeling by Rishabh Misra. Schema, Python loader & BibTeX."
+    eyebrow: "Benchmark Dataset · Review Modeling & Spoiler Detection"
+    headline: "IMDb Spoiler Dataset"
+    subtext: "573,913 user-authored entertainment reviews paired with rich movie and TV metadata (ratings, genres, synopses, release dates) and explicit spoiler annotations for document- and sentence-level spoiler detection."
+    records_display: "573,913"
+    classes_display: "reviews · 1,572 titles"
+    timespan_display: "citations · with ACL '19"
+    temporal_coverage: "1998/2018"
+    downloads_display: "6,000+"
+    views_display: "downloads · 46K+ views"
+    citations_display: "290+"
+    license_label: "CC BY 4.0 License"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    format_label: "JSON Lines"
+    format_meta: "2 Relational JSONL Tables"
+    encoding_format: "application/json"
+    kaggle_url: "https://www.kaggle.com/rmisra/imdb-spoiler-dataset"
+    paper_url: "https://www.aclweb.org/anthology/P19-1248"
+    paper_label: "ACL 2019 SpoilerNet Paper ↗"
+    pdf_url: "https://rishabhmisra.github.io/IMDBSpoilerDataset.pdf"
+    pdf_label: "Dataset Spec (PDF) ↗"
+    mirror_url: "https://arxiv.org/abs/2212.06034"
+    mirror_label: "arXiv Dataset Paper ↗"
+    identifier: "arXiv:2212.06034"
+    keywords:
+      - "imdb spoiler dataset"
+      - "movie spoiler detection dataset"
+      - "spoilernet dataset"
+      - "imdb reviews json dataset"
+      - "user review NLP benchmark"
+    adoptions:
+      - "Companion entertainment review benchmark to our ACL 2019 SpoilerNet research covered by TechCrunch, NBC, Gizmodo, and Times of India."
+      - "Rich two-table relational structure (IMDB_reviews.json + IMDB_movie_details.json) tailored for RAG, item-conditioned NLP, and user-item graph modeling."
+    fields:
+      - name: "movie_id"
+        type: "string"
+        description: "IMDb title identifier (e.g., tt0111161) joining reviews to IMDB_movie_details.json."
+      - name: "user_id"
+        type: "string"
+        description: "IMDb reviewer identifier (ur...) enabling user-bias and longitudinal modeling."
+      - name: "is_spoiler"
+        type: "boolean"
+        description: "True if the review is flagged for containing plot spoilers, False otherwise."
+      - name: "review_text"
+        type: "string"
+        description: "Full natural-language user review text."
+      - name: "rating"
+        type: "string (1-10)"
+        description: "Reviewer star score out of 10."
+      - name: "review_summary"
+        type: "string"
+        description: "Short headline title written by the reviewer."
+    sample_json: |
+      {
+        "review_date": "10 February 2006",
+        "movie_id": "tt0111161",
+        "user_id": "ur1186947",
+        "is_spoiler": true,
+        "rating": "10",
+        "review_summary": "A classic piece of unforgettable film-making.",
+        "review_text": "In its Oscar year, Shawshank Redemption (directed by Frank Darabont) earned 7 Oscar nominations..."
+      }
+    python_snippet: |
+      import kagglehub
+      import pandas as pd
+      from pathlib import Path
+
+      slug = "rmisra/imdb-spoiler-dataset"
+      path = Path(kagglehub.dataset_download(slug))
+      reviews = pd.read_json(path / "IMDB_reviews.json", lines=True)
+      movies = pd.read_json(
+          path / "IMDB_movie_details.json",
+          lines=True,
+      )
+
+      print(reviews.shape, movies.shape)  # (573913, 7) (1572, 7)
+    bibtex: |
+      @article{misra2022imdb,
+        title={IMDB Spoiler Dataset},
+        author={Misra, Rishabh},
+        journal={arXiv preprint arXiv:2212.06034},
+        year={2022}
+      }
+
+      @inproceedings{wan2019fine,
+        title={Fine-Grained Spoiler Detection from
+          Large-Scale Review Corpora},
+        author={Wan, Mengting and Misra, Rishabh and
+          Nakashole, Ndapa and McAuley, Julian},
+        booktitle={Proceedings of ACL},
+        pages={2605--2610},
+        year={2019}
+      }
+    course_cta:
+      kicker: "LLM & User-Item Personalization"
+      title: "Building LLM-Powered Recommendation Systems"
+      desc: "Learn on LinkedIn Learning how modern recommender systems combine user review semantics, item metadata, and LLM representations within strict latency budgets."
+      url: "https://www.linkedin.com/learning/building-llm-powered-recommendation-systems"
+      btn: "Watch on LinkedIn Learning ↗"
+    book_cta:
+      kicker: "Press Spotlight"
+      title: "Featured in TechCrunch, NBC & Gizmodo"
+      desc: "Explore global media coverage of our neural spoiler-detection research and production AI commentary across major technology outlets."
+      url: "/features/"
+      btn: "Read Media Features →"
+    related_posts:
+      - title: "The LLM-ERS Pattern in RecSys"
+        url: "/llm-ers-pattern/"
+      - title: "Encode-and-Generate Recommenders"
+        url: "/wrong-recommender-encode-generate/"
+      - title: "Visual Cold-Start Trap"
+        url: "/visual-cold-start-trap/"
+
+  - slug: "clothing-fit-dataset"
+    name: "Clothing Fit Dataset for Size Recommendation"
+    short_name: "Clothing Fit Dataset"
+    seo_title: "Clothing Fit Dataset for Size Recommendation (ModCloth & RentTheRunway)"
+    seo_description: "E-commerce clothing size and fit recommendation benchmark from ModCloth and RentTheRunway (ACM RecSys 2018) by Rishabh Misra. Schema, Python loader & BibTeX."
+    eyebrow: "Benchmark Dataset · ACM RecSys '18 Personalization"
+    headline: "Clothing Fit Dataset for Size Recommendation"
+    subtext: "Two real-world e-commerce personalization datasets from ModCloth (82,790 transactions) and RentTheRunway (192,544 transactions) capturing subjective fit feedback (small, fit, large), body measurements, catalog sizes, and customer reviews."
+    records_display: "275,334"
+    classes_display: "transactions · 3 fit classes"
+    timespan_display: "citations · ACM RecSys '18"
+    temporal_coverage: "2010/2018"
+    downloads_display: "14,800+"
+    views_display: "downloads · 143K+ views"
+    citations_display: "85+"
+    license_label: "CC BY 4.0 License"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    format_label: "JSON Lines"
+    format_meta: "ModCloth + RentTheRunway JSONL"
+    encoding_format: "application/json"
+    kaggle_url: "https://www.kaggle.com/rmisra/clothing-fit-dataset-for-size-recommendation/"
+    paper_url: "https://cseweb.ucsd.edu/~jmcauley/pdfs/recsys18e.pdf"
+    paper_label: "ACM RecSys '18 Paper (PDF) ↗"
+    pdf_url: "https://cseweb.ucsd.edu/~jmcauley/pdfs/recsys18e.pdf"
+    pdf_label: "RecSys Paper (PDF) ↗"
+    mirror_url: "https://github.com/rishabhmisra/Product-Catalog-Size-Recommendation-Framework"
+    mirror_label: "Reference Code (GitHub) ↗"
+    identifier: "doi:10.1145/3240323.3240398"
+    keywords:
+      - "clothing fit dataset"
+      - "size recommendation dataset"
+      - "modcloth dataset"
+      - "renttherunway dataset"
+      - "ecommerce recommender systems benchmark"
+    adoptions:
+      - "Published at ACM RecSys 2018 (Vancouver) and archived in UC San Diego's McAuley Lab recommender dataset repository."
+      - "Cited in Colliers retail digitization report ('How the Digitization of Retail Will Find Your Perfect Fit') and 85+ peer-reviewed studies."
+    fields:
+      - name: "fit"
+        type: "string (small | fit | large)"
+        description: "Ordinal customer fit outcome label."
+      - name: "item_id / user_id"
+        type: "string"
+        description: "Anonymized product and customer identifiers for collaborative metric-space learning."
+      - name: "size"
+        type: "integer / numeric"
+        description: "Standardized catalog size purchased or rented in the transaction."
+      - name: "height / weight / bust"
+        type: "string / numeric"
+        description: "Self-reported customer physical measurements and body-shape attributes."
+      - name: "rating / review_text"
+        type: "numeric / string"
+        description: "Post-purchase satisfaction rating and free-text fit commentary."
+    sample_json: |
+      {
+        "fit": "fit",
+        "user_id": "420272",
+        "item_id": "2260466",
+        "size": 14,
+        "height": "5' 8\"",
+        "weight": "137lbs",
+        "bust size": "34d",
+        "body type": "hourglass",
+        "category": "romper",
+        "rating": "10",
+        "review_summary": "So many compliments!"
+      }
+    python_snippet: |
+      import kagglehub
+      import pandas as pd
+      from pathlib import Path
+
+      slug = "rmisra/clothing-fit-dataset-for-size-recommendation"
+      path = Path(kagglehub.dataset_download(slug))
+      rtr = pd.read_json(
+          path / "renttherunway_final_data.json",
+          lines=True,
+      )
+      modcloth = pd.read_json(
+          path / "modcloth_final_data.json",
+          lines=True,
+      )
+
+      print(rtr.shape, modcloth.shape)
+    bibtex: |
+      @inproceedings{misra2018decomposing,
+        title={Decomposing Fit Semantics for Product
+          Size Recommendation in Metric Spaces},
+        author={Misra, Rishabh and Wan, Mengting
+          and McAuley, Julian},
+        booktitle={Proceedings of the 12th ACM
+          Conference on Recommender Systems},
+        pages={422--426},
+        year={2018},
+        organization={ACM}
+      }
+    course_cta:
+      kicker: "Modern RecSys Curriculum"
+      title: "Building LLM-Powered Recommendation Systems"
+      desc: "Bridge classical collaborative filtering and metric-space personalization with modern LLM-ERS and generative Semantic-ID recommender systems."
+      url: "https://www.linkedin.com/learning/building-llm-powered-recommendation-systems"
+      btn: "Watch on LinkedIn Learning ↗"
+    book_cta:
+      kicker: "Author Walkthrough"
+      title: "Would This Clothing Product Fit Me?"
+      desc: "Read my illustrated technical breakdown of metric-space ordinal embeddings, class-imbalance prototype sampling, and RecSys '18 experimental results."
+      url: "/Would-This-Clothing-Product-Fit-Me/"
+      btn: "Read Technical Walkthrough →"
+    related_posts:
+      - title: "Would This Clothing Product Fit Me?"
+        url: "/Would-This-Clothing-Product-Fit-Me/"
+      - title: "The LLM-ERS Pattern in RecSys"
+        url: "/llm-ers-pattern/"
+      - title: "Visual Cold-Start Trap"
+        url: "/visual-cold-start-trap/"
+
+  - slug: "politifact-fact-check-dataset"
+    name: "PolitiFact Fact-Check Dataset"
+    short_name: "PolitiFact Fact-Check"
+    seo_title: "PolitiFact Fact-Check Dataset (21,152 Expert-Rated Claims)"
+    seo_description: "21,152 expert fact-checked public statements from PolitiFact (2008-2022) across 6 truthfulness ratings by Rishabh Misra. Schema, Python loader & BibTeX."
+    eyebrow: "Benchmark Dataset · Fact-Checking & Misinformation NLP"
+    headline: "PolitiFact Fact-Check Dataset"
+    subtext: "21,152 public claims evaluated by Pulitzer Prize-winning PolitiFact journalists from 2008 to 2022 across six fine-grained truthfulness verdicts, complete with originator, source medium, and ruling dates."
+    records_display: "21,152"
+    classes_display: "claims · 6 Truth-O-Meter classes"
+    timespan_display: "citations · Springer '22"
+    temporal_coverage: "2008/2022"
+    downloads_display: "5,700+"
+    views_display: "downloads · 33K+ views"
+    citations_display: "25+"
+    license_label: "CC BY 4.0 License"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    format_label: "JSON Lines"
+    format_meta: "UTF-8 JSONL (.json)"
+    encoding_format: "application/json"
+    kaggle_url: "https://www.kaggle.com/datasets/rmisra/politifact-fact-check-dataset"
+    paper_url: "https://link.springer.com/chapter/10.1007/978-3-031-10869-3_12"
+    paper_label: "Springer Nature Chapter ↗"
+    pdf_url: "https://rishabhmisra.github.io/Do_not_fake_it_till_you_make_it.pdf"
+    pdf_label: "Chapter Preprint (PDF) ↗"
+    mirror_url: ""
+    mirror_label: ""
+    identifier: "doi:10.13140/RG.2.2.29923.22566"
+    keywords:
+      - "politifact dataset"
+      - "fact check dataset"
+      - "fake news detection dataset"
+      - "misinformation NLP benchmark"
+      - "claim verification dataset"
+    adoptions:
+      - "Companion benchmark to our Springer Nature chapter 'Do Not Fake It Till You Make It! Synopsis of Trending Fake News Detection Methodologies Using Deep Learning'."
+      - "Used across automated claim verification, RAG grounding evaluation, and LLM hallucination / factuality studies."
+    fields:
+      - name: "verdict"
+        type: "string"
+        description: "One of six ordinal ratings: true, mostly-true, half-true, mostly-false, false, pants-fire."
+      - name: "statement"
+        type: "string"
+        description: "Exact public claim evaluated by PolitiFact editors."
+      - name: "statement_originator"
+        type: "string"
+        description: "Speaker, public figure, organization, or social channel that made the claim."
+      - name: "statement_source"
+        type: "string"
+        description: "Context/medium of the statement (e.g., speech, news, social_media, debate, campaign)."
+      - name: "statement_date"
+        type: "string (M/D/YYYY)"
+        description: "Date when the public statement was made (paired with factcheck_date)."
+      - name: "factcheck_analysis_link"
+        type: "string (URL)"
+        description: "Canonical PolitiFact URL containing full journalist evidence and primary-source citations."
+    sample_json: |
+      {
+        "verdict": "true",
+        "statement_originator": "Barack Obama",
+        "statement": "McCain opposed a requirement that the government buy American-made motorcycles.",
+        "statement_date": "6/15/2008",
+        "statement_source": "speech",
+        "factcheck_date": "6/16/2008",
+        "factcheck_analysis_link": "https://www.politifact.com/factchecks/2008/jun/16/barack-obama/..."
+      }
+    python_snippet: |
+      import kagglehub
+      import pandas as pd
+      from pathlib import Path
+
+      slug = "rmisra/politifact-fact-check-dataset"
+      path = Path(kagglehub.dataset_download(slug))
+      df = pd.read_json(
+          path / "politifact_factcheck_data.json",
+          lines=True,
+      )
+
+      print(df.shape)  # (21152, 7)
+      print(df["verdict"].value_counts())
+    bibtex: |
+      @incollection{misra2022not,
+        title={Do Not 'Fake It Till You Make It'!
+          Synopsis of Trending Fake News Detection
+          Methodologies Using Deep Learning},
+        author={Misra, Rishabh and Grover, Jigyasa},
+        booktitle={Deep Learning for Social Media
+          Data Analytics},
+        pages={213--235},
+        year={2022},
+        publisher={Springer}
+      }
+
+      @dataset{misra2022politifact,
+        author={Misra, Rishabh},
+        title={Politifact Fact Check Dataset},
+        year={2022},
+        doi={10.13140/RG.2.2.29923.22566}
+      }
+    course_cta:
+      kicker: "Grounded Enterprise RAG & Agents"
+      title: "Intelligent Backends with RAG & Chat Models"
+      desc: "Build grounded, citation-backed enterprise RAG pipelines on Udacity with HNSW/HyDE vector retrieval, cross-encoder re-ranking, and tool-calling guardrails."
+      url: "https://www.udacity.com/course/java-developer-nanodegree--nd035"
+      btn: "Explore Udacity Course ↗"
+    book_cta:
+      kicker: "Dataset Curation & De-Biasing"
+      title: "Sculpting Data for ML (Book)"
+      desc: "Practical techniques for curating reliable training corpora, handling label noise, and auditing dataset bias before model training."
+      url: "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T"
+      btn: "Get the Book on Amazon ↗"
+    related_posts:
+      - title: "What is Generative AI?"
+        url: "/what-is-generative-ai/"
+      - title: "GPU Roofline Profiling"
+        url: "/gpu-profiling-inference-architect/"
+      - title: "Machine Learning Glossary"
+        url: "/Machine-Learning-Glossary/"

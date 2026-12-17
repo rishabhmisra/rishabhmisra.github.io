@@ -51,7 +51,12 @@ For the complete single-file biographical, career, creator media kit, research, 
 - [Fine-Grained Spoiler Detection from Large-Scale Review Corpora (ACL 2019)](https://www.aclweb.org/anthology/P19-1248): SpoilerNet deep neural architecture on 1.3M+ reviews (270+ citations); covered by TechCrunch, NBC, and Gizmodo.
 - [Addressing Marketing Bias in Product Recommendations (WSDM 2020)](https://dl.acm.org/doi/pdf/10.1145/3336191.3371855): Oral presentation studying marketing image/framing bias in e-commerce recommender systems (105+ citations).
 - [Decomposing Fit Semantics for Product Size Recommendation in Metric Spaces (ACM RecSys 2018)](https://cseweb.ucsd.edu/~jmcauley/pdfs/recsys18e.pdf): Metric-space ordinal modeling for e-commerce clothing fit prediction (70+ citations).
-- [Kaggle Open-Source Datasets (`rmisra`)](https://www.kaggle.com/rmisra/datasets): News Category Dataset (~210K headlines across 42 categories from 2012–2022, 110K+ downloads, 585K+ views, arXiv:2209.11429), News Headlines Dataset for Sarcasm Detection (64K+ downloads, 379K+ views), Clothing Fit Dataset (14.8K+ downloads, 143K+ views), IMDB Spoiler Dataset (6K+ downloads, 46K+ views), and Politifact Fact Check Dataset (5.7K+ downloads, 33K+ views) - 202K+ cumulative downloads and 1.18M+ views.
+- [Kaggle & Open-Source Dataset Benchmark Hubs (`rmisra` - 202K+ downloads, 1.18M+ views)](https://www.kaggle.com/rmisra/datasets):
+  - [News Category Dataset Hub](https://rishabhmisra.github.io/datasets/news-category-dataset/): ~210K HuffPost headlines across 42 categories (2012-2022, 110.9K+ downloads, 585K+ views, arXiv:2209.11429).
+  - [News Headlines Dataset for Sarcasm Detection Hub](https://rishabhmisra.github.io/datasets/sarcasm-headlines-dataset/): 28,619 headlines from The Onion vs. HuffPost (64.5K+ downloads, 379.8K+ views, AI Open 2023).
+  - [IMDb Spoiler Dataset Hub](https://rishabhmisra.github.io/datasets/imdb-spoiler-dataset/): 573,913 annotated movie & TV reviews (6K+ downloads, 46K+ views, arXiv:2212.06034).
+  - [Clothing Fit Dataset Hub](https://rishabhmisra.github.io/datasets/clothing-fit-dataset/): 275K+ ModCloth & RentTheRunway fit transactions (14.8K+ downloads, 143.4K+ views, ACM RecSys 2018).
+  - [PolitiFact Fact-Check Dataset Hub](https://rishabhmisra.github.io/datasets/politifact-fact-check-dataset/): 21,152 expert-rated claims (5.7K+ downloads, 33.5K+ views, Springer 2022).
 
 ## Verified External Profiles & Contact
 

@@ -453,7 +453,7 @@ last_modified_at: 2026-12-11
       <figcaption class="cs-media-body">
         <div class="cs-media-meta">
           <span class="cs-accent-pill">Global Stages</span>
-          <a href="{{ site.baseurl }}/publications#book" class="cs-ext-link">Author: Sculpting Data for ML →</a>
+          <a href="{{ site.baseurl }}/publications/#book" class="cs-ext-link">Author: Sculpting Data for ML →</a>
         </div>
         <strong class="cs-media-title">Selected Conferences &amp; Global Venues</strong>
         <p class="cs-media-desc"><b>Driving AI Keynote</b> (Copenhagen) · <b>Linux Foundation AI_dev</b> (Amsterdam) · <b>AGNTCon + MCPCon Europe</b> · <b>Open Source Summit NA</b> (Denver &amp; Seattle) · <b>PyCon US</b> (Salt Lake City) · <b>SciPy &amp; EuroSciPy</b> · <b>RE•WORK Enterprise AI Summit</b> (San Francisco) · <b>Developer Week</b> (Nuremberg) · <b>Salon de la Data</b> (Nantes).</p>

@@ -14,7 +14,13 @@
 {% else %}
   {% assign raw_desc = default_geo_desc %}
 {% endif %}
-{% assign seo_description = raw_desc | strip_html | strip_newlines | strip | truncate: 220 %}
+{% assign seo_description = raw_desc | strip_html | strip_newlines | strip | truncate: 165 %}
+{% assign raw_mod_date = page.last_modified_at | default: page.date | default: "2026-12-16" | date_to_xmlschema %}
+{% if raw_mod_date contains "T" %}
+  {% assign seo_date_modified = raw_mod_date %}
+{% else %}
+  {% assign seo_date_modified = raw_mod_date | append: "T00:00:00Z" %}
+{% endif %}
 {% assign canonical_path = page.url | replace: "index.html", "" %}
 {% capture canonical_url %}{{ site.url }}{{ canonical_path }}{% endcapture %}
 {% assign seo_image_is_og_card = false %}
@@ -299,7 +305,7 @@
         "url": {{ canonical_url | jsonify }},
         "name": {{ seo_title | jsonify }},
         "description": {{ seo_description | jsonify }},
-        "dateModified": "2026-11-17",
+        "dateModified": {{ seo_date_modified | jsonify }},
         "inLanguage": "en-US",
         "mainEntity": {
           "@id": "https://rishabhmisra.github.io/#person"
@@ -371,13 +377,28 @@
       {
         "@type": "Event",
         "name": "When NOT To Use an Agent: Choosing Between Workflows, Services, and Agent Systems (AGNTCon + MCPCon Europe 2026)",
+        "description": "Conference session by Rishabh Misra and Jigyasa Grover at Linux Foundation AGNTCon + MCPCon Europe 2026 in Amsterdam on production decision frameworks for workflows, services, and autonomous AI agents.",
         "startDate": "2026-09-24",
+        "endDate": "2026-09-24",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
           "name": "Amsterdam, Netherlands",
           "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "The Linux Foundation",
+          "url": "https://events.linuxfoundation.org/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://agntconmcpconeu26.sched.com/event/2RB8V/when-not-to-use-an-agent-choosing-between-workflows-services-and-agent-systems-jigyasa-grover-uber-rishabh-misra-atlassian",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/SoldOut",
+          "validFrom": "2026-01-01T00:00:00Z"
         },
         "url": "https://agntconmcpconeu26.sched.com/event/2RB8V/when-not-to-use-an-agent-choosing-between-workflows-services-and-agent-systems-jigyasa-grover-uber-rishabh-misra-atlassian",
         "image": "https://rishabhmisra.github.io/images/talks/agntcon-europe-2026.jpg",
@@ -386,13 +407,28 @@
       {
         "@type": "Event",
         "name": "When NOT to Use an Agent: Lessons from Systems That Didn't Want Autonomy (Driving AI 2026 Keynote)",
+        "description": "Keynote address by Rishabh Misra and Jigyasa Grover at IDA Driving AI 2026 in Copenhagen examining production lessons from enterprise AI systems and agent autonomy trade-offs.",
         "startDate": "2026-05-19",
+        "endDate": "2026-05-19",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "location": {
           "@type": "Place",
           "name": "IDA Conference, Copenhagen, Denmark",
           "address": { "@type": "PostalAddress", "addressLocality": "Copenhagen", "addressCountry": "DK" }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "IDA - The Danish Society of Engineers",
+          "url": "https://ida.dk/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://ida.dk/driving-ai/talere-og-program/jigyasa-grover-rishabh-misra",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/SoldOut",
+          "validFrom": "2026-01-01T00:00:00Z"
         },
         "url": "https://ida.dk/driving-ai/talere-og-program/jigyasa-grover-rishabh-misra",
         "image": "https://rishabhmisra.github.io/images/talks/driving-ai-2026.jpg",
@@ -411,7 +447,7 @@
         "url": "https://rishabhmisra.github.io/publications/",
         "name": {{ seo_title | jsonify }},
         "description": {{ seo_description | jsonify }},
-        "dateModified": "2026-11-17",
+        "dateModified": {{ seo_date_modified | jsonify }},
         "inLanguage": "en-US",
         "about": { "@id": "https://rishabhmisra.github.io/#person" },
         "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
@@ -473,10 +509,14 @@
       {
         "@type": "Dataset",
         "name": "News Category Dataset",
-        "description": "Approximately 210,000 HuffPost news headlines and short descriptions across 42 categories from 2012 to 2022 for NLP benchmarking (110K+ downloads, 585K+ views, and 890+ upvotes on Kaggle; 240+ academic citations).",
+        "description": "Approximately 210,000 HuffPost news headlines and short descriptions across 42 categories from 2012 to 2022 for NLP benchmarking (110K+ downloads, 585K+ views, and 890+ upvotes on Kaggle; 270+ academic citations).",
         "temporalCoverage": "2012/2022",
-        "url": "https://www.kaggle.com/rmisra/news-category-dataset/",
-        "sameAs": "https://arxiv.org/abs/2209.11429",
+        "url": "https://rishabhmisra.github.io/datasets/news-category-dataset/",
+        "sameAs": [
+          "https://www.kaggle.com/rmisra/news-category-dataset/",
+          "https://arxiv.org/abs/2209.11429"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": { "@id": "https://rishabhmisra.github.io/#person" },
         "isAccessibleForFree": true
       },
@@ -484,8 +524,12 @@
         "@type": "Dataset",
         "name": "News Headlines Dataset for Sarcasm Detection",
         "description": "High-quality 28,600+ headline sarcasm detection benchmark collected from The Onion and HuffPost (64K+ downloads, 379K+ views, and 1,050+ upvotes on Kaggle; featured in DeepLearning.AI Coursera NLP course).",
-        "url": "https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection/",
-        "sameAs": "https://doi.org/10.1016/j.aiopen.2023.01.001",
+        "url": "https://rishabhmisra.github.io/datasets/sarcasm-headlines-dataset/",
+        "sameAs": [
+          "https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection/",
+          "https://doi.org/10.1016/j.aiopen.2023.01.001"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": { "@id": "https://rishabhmisra.github.io/#person" },
         "isAccessibleForFree": true
       },
@@ -494,8 +538,10 @@
         "name": "Politifact Fact Check Dataset",
         "description": "21,152 expert fact-checked statements from PolitiFact (2008 to 2022) categorized across six truthfulness ratings (5.7K+ downloads and 33K+ views on Kaggle).",
         "temporalCoverage": "2008/2022",
-        "url": "https://www.kaggle.com/datasets/rmisra/politifact-fact-check-dataset",
+        "url": "https://rishabhmisra.github.io/datasets/politifact-fact-check-dataset/",
+        "sameAs": "https://www.kaggle.com/datasets/rmisra/politifact-fact-check-dataset",
         "identifier": "doi:10.13140/RG.2.2.29923.22566",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": { "@id": "https://rishabhmisra.github.io/#person" },
         "isAccessibleForFree": true
       },
@@ -503,25 +549,75 @@
         "@type": "Dataset",
         "name": "Clothing Fit Dataset for Size Recommendation",
         "description": "Public product size recommendation and fit feedback benchmark collected from ModCloth and RentTheRunway (14.8K+ downloads and 143K+ views on Kaggle).",
-        "url": "https://www.kaggle.com/rmisra/clothing-fit-dataset-for-size-recommendation/",
+        "url": "https://rishabhmisra.github.io/datasets/clothing-fit-dataset/",
+        "sameAs": "https://www.kaggle.com/rmisra/clothing-fit-dataset-for-size-recommendation/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": { "@id": "https://rishabhmisra.github.io/#person" },
         "isAccessibleForFree": true
       },
       {
         "@type": "Dataset",
         "name": "IMDB Spoiler Dataset",
-        "description": "Large-scale entertainment review corpus of 570,000+ IMDb reviews annotated for plot spoilers (6K+ downloads and 46K+ views on Kaggle).",
-        "url": "https://www.kaggle.com/rmisra/imdb-spoiler-dataset",
-        "identifier": "doi:10.13140/RG.2.2.11584.15362",
+        "description": "Large-scale entertainment review corpus of 573,913 IMDb reviews annotated for plot spoilers (6K+ downloads and 46K+ views on Kaggle).",
+        "url": "https://rishabhmisra.github.io/datasets/imdb-spoiler-dataset/",
+        "sameAs": [
+          "https://www.kaggle.com/rmisra/imdb-spoiler-dataset",
+          "https://arxiv.org/abs/2212.06034"
+        ],
+        "identifier": "arXiv:2212.06034",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
         "creator": { "@id": "https://rishabhmisra.github.io/#person" },
         "isAccessibleForFree": true
+      }{% elsif page.layout == "dataset" %}{% assign ds_schema = site.data.datasets.items | where: "slug", page.dataset_slug | first %}{
+        "@type": "WebPage",
+        "@id": {{ canonical_url | append: "#webpage" | jsonify }},
+        "url": {{ canonical_url | jsonify }},
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "dateModified": {{ seo_date_modified | jsonify }},
+        "inLanguage": "en-US",
+        "about": { "@id": {{ canonical_url | append: "#dataset" | jsonify }} },
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": {{ canonical_url | append: "#breadcrumb" | jsonify }},
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Research & Datasets", "item": "https://rishabhmisra.github.io/publications/#datasets" },
+          { "@type": "ListItem", "position": 3, "name": {{ ds_schema.name | jsonify }}, "item": {{ canonical_url | jsonify }} }
+        ]
+      },
+      {
+        "@type": "Dataset",
+        "@id": {{ canonical_url | append: "#dataset" | jsonify }},
+        "name": {{ ds_schema.name | jsonify }},
+        "description": {{ ds_schema.subtext | jsonify }},
+        "url": {{ canonical_url | jsonify }},
+        "sameAs": [
+          {{ ds_schema.kaggle_url | jsonify }},
+          {{ ds_schema.paper_url | jsonify }}
+        ],
+        "identifier": {{ ds_schema.identifier | jsonify }},
+        "temporalCoverage": {{ ds_schema.temporal_coverage | jsonify }},
+        "license": {{ ds_schema.license_url | jsonify }},
+        "keywords": {{ ds_schema.keywords | jsonify }},
+        "isAccessibleForFree": true,
+        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": {{ ds_schema.encoding_format | jsonify }},
+            "contentUrl": {{ ds_schema.kaggle_url | jsonify }}
+          }
+        ]
       }{% elsif canonical_path == "/collaborate/" %}{
         "@type": "WebPage",
         "@id": "https://rishabhmisra.github.io/collaborate/#webpage",
         "url": "https://rishabhmisra.github.io/collaborate/",
         "name": {{ seo_title | jsonify }},
         "description": {{ seo_description | jsonify }},
-        "dateModified": "2026-11-17",
+        "dateModified": {{ seo_date_modified | jsonify }},
         "inLanguage": "en-US",
         "about": { "@id": "https://rishabhmisra.github.io/#afterdays" },
         "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
@@ -653,7 +749,7 @@
         "url": {{ canonical_url | jsonify }},
         "name": {{ seo_title | jsonify }},
         "description": {{ seo_description | jsonify }},
-        "dateModified": "2026-11-17",
+        "dateModified": {{ seo_date_modified | jsonify }},
         "inLanguage": "en-US",
         "about": { "@id": "https://rishabhmisra.github.io/#person" },
         "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }

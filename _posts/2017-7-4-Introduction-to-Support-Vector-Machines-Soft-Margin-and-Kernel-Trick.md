@@ -4,7 +4,8 @@ type: blog
 title: "Introduction to Support Vector Machines - Soft Margin Formulation and Kernel Trick"
 comments: true
 mathjax: true
-summary: "The second part of the SVM series, explaining how the Soft Margin formulation and the Kernel Trick allow models to elegantly handle noisy and linearly inseparable datasets."
+summary: "Intuitive visual and mathematical guide to Soft Margin SVM, slack variables, Lagrange multipliers, and the SVM Kernel Trick formula."
+last_modified_at: 2026-12-16
 image: "/images/blog/svm-kernel-trick.jpg"
 ---
 
