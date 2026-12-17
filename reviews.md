@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Reviews & Testimonials
-description: "54+ verified 5.0/5.0 testimonials and reviews from engineers, researchers, and clients mentored or advised by Rishabh Misra on MentorCruise and MeetAPro."
+description: "54+ verified 5.0/5.0 testimonials and reviews from engineers, researchers, and clients mentored or advised by Rishabh Misra on MentorCruise and MeetAPro - filterable by salient topics including FAANG & LLM unicorn offers, RAG & Agentic AI, ML system design, and research papers."
 permalink: /reviews/
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-16
 ---
 
 <section class="hero-split hero-page">
@@ -17,8 +17,8 @@ last_modified_at: 2026-12-12
 <div class="rating-summary-banner">
   <div class="rating-main">
     <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
-    <span class="rating-score">5.0</span>
-    <span class="rating-text">54+ Verified Reviews · Top 7% Mentor Globally (MentorCruise 2025)</span>
+    <span class="rating-score">{{ site.data.reviews.summary.rating }}</span>
+    <span class="rating-text">{{ site.data.reviews.summary.verified_total_display }} Verified Reviews · Top 7% Mentor Globally (MentorCruise 2025)</span>
   </div>
   <div class="rating-actions">
     <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener">MentorCruise ↗</a>
@@ -27,449 +27,364 @@ last_modified_at: 2026-12-12
   </div>
 </div>
 
-<div class="reviews-filter-tabs" role="group" aria-label="Filter reviews by platform">
-  <button type="button" class="filter-btn active" aria-pressed="true" data-platform="all">
-    All <span class="filter-count" data-count="all"></span>
-  </button>
-  <button type="button" class="filter-btn" aria-pressed="false" data-platform="meetapro">
-    MeetAPro <span class="filter-count" data-count="meetapro"></span>
-  </button>
-  <button type="button" class="filter-btn" aria-pressed="false" data-platform="mentorcruise">
-    MentorCruise <span class="filter-count" data-count="mentorcruise"></span>
-  </button>
-</div>
+<section class="reviews-synthesis-card" aria-labelledby="synthesisHeading">
+  <div class="synthesis-header">
+    <span class="synthesis-badge">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+      </svg>
+      AI Synthesis · {{ site.data.reviews.summary.verified_total_display }} Verified 5.0★ Reviews
+    </span>
+    <span class="synthesis-source-meta">MentorCruise ({{ site.data.reviews.summary.mentorcruise_total }}) · MeetAPro ({{ site.data.reviews.summary.meetapro_total }} + Offer Appreciation)</span>
+  </div>
+  <h2 id="synthesisHeading" class="synthesis-heading">What Mentees &amp; Clients Highlight</h2>
+  <p class="synthesis-body">
+    Across 54+ verified 5.0/5.0 sessions, engineers and researchers consistently highlight <strong>structured, agenda-driven guidance</strong> paired with production depth across <strong>LLMs, RAG, recommender systems, and large-scale ML system design</strong>. Reviewers credit targeted mock interviews, resume repositioning, and deployment mentorship with helping them land <strong>FAANG MLE and LLM unicorn startup offers</strong> (including Mistral AI), pivot from traditional software engineering or academia into applied AI, and <strong>publish peer-reviewed research</strong>. Clients repeatedly call out candid gap diagnosis, custom non-generic roadmaps, and fast async unblocking between sessions.
+  </p>
+  <ul class="synthesis-attributes" role="list">
+    {% for attr in site.data.reviews.summary.synthesis_attributes %}
+    <li class="synthesis-attr">
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 10.5 8 14.5 16 6.5"/>
+      </svg>
+      <span>{{ attr }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
 
-<div class="reviews-masonry" id="reviewsGrid">
-  <!-- TIER 1: VERY HIGH SIGNAL (Specific outcomes, LLMs, RAG, 3D CV, Systems Design, FAANG/Unicorn offers, career shifts) -->
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh has been an amazing mentor. He helped me from forecasting demand to classification to more logistical ml. He has a ton of experience with systems as well. From training to deployment he has helped me understand at a deeper level all the components and how to develop systems that scale. He has really helped me grow my confidence as a practitioner. He is also attentive and quick to answer any questions. Could not recommend more!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Benjamin</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh is an exceptionally knowledgeable mentor in the AI/ML space, combining strong academic credentials with practical industry experience. His background as an AI professional at Atlassian, along with his publications and authorship, gives him deep expertise across a wide range of topics. What stands out most, however, is not just his technical knowledge but his patience, adaptability, and genuine commitment to his mentees' success. I have been working with Rishabh for over seven months, during which my learning direction evolved multiple times - from classical machine learning to Agentic AI and research-oriented work - as I refined my career goals and adapted to industry trends. Throughout every transition, Rishabh remained supportive, flexible, and focused on helping me make informed decisions. Rather than offering a generic roadmap, he took the time to understand my long-term aspirations and designed a personalized curriculum tailored to my strengths, constraints, and career objectives. His guidance has helped me stay aligned with my goal of becoming a leader in the AI/ML field while ensuring that my learning remains relevant to contemporary industry standards. Beyond structured learning, Rishabh has played a significant role in my research journey. Under his mentorship, I successfully completed two research papers and currently have a third paper in progress. His feedback, strategic guidance, and ability to break down complex research challenges into actionable steps were invaluable throughout the process. I am particularly grateful for the effort he invested in building a structured growth plan specifically for me, as well as for his consistent support, encouragement, and thoughtful advice throughout the journey. I highly recommend Rishabh to anyone seeking a mentor who combines deep technical expertise with genuine dedication to their mentees' growth and long-term success."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Bidit</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh has been fantastic to work with. He pays incredible attention to detail, and it really shows because nothing gets overlooked, whether it's a small technical point or the bigger picture of what I'm trying to achieve. He's also quick to respond, which makes a huge difference when I'm stuck on something and need clarity fast. What I appreciate most is how structured his approach is. Each session follows a clear outline, and it's obvious he puts thought into planning topics that actually align with my goals, rather than just going through generic material. It never feels like we're wasting time, everything builds toward something. He's also very generous with resources, pointing me toward materials I can use for independent study between our sessions, which has helped me stay consistent and keep learning on my own. And whenever I run into questions or get stuck, he's always willing to help, no matter how basic or advanced the question is. That combination of expertise, patience, and genuine willingness to support my growth has made this experience really valuable."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Telma</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"I reached out to Rishabh because I wasn't sure where my career was going, and I wanted to talk it through with someone more experienced. He really took his time going through my background. His notes on my career brief were so useful. He showed me where things weren't clear, told me what I should be highlighting more, and helped me reword the bits that were coming across confusing. On top of that, he put together a plan for the areas I still need to work on. I'm glad I did this. I came away with a much clearer idea of how to talk about my own experience, plus an actual plan for what comes next. Definitely recommend Rishabh."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Telma</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Truly want to appreciate Rishabh Misra for his feedback in the mock interviews. It helped me polish my preparation and delivery. I was able to land an MLE FAANG offer with his reviews and prep material. 10/10 recommend working with him!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Anonymous (Received a job offer! 🎉)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"I got a great offer as an applied AI engineer at a major LLM unicorn startup thanks to Rishabh! He helped me cover the breadth and depth of LLM knowledge, and I also learned a lot from him when it comes to best practices in deployment and optimization, which I didn't have extensive experience at work. the mentorship is structured and flexible in the meantime as we would decide the agenda and topics ahead of time. highly recommend!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Ht</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh provided very professional, detailed and laser-focused suggestions for me to re-write the resume. He is highly recommended for candidates who would like to switch role/domain (e.g, research -> engineer, general machine learning -> LLM)."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Charles C.</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh has been an amazing mentor. He has been an instrumental part of allowing me to grow my confidence as a ml practitioner. It almost seems like there is no problem he is not familiar with, from recommender systems to optimization he really has a range of experience and depth of knowledge that only a select few engineers can contain in one head. He is also attentive and quick to answer any questions. Could not recommend more!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Benjamin</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Seeking mentorship from Rishabh helped me bridge the gap between my software background and my new goals in AI and data science. He supported me with valuable resources, guided me in refining my resume, suggested relevant academic projects, and encouraged me to explore different types of work. His approachable and consistent support made a big difference, especially during times of academic pressure. Overall, Rishabh’s mentorship played a key role in my personal and professional development."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Shweta</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"I wish I could give Rishabh more than 5 stars. I cannot emphasize highly - TAKE ADVANTAGE of his DISCOUNT while it lasts. He is extremely knowledgeable, approachable and most importantly Structured. I am already thinking of scheduling a followup after I incorporate his feedback. Thanks Rishabh."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">stack overflow</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Great session, I feel so confident after the session. Great insights, he brings great experience to the table and guides you thru the process of system design. He was kind enough to cater it to my upcoming interview."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Setu Shah</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Great session, very helpful. We discussed RAG based systems and I got some great pointers to talk about in my interview"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Setu Shah</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"I want to express my gratitude to Rishabh for his invaluable suggestions and feedback, which have significantly helped me improve the structure of my presentation. He also provided me with a clear understanding of the technical questions I might face, and even took the extra time out of his busy schedule to ensure I am well-prepared for the interview. His support has been immensely helpful."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Sanoop Pushpajan</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"I would highly recommend Rishabh, who is highly experienced and knowledgeable in ML and ML interviewing! He not only provided helpful feedback on my performance, but also provided actionable advice on ways to better structure my responses and further improve. Rishabh was very professional, accommodating, and pleasant to work with, and I learned a lot from the session."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Mike L (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh is a great mock interviewer who genuinely wants to help others! He was flexible in his session and covered multiple aspects of a ML systems interview. I was able to learn a lot and will attempt to schedule another session once I covered the knowledge gaps we discussed."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Bo Li</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh is an amazing interviewer. I took multiple mock sessions with him and was satisfied every time. He knows his stuff and gives invaluable feedback which helps you prepare well for your ML interviews. Strongly recommend him!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Sunjeet Jena</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"It was a somewhat last-minute request, but Rishabh provided invaluable support by helping me organize my preparation strategy and narrow down my focus according to the job description. He also guided me through a couple of topics I was unfamiliar with, sharing helpful resources and blog posts to get me up to speed. I feel much more supported at this point. Thank you!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Akashleena Sarkar</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"The resume review session was useful. I got some good pointers to improve my formatting and how to create two different resumes based on SWE and CV related roles. Rishabh also helped me with sharing some resources related to 3D computer vision"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Akashleena Sarkar</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"1. The coding problem was very good and challenging. It was definitely worth it. 2. The feedback provided was clear, detailed, and very constructive for my future improvement. 3. The communication throughout the session was smooth, and the guidance during coding was really helpful. 4. I highly recommend booking a session with him."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">C G (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Mr. Rishabh is a spectacular aide when it comes to feeding curiosity while also keeping you focused on the correct path to follow. He provides adequate resources as well as advice that allows people to learn at their own pace and become mostly self-sufficient. He is a great help if you want to break into the ML space."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">David</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh was great and provided good feedback on how to answer questions during the ML system design interview. I would highly recommend him for the interview preparation."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Sunil Patel</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
+<section class="reviews-topics-section" aria-labelledby="topicsHeading">
+  <div class="topics-header-row">
+    <h2 id="topicsHeading" class="topics-heading">Read reviews that mention</h2>
+    <span class="topics-hint">Select a topic to filter &amp; highlight relevant quotes</span>
   </div>
 
-  <!-- TIER 2: MEDIUM SIGNAL (Good context, but shorter or less descriptive than Tier 1) -->
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Great discussion on RAG system design. Rishabh provides a lot of valuable feedback."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">M Y (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh provided great tips and feedback. Was very happy with the ML sys design mock."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">R D (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Excellent mentor, gives super useful advice. Is very much an expert in ML, knows best practices inside and out, and always knows what you can do better on in an interview."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Ethan</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh has been a great mentor. He helped me get clarity and direction in learning the fundamentals of ML/AI. Highly recommend working with him."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Natnael</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh was exceptionally well-prepared for our session. He provided detailed, actionable suggestions covering everything from interview techniques to resume optimization."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">S M (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh was extremely helpful. Prepared the mock for me very well and helped me to improve my thoughts and narratives!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Ming Zhou</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh was helpful and knowledgeable in conducting my ML system design interview. He gave me actionable feedback to work on and improve. Definitely will practice with him again!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Amelia Tee</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"The mock interview was excellent; Rishabh was thoroughly engaged, offering constructive, actionable feedback with remarkable patience."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Kashish Chanana</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh provided very detailed and useful suggestions for me to re-write the resume."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">A U (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Very helpful and a lot of constructive questions and suggestions!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">w l (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh is willing to help all peers to polish their skills. If you want a mock interview, don't hesitate to book a session with him."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">C G (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh helped me think through the problem and shared resources on Trees"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Akashleena Sarkar</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh helped me walk through a ML Modelling problem and guided me through areas to focus on in an interview."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Marvin Wu</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Great session, helped me narrow down on what to focus on for some upcoming interviews. I always leave feeling more confident and clearer on what to study after the session. Thanks again."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Setu Shah</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh is an amazing interviewer. He gave me very good feedbacks and tips. I definitely recommend that other people book mock interview sessions with him."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Sunjeet Jena</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"awesome experience! Rishabh gave me detailed advices!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Zihao (Joey) Zheng</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"- Very good problem - Constructive feedback - Nice communication Thank you a lot."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">C G (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
+  <div class="topic-chips-group" role="group" aria-labelledby="topicsHeading">
+    <button type="button" class="topic-chip active" aria-pressed="true" data-topic="all" data-label="All Reviews" data-summary="">
+      <svg class="topic-chip-check" aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 10.5 8 14.5 16 6.5"/>
+      </svg>
+      <span>All Reviews</span>
+      <span class="topic-chip-count" data-topic-count="all">{{ site.data.reviews.items | size }}</span>
+    </button>
+    {% for topic in site.data.reviews.topics %}
+    <button type="button" class="topic-chip" aria-pressed="false" data-topic="{{ topic.slug }}" data-label="{{ topic.label | escape }}" data-summary="{{ topic.summary | escape }}">
+      <svg class="topic-chip-check" aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 10.5 8 14.5 16 6.5"/>
+      </svg>
+      <span>{{ topic.label }}</span>
+      <span class="topic-chip-count" data-topic-count="{{ topic.slug }}">0</span>
+    </button>
+    {% endfor %}
   </div>
 
-  <!-- TIER 3: BRIEF / LESS MEANINGFUL / GENERIC (Moved to bottom) -->
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Answers honestly and gives good feedback"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">B b (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
+  <div class="topic-insight-bar" id="topicInsightBar" hidden>
+    <div class="topic-insight-copy">
+      <span class="topic-insight-label" id="topicInsightLabel"></span>
+      <p class="topic-insight-text" id="topicInsightText"></p>
     </div>
+    <button type="button" class="topic-clear-btn" id="clearTopicBtn">Clear filter</button>
   </div>
-  <div class="review-card mentorcruise">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Thank you for your detailed answers"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Pankhuri</span>
-      <span class="platform-badge mentorcruise">MentorCruise</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Rishabh provided very helpful suggestions on different parts of my resume"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">K C (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Great session, very helpful!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">S M (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"very helpful nice feedback"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">C G (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"good mock"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">w l (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"We went through the detail. It was helpful."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">S J (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Highly recommend!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">A L (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"Super helpful session!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Magic Yang</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"pretty good!"</p>
-    <div class="review-meta">
-      <span class="reviewer-name">ming lei (Verified User)</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
-  </div>
-  <div class="review-card meetapro">
-    <div class="review-stars">★★★★★</div>
-    <p class="review-text">"thank you for the session and suggestions. it is helpful for interview prep."</p>
-    <div class="review-meta">
-      <span class="reviewer-name">Harry Guo</span>
-      <span class="platform-badge meetapro">MeetAPro</span>
-    </div>
+</section>
+
+<div class="reviews-controls-bar">
+  <p class="reviews-status" id="reviewsStatus" role="status" aria-live="polite">Showing 36 featured reviews (plus 13 brief 5-star ratings)</p>
+  <div class="platform-filter-group" role="group" aria-label="Filter reviews by platform">
+    <span class="platform-filter-label" aria-hidden="true">Platform:</span>
+    <button type="button" class="platform-pill active" aria-pressed="true" data-platform="all">
+      All <span class="platform-pill-count" data-platform-count="all"></span>
+    </button>
+    <button type="button" class="platform-pill" aria-pressed="false" data-platform="meetapro">
+      MeetAPro <span class="platform-pill-count" data-platform-count="meetapro"></span>
+    </button>
+    <button type="button" class="platform-pill" aria-pressed="false" data-platform="mentorcruise">
+      MentorCruise <span class="platform-pill-count" data-platform-count="mentorcruise"></span>
+    </button>
   </div>
 </div>
 
-<div class="cta-row cta-center">
-  <a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank" rel="noopener" class="btn-solid">Book on MeetAPro ↗</a>
-  <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener" class="btn-outline">Book on MentorCruise ↗</a>
+<div class="reviews-empty-state" id="reviewsEmpty" hidden>
+  <p id="reviewsEmptyText">No reviews match this combination of topic and platform.</p>
+  <button type="button" class="archive-toggle-btn" id="resetEmptyBtn">Show all platforms for this topic</button>
 </div>
+
+<div class="reviews-masonry" id="reviewsGrid" data-active-topic="all">
+  {% for review in site.data.reviews.items %}
+  {% assign rendered_quote = review.quote | escape %}
+  {% if review.highlights %}
+    {% for hl in review.highlights %}
+      {% assign escaped_phrase = hl.phrase | escape %}
+      {% capture mark_html %}<mark class="review-highlight" data-hl-topics="{{ hl.topics }}">{{ escaped_phrase }}</mark>{% endcapture %}
+      {% assign rendered_quote = rendered_quote | replace_first: escaped_phrase, mark_html %}
+    {% endfor %}
+  {% endif %}
+  <article class="review-card {{ review.platform }}" data-platform="{{ review.platform }}" data-tier="{{ review.tier }}" data-topics="{{ review.topics | join: ' ' }}">
+    <div class="review-card-head">
+      <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      {% if review.context != "" or review.date != "" %}
+      <span class="review-context">
+        {%- if review.context != "" -%}{{ review.context }}{%- endif -%}
+        {%- if review.context != "" and review.date != "" %} · {% endif -%}
+        {%- if review.date != "" -%}{{ review.date }}{%- endif -%}
+      </span>
+      {% endif %}
+    </div>
+    <p class="review-text">"{{ rendered_quote }}"</p>
+    <div class="review-meta">
+      <div class="review-meta-primary">
+        <span class="reviewer-name">{{ review.reviewer | escape }}</span>
+        <span class="platform-badge {{ review.platform }}">{{ review.platform_label }}</span>
+      </div>
+      {% if review.topics.size > 0 %}
+      <div class="review-topic-tags">
+        {% for slug in review.topics %}
+          {% assign topic_obj = site.data.reviews.topics | where: "slug", slug | first %}
+          {% if topic_obj %}
+          <button type="button" class="review-topic-tag" data-topic-jump="{{ slug }}">{{ topic_obj.short_label }}</button>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+
+<div class="brief-reviews-footer" id="briefToggleWrap">
+  <button type="button" class="archive-toggle-btn" id="toggleBriefBtn" aria-expanded="false">
+    Show 13 additional brief 5-star ratings +
+  </button>
+  <p class="brief-ratings-note">
+    Plus {{ site.data.reviews.summary.star_only_ratings_count }} verified 5.0 star-only ratings across MentorCruise (including 3-month Pro mentorship) and MeetAPro - {{ site.data.reviews.summary.verified_total_exact }} verified ratings &amp; testimonials total.
+  </p>
+</div>
+
+<section class="reviews-cta-panel" aria-labelledby="reviewsCtaHeading">
+  <div class="reviews-cta-head">
+    <span class="eyebrow">Work With Rishabh</span>
+    <h2 id="reviewsCtaHeading">Choose the Right Format for Your Goal</h2>
+  </div>
+  <div class="reviews-cta-grid">
+    <div class="reviews-cta-track">
+      <span class="reviews-cta-kicker">Single Session</span>
+      <h3>Mock Interviews &amp; Resume Audits</h3>
+      <p>Targeted 30-90 min ML system design mocks, RAG/LLM prep, coding drills, or laser-focused resume rewrites.</p>
+      <a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank" rel="noopener" class="btn-solid">Book on MeetAPro ↗</a>
+    </div>
+    <div class="reviews-cta-track">
+      <span class="reviews-cta-kicker">Ongoing 1:1 Mentorship</span>
+      <h3>Roadmaps, Pivots &amp; Research</h3>
+      <p>Multi-month personalized curricula for Staff/Principal transitions, LLM/Agentic AI mastery, and publishing papers.</p>
+      <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener" class="btn-outline">Apply on MentorCruise ↗</a>
+    </div>
+    <div class="reviews-cta-track">
+      <span class="reviews-cta-kicker">Afterdays · Teams &amp; Startups</span>
+      <h3>Architecture Advisory &amp; Training</h3>
+      <p>Hands-on LLM inference, RAG, recommender architecture audits, and corporate engineering enablement.</p>
+      <a href="{{ site.baseurl }}/collaborate/#advisory" class="btn-outline">Explore Advisory →</a>
+    </div>
+  </div>
+</section>
 
 <script>
 (function () {
   const grid = document.getElementById('reviewsGrid');
   if (!grid) return;
+
   const allCards = Array.from(grid.querySelectorAll('.review-card'));
-  let currentPlatform = 'all';
+  const topicChipsGroup = document.querySelector('.topic-chips-group');
+  const topicChips = Array.from(document.querySelectorAll('.topic-chip[data-topic]'));
+  const platformGroup = document.querySelector('.platform-filter-group');
+  const platformBtns = Array.from(document.querySelectorAll('.platform-pill[data-platform]'));
+  const insightBar = document.getElementById('topicInsightBar');
+  const insightLabel = document.getElementById('topicInsightLabel');
+  const insightText = document.getElementById('topicInsightText');
+  const clearTopicBtn = document.getElementById('clearTopicBtn');
+  const statusEl = document.getElementById('reviewsStatus');
+  const emptyEl = document.getElementById('reviewsEmpty');
+  const emptyTextEl = document.getElementById('reviewsEmptyText');
+  const resetEmptyBtn = document.getElementById('resetEmptyBtn');
+  const briefWrap = document.getElementById('briefToggleWrap');
+  const toggleBriefBtn = document.getElementById('toggleBriefBtn');
 
-  const allCountEl = document.querySelector('[data-count="all"]');
-  const meetaproCountEl = document.querySelector('[data-count="meetapro"]');
-  const mentorcruiseCountEl = document.querySelector('[data-count="mentorcruise"]');
+  const validTopics = new Set(topicChips.map(b => b.getAttribute('data-topic')));
+  const validPlatforms = new Set(['all', 'meetapro', 'mentorcruise']);
 
-  if (allCountEl) allCountEl.textContent = allCards.length;
-  if (meetaproCountEl) meetaproCountEl.textContent = allCards.filter(c => c.classList.contains('meetapro')).length;
-  if (mentorcruiseCountEl) mentorcruiseCountEl.textContent = allCards.filter(c => c.classList.contains('mentorcruise')).length;
+  const cardMeta = allCards.map(card => ({
+    el: card,
+    platform: card.getAttribute('data-platform') || 'meetapro',
+    tier: card.getAttribute('data-tier') || 'standard',
+    topics: new Set((card.getAttribute('data-topics') || '').split(/\s+/).filter(Boolean)),
+    weight: 155 + (card.querySelector('.review-text') ? card.querySelector('.review-text').textContent.trim().length : 0)
+  }));
 
-  function renderBalancedColumns() {
-    const visible = allCards.filter(c => currentPlatform === 'all' || c.classList.contains(currentPlatform));
+  const params = new URLSearchParams(window.location.search);
+  const urlTopic = params.get('topic');
+  const urlPlatform = params.get('platform');
+
+  let currentTopic = (urlTopic && validTopics.has(urlTopic)) ? urlTopic : 'all';
+  let currentPlatform = (urlPlatform && validPlatforms.has(urlPlatform)) ? urlPlatform : 'all';
+  let showBrief = false;
+
+  function matchesTopic(item, topic) {
+    return topic === 'all' || item.topics.has(topic);
+  }
+
+  function matchesPlatform(item, platform) {
+    return platform === 'all' || item.platform === platform;
+  }
+
+  function syncUrl() {
+    const next = new URLSearchParams(window.location.search);
+    if (currentTopic === 'all') next.delete('topic');
+    else next.set('topic', currentTopic);
+
+    if (currentPlatform === 'all') next.delete('platform');
+    else next.set('platform', currentPlatform);
+
+    const qs = next.toString();
+    const targetUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+    window.history.replaceState(null, '', targetUrl);
+  }
+
+  function updateCounts() {
+    // Topic chip counts always reflect total corpus matches (so visitors see full signal per topic)
+    topicChips.forEach(btn => {
+      const slug = btn.getAttribute('data-topic');
+      const countEl = btn.querySelector('[data-topic-count]');
+      if (!countEl) return;
+      const count = slug === 'all'
+        ? cardMeta.length
+        : cardMeta.filter(item => item.topics.has(slug)).length;
+      countEl.textContent = count;
+    });
+
+    // Platform counts reflect the currently selected topic
+    const topicPool = cardMeta.filter(item => matchesTopic(item, currentTopic));
+    const counts = {
+      all: topicPool.length,
+      meetapro: topicPool.filter(item => item.platform === 'meetapro').length,
+      mentorcruise: topicPool.filter(item => item.platform === 'mentorcruise').length
+    };
+    platformBtns.forEach(btn => {
+      const p = btn.getAttribute('data-platform');
+      const countEl = btn.querySelector('[data-platform-count]');
+      if (countEl && p in counts) {
+        countEl.textContent = counts[p];
+      }
+    });
+  }
+
+  function updateControlsUi() {
+    let activeChipEl = null;
+    topicChips.forEach(btn => {
+      const isSelected = btn.getAttribute('data-topic') === currentTopic;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+      if (isSelected) activeChipEl = btn;
+    });
+
+    platformBtns.forEach(btn => {
+      const isSelected = btn.getAttribute('data-platform') === currentPlatform;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    // Highlight active card micro-tags
+    allCards.forEach(card => {
+      card.querySelectorAll('.review-topic-tag[data-topic-jump]').forEach(tag => {
+        const isActive = currentTopic !== 'all' && tag.getAttribute('data-topic-jump') === currentTopic;
+        tag.classList.toggle('is-active', isActive);
+      });
+    });
+
+    if (insightBar && insightLabel && insightText) {
+      if (currentTopic === 'all' || !activeChipEl) {
+        insightBar.hidden = true;
+      } else {
+        insightLabel.textContent = activeChipEl.getAttribute('data-label') || '';
+        insightText.textContent = activeChipEl.getAttribute('data-summary') || '';
+        insightBar.hidden = false;
+      }
+    }
+  }
+
+  function renderDom() {
+    grid.setAttribute('data-active-topic', currentTopic);
+
+    const matched = cardMeta.filter(item => matchesTopic(item, currentTopic) && matchesPlatform(item, currentPlatform));
+    const useBriefCollapse = currentTopic === 'all';
+    const briefInMatched = matched.filter(item => item.tier === 'brief');
+    const visible = (useBriefCollapse && !showBrief)
+      ? matched.filter(item => item.tier !== 'brief')
+      : matched;
+
+    // Empty state handling
+    if (emptyEl) {
+      if (matched.length === 0) {
+        emptyEl.hidden = false;
+        const activeChip = topicChips.find(b => b.getAttribute('data-topic') === currentTopic);
+        const topicName = activeChip ? activeChip.getAttribute('data-label') : currentTopic;
+        const platName = currentPlatform === 'mentorcruise' ? 'MentorCruise' : 'MeetAPro';
+        if (emptyTextEl) {
+          emptyTextEl.textContent = 'No ' + platName + '-only reviews tagged under "' + topicName + '".';
+        }
+      } else {
+        emptyEl.hidden = true;
+      }
+    }
+
+    // Status announcement
+    if (statusEl) {
+      const activeChip = topicChips.find(b => b.getAttribute('data-topic') === currentTopic);
+      const topicName = activeChip ? activeChip.getAttribute('data-label') : '';
+      const platSuffix = currentPlatform === 'all'
+        ? ''
+        : ' on ' + (currentPlatform === 'mentorcruise' ? 'MentorCruise' : 'MeetAPro');
+
+      if (matched.length === 0) {
+        statusEl.textContent = 'Showing 0 reviews';
+      } else if (currentTopic === 'all') {
+        if (!showBrief && briefInMatched.length > 0) {
+          statusEl.textContent = 'Showing ' + visible.length + ' featured reviews' + platSuffix + ' (plus ' + briefInMatched.length + ' brief 5-star ratings)';
+        } else {
+          statusEl.textContent = 'Showing all ' + visible.length + ' written reviews' + platSuffix;
+        }
+      } else {
+        const noun = visible.length === 1 ? 'review' : 'reviews';
+        statusEl.textContent = 'Showing ' + visible.length + ' ' + noun + ' mentioning "' + topicName + '"' + platSuffix;
+      }
+    }
+
+    // Brief ratings toggle visibility
+    if (briefWrap && toggleBriefBtn) {
+      if (useBriefCollapse && briefInMatched.length > 0) {
+        briefWrap.hidden = false;
+        toggleBriefBtn.hidden = false;
+        toggleBriefBtn.setAttribute('aria-expanded', String(showBrief));
+        toggleBriefBtn.textContent = showBrief
+          ? 'Hide ' + briefInMatched.length + ' brief 5-star ratings -'
+          : 'Show ' + briefInMatched.length + ' additional brief 5-star ratings +';
+      } else if (currentTopic === 'all') {
+        briefWrap.hidden = false;
+        toggleBriefBtn.hidden = true;
+      } else {
+        briefWrap.hidden = true;
+      }
+    }
+
+    // Balanced 2-column masonry layout
     const isSingleCol = window.matchMedia('(max-width: 920px)').matches;
-
     grid.innerHTML = '';
-    if (isSingleCol) {
+
+    if (visible.length === 0) return;
+
+    if (isSingleCol || visible.length === 1) {
       const col = document.createElement('div');
       col.className = 'reviews-col';
-      visible.forEach(card => {
-        card.hidden = false;
-        col.appendChild(card);
+      visible.forEach(item => {
+        item.el.hidden = false;
+        col.appendChild(item.el);
       });
       grid.appendChild(col);
       return;
@@ -484,37 +399,104 @@ last_modified_at: 2026-12-12
 
     let hLeft = 0;
     let hRight = 0;
-    visible.forEach(card => {
-      card.hidden = false;
-      // Estimate visual height from text length + base card chrome so top Tier-1 cards fill left-to-right and bottom heights match
-      const weight = 140 + (card.textContent ? card.textContent.trim().length : 0);
+    visible.forEach(item => {
+      item.el.hidden = false;
       if (hLeft <= hRight) {
-        colLeft.appendChild(card);
-        hLeft += weight;
+        colLeft.appendChild(item.el);
+        hLeft += item.weight;
       } else {
-        colRight.appendChild(card);
-        hRight += weight;
+        colRight.appendChild(item.el);
+        hRight += item.weight;
       }
     });
   }
 
-  const filterTabs = document.querySelector('.reviews-filter-tabs');
-  if (filterTabs) {
-    filterTabs.addEventListener('click', function (e) {
-      const activeBtn = e.target.closest('.filter-btn[data-platform]');
-      if (!activeBtn) return;
-      currentPlatform = activeBtn.getAttribute('data-platform') || 'all';
-      const btns = filterTabs.querySelectorAll('.filter-btn');
-      btns.forEach(btn => {
-        const isSelected = btn === activeBtn;
-        btn.classList.toggle('active', isSelected);
-        btn.setAttribute('aria-pressed', String(isSelected));
-      });
-      renderBalancedColumns();
+  function renderAll(animate) {
+    updateCounts();
+    updateControlsUi();
+    syncUrl();
+    const canTransition = animate
+      && typeof document.startViewTransition === 'function'
+      && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    if (canTransition) {
+      document.startViewTransition(renderDom);
+    } else {
+      renderDom();
+    }
+  }
+
+  function selectTopic(slug, scrollToBar) {
+    const nextTopic = (slug === currentTopic && slug !== 'all') ? 'all' : slug;
+    currentTopic = validTopics.has(nextTopic) ? nextTopic : 'all';
+
+    // If a primary topic chip has 0 matches on a narrowed secondary platform, reset platform to all so the click always delivers reviews
+    if (currentTopic !== 'all' && currentPlatform !== 'all') {
+      const hasMatch = cardMeta.some(item => matchesTopic(item, currentTopic) && matchesPlatform(item, currentPlatform));
+      if (!hasMatch) {
+        currentPlatform = 'all';
+      }
+    }
+
+    renderAll(true);
+
+    if (scrollToBar && topicChipsGroup) {
+      const rect = topicChipsGroup.getBoundingClientRect();
+      if (rect.top < 72) {
+        topicChipsGroup.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  if (topicChipsGroup) {
+    topicChipsGroup.addEventListener('click', function (e) {
+      const btn = e.target.closest('.topic-chip[data-topic]');
+      if (!btn) return;
+      selectTopic(btn.getAttribute('data-topic') || 'all', false);
     });
   }
 
-  renderBalancedColumns();
-  window.matchMedia('(max-width: 920px)').addEventListener('change', renderBalancedColumns);
+  if (clearTopicBtn) {
+    clearTopicBtn.addEventListener('click', function () {
+      currentTopic = 'all';
+      renderAll(true);
+    });
+  }
+
+  if (platformGroup) {
+    platformGroup.addEventListener('click', function (e) {
+      const btn = e.target.closest('.platform-pill[data-platform]');
+      if (!btn) return;
+      currentPlatform = btn.getAttribute('data-platform') || 'all';
+      renderAll(true);
+    });
+  }
+
+  if (resetEmptyBtn) {
+    resetEmptyBtn.addEventListener('click', function () {
+      currentPlatform = 'all';
+      renderAll(true);
+    });
+  }
+
+  if (toggleBriefBtn) {
+    toggleBriefBtn.addEventListener('click', function () {
+      showBrief = !showBrief;
+      renderAll(true);
+    });
+  }
+
+  grid.addEventListener('click', function (e) {
+    const tagBtn = e.target.closest('.review-topic-tag[data-topic-jump]');
+    if (!tagBtn) return;
+    const slug = tagBtn.getAttribute('data-topic-jump');
+    if (slug) {
+      selectTopic(slug, true);
+    }
+  });
+
+  renderAll(false);
+  window.matchMedia('(max-width: 920px)').addEventListener('change', function () {
+    renderDom();
+  });
 })();
 </script>

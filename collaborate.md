@@ -586,7 +586,7 @@ last_modified_at: 2026-12-11
 
     <div class="social-proof-bar">
       <span class="proof-stats">★★★★★ 5.0/5.0 · 54+ Verified Client &amp; Mentee Reviews</span>
-      <a href="{{ site.baseurl }}/reviews" class="see-all-reviews">Browse all 54+ verified reviews →</a>
+      <a href="{{ site.baseurl }}/reviews/" class="see-all-reviews">Browse &amp; filter all 54+ reviews by topic →</a>
     </div>
   </div>
 </section>
