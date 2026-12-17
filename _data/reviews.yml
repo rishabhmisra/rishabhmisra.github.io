@@ -108,10 +108,10 @@ items:
     quote: "I reached out to Rishabh because I wasn't sure where my career was going, and I wanted to talk it through with someone more experienced. He really took his time going through my background. His notes on my career brief were so useful. He showed me where things weren't clear, told me what I should be highlighting more, and helped me reword the bits that were coming across confusing. On top of that, he put together a plan for the areas I still need to work on. I'm glad I did this. I came away with a much clearer idea of how to talk about my own experience, plus an actual plan for what comes next. Definitely recommend Rishabh."
 
   - id: "review-05"
-    reviewer: "Anonymous (Received a job offer! 🎉)"
+    reviewer: "P. L."
     platform: "meetapro"
     platform_label: "MeetAPro"
-    context: "Job Offer Appreciation"
+    context: "Mock Interview Prep"
     date: ""
     tier: "flagship"
     topics: ["offers", "mock-interviews"]
@@ -247,7 +247,7 @@ items:
     quote: "I want to express my gratitude to Rishabh for his invaluable suggestions and feedback, which have significantly helped me improve the structure of my presentation. He also provided me with a clear understanding of the technical questions I might face, and even took the extra time out of his busy schedule to ensure I am well-prepared for the interview. His support has been immensely helpful."
 
   - id: "review-14"
-    reviewer: "Mike L (Verified User)"
+    reviewer: "Mike L."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "ML Interview Prep"
@@ -316,7 +316,7 @@ items:
     quote: "The resume review session was useful. I got some good pointers to improve my formatting and how to create two different resumes based on SWE and CV related roles. Rishabh also helped me with sharing some resources related to 3D computer vision"
 
   - id: "review-19"
-    reviewer: "C G (Verified User)"
+    reviewer: "C. G."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "Coding Mock"
@@ -358,7 +358,7 @@ items:
 
   # TIER 2: STANDARD (Focused substantive reviews)
   - id: "review-22"
-    reviewer: "M Y (Verified User)"
+    reviewer: "M. Y."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "RAG System Design"
@@ -371,7 +371,7 @@ items:
     quote: "Great discussion on RAG system design. Rishabh provides a lot of valuable feedback."
 
   - id: "review-23"
-    reviewer: "R D (Verified User)"
+    reviewer: "R. D."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "ML System Design"
@@ -410,7 +410,7 @@ items:
     quote: "Rishabh has been a great mentor. He helped me get clarity and direction in learning the fundamentals of ML/AI. Highly recommend working with him."
 
   - id: "review-26"
-    reviewer: "S M (Verified User)"
+    reviewer: "S. M."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "Resume & Interview"
@@ -462,7 +462,7 @@ items:
     quote: "The mock interview was excellent; Rishabh was thoroughly engaged, offering constructive, actionable feedback with remarkable patience."
 
   - id: "review-30"
-    reviewer: "A U (Verified User)"
+    reviewer: "A. U."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "Resume Review"
@@ -475,7 +475,7 @@ items:
     quote: "Rishabh provided very detailed and useful suggestions for me to re-write the resume."
 
   - id: "review-31"
-    reviewer: "w l (Verified User)"
+    reviewer: "W. L."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -486,7 +486,7 @@ items:
     quote: "Very helpful and a lot of constructive questions and suggestions!"
 
   - id: "review-32"
-    reviewer: "C G (Verified User)"
+    reviewer: "C. G."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "Mock Interview"
@@ -565,7 +565,7 @@ items:
     quote: "awesome experience! Rishabh gave me detailed advices!"
 
   - id: "review-38"
-    reviewer: "C G (Verified User)"
+    reviewer: "C. G."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -576,7 +576,7 @@ items:
     quote: "- Very good problem - Constructive feedback - Nice communication Thank you a lot."
 
   - id: "review-39"
-    reviewer: "B b (Verified User)"
+    reviewer: "B. B."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -598,7 +598,7 @@ items:
     quote: "Thank you for your detailed answers"
 
   - id: "review-41"
-    reviewer: "K C (Verified User)"
+    reviewer: "K. C."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: "Resume Review"
@@ -611,7 +611,7 @@ items:
     quote: "Rishabh provided very helpful suggestions on different parts of my resume"
 
   - id: "review-42"
-    reviewer: "S M (Verified User)"
+    reviewer: "S. M."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -622,7 +622,7 @@ items:
     quote: "Great session, very helpful!"
 
   - id: "review-43"
-    reviewer: "C G (Verified User)"
+    reviewer: "C. G."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -633,7 +633,7 @@ items:
     quote: "very helpful nice feedback"
 
   - id: "review-44"
-    reviewer: "w l (Verified User)"
+    reviewer: "W. L."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -644,7 +644,7 @@ items:
     quote: "good mock"
 
   - id: "review-45"
-    reviewer: "S J (Verified User)"
+    reviewer: "S. J."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -655,7 +655,7 @@ items:
     quote: "We went through the detail. It was helpful."
 
   - id: "review-46"
-    reviewer: "A L (Verified User)"
+    reviewer: "A. L."
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""
@@ -677,7 +677,7 @@ items:
     quote: "Super helpful session!"
 
   - id: "review-48"
-    reviewer: "ming lei (Verified User)"
+    reviewer: "Ming Lei"
     platform: "meetapro"
     platform_label: "MeetAPro"
     context: ""

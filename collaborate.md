@@ -166,7 +166,7 @@ last_modified_at: 2026-12-11
   <div class="cs-header">
     <div class="cs-head-row">
       <div class="cs-head-title">
-        <span class="cs-kicker">02 · Creator Media Kit · B2B AI Go-To-Market (GTM) &amp; DevTools</span>
+        <span class="cs-kicker">02 · Creator Media Kit &amp; Developer Marketing</span>
         <h2 id="media-kit-heading">AI Go-To-Market &amp; Creator Partnerships</h2>
       </div>
       <div class="cs-head-actions">
@@ -487,11 +487,11 @@ last_modified_at: 2026-12-11
     </div>
     <div class="cs-stat-cell">
       <dt>54+</dt>
-      <dd>Verified Client &amp; Mentee Reviews (16 MC · 38 MAP)</dd>
+      <dd>Verified Client &amp; Mentee Reviews</dd>
     </div>
     <div class="cs-stat-cell">
-      <dt>Top 1%</dt>
-      <dd>MentorCruise Top Mentor &amp; Quick Responder</dd>
+      <dt>Top 6%</dt>
+      <dd>MentorCruise Global Mentor (2026) &amp; Spotlight</dd>
     </div>
     <div class="cs-stat-cell">
       <dt>FAANG+</dt>
@@ -560,7 +560,7 @@ last_modified_at: 2026-12-11
         <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <p class="review-text">"I was able to land an MLE FAANG offer with his reviews and prep material. 10/10 recommend!"</p>
         <div class="review-meta">
-          <span class="reviewer-name">P L (Verified User)</span>
+          <span class="reviewer-name">P. L.</span>
           <span class="platform-badge meetapro">MeetAPro</span>
         </div>
       </article>
@@ -578,7 +578,7 @@ last_modified_at: 2026-12-11
         <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
         <p class="review-text">"Great discussion on RAG system design. Rishabh provides a lot of valuable feedback."</p>
         <div class="review-meta">
-          <span class="reviewer-name">M Y (Verified User)</span>
+          <span class="reviewer-name">M. Y.</span>
           <span class="platform-badge meetapro">MeetAPro</span>
         </div>
       </article>

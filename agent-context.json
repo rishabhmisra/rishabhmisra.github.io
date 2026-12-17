@@ -13,7 +13,7 @@ permalink: /agent-context.json
     "@id": "https://rishabhmisra.github.io/#person",
     "type": "Person",
     "name": "Rishabh Misra",
-    "headline": "Principal ML Architect, AI Educator, Strategic Advisor & Author",
+    "headline": "ML Architect / Uber Tech Lead, AI Educator, Strategic Advisor & Author",
     "current_role": {
       "title": "ML Architect / Uber Tech Lead (Search & Intelligence, Rovo AI)",
       "organization": "Atlassian",
@@ -106,7 +106,7 @@ permalink: /agent-context.json
       "period": "2021 - Present",
       "highlights": [
         "Afterdays x AI Aspire (by Andrew Ng, https://aiaspire.ai/ | https://www.linkedin.com/feed/update/urn:li:activity:7515804869455278080/): Strategic partnership on enterprise AI enablement, including delivering a 2-week corporate AI training program for Morgan Stanley in New York, NY",
-        "50+ enterprise AI consulting & advisory engagements across Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce, and Datadog; Top 7% Global Mentor on MentorCruise (2025, Featured Mentor Spotlight) with 54+ verified 5.0/5.0 reviews",
+        "50+ enterprise AI consulting & advisory engagements across Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce, and Datadog; Top 6% Global Mentor on MentorCruise (2026, Featured Mentor Spotlight) with 54+ verified 5.0/5.0 reviews",
         "Udacity partnership: Advanced LLM Inference Optimization (DeepSpeed, TensorRT-LLM, Triton Inference Server)",
         "Udacity partnership: Intelligent Backends with RAG & Chat Models (Spring AI, LangChain4j agents, modular RAG, HNSW/HyDE vector search)",
         "LinkedIn Learning partnership: Building LLM-Powered Recommendation Systems (featured in University of Florida Career Hub)",

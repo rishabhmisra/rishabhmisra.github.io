@@ -18,7 +18,7 @@ last_modified_at: 2026-12-16
   <div class="rating-main">
     <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
     <span class="rating-score">{{ site.data.reviews.summary.rating }}</span>
-    <span class="rating-text">{{ site.data.reviews.summary.verified_total_display }} Verified Reviews · Top 7% Mentor Globally (MentorCruise 2025)</span>
+    <span class="rating-text">{{ site.data.reviews.summary.verified_total_display }} Verified Reviews · Top 6% Mentor Globally (MentorCruise 2026)</span>
   </div>
   <div class="rating-actions">
     <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener">MentorCruise ↗</a>
@@ -33,9 +33,8 @@ last_modified_at: 2026-12-16
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
       </svg>
-      AI Synthesis · {{ site.data.reviews.summary.verified_total_display }} Verified 5.0★ Reviews
+      AI Review Synthesis
     </span>
-    <span class="synthesis-source-meta">MentorCruise ({{ site.data.reviews.summary.mentorcruise_total }}) · MeetAPro ({{ site.data.reviews.summary.meetapro_total }} + Offer Appreciation)</span>
   </div>
   <h2 id="synthesisHeading" class="synthesis-heading">What Mentees &amp; Clients Highlight</h2>
   <p class="synthesis-body">
@@ -56,7 +55,6 @@ last_modified_at: 2026-12-16
 <section class="reviews-topics-section" aria-labelledby="topicsHeading">
   <div class="topics-header-row">
     <h2 id="topicsHeading" class="topics-heading">Read reviews that mention</h2>
-    <span class="topics-hint">Select a topic to filter &amp; highlight relevant quotes</span>
   </div>
 
   <div class="topic-chips-group" role="group" aria-labelledby="topicsHeading">
@@ -88,18 +86,11 @@ last_modified_at: 2026-12-16
 </section>
 
 <div class="reviews-controls-bar">
-  <p class="reviews-status" id="reviewsStatus" role="status" aria-live="polite">Showing 36 featured reviews (plus 13 brief 5-star ratings)</p>
+  <p class="reviews-status" id="reviewsStatus" role="status" aria-live="polite">Showing 36 highlighted reviews</p>
   <div class="platform-filter-group" role="group" aria-label="Filter reviews by platform">
-    <span class="platform-filter-label" aria-hidden="true">Platform:</span>
-    <button type="button" class="platform-pill active" aria-pressed="true" data-platform="all">
-      All <span class="platform-pill-count" data-platform-count="all"></span>
-    </button>
-    <button type="button" class="platform-pill" aria-pressed="false" data-platform="meetapro">
-      MeetAPro <span class="platform-pill-count" data-platform-count="meetapro"></span>
-    </button>
-    <button type="button" class="platform-pill" aria-pressed="false" data-platform="mentorcruise">
-      MentorCruise <span class="platform-pill-count" data-platform-count="mentorcruise"></span>
-    </button>
+    <button type="button" class="platform-pill active" aria-pressed="true" data-platform="all">All Platforms</button>
+    <button type="button" class="platform-pill" aria-pressed="false" data-platform="meetapro">MeetAPro</button>
+    <button type="button" class="platform-pill" aria-pressed="false" data-platform="mentorcruise">MentorCruise</button>
   </div>
 </div>
 
@@ -152,11 +143,8 @@ last_modified_at: 2026-12-16
 
 <div class="brief-reviews-footer" id="briefToggleWrap">
   <button type="button" class="archive-toggle-btn" id="toggleBriefBtn" aria-expanded="false">
-    Show 13 additional brief 5-star ratings +
+    Show 13 more reviews +
   </button>
-  <p class="brief-ratings-note">
-    Plus {{ site.data.reviews.summary.star_only_ratings_count }} verified 5.0 star-only ratings across MentorCruise (including 3-month Pro mentorship) and MeetAPro - {{ site.data.reviews.summary.verified_total_exact }} verified ratings &amp; testimonials total.
-  </p>
 </div>
 
 <section class="reviews-cta-panel" aria-labelledby="reviewsCtaHeading">
@@ -248,7 +236,6 @@ last_modified_at: 2026-12-16
   }
 
   function updateCounts() {
-    // Topic chip counts always reflect total corpus matches (so visitors see full signal per topic)
     topicChips.forEach(btn => {
       const slug = btn.getAttribute('data-topic');
       const countEl = btn.querySelector('[data-topic-count]');
@@ -257,21 +244,6 @@ last_modified_at: 2026-12-16
         ? cardMeta.length
         : cardMeta.filter(item => item.topics.has(slug)).length;
       countEl.textContent = count;
-    });
-
-    // Platform counts reflect the currently selected topic
-    const topicPool = cardMeta.filter(item => matchesTopic(item, currentTopic));
-    const counts = {
-      all: topicPool.length,
-      meetapro: topicPool.filter(item => item.platform === 'meetapro').length,
-      mentorcruise: topicPool.filter(item => item.platform === 'mentorcruise').length
-    };
-    platformBtns.forEach(btn => {
-      const p = btn.getAttribute('data-platform');
-      const countEl = btn.querySelector('[data-platform-count]');
-      if (countEl && p in counts) {
-        countEl.textContent = counts[p];
-      }
     });
   }
 
@@ -343,16 +315,16 @@ last_modified_at: 2026-12-16
         : ' on ' + (currentPlatform === 'mentorcruise' ? 'MentorCruise' : 'MeetAPro');
 
       if (matched.length === 0) {
-        statusEl.textContent = 'Showing 0 reviews';
+        statusEl.textContent = '0 matching reviews';
       } else if (currentTopic === 'all') {
         if (!showBrief && briefInMatched.length > 0) {
-          statusEl.textContent = 'Showing ' + visible.length + ' featured reviews' + platSuffix + ' (plus ' + briefInMatched.length + ' brief 5-star ratings)';
+          statusEl.textContent = 'Showing ' + visible.length + ' highlighted reviews' + platSuffix;
         } else {
           statusEl.textContent = 'Showing all ' + visible.length + ' written reviews' + platSuffix;
         }
       } else {
         const noun = visible.length === 1 ? 'review' : 'reviews';
-        statusEl.textContent = 'Showing ' + visible.length + ' ' + noun + ' mentioning "' + topicName + '"' + platSuffix;
+        statusEl.textContent = visible.length + ' ' + noun + ' · ' + topicName + platSuffix;
       }
     }
 
@@ -363,11 +335,8 @@ last_modified_at: 2026-12-16
         toggleBriefBtn.hidden = false;
         toggleBriefBtn.setAttribute('aria-expanded', String(showBrief));
         toggleBriefBtn.textContent = showBrief
-          ? 'Hide ' + briefInMatched.length + ' brief 5-star ratings -'
-          : 'Show ' + briefInMatched.length + ' additional brief 5-star ratings +';
-      } else if (currentTopic === 'all') {
-        briefWrap.hidden = false;
-        toggleBriefBtn.hidden = true;
+          ? 'Show fewer reviews -'
+          : 'Show ' + briefInMatched.length + ' more reviews +';
       } else {
         briefWrap.hidden = true;
       }
