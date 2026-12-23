@@ -30,6 +30,11 @@ disqus: rishabhmisra
 # Enter your Google Analytics 4 Measurement ID (e.g. G-XXXXXXXXXX) to activate tracking
 google_analytics: G-YGYF7337LW
 
+# Owned Newsletter (Substack) & Qualifying Advisory Intake (Tally) endpoints
+substack_url: "https://aisystemsatscale.substack.com"
+advisory_inquiry_url: "https://tally.so/r/peVWpB"
+reference_pack_pdf: "/assets/Production_AI_Architect_Reference_Pack.pdf"
+
 # Your website URL (e.g. http://barryclark.github.io or http://www.barryclark.co)
 # Used for Sitemap.xml and your RSS feed
 url: "https://rishabhmisra.github.io"

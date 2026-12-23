@@ -3,7 +3,7 @@ layout: default
 title: Collaborate - AI Go-To-Market (GTM), Creator Media Kit, Advisory & Speaking
 description: "Partner with Rishabh Misra via Afterdays across four tracks: B2B AI Go-To-Market (GTM) & Developer Marketing Creator Partnerships (LinkedIn, X, Passionfroot), Enterprise AI Advisory & Training (with AI Aspire by Andrew Ng), Keynotes, and 1:1 Mentorship."
 permalink: /collaborate/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-23
 ---
 
 <section class="collab-page-intro" aria-label="Collaboration Overview">
@@ -77,7 +77,11 @@ last_modified_at: 2026-12-11
         <h2 id="advisory-heading">Enterprise Advisory &amp; Corporate AI Training</h2>
       </div>
       <div class="cs-head-actions">
-        <a href="mailto:rishabhmisra33@gmail.com?subject=Enterprise%20AI%20Advisory%20%26%20Training%20(Afterdays)" class="btn-solid">Inquire for Advisory &amp; Training</a>
+        {% if site.advisory_inquiry_url and site.advisory_inquiry_url != "" %}
+        <a href="{{ site.advisory_inquiry_url }}" target="_blank" rel="noopener" class="btn-solid" data-collab-track="advisory_intake">Inquire for Advisory &amp; Training ↗</a>
+        {% else %}
+        <a href="mailto:rishabhmisra33@gmail.com?subject=Enterprise%20AI%20Advisory%20%26%20Team%20Workshop%20Inquiry%20(Afterdays)&amp;body=Hi%20Rishabh%2C%0A%0A1.%20Company%20%26%20Role%3A%20%0A2.%20Track%20(Fractional%20Advisory%20%2F%20Corporate%20Team%20Intensive%20%2F%20Architecture%20Audit%20%2F%20VC%20Diligence)%3A%20%0A3.%20Target%20Timeline%3A%20%0A4.%20Technical%20Context%20(1-2%20lines)%3A%20" class="btn-solid" data-collab-track="advisory_intake">Inquire for Advisory &amp; Training</a>
+        {% endif %}
       </div>
     </div>
     <p class="cs-lead">Helping enterprise engineering teams and high-growth startups move beyond experimentation to architect, evaluate, and scale production Foundation Models, Generative RecSys, LLM inference, and Agentic AI systems.</p>
@@ -110,16 +114,16 @@ last_modified_at: 2026-12-11
       </div>
       <ul class="cs-bullet-list">
         <li>
-          <strong>Corporate AI Engineering Bootcamps</strong>
-          <span>Multi-day and multi-week hands-on upskilling in Applied LLMs, RAG, Inference Optimization, and Agentic AI - including delivering a 2-week program for <b>Morgan Stanley</b> in New York.</span>
+          <strong>Virtual &amp; Bay Area Corporate AI Engineering Intensives</strong>
+          <span>Focused two-half-day live virtual or Silicon Valley onsite workshops (up to 25 engineers) in Applied LLMs, Modular RAG, Inference Optimization, and Pragmatic Agentic AI - including delivering a 2-week program for <b>Morgan Stanley</b> in New York.</span>
         </li>
         <li>
-          <strong>0→1 AI Architecture &amp; Strategy Consulting</strong>
-          <span>50+ high-impact advisory engagements with engineering leaders across <b>Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce &amp; Datadog</b>.</span>
+          <strong>Fractional Principal AI Advisory &amp; Architecture Audits</strong>
+          <span>Ongoing architecture steering, inference/cost physics, and evaluation rigor across 50+ advisory engagements with engineering leaders at <b>Google, Meta, Microsoft, NVIDIA, AWS, Morgan Stanley, Airtable, Glean, Salesforce &amp; Datadog</b>.</span>
         </li>
         <li>
-          <strong>Technical Governance &amp; Evaluation Rigor</strong>
-          <span>Grounded in driving Foundation Models, Generative RecSys &amp; evaluation standards across 8+ orgs at Atlassian, serving on <b>Meta's Research Advisory Council</b>, and reviewing across 25+ top AI conferences (ACL, SIGIR, RecSys, ICML, KDD).</span>
+          <strong>VC Technical Due Diligence &amp; Evaluation Governance</strong>
+          <span>Pre-term-sheet technical moat and unit-economics audits for AI investors - grounded in driving Foundation Models across 8+ orgs at Atlassian, serving on <b>Meta's Research Advisory Council</b>, and reviewing across 25+ top AI conferences (ACL, SIGIR, RecSys, ICML, KDD).</span>
         </li>
       </ul>
       <div class="cs-panel-foot">
@@ -170,8 +174,12 @@ last_modified_at: 2026-12-11
         <h2 id="media-kit-heading">AI Go-To-Market &amp; Creator Partnerships</h2>
       </div>
       <div class="cs-head-actions">
-        <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener" class="btn-solid">Partner via Passionfroot ↗</a>
-        <a href="mailto:rishabhmisra33@gmail.com?subject=AI%20GTM%20%26%20Creator%20Partnership%20Inquiry%20(Afterdays)" class="btn-outline">Direct Sponsor Inquiry</a>
+        <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener" class="btn-solid" data-collab-track="gtm_passionfroot">Partner via Passionfroot ↗</a>
+        {% if site.advisory_inquiry_url and site.advisory_inquiry_url != "" %}
+        <a href="{{ site.advisory_inquiry_url }}?ref=media-kit" target="_blank" rel="noopener" class="btn-outline" data-collab-track="gtm_tally_intake">Direct Sponsor Inquiry ↗</a>
+        {% else %}
+        <a href="mailto:rishabhmisra33@gmail.com?subject=AI%20GTM%20%26%20Creator%20Partnership%20Inquiry%20(Afterdays)" class="btn-outline" data-collab-track="gtm_direct_email">Direct Sponsor Inquiry</a>
+        {% endif %}
       </div>
     </div>
     <p class="cs-lead">Most AI influencers summarize headlines for general audiences. As a sitting <b>Principal ML Architect</b> building Foundation Models at billion-user scale, I partner selectively with <b>B2B AI infrastructure, LLM/Agentic AI, DevTools, Cloud, and EdTech</b> Go-To-Market (GTM) and developer marketing teams across <b>LinkedIn, X (@rishabh_misra_), engineering blogs, and live launches</b> to produce first-principles technical content that Staff+ engineers, architects, and VPs actually read, bookmark, and trust.</p>
@@ -265,16 +273,16 @@ last_modified_at: 2026-12-11
 
       <ul class="cs-bullet-list">
         <li>
-          <strong>LinkedIn &amp; X Launch Campaigns &amp; Technical Deep-Dives</strong>
-          <span>Practitioner-grade architectural breakdowns, custom system diagrams, and production trade-off analyses across LinkedIn &amp; X tailored to Staff+ engineers and technical buyers.</span>
+          <strong>LinkedIn Launch Campaigns &amp; 30-Day Thought Leader Ads (+ X Amplification)</strong>
+          <span>Hands-on architectural breakdowns, custom non-template system diagrams, X cross-amplification, and optional 30-day LinkedIn Thought Leader Ad (TLA) whitelisting for enterprise ABM reach.</span>
         </li>
         <li>
-          <strong>Technical Whitepapers, Benchmarks &amp; Developer Marketing Assets</strong>
-          <span>Reproducible GPU/LLM inference benchmarks, deep-dive engineering articles, and reference GitHub implementations that drive bottom-up developer adoption.</span>
+          <strong>Engineering Blog Deep-Dives &amp; Reproducible GitHub Benchmarks</strong>
+          <span>Permanent technical articles on <code>rishabhmisra.github.io</code> (85K+ visits) and <em>AI Systems at Scale</em> paired with reproducible GPU/LLM/RAG benchmark repositories.</span>
         </li>
         <li>
-          <strong>Product Launch Walkthroughs, DevRel Webinars &amp; Fireside Chats</strong>
-          <span>High-signal virtual keynotes, executive roundtables, and hands-on product demos for GA launches, SDK/API releases, and category creation.</span>
+          <strong>Technical Walkthrough Videos &amp; Virtual Launch Firesides</strong>
+          <span>60–90s hands-on developer workflow demos, virtual keynotes, and live architecture clinics for GA launches, SDK/API releases, and category creation.</span>
         </li>
         <li>
           <strong>Custom Developer Education &amp; GTM Enablement Courses</strong>
@@ -369,7 +377,7 @@ last_modified_at: 2026-12-11
       <details class="cs-faq-item">
         <summary>How do we initiate a content collaboration or request custom campaign rates?</summary>
         <div class="cs-faq-body">
-          <p>You can initiate a collaboration directly through my verified creator storefront on <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener"><b>Passionfroot</b></a> or email <a href="mailto:rishabhmisra33@gmail.com?subject=Content%20%26%20Brand%20Partnership%20Inquiry%20(Afterdays)"><b>rishabhmisra33@gmail.com</b></a> with your product overview, target developer persona, desired format, and launch timeline. Every sponsored piece is hands-on tested, clearly disclosed, and written in my authentic first-principles engineering voice.</p>
+          <p>You can book standard packages directly through my verified creator storefront on <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener" data-collab-track="gtm_faq_passionfroot"><b>Passionfroot</b></a> or submit a 45-second campaign brief via the <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=media-kit-faq" target="_blank" rel="noopener" data-collab-track="gtm_faq_tally"><b>Afterdays Partnership Inquiry Form</b></a> with your product overview, target developer persona, desired format, and launch timeline. Every sponsored piece is hands-on tested, clearly disclosed, and written in my authentic first-principles engineering voice.</p>
         </div>
       </details>
     </div>
@@ -473,11 +481,11 @@ last_modified_at: 2026-12-11
         <h2 id="mentorship-heading">Mentorship &amp; Career Coaching</h2>
       </div>
       <div class="cs-head-actions">
-        <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener" class="btn-solid">Book on MentorCruise ↗</a>
-        <a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank" rel="noopener" class="btn-outline">Book on MeetAPro ↗</a>
+        <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener" class="btn-solid" data-collab-track="mentorship_mc">Book on MentorCruise ↗</a>
+        <a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank" rel="noopener" class="btn-outline" data-collab-track="mentorship_map">Book on MeetAPro ↗</a>
       </div>
     </div>
-    <p class="cs-lead">Certified <b>Top Mentor &amp; Quick Responder</b> with a perfect <b>5.0/5.0 average rating across 54+ verified reviews</b> - providing structured, personalized guidance for engineers, researchers, and tech leads targeting Senior+, Staff, and FAANG/Unicorn AI roles.</p>
+    <p class="cs-lead">Certified <b>Top Mentor &amp; Quick Responder</b> with a perfect <b>5.0/5.0 average rating across 54+ verified reviews</b> - providing structured, personalized guidance for engineers, researchers, and tech leads targeting Senior+, Staff, and FAANG/Unicorn AI roles. Itemized training receipts available for employer L&amp;D reimbursement.</p>
   </div>
 
   <dl class="cs-stats-strip" aria-label="Mentorship Outcomes Metrics">

@@ -150,11 +150,20 @@
       var rawHref = link.getAttribute('href') || '';
       if (!rawHref || rawHref.charAt(0) === '#') return;
 
+      var collabTrack = link.getAttribute('data-collab-track') || '';
+
       if (rawHref.toLowerCase().indexOf('mailto:') === 0) {
         window.gtag('event', 'cta_click', {
           cta_category: 'contact_email',
           source_page: window.location.pathname
         });
+        if (collabTrack) {
+          window.gtag('event', 'collab_cta_click', {
+            track: collabTrack,
+            destination_path: 'mailto',
+            source_page: window.location.pathname
+          });
+        }
         return;
       }
 
@@ -176,6 +185,14 @@
         return;
       }
 
+      if (collabTrack) {
+        window.gtag('event', 'collab_cta_click', {
+          track: collabTrack,
+          destination_path: cleanDest,
+          source_page: window.location.pathname
+        });
+      }
+
       if (lowerDest.slice(-4) === '.pdf') {
         var parts = parsed.pathname.split('/');
         window.gtag('event', 'pdf_download', {
@@ -188,6 +205,10 @@
       var category = '';
       if (lowerDest.indexOf('passionfroot.me') !== -1 || rawHref.indexOf('#media-kit') !== -1) {
         category = 'creator_media_kit';
+      } else if (lowerDest.indexOf('substack.com') !== -1) {
+        category = 'newsletter_substack';
+      } else if (lowerDest.indexOf('tally.so') !== -1) {
+        category = 'advisory_intake_form';
       } else if (parsed.origin === window.location.origin && parsed.pathname.indexOf('/collaborate') === 0) {
         category = 'collaborate_funnel';
       } else if (lowerDest.indexOf('mentorcruise.com') !== -1 || lowerDest.indexOf('meetapro.com') !== -1) {

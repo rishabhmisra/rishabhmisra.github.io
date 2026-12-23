@@ -179,10 +179,17 @@ layout: default
     </div>
     {% endif %}
     <div class="tdc-row tdc-b2b-row">
+      <span class="tdc-label">Systems Dispatch</span>
+      <div class="tdc-b2b-content">
+        <p><strong>Subscribe to AI Systems at Scale:</strong> Get biweekly Principal ML architecture breakdowns on Substack plus the 3-page <a href="{{ site.baseurl }}{{ site.reference_pack_pdf | default: '/assets/Production_AI_Architect_Reference_Pack.pdf' }}" target="_blank" rel="noopener" data-collab-track="dataset_reference_pdf"><strong>Production AI Architect Reference Pack (PDF)</strong></a>.</p>
+        <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=dataset_cta&amp;utm_campaign={{ ds.slug }}" target="_blank" rel="noopener" class="tdc-action-link" data-collab-track="dataset_substack">Subscribe on Substack ↗</a>
+      </div>
+    </div>
+    <div class="tdc-row tdc-b2b-row">
       <span class="tdc-label">Enterprise &amp; DevRel</span>
       <div class="tdc-b2b-content">
         <p><strong>Building production LLM inference, RAG, or recommender systems?</strong> Partner with <strong>Afterdays</strong> on architecture advisory, technical teardowns, and corporate AI training.</p>
-        <a href="{{ site.baseurl }}/collaborate/" class="tdc-action-link">Explore Partnerships →</a>
+        <a href="{{ site.baseurl }}/collaborate/?ref=dataset-{{ ds.slug }}" class="tdc-action-link" data-collab-track="dataset_b2b_collab">Explore Partnerships →</a>
       </div>
     </div>
   </div>
