@@ -41,11 +41,12 @@ layout: default
   {% assign current_slug = page.url | downcase %}
   {% if current_slug contains 'llm-inference' or current_slug contains 'kv-cache' or current_slug contains
   'pagedattention' or current_slug contains 'quantization' or current_slug contains 'speculative' or current_slug
-  contains 'gpu-profiling' %}
+  contains 'gpu-profiling' or current_slug contains 'vision-tax' or current_slug contains 'memory-routing' %}
   {% assign current_cluster = 'inference' %}
   {% elsif current_slug contains 'llm-ers' or current_slug contains 'cold-start' or current_slug contains 'recommender'
   or current_slug contains 'linkedin-learning' or current_slug contains 'advertising' or current_slug contains
-  'clothing-product-fit' %}
+  'clothing-product-fit' or current_slug contains 'complexity-router' or current_slug contains 'metric-mirage' or
+  current_slug contains 'enterprise-production' %}
   {% assign current_cluster = 'recsys' %}
   {% else %}
   {% assign current_cluster = 'foundations' %}
@@ -125,7 +126,7 @@ layout: default
 <aside class="post-related-section" aria-labelledby="related-posts-heading">
   <div class="section-heading-row">
     <h2 id="related-posts-heading" class="section-kicker">Related Technical Deep-Dives</h2>
-    <a href="{{ site.baseurl }}/blog/" class="archive-toggle-btn">View All 20 Articles →</a>
+    <a href="{{ site.baseurl }}/blog/" class="archive-toggle-btn">View All {{ site.posts | size }} Articles →</a>
   </div>
 
   <div class="related-posts-grid">
@@ -137,11 +138,13 @@ layout: default
     {% if rel.url != page.url and found_tc == false %}
     {% assign rel_slug = rel.url | downcase %}
     {% if rel_slug contains 'llm-inference' or rel_slug contains 'kv-cache' or rel_slug contains 'pagedattention' or
-    rel_slug contains 'quantization' or rel_slug contains 'speculative' or rel_slug contains 'gpu-profiling' %}
+    rel_slug contains 'quantization' or rel_slug contains 'speculative' or rel_slug contains 'gpu-profiling' or rel_slug
+    contains 'vision-tax' or rel_slug contains 'memory-routing' %}
     {% assign rel_cluster = 'inference' %}
     {% elsif rel_slug contains 'llm-ers' or rel_slug contains 'cold-start' or rel_slug contains 'recommender' or
     rel_slug contains 'linkedin-learning' or rel_slug contains 'advertising' or rel_slug contains 'clothing-product-fit'
-    %}
+    or rel_slug contains 'complexity-router' or rel_slug contains 'metric-mirage' or rel_slug contains
+    'enterprise-production' %}
     {% assign rel_cluster = 'recsys' %}
     {% else %}
     {% assign rel_cluster = 'foundations' %}
@@ -179,10 +182,12 @@ layout: default
     {% for rel in site.posts %}
     {% if rel.url != page.url and picked < 3 %} {% assign rel_slug=rel.url | downcase %} {% if rel_slug
       contains 'llm-inference' or rel_slug contains 'kv-cache' or rel_slug contains 'pagedattention' or rel_slug
-      contains 'quantization' or rel_slug contains 'speculative' or rel_slug contains 'gpu-profiling' %} {% assign
+      contains 'quantization' or rel_slug contains 'speculative' or rel_slug contains 'gpu-profiling' or rel_slug
+      contains 'vision-tax' or rel_slug contains 'memory-routing' %} {% assign
       rel_cluster='inference' %} {% elsif rel_slug contains 'llm-ers' or rel_slug contains 'cold-start' or rel_slug
       contains 'recommender' or rel_slug contains 'linkedin-learning' or rel_slug contains 'advertising' or rel_slug
-      contains 'clothing-product-fit' %} {% assign rel_cluster='recsys' %} {% else %} {% assign
+      contains 'clothing-product-fit' or rel_slug contains 'complexity-router' or rel_slug contains 'metric-mirage' or
+      rel_slug contains 'enterprise-production' %} {% assign rel_cluster='recsys' %} {% else %} {% assign
       rel_cluster='foundations' %} {% endif %} {% if rel_cluster==current_cluster %} {% assign picked=picked | plus: 1
       %} {% assign rel_words=rel.content | strip_html | number_of_words %} {% assign rel_minutes=rel_words | divided_by:
       200 | plus: 1 %} <article class="related-post-card">
@@ -212,9 +217,12 @@ layout: default
       {% if picked < 3 %} {% for rel in site.posts %} {% if rel.url !=page.url and picked < 3 %} {% assign
         rel_slug=rel.url | downcase %} {% if rel_slug contains 'llm-inference' or rel_slug contains 'kv-cache' or
         rel_slug contains 'pagedattention' or rel_slug contains 'quantization' or rel_slug contains 'speculative' or
-        rel_slug contains 'gpu-profiling' %} {% assign rel_cluster='inference' %} {% elsif rel_slug contains 'llm-ers'
+        rel_slug contains 'gpu-profiling' or rel_slug contains 'vision-tax' or rel_slug contains 'memory-routing' %} {%
+        assign rel_cluster='inference' %} {% elsif rel_slug contains 'llm-ers'
         or rel_slug contains 'cold-start' or rel_slug contains 'recommender' or rel_slug contains 'linkedin-learning' or
-        rel_slug contains 'advertising' or rel_slug contains 'clothing-product-fit' %} {% assign rel_cluster='recsys' %}
+        rel_slug contains 'advertising' or rel_slug contains 'clothing-product-fit' or rel_slug contains
+        'complexity-router' or rel_slug contains 'metric-mirage' or rel_slug contains 'enterprise-production' %} {%
+        assign rel_cluster='recsys' %}
         {% else %} {% assign rel_cluster='foundations' %} {% endif %} {% if rel_cluster !=current_cluster %} {% assign
         picked=picked | plus: 1 %} {% assign rel_words=rel.content | strip_html | number_of_words %} {% assign
         rel_minutes=rel_words | divided_by: 200 | plus: 1 %} <article class="related-post-card">

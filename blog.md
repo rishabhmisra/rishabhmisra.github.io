@@ -1,7 +1,7 @@
 ---
 layout: truncated_post
 title: Blog & Technical Articles
-description: "Technical articles by Rishabh Misra on LLM inference optimization (KV cache, PagedAttention, quantization, speculative decoding, GPU profiling), generative recommender systems, and machine learning."
+description: "Technical articles by Rishabh Misra on LLM inference optimization (KV cache, PagedAttention, chunked prefill, quantization, speculative decoding), agentic routing, LLM evaluation, and generative recommender systems."
 permalink: /blog/
 last_modified_at: 2026-12-23
 ---

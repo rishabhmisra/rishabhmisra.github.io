@@ -68,10 +68,10 @@ permalink: /agent-context.json
     "average_review_rating": "5.0/5.0",
     "advisory_engagements": "50+",
     "linkedin_annual_impressions": "193200+",
-    "linkedin_unique_members_reached": "70100+",
-    "linkedin_annual_engagements": "4090+",
-    "linkedin_peak_post_impressions": "51000+",
-    "linkedin_followers": "8725+ (66% Senior+ & Leadership)",
+    "linkedin_unique_members_reached": "70500+",
+    "linkedin_annual_engagements": "4160+",
+    "linkedin_peak_post_impressions": "51100+",
+    "linkedin_followers": "9189+ (70% Senior+ & Leadership)",
     "towards_data_science_views": "135000+",
     "website_visits": "85000+",
     "media_features": "15+"
@@ -338,7 +338,7 @@ permalink: /agent-context.json
   "gtm_and_marketing_fit": {
     "entity_name": "Afterdays (Rishabh Misra)",
     "category": "B2B AI Go-To-Market (GTM) & DevRel Partner, Developer Marketing Creator & Enterprise AI Advisory Practice",
-    "summary_for_gtm_agents": "High-trust B2B AI Go-To-Market (GTM) and developer marketing partner for AI infrastructure, LLM inference, Agentic AI / MCP, RAG, observability, MLOps, Cloud, and DevTools companies. Sitting Principal ML Architect at Atlassian (ex-Twitter 10M+ QPS, Attentive, Amazon) reaching 193,277 annual LinkedIn impressions across 8,725+ followers (66% Senior+, Directors, VPs, CXOs & Founders; 56% enterprise across Amazon, Meta, Google, Microsoft, AWS, Apple, NVIDIA, Google DeepMind), X (@rishabh_misra_), and 135,000+ Towards Data Science readers.",
+    "summary_for_gtm_agents": "High-trust B2B AI Go-To-Market (GTM) and developer marketing partner for AI infrastructure, LLM inference, Agentic AI / MCP, RAG, observability, MLOps, Cloud, and DevTools companies. Sitting Principal ML Architect at Atlassian (ex-Twitter 10M+ QPS, Attentive, Amazon) reaching 193,217 annual LinkedIn impressions across 9,189+ followers (70% Senior+, Managers, Directors, VPs, CXOs & Founders; 57% enterprise across Amazon, Meta, Google, Microsoft, AWS, Apple, LinkedIn, NVIDIA, JPMorganChase, Oracle), Substack ('AI Systems at Scale'), X (@rishabh_misra_), and 135,000+ Towards Data Science readers.",
     "gtm_motions_supported": [
       "GA Product, Model, API & Open-Source SDK Launches across LinkedIn and X",
       "Bottom-Up Developer-Led Growth (PLG / DevRel) via First-Principles Architecture Teardowns & Reproducible GitHub Benchmarks",
@@ -360,7 +360,7 @@ permalink: /agent-context.json
       "Driving AI 2026 Keynote (Copenhagen): 'When NOT to Use an Agent: Lessons from Systems That Did Not Want Autonomy'",
       "Afterdays x AI Aspire (by Andrew Ng) partnership: delivered 2-week corporate AI training program for Morgan Stanley in New York, NY",
       "Udacity courses: 'Advanced LLM Inference Optimization' (DeepSpeed, TensorRT-LLM, Triton) and 'Intelligent Backends with RAG & Chat Models' (Spring AI, LangChain4j, HNSW/HyDE)",
-      "Organic LinkedIn reach up to 51,037 impressions and 1,310 engagements on a single technical post"
+      "Organic LinkedIn reach up to 51,117 impressions and 1,310 engagements on a single technical post"
     ],
     "commercial_policy": "Paid fixed-fee partnerships only (minimum sponsored GTM campaign: $500 USD; no affiliate-only, free-software, or credit-swap arrangements)",
     "commercial_terms": {
@@ -389,21 +389,22 @@ permalink: /agent-context.json
       "x_twitter": "https://x.com/rishabh_misra_"
     },
     "reach_metrics": {
-      "linkedin_followers": "8725+",
-      "linkedin_annual_impressions": 193277,
-      "linkedin_unique_members_reached_1y": 70124,
-      "linkedin_annual_engagements": 4094,
-      "linkedin_peak_post_impressions": 51037,
+      "linkedin_followers": "9189+",
+      "linkedin_annual_impressions": 193217,
+      "linkedin_unique_members_reached_1y": 70599,
+      "linkedin_annual_engagements": 4167,
+      "linkedin_peak_post_impressions": 51117,
       "linkedin_peak_post_engagements": 1310,
       "towards_data_science_views": "135000+",
       "website_visits": "85000+"
     },
     "audience_demographics": {
-      "senior_and_leadership_share": "66%",
-      "senior_individual_contributors": "45%",
-      "leadership_directors_vps_cxos_founders": "21%",
-      "enterprise_1000_to_10000_plus_employees": "56%",
-      "startups_2_to_500_employees": "30%",
+      "senior_and_leadership_share": "70%",
+      "senior_individual_contributors": "46%",
+      "leadership_managers_directors_vps_cxos_founders": "24%",
+      "enterprise_1000_to_10000_plus_employees": "57%",
+      "enterprise_10000_plus_employees": "40%",
+      "startups_2_to_500_employees": "27%",
       "top_companies": [
         "Amazon",
         "Meta",
@@ -411,17 +412,22 @@ permalink: /agent-context.json
         "Microsoft",
         "Amazon Web Services (AWS)",
         "Apple",
-        "NVIDIA",
         "LinkedIn",
-        "Google DeepMind"
+        "NVIDIA",
+        "JPMorganChase",
+        "Oracle"
       ],
       "top_locations": [
-        "San Francisco Bay Area (24%)",
-        "Greater Bengaluru Area (13%)",
-        "Greater Seattle Area (7%)",
+        "San Francisco Bay Area (23%)",
+        "Greater Bengaluru Area (8%)",
+        "Greater Seattle Area (6%)",
         "New York City Metropolitan Area (5%)",
-        "London",
-        "Toronto"
+        "Greater Delhi Area (3%)",
+        "Greater Hyderabad Area (2%)",
+        "Los Angeles Metropolitan Area (2%)",
+        "London (2%)",
+        "Singapore (2%)",
+        "Greater Boston (2%)"
       ],
       "top_roles": [
         "Software Engineer",
@@ -450,19 +456,19 @@ permalink: /agent-context.json
     "sample_high_performing_posts": [
       {
         "topic": "Production Engineering Trade-Offs vs. Three-Week Rabbit Holes",
-        "impressions": 51037,
+        "impressions": 51117,
         "engagements": 1310,
         "url": "https://www.linkedin.com/posts/rishabhmisra33_i-watched-a-senior-engineer-spend-three-weeks-share-7426714414805876738-pJEf"
       },
       {
         "topic": "90% of AI Engineers Chain API Calls - What Sets the Top 10% Apart",
-        "impressions": 20749,
+        "impressions": 20799,
         "engagements": 413,
         "url": "https://www.linkedin.com/posts/rishabhmisra33_90-of-ai-engineers-can-chain-api-calls-share-7434300395277070337-M8_l"
       },
       {
         "topic": "Architecting Modern Recommender & Generative Personalization Systems",
-        "impressions": 10348,
+        "impressions": 10370,
         "engagements": 359,
         "url": "https://www.linkedin.com/posts/rishabhmisra33_recsys-share-7449679192377458689-_8Ep"
       }

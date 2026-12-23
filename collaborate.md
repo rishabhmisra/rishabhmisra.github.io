@@ -169,14 +169,14 @@ last_modified_at: 2026-12-23
       <dl class="cs-metrics-ribbon" aria-label="Verified Creator Reach and Audience Metrics">
         <div class="cs-metric-item">
           <dt>193K+</dt>
-          <dd>Annual LinkedIn Reach · 70K+ Members</dd>
+          <dd>Annual LinkedIn Reach · 70.5K+ Members</dd>
         </div>
         <div class="cs-metric-item">
-          <dt>66%</dt>
-          <dd>Senior+, Directors, VPs, CXOs &amp; Founders</dd>
+          <dt>70%</dt>
+          <dd>Senior+, Managers, Directors, VPs, CXOs &amp; Founders</dd>
         </div>
         <div class="cs-metric-item">
-          <dt>51K+</dt>
+          <dt>51.1K+</dt>
           <dd>Peak Single-Post Organic Impressions</dd>
         </div>
         <div class="cs-metric-item">
@@ -188,7 +188,7 @@ last_modified_at: 2026-12-23
       <div class="cs-two-col">
         <div class="cs-panel">
           <div class="cs-panel-head">
-            <span class="cs-subkicker">Verified LinkedIn Analytics (1Y · 8,700+ Followers)</span>
+            <span class="cs-subkicker">Verified LinkedIn Analytics (1Y · 9,100+ Followers)</span>
             <h3 class="cs-panel-title">High-Intent Engineering &amp; Buyer Audience</h3>
           </div>
 
@@ -196,30 +196,30 @@ last_modified_at: 2026-12-23
             <div class="cs-bar-item" role="listitem">
               <div class="cs-bar-labels">
                 <span class="cs-bar-name">Senior &amp; Staff+ Individual Contributors</span>
-                <span class="cs-bar-val">45%</span>
+                <span class="cs-bar-val">46%</span>
               </div>
-              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 45%;"></span></div>
+              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 46%;"></span></div>
             </div>
             <div class="cs-bar-item" role="listitem">
               <div class="cs-bar-labels">
-                <span class="cs-bar-name">Directors, VPs, CXOs, Partners &amp; Founders</span>
-                <span class="cs-bar-val">21%</span>
+                <span class="cs-bar-name">Managers, Directors, VPs, CXOs, Partners &amp; Founders</span>
+                <span class="cs-bar-val">24%</span>
               </div>
-              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 21%;"></span></div>
+              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 24%;"></span></div>
             </div>
             <div class="cs-bar-item" role="listitem">
               <div class="cs-bar-labels">
                 <span class="cs-bar-name">Enterprise Organizations (1,000-10,000+ Employees)</span>
-                <span class="cs-bar-val">56%</span>
+                <span class="cs-bar-val">57%</span>
               </div>
-              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 56%;"></span></div>
+              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 57%;"></span></div>
             </div>
             <div class="cs-bar-item" role="listitem">
               <div class="cs-bar-labels">
                 <span class="cs-bar-name">High-Growth Startups &amp; Scale-Ups (2-500 Employees)</span>
-                <span class="cs-bar-val">30%</span>
+                <span class="cs-bar-val">27%</span>
               </div>
-              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 30%;"></span></div>
+              <div class="cs-bar-track" aria-hidden="true"><span class="cs-bar-fill" style="--fill: 27%;"></span></div>
             </div>
             <div class="cs-bar-item" role="listitem">
               <div class="cs-bar-labels">
@@ -233,11 +233,11 @@ last_modified_at: 2026-12-23
           <dl class="cs-demo-facts">
             <div class="cs-fact-row">
               <dt>Top Orgs</dt>
-              <dd>Amazon · Meta · Google · Microsoft · AWS · Apple · NVIDIA · DeepMind</dd>
+              <dd>Amazon · Meta · Google · Microsoft · AWS · Apple · LinkedIn · NVIDIA · JPMorganChase</dd>
             </div>
             <div class="cs-fact-row">
               <dt>Top Hubs</dt>
-              <dd>SF Bay Area (24%) · Bengaluru (13%) · Seattle (7%) · NYC (5%) · London</dd>
+              <dd>SF Bay Area (23%) · Bengaluru (8%) · Seattle (6%) · NYC (5%) · London · Singapore</dd>
             </div>
           </dl>
         </div>
@@ -290,7 +290,7 @@ last_modified_at: 2026-12-23
         <div class="cs-three-col">
           <a href="https://www.linkedin.com/posts/rishabhmisra33_i-watched-a-senior-engineer-spend-three-weeks-share-7426714414805876738-pJEf" target="_blank" rel="noopener" class="cs-card-link">
             <div class="ccl-badges">
-              <span class="ccl-reach">51,037 Impressions</span>
+              <span class="ccl-reach">51,117 Impressions</span>
               <span class="ccl-eng">1,310 Engagements</span>
             </div>
             <strong class="ccl-title">Production Engineering Trade-Offs vs. Three-Week Rabbit Holes</strong>
@@ -300,7 +300,7 @@ last_modified_at: 2026-12-23
 
           <a href="https://www.linkedin.com/posts/rishabhmisra33_90-of-ai-engineers-can-chain-api-calls-share-7434300395277070337-M8_l" target="_blank" rel="noopener" class="cs-card-link">
             <div class="ccl-badges">
-              <span class="ccl-reach">20,749 Impressions</span>
+              <span class="ccl-reach">20,799 Impressions</span>
               <span class="ccl-eng">413 Engagements</span>
             </div>
             <strong class="ccl-title">90% of AI Engineers Chain API Calls - What Sets the Top 10% Apart</strong>
@@ -310,7 +310,7 @@ last_modified_at: 2026-12-23
 
           <a href="https://www.linkedin.com/posts/rishabhmisra33_recsys-share-7449679192377458689-_8Ep" target="_blank" rel="noopener" class="cs-card-link">
             <div class="ccl-badges">
-              <span class="ccl-reach">10,348 Impressions</span>
+              <span class="ccl-reach">10,370 Impressions</span>
               <span class="ccl-eng">359 Engagements</span>
             </div>
             <strong class="ccl-title">Architecting Modern Recommender &amp; Generative Personalization Systems</strong>
@@ -326,7 +326,7 @@ last_modified_at: 2026-12-23
           <details class="cs-faq-item" name="sponsor-faq">
             <summary>How do AI startups and enterprise GTM teams partner with you for Go-To-Market and product launches?</summary>
             <div class="cs-faq-body">
-              <p>B2B AI, DevTools, and cloud marketing/GTM teams partner with me via <b>Afterdays</b> for both <b>bottom-up developer-led growth (PLG / DevRel)</b> and <b>top-down enterprise buyer credibility</b> (<b>66% Senior+ readership</b>, <b>21% Directors/VPs/CXOs/Founders</b>, <b>56% enterprise</b>). Common GTM motions include coordinated <b>GA product &amp; model launches</b> across LinkedIn (<code>in/rishabhmisra33</code>) and X (<code>@rishabh_misra_</code>), independent <b>GPU/LLM/RAG architecture teardowns &amp; reproducible GitHub benchmarks</b>, developer launch webinars, and custom onboarding courses.</p>
+              <p>B2B AI, DevTools, and cloud marketing/GTM teams partner with me via <b>Afterdays</b> for both <b>bottom-up developer-led growth (PLG / DevRel)</b> and <b>top-down enterprise buyer credibility</b> (<b>70% Senior+ &amp; leadership readership</b>, <b>24% Managers/Directors/VPs/CXOs/Founders</b>, <b>57% enterprise</b>). Common GTM motions include coordinated <b>GA product &amp; model launches</b> across LinkedIn (<code>in/rishabhmisra33</code>) and X (<code>@rishabh_misra_</code>), independent <b>GPU/LLM/RAG architecture teardowns &amp; reproducible GitHub benchmarks</b>, developer launch webinars, and custom onboarding courses.</p>
             </div>
           </details>
 
@@ -340,7 +340,7 @@ last_modified_at: 2026-12-23
           <details class="cs-faq-item" name="sponsor-faq">
             <summary>Who is in your LinkedIn and technical readership audience?</summary>
             <div class="cs-faq-body">
-              <p>My audience is concentrated among senior technical practitioners and engineering buyers: across <b>8,700+ LinkedIn followers</b> (<b>193,200+ annual organic impressions</b>, <b>70,100+ unique members reached</b>), <b>66% hold Senior+, Staff, Director, VP, CXO, Partner, or Founder roles</b> (45% Senior IC + 21% Leadership), and <b>56% work at enterprises with 1,000-10,000+ employees</b> - led by readers at <b>Amazon, Meta, Google, Microsoft, AWS, Apple, NVIDIA, LinkedIn, and Google DeepMind</b> in the <b>SF Bay Area (24%)</b>, Bengaluru, Seattle, and NYC. Long-form articles have earned <b>135,000+ views on Towards Data Science</b> and <b>85,000+ website visits</b>.</p>
+              <p>My audience is concentrated among senior technical practitioners and engineering buyers: across <b>9,100+ LinkedIn followers</b> (<b>193,200+ annual organic impressions</b>, <b>70,500+ unique members reached</b>), <b>70% hold Senior+, Staff, Manager, Director, VP, CXO, Partner, or Founder roles</b> (46% Senior IC + 24% Leadership), and <b>57% work at enterprises with 1,000-10,000+ employees</b> (40% at 10,000+) - led by readers at <b>Amazon, Meta, Google, Microsoft, AWS, Apple, LinkedIn, NVIDIA, JPMorganChase, and Oracle</b> in the <b>SF Bay Area (23%)</b>, Bengaluru, Seattle, NYC, London, Singapore, and Boston. Long-form articles have earned <b>135,000+ views on Towards Data Science</b> and <b>85,000+ website visits</b>.</p>
             </div>
           </details>
 
