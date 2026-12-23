@@ -68,6 +68,24 @@ layout: default
   {% endfor %}
 </div>
 
+<aside class="post-architect-dispatch" aria-labelledby="blog-dispatch-heading">
+  <div class="pad-main">
+    <div class="pad-copy">
+      <span class="pad-kicker">AI Systems at Scale · Biweekly Dispatch &amp; Reference Pack</span>
+      <h2 id="blog-dispatch-heading" class="pad-title">Get the 3-Page Production AI Architect Reference Pack</h2>
+      <p class="pad-desc">First-principles cheat sheets on GPU roofline &amp; Batch-64 quantization physics, 15ms SLM agent routing, and debiased LLM/RecSys evaluation - plus biweekly systems deep-dives on Substack.</p>
+    </div>
+    <div class="pad-actions">
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=blog_footer" target="_blank" rel="noopener" class="btn-solid" data-collab-track="blog_footer_substack">Subscribe on Substack <span aria-hidden="true">↗</span></a>
+      <a href="{{ site.baseurl }}{{ site.reference_pack_pdf | default: '/assets/Production_AI_Architect_Reference_Pack.pdf' }}" target="_blank" rel="noopener" class="btn-outline" data-collab-track="blog_footer_pdf">Download 3-Page PDF <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="pad-b2b-strip">
+    <p><strong>Building production LLM inference, search, recommender, or agent infrastructure?</strong> Partner via <strong>Afterdays</strong> on virtual team intensives, fractional architecture advisory, or technical GTM deep-dives.</p>
+    <a href="{{ site.baseurl }}/collaborate/?ref=blog-index" class="pad-b2b-link" data-collab-track="blog_index_b2b_collab">Explore Partnerships <span aria-hidden="true">→</span></a>
+  </div>
+</aside>
+
 <script fetchpriority="low">
   (function () {
     var btns = document.querySelectorAll('[data-blog-filter]');

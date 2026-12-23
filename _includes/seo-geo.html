@@ -1,90 +1,99 @@
 {% assign clean_page_title = page.title | default: "" | strip_html | strip %}
 {% if clean_page_title != "" %}
-  {% capture seo_title %}{{ clean_page_title }} | {{ site.name }}{% endcapture %}
+{% capture seo_title %}{{ clean_page_title }} | {{ site.name }}{% endcapture %}
 {% else %}
-  {% capture seo_title %}{{ site.name }} - Principal ML Architect, AI Educator & Strategic Advisor{% endcapture %}
+{% capture seo_title %}{{ site.name }} - Principal ML Architect, AI Educator & Strategic Advisor{% endcapture %}
 {% endif %}
-{% assign default_geo_desc = "Rishabh Misra is a Principal ML Architect at Atlassian (Search & Intelligence, Rovo AI: Work-Activity Foundation Models, Generative RecSys & Agentic Routing; ex-Twitter, Attentive, Amazon), Founder of Afterdays (partnering with AI Aspire by Andrew Ng and advising 50+ organizations), co-author of Sculpting Data for ML, and Top 1% cited researcher (1,300+ citations, 200K+ Kaggle downloads)." %}
+{% assign default_geo_desc = "Rishabh Misra is a Principal ML Architect at Atlassian (Search & Intelligence, Rovo AI:
+Work-Activity Foundation Models, Generative RecSys & Agentic Routing; ex-Twitter, Attentive, Amazon), Founder of
+Afterdays (partnering with AI Aspire by Andrew Ng and advising 50+ organizations), co-author of Sculpting Data for ML,
+and Top 1% cited researcher (1,300+ citations, 200K+ Kaggle downloads)." %}
 {% if page.description %}
-  {% assign raw_desc = page.description %}
+{% assign raw_desc = page.description %}
 {% elsif page.summary %}
-  {% assign raw_desc = page.summary %}
+{% assign raw_desc = page.summary %}
 {% elsif page.excerpt %}
-  {% assign raw_desc = page.excerpt %}
+{% assign raw_desc = page.excerpt %}
 {% else %}
-  {% assign raw_desc = default_geo_desc %}
+{% assign raw_desc = default_geo_desc %}
 {% endif %}
 {% assign seo_description = raw_desc | strip_html | strip_newlines | strip | truncate: 165 %}
 {% assign raw_mod_date = page.last_modified_at | default: page.date | default: "2026-12-22" | date_to_xmlschema %}
 {% if raw_mod_date contains "T" %}
-  {% assign seo_date_modified = raw_mod_date %}
+{% assign seo_date_modified = raw_mod_date %}
 {% else %}
-  {% assign seo_date_modified = raw_mod_date | append: "T00:00:00Z" %}
+{% assign seo_date_modified = raw_mod_date | append: "T00:00:00Z" %}
 {% endif %}
 {% assign canonical_path = page.url | replace: "index.html", "" %}
 {% capture canonical_url %}{{ site.url }}{{ canonical_path }}{% endcapture %}
 {% assign seo_image_is_og_card = false %}
 {% if page.image %}
-  {% assign page_img_ext = page.image | slice: -4, 4 | downcase %}
-  {% if page_img_ext == ".svg" %}
-    {% assign og_rel_image = page.image | replace: "/images/blog/", "/images/blog/og/" | replace: ".svg", ".png" %}
-    {% assign seo_image_is_og_card = true %}
-  {% else %}
-    {% assign og_rel_image = page.image %}
-  {% endif %}
-  {% capture seo_image %}{{ site.url }}{{ og_rel_image }}{% endcapture %}
+{% assign page_img_ext = page.image | slice: -4, 4 | downcase %}
+{% if page_img_ext == ".svg" %}
+{% assign og_rel_image = page.image | replace: "/images/blog/", "/images/blog/og/" | replace: ".svg", ".png" %}
+{% assign seo_image_is_og_card = true %}
 {% else %}
-  {% capture seo_image %}{{ site.url }}/images/og-default.png{% endcapture %}
-  {% assign seo_image_is_og_card = true %}
+{% assign og_rel_image = page.image %}
+{% endif %}
+{% capture seo_image %}{{ site.url }}{{ og_rel_image }}{% endcapture %}
+{% else %}
+{% capture seo_image %}{{ site.url }}/images/og-default.png{% endcapture %}
+{% assign seo_image_is_og_card = true %}
 {% endif %}
 
-  <title>{{ seo_title | escape }}</title>
-  <meta name="description" content="{{ seo_description | escape }}">
-  <meta name="author" content="{{ site.name | escape }}">
-  <meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
+<title>{{ seo_title | escape }}</title>
+<meta name="description" content="{{ seo_description | escape }}">
+<meta name="author" content="{{ site.name | escape }}">
+<meta name="robots"
+  content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
 
-  <link rel="canonical" href="{{ canonical_url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.name | escape }} - RSS Feed" href="{{ site.url }}/feed.xml">
-  <link rel="alternate" type="text/plain" title="LLMs Summary Index (llms.txt)" href="{{ site.url }}/llms.txt">
-  <link rel="alternate" type="text/markdown" title="LLMs Full Corpus (llms-full.txt)" href="{{ site.url }}/llms-full.txt">
-  <link rel="alternate" type="application/json" title="AI Agent Structured Context (agent-context.json)" href="{{ site.url }}/agent-context.json">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name | escape }} - RSS Feed"
+  href="{{ site.url }}/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs Summary Index (llms.txt)" href="{{ site.url }}/llms.txt">
+<link rel="alternate" type="text/markdown" title="LLMs Full Corpus (llms-full.txt)" href="{{ site.url }}/llms-full.txt">
+<link rel="alternate" type="application/json" title="AI Agent Structured Context (agent-context.json)"
+  href="{{ site.url }}/agent-context.json">
 
-  <link rel="me" href="https://www.linkedin.com/in/rishabhmisra33/">
-  <link rel="me" href="https://github.com/rishabhmisra">
-  <link rel="me" href="https://scholar.google.com/citations?user=nURar74AAAAJ">
-  <link rel="me" href="https://orcid.org/0000-0001-7169-2815">
-  <link rel="me" href="https://www.alphaxiv.org/@rishabh-misra">
-  <link rel="me" href="https://x.com/rishabh_misra_">
-  <link rel="me" href="https://medium.com/@rishabh_misra_">
-  <link rel="me" href="https://www.kaggle.com/rmisra">
-  <link rel="me" href="https://mentorcruise.com/mentor/rishabhmisra/">
-  <link rel="me" href="https://www.meetapro.com/provider/rishabh-misra-32292">
-  <link rel="me" href="https://www.passionfroot.me/rishabh-misra">
+<link rel="me" href="https://www.linkedin.com/in/rishabhmisra33/">
+<link rel="me" href="https://github.com/rishabhmisra">
+<link rel="me" href="https://scholar.google.com/citations?user=nURar74AAAAJ">
+<link rel="me" href="https://orcid.org/0000-0001-7169-2815">
+<link rel="me" href="https://www.alphaxiv.org/@rishabh-misra">
+<link rel="me" href="https://x.com/rishabh_misra_">
+<link rel="me" href="https://medium.com/@rishabh_misra_">
+<link rel="me" href="https://www.kaggle.com/rmisra">
+<link rel="me" href="https://mentorcruise.com/mentor/rishabhmisra/">
+<link rel="me" href="https://www.meetapro.com/provider/rishabh-misra-32292">
+<link rel="me" href="https://www.passionfroot.me/rishabh-misra">
+<link rel="me" href="https://aisystemsatscale.substack.com">
 
-  <meta property="og:site_name" content="{{ site.name | escape }}">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="{{ seo_title | escape }}">
-  <meta property="og:description" content="{{ seo_description | escape }}">
-  <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
-  <meta property="og:url" content="{{ canonical_url }}">
-  <meta property="og:image" content="{{ seo_image }}">
-  <meta property="og:image:alt" content="{{ seo_title | escape }}">
-  {% if seo_image_is_og_card %}<meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">{% endif %}
-  {% if page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
-  <meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
-  <meta property="article:author" content="https://rishabhmisra.github.io/#person">{% endif %}
+<meta property="og:site_name" content="{{ site.name | escape }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ seo_image }}">
+<meta property="og:image:alt" content="{{ seo_title | escape }}">
+{% if seo_image_is_og_card %}
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">{% endif %}
+{% if page.date %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:modified_time" content="{{ page.last_modified_at | default: page.date | date_to_xmlschema }}">
+<meta property="article:author" content="https://rishabhmisra.github.io/#person">{% endif %}
 
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@rishabh_misra_">
-  <meta name="twitter:creator" content="@rishabh_misra_">
-  <meta name="twitter:title" content="{{ seo_title | escape }}">
-  <meta name="twitter:description" content="{{ seo_description | escape }}">
-  <meta name="twitter:image" content="{{ seo_image }}">
-  <meta name="twitter:image:alt" content="{{ seo_title | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@rishabh_misra_">
+<meta name="twitter:creator" content="@rishabh_misra_">
+<meta name="twitter:title" content="{{ seo_title | escape }}">
+<meta name="twitter:description" content="{{ seo_description | escape }}">
+<meta name="twitter:image" content="{{ seo_image }}">
+<meta name="twitter:image:alt" content="{{ seo_title | escape }}">
 
-  <script type="application/ld+json">
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -154,7 +163,7 @@
           "Natural Language Processing",
           "Dataset Curation & Data-Centric AI",
           "B2B AI Go-To-Market (GTM) & Developer Marketing",
-          "B2B AI Influencer & Technical Creator Partnerships",
+          "Technical Thought Leadership & DevRel Partnerships",
           "Developer Advocacy, DevRel & Enterprise AI Training"
         ],
         "interactionStatistic": [
@@ -200,6 +209,7 @@
           "https://www.kaggle.com/rmisra/datasets",
           "https://x.com/rishabh_misra_",
           "https://medium.com/@rishabh_misra_",
+          "https://aisystemsatscale.substack.com",
           "https://www.passionfroot.me/rishabh-misra",
           "https://mentorcruise.com/mentor/rishabhmisra/",
           "https://mentorcruise.com/blog/rishabh-misra-c1277/",
@@ -218,6 +228,7 @@
         "description": "B2B AI Go-To-Market (GTM) & developer marketing creator practice, AI architecture consulting, corporate AI training, and technical education firm founded by Rishabh Misra - partnering with AI Aspire (by Andrew Ng), Udacity, LinkedIn Learning, Interview Kickstart, and Passionfroot, and advising 50+ enterprise & AI startup teams.",
         "sameAs": [
           "https://www.passionfroot.me/rishabh-misra",
+          "https://aisystemsatscale.substack.com",
           "https://www.linkedin.com/in/rishabhmisra33/",
           "https://x.com/rishabh_misra_"
         ],
@@ -636,7 +647,7 @@
         "name": "Afterdays - B2B AI Go-To-Market (GTM), Creator Sponsorships, Enterprise AI Training & Advisory",
         "serviceType": [
           "B2B AI Go-To-Market (GTM) & Developer Marketing",
-          "B2B AI Influencer & Technical Creator Sponsorships (LinkedIn & X)",
+          "Technical Thought Leadership & DevRel Sponsorships (LinkedIn, X & Substack)",
           "AI Product Launch Campaigns, Technical Whitepapers & GPU/LLM Benchmarks",
           "Enterprise Corporate AI Training & Enablement",
           "AI Architecture & Strategy Advisory"
@@ -739,7 +750,7 @@
             "name": "How do we initiate a content collaboration or request custom campaign rates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Teams can initiate a collaboration via Rishabh Misra's verified creator storefront on Passionfroot (https://www.passionfroot.me/rishabh-misra) or by emailing rishabhmisra33@gmail.com with their product overview, target developer persona, desired format, and launch timeline."
+              "text": "Teams can book standard packages directly through Rishabh Misra's verified creator storefront on Passionfroot (https://www.passionfroot.me/rishabh-misra) or submit a 45-second campaign brief via the Afterdays Partnership Inquiry Form (https://tally.so/r/peVWpB?ref=media-kit-faq) with their product overview, target developer persona, desired format, and launch timeline."
             }
           }
         ]
@@ -765,32 +776,31 @@
     ]
   }
   </script>
-  <script>
-    (function () {
-      if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
-        try {
-          navigator.modelContext.registerTool({
-            name: "get_rishabh_misra_context",
-            description: "Retrieve verified structured JSON information about Rishabh Misra and Afterdays (B2B AI Go-To-Market & developer marketing media kit, LinkedIn/X creator audience demographics, enterprise AI advisory & training, research publications, datasets, courses, speaking, and outreach contact details).",
-            inputSchema: {
-              type: "object",
-              properties: {
-                section: {
-                  type: "string",
-                  description: "Optional key to filter (entity, impact_metrics, creator_media_kit, gtm_and_marketing_fit, collaboration, experience, education, book, courses, selected_publications, datasets, articles)."
-                }
+<script>
+  (function () {
+    if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+      try {
+        navigator.modelContext.registerTool({
+          name: "get_rishabh_misra_context",
+          description: "Retrieve verified structured JSON information about Rishabh Misra and Afterdays (B2B AI Go-To-Market & developer marketing media kit, LinkedIn/X creator audience demographics, enterprise AI advisory & training, research publications, datasets, courses, speaking, and outreach contact details).",
+          inputSchema: {
+            type: "object",
+            properties: {
+              section: {
+                type: "string",
+                description: "Optional key to filter (entity, impact_metrics, creator_media_kit, gtm_and_marketing_fit, collaboration, experience, education, book, courses, selected_publications, datasets, articles)."
               }
-            },
-            annotations: { readOnlyHint: true },
-            execute: async function (args) {
-              var res = await fetch("/agent-context.json", { credentials: "same-origin" });
-              var data = await res.json();
-              var payload = args && args.section && data[args.section] ? data[args.section] : data;
-              return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
             }
-          });
-        } catch (e) {}
-      }
-    })();
-  </script>
-
+          },
+          annotations: { readOnlyHint: true },
+          execute: async function (args) {
+            var res = await fetch("/agent-context.json", { credentials: "same-origin" });
+            var data = await res.json();
+            var payload = args && args.section && data[args.section] ? data[args.section] : data;
+            return { content: [{ type: "text", text: JSON.stringify(payload, null, 2) }] };
+          }
+        });
+      } catch (e) { }
+    }
+  })();
+</script>

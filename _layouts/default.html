@@ -37,17 +37,31 @@
         </a>
 
         <nav class="primary-nav" aria-label="Primary">
-          <a href="{{ site.baseurl }}/publications/" {% if current_path == '/publications/' or current_path == '/publications' %}aria-current="page" class="is-active"{% elsif current_path contains 'foreword-by-' or page.layout == 'dataset' %}class="is-active"{% endif %}>Research</a>
-          <a href="{{ site.baseurl }}/experience/" {% if current_path == '/experience/' or current_path == '/experience' %}aria-current="page" class="is-active"{% endif %}>Experience</a>
-          <a href="{{ site.baseurl }}/blog/" {% if current_path == '/blog/' or current_path == '/blog' %}aria-current="page" class="is-active"{% elsif page.layout == 'post' %}class="is-active"{% endif %}>Blog</a>
-          <a href="{{ site.baseurl }}/features/" {% if current_path == '/features/' or current_path == '/features' %}aria-current="page" class="is-active"{% endif %}>Features</a>
-          <a href="{{ site.baseurl }}/reviews/" {% if current_path == '/reviews/' or current_path == '/reviews' %}aria-current="page" class="is-active"{% endif %}>Reviews</a>
-          <a href="{{ site.baseurl }}/aboutme/" {% if current_path == '/aboutme/' or current_path == '/aboutme' %}aria-current="page" class="is-active"{% endif %}>About</a>
-          <a href="{{ site.baseurl }}/collaborate/" class="nav-cta{% if current_path == '/collaborate/' or current_path == '/collaborate' %} is-active{% endif %}" {% if current_path == '/collaborate/' or current_path == '/collaborate' %}aria-current="page"{% endif %}>Collaborate</a>
+          <a href="{{ site.baseurl }}/publications/" {% if current_path=='/publications/' or
+            current_path=='/publications' %}aria-current="page" class="is-active" {% elsif current_path
+            contains 'foreword-by-' or page.layout=='dataset' %}class="is-active" {% endif %}>Research</a>
+          <a href="{{ site.baseurl }}/experience/" {% if current_path=='/experience/' or current_path=='/experience'
+            %}aria-current="page" class="is-active" {% endif %}>Experience</a>
+          <a href="{{ site.baseurl }}/blog/" {% if current_path=='/blog/' or current_path=='/blog' %}aria-current="page"
+            class="is-active" {% elsif page.layout=='post' %}class="is-active" {% endif %}>Blog</a>
+          <a href="{{ site.baseurl }}/features/" {% if current_path=='/features/' or current_path=='/features'
+            %}aria-current="page" class="is-active" {% endif %}>Features</a>
+          <a href="{{ site.baseurl }}/reviews/" {% if current_path=='/reviews/' or current_path=='/reviews'
+            %}aria-current="page" class="is-active" {% endif %}>Reviews</a>
+          <a href="{{ site.baseurl }}/aboutme/" {% if current_path=='/aboutme/' or current_path=='/aboutme'
+            %}aria-current="page" class="is-active" {% endif %}>About</a>
+          <a href="{{ site.baseurl }}/collaborate/"
+            class="nav-cta{% if current_path == '/collaborate/' or current_path == '/collaborate' %} is-active{% endif %}"
+            {% if current_path=='/collaborate/' or current_path=='/collaborate' %}aria-current="page" {% endif
+            %}>Collaborate</a>
         </nav>
 
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-controls="mobileNavDialog" aria-expanded="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu"
+          aria-controls="mobileNavDialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+          </svg>
           <span>Menu</span>
         </button>
       </header>
@@ -59,17 +73,28 @@
       <div class="mobile-nav-top">
         <span class="site-name">{{ site.name }}</span>
         <button type="button" class="mobile-close-btn" id="mobileMenuClose" aria-label="Close navigation menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+          </svg>
         </button>
       </div>
       <nav class="mobile-nav-links" aria-label="Mobile Primary">
-        <a href="{{ site.baseurl }}/" {% if current_path == '/' %}aria-current="page" class="is-active"{% endif %}>Home</a>
-        <a href="{{ site.baseurl }}/publications/" {% if current_path == '/publications/' or current_path == '/publications' %}aria-current="page" class="is-active"{% elsif page.layout == 'dataset' %}class="is-active"{% endif %}>Research &amp; Book</a>
-        <a href="{{ site.baseurl }}/experience/" {% if current_path == '/experience/' or current_path == '/experience' %}aria-current="page" class="is-active"{% endif %}>Experience</a>
-        <a href="{{ site.baseurl }}/blog/" {% if current_path == '/blog/' or current_path == '/blog' %}aria-current="page" class="is-active"{% elsif page.layout == 'post' %}class="is-active"{% endif %}>Blog &amp; Articles</a>
-        <a href="{{ site.baseurl }}/features/" {% if current_path == '/features/' or current_path == '/features' %}aria-current="page" class="is-active"{% endif %}>Media Features</a>
-        <a href="{{ site.baseurl }}/reviews/" {% if current_path == '/reviews/' or current_path == '/reviews' %}aria-current="page" class="is-active"{% endif %}>Reviews (5.0★)</a>
-        <a href="{{ site.baseurl }}/aboutme/" {% if current_path == '/aboutme/' or current_path == '/aboutme' %}aria-current="page" class="is-active"{% endif %}>About</a>
+        <a href="{{ site.baseurl }}/" {% if current_path=='/' %}aria-current="page" class="is-active" {% endif
+          %}>Home</a>
+        <a href="{{ site.baseurl }}/publications/" {% if current_path=='/publications/' or current_path=='/publications'
+          %}aria-current="page" class="is-active" {% elsif page.layout=='dataset' %}class="is-active" {% endif
+          %}>Research &amp; Book</a>
+        <a href="{{ site.baseurl }}/experience/" {% if current_path=='/experience/' or current_path=='/experience'
+          %}aria-current="page" class="is-active" {% endif %}>Experience</a>
+        <a href="{{ site.baseurl }}/blog/" {% if current_path=='/blog/' or current_path=='/blog' %}aria-current="page"
+          class="is-active" {% elsif page.layout=='post' %}class="is-active" {% endif %}>Blog &amp; Articles</a>
+        <a href="{{ site.baseurl }}/features/" {% if current_path=='/features/' or current_path=='/features'
+          %}aria-current="page" class="is-active" {% endif %}>Media Features</a>
+        <a href="{{ site.baseurl }}/reviews/" {% if current_path=='/reviews/' or current_path=='/reviews'
+          %}aria-current="page" class="is-active" {% endif %}>Reviews (5.0★)</a>
+        <a href="{{ site.baseurl }}/aboutme/" {% if current_path=='/aboutme/' or current_path=='/aboutme'
+          %}aria-current="page" class="is-active" {% endif %}>About</a>
       </nav>
       <div class="mobile-nav-footer">
         <a href="{{ site.baseurl }}/collaborate/" class="btn-solid mobile-cta-full">Collaborate &amp; Book</a>
@@ -88,7 +113,8 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="{{ site.baseurl }}/" class="footer-wordmark">{{ site.name }}</a>
-            <p class="footer-bio">Principal ML Architect at Atlassian, Founder of Afterdays (partnering with AI Aspire by Andrew Ng and advising 50+ organizations), and author of <em>Sculpting Data for ML</em>.</p>
+            <p class="footer-bio">Principal ML Architect at Atlassian, Founder of Afterdays (partnering with AI Aspire
+              by Andrew Ng and advising 50+ organizations), and author of <em>Sculpting Data for ML</em>.</p>
             {% include svg-icons.html %}
           </div>
 
@@ -108,12 +134,22 @@
             <span class="footer-heading">Engage &amp; Profiles</span>
             <ul class="footer-links">
               <li><a href="{{ site.baseurl }}/collaborate/">Advisory, Training &amp; Speaking</a></li>
-              <li><a href="{{ site.baseurl }}/collaborate/#media-kit">Creator Media Kit</a></li>
-              <li><a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener">Passionfroot Creator Profile <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener">MentorCruise <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank" rel="noopener">MeetAPro <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://scholar.google.com/citations?user=nURar74AAAAJ" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://www.kaggle.com/rmisra/datasets" target="_blank" rel="noopener">Kaggle Datasets <span aria-hidden="true">↗</span></a></li>
+              <li><a href="{{ site.baseurl }}/collaborate/#media-kit">AI GTM &amp; Media Kit</a></li>
+              <li><a
+                  href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=footer"
+                  target="_blank" rel="noopener" data-collab-track="footer_substack">AI Systems at Scale (Substack)
+                  <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener"
+                  data-collab-track="footer_passionfroot">Passionfroot Creator Profile <span
+                    aria-hidden="true">↗</span></a></li>
+              <li><a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener">MentorCruise
+                  <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.meetapro.com/provider/rishabh-misra-32292" target="_blank"
+                  rel="noopener">MeetAPro <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://scholar.google.com/citations?user=nURar74AAAAJ" target="_blank" rel="noopener">Google
+                  Scholar <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.kaggle.com/rmisra/datasets" target="_blank" rel="noopener">Kaggle Datasets <span
+                    aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
         </div>
