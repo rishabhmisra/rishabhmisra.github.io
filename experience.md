@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Professional Experience
-description: "Career track record of Rishabh Misra across Atlassian (ML Architect / Uber Tech Lead - Search & Intelligence, Rovo AI: Work-Activity Foundation Model, Generative RecSys & Agentic AI Routing), Afterdays (Founder - AI Consulting & Education, partnering with AI Aspire by Andrew Ng, Udacity & LinkedIn Learning), Attentive (Staff ML Tech Lead), Twitter (10M+ QPS ranking), Amazon, UC San Diego, and Arcesium."
+description: "Career track record of Rishabh Misra across Atlassian (Principal ML Architect - Search & Intelligence, Rovo AI: Work-Activity Foundation Model, Generative RecSys & Agentic AI Routing), Afterdays (Founder - AI Consulting & Education, partnering with AI Aspire by Andrew Ng, Udacity & LinkedIn Learning), Attentive (Staff ML Tech Lead), Twitter (10M+ QPS ranking), Amazon, UC San Diego, and Arcesium."
 permalink: /experience/
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-22
 ---
 
 <section class="hero-split hero-page">
@@ -24,7 +24,7 @@ last_modified_at: 2026-12-12
         <img src="{{ site.baseurl }}/images/logos/atlassian.svg" alt="" width="44" height="44" decoding="async" class="org-logo">
         <div class="te-title-group">
           <h2 class="te-company">Atlassian</h2>
-          <span class="te-role">ML Architect / Uber Tech Lead (Search &amp; Intelligence, Rovo AI)</span>
+          <span class="te-role">Principal ML Architect (Search &amp; Intelligence, Rovo AI)</span>
         </div>
       </div>
       <p style="margin: 0.35rem 0 0.75rem; color: var(--ink-secondary); font-style: italic;">Defining the next generation of personalized search, discovery, and agentic experiences across Atlassian through Generative Recommender Systems and Foundation Models.</p>
