@@ -1,6 +1,8 @@
 ---
 layout: page
 title: Foreword by Julian McAuley
+description: "Foreword by Prof. Julian McAuley (UC San Diego) for Sculpting Data for ML by Rishabh Misra and Jigyasa Grover on collecting and curating ML datasets."
+last_modified_at: 2026-12-23
 back_url: /publications/#book
 back_label: Back to Research & Book
 permalink: /foreword-by-julian-mcauley.html
@@ -25,5 +27,9 @@ It is wonderful to see a book that covers the underexplored but important skill 
 
 I was thrilled to hear Jigyasa and Rishabh were working on this book: both have experience collecting, curating, and modeling large datasets, both in academic and industrial settings. I expect readers will find the sections on data extraction and data preparation especially useful, as these are the skills I have found most useful in my own career.
 
-[<b>Julian McAuley</b>](https://cseweb.ucsd.edu/~jmcauley) <br>
+[<b>Julian McAuley</b>](https://cseweb.ucsd.edu/~jmcauley/) <br>
 **Professor, University of California San Diego**
+
+---
+
+*Explore more from **Sculpting Data for ML**: [Book overview & chapters](/publications/#book) · [Foreword by Laurence Moroney (Google)](/foreword-by-laurence-moroney.html) · [Foreword by Dr. Mengting Wan (Microsoft)](/foreword-by-mengting-wan.html) · [Open benchmark datasets](/publications/#datasets).*

@@ -754,6 +754,67 @@ and Top 1% cited researcher (1,300+ citations, 200K+ Kaggle downloads)." %}
             }
           }
         ]
+      }{% elsif canonical_path == "/blog/" %}{
+        "@type": "CollectionPage",
+        "@id": "https://rishabhmisra.github.io/blog/#collection",
+        "url": "https://rishabhmisra.github.io/blog/",
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "dateModified": {{ seo_date_modified | jsonify }},
+        "inLanguage": "en-US",
+        "about": { "@id": "https://rishabhmisra.github.io/#person" },
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" },
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": {{ site.posts | size }},
+          "itemListElement": [
+            {% for p in site.posts %}{
+              "@type": "ListItem",
+              "position": {{ forloop.index }},
+              "name": {{ p.title | strip_html | strip | jsonify }},
+              "url": {{ site.url | append: p.url | jsonify }}
+            }{% unless forloop.last %},{% endunless %}{% endfor %}
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://rishabhmisra.github.io/blog/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog & Technical Articles", "item": "https://rishabhmisra.github.io/blog/" }
+        ]
+      }{% elsif canonical_path contains "/foreword-by-" %}{
+        "@type": "WebPage",
+        "@id": {{ canonical_url | append: "#webpage" | jsonify }},
+        "url": {{ canonical_url | jsonify }},
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "dateModified": {{ seo_date_modified | jsonify }},
+        "inLanguage": "en-US",
+        "about": { "@id": "https://rishabhmisra.github.io/#book-sculpting-data" },
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
+      },
+      {
+        "@type": "Book",
+        "@id": "https://rishabhmisra.github.io/#book-sculpting-data",
+        "name": "Sculpting Data for ML: The First Act of Machine Learning",
+        "isbn": "979-8585463570",
+        "datePublished": "2021-01",
+        "url": "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
+        "author": [
+          { "@id": "https://rishabhmisra.github.io/#person" },
+          { "@type": "Person", "name": "Jigyasa Grover", "url": "https://jigyasa-grover.github.io/" }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": {{ canonical_url | append: "#breadcrumb" | jsonify }},
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Research & Book", "item": "https://rishabhmisra.github.io/publications/#book" },
+          { "@type": "ListItem", "position": 3, "name": {{ clean_page_title | jsonify }}, "item": {{ canonical_url | jsonify }} }
+        ]
       }{% else %}{
         "@type": "WebPage",
         "@id": {{ canonical_url | append: "#webpage" | jsonify }},
