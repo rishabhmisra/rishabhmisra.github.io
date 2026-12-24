@@ -4,87 +4,77 @@ type: blog
 title: "You Don't Need More H100s: Understanding PagedAttention"
 comments: true
 mathjax: false
-summary: "Stop buying more GPUs. Learn how PagedAttention and vLLM decouple physical from logical memory to eliminate fragmentation and unlock continuous batching for massive throughput gains."
+summary: "How PagedAttention decouples logical and physical VRAM to cut KV-cache waste from 60% to under 4%, unlock Copy-on-Write prefix sharing, and enable continuous batching."
 image: "/images/blog/paged-attention.svg"
 show_hero: true
-last_modified_at: 2026-11-17
+last_modified_at: 2026-12-23
 ---
 
-"We are hitting OOM errors under load. We need to buy more H100s."
+"We are hitting Out-Of-Memory crashes under peak traffic; we need to order more H100s." That reflex is one of the costliest mistakes engineering teams make when scaling Large Language Models (LLMs). Before adding silicon, inspect your actual KV-cache utilization: under naive contiguous allocation, teams routinely leave 50% to 60% of physical GPU VRAM reserved yet empty.
 
-This is the default reflex for many engineering teams scaling Large Language Models (LLMs). But in the vast majority of cases, throwing more silicon at the problem is a wildly expensive mistake. You don't need more GPUs; you need a better mental model for how GPU memory actually works during inference.
+The constraint is rarely total memory capacity; it is treating GPU memory as a rigid physical bucket rather than virtual memory. By borrowing classic operating-system paging, **PagedAttention** (introduced by vLLM) decouples logical token sequences from physical VRAM layout, collapses memory waste below 4%, enables **Copy-on-Write (CoW) prefix sharing**, and unlocks iteration-level **Continuous Batching** for 2x to 4x higher throughput on the exact same hardware.
 
-Most teams routinely see north of 50% of their incredibly expensive VRAM go to waste. Why? Because they treat GPU memory like a physical, rigid bucket. 
+## Why Contiguous Allocation Causes Premature OOMs
 
-To optimize LLM inference, we must stop treating memory as physical and start treating it as virtual.
+As derived in the companion breakdown on [KV-cache memory math](/kv-cache-silent-killer/), autoregressive decoding stores growing Key and Value tensors for every active request. Early serving stacks (such as vanilla PyTorch and static TensorRT buffers) required each request's KV cache to reside in a single contiguous chunk of physical VRAM. Because output length is unknown before generation finishes, the allocator must over-provision each slot to `max_model_len`.
 
-## The Old Mental Model: The Swiss Cheese Problem
+In real traffic where median answers are 180 tokens against a 4,096-token ceiling, three separate leaks compound at once: **internal fragmentation** (reserved slots inside an active sequence that are never written), **reservation waste** (future slots held exclusively while the response slowly streams out), and **external fragmentation** (gaps between finished sequences too small to fit a new 4,096-token allocation). The cluster triggers OOM errors while more than half of its HBM contains nothing useful.
 
-As discussed in my previous post on the KV Cache, generating tokens autoregressively requires caching previous states. 
+## Virtualizing KV Memory: Logical Blocks, Physical Blocks, and Block Tables
 
-The traditional serving frameworks (like native PyTorch or early versions of HuggingFace Accelerate) force the system to pre-allocate one large, contiguous chunk of GPU memory per request. Because the system cannot predict exactly how many tokens the LLM will generate, it must assume the worst-case scenario and over-allocate to the maximum sequence length.
+PagedAttention resolves all three leaks by applying OS virtual memory directly to attention tensors. Instead of allocating one monolithic buffer per sequence, the runtime divides physical GPU KV memory into fixed-size **physical blocks**, each holding the Key and Value vectors for exactly `B` tokens (typically `B = 16`). From the model's perspective, a request's token sequence remains a clean contiguous array of **logical blocks** (`Logical Block 0`, `Logical Block 1`, ...).
 
-The result is severe memory fragmentation. Your VRAM looks like Swiss Cheese. A request might reserve 2GB of memory but only use 100MB. The remaining 1.9GB is locked. You will hit Out-Of-Memory (OOM) crashes even when 60% of your total GPU memory is technically "empty." 
+A lightweight per-request **Block Table** translates each logical block index to its physical block address in VRAM alongside a fill counter tracking how many of the `B` slots are occupied. Physical blocks can live scattered anywhere across GPU memory, and a new physical block is claimed lazily only when the previous block reaches token `B`. Internal waste can occur strictly in the single trailing block of an active sequence - bounding average memory waste to `B / 2` tokens per request (under 4% in practice).
 
-## The Breakthrough: PagedAttention
+## Copy-on-Write Prefix Sharing and Continuous Batching
 
-The solution is an elegant concept borrowed directly from classic operating systems design: **PagedAttention**.
+Virtualizing KV blocks unlocks two architectural wins that go far beyond eliminating fragmentation.
 
-PagedAttention, the core innovation behind the highly popular **vLLM** serving engine, fixes this fragmentation by decoupling physical memory from logical memory.
+### 1. Zero-Copy Prefix Sharing via Reference Counting
 
-Instead of demanding contiguous blocks, PagedAttention breaks the KV cache down into small, fixed-size pages (e.g., blocks that hold the KV vectors for exactly 16 tokens). These pages are entirely non-contiguous. They can be scattered anywhere across the physical VRAM. 
+Enterprise assistants, RAG pipelines, and agent routers send identical 2,000- to 4,000-token system prompts and tool schemas on every single request, and decoding techniques like parallel sampling or beam search branch from identical prompt prefixes. With block tables, multiple requests simply point their initial logical blocks to the **exact same physical KV blocks** in VRAM, tracked via a reference count (`ref_count > 1`). Memory is duplicated lazily via **Copy-on-Write (CoW)** only at the exact block where two sequences diverge onto different generated tokens - saving gigabytes of VRAM and eliminating redundant prefill compute simultaneously.
 
-A central "Block Table" acts as the logical mapping, stitching these scattered pages together at runtime when the attention mechanism needs to access them. 
+### 2. Iteration-Level Continuous Batching
 
-The result? You use the exact same amount of data, but with near-zero internal fragmentation. You suddenly have the VRAM to serve exponentially more concurrent users.
-
-## Unlocking Continuous Batching
-
-The true magic of PagedAttention isn't just fitting more data into memory; it is how it changes the scheduling of requests.
-
-Because memory is no longer locked in massive, contiguous blocks, PagedAttention unlocks **Continuous Batching** (also known as iteration-level scheduling):
-
-1.  **Dynamic Insertion:** When a request finishes generating its final token, its individual memory pages are freed *instantly*.
-2.  **Zero Wait Time:** A new request from the queue can be inserted into the active batch immediately, occupying those newly freed pages.
-3.  **Maximum Utilization:** The GPU cores no longer wait for the longest request in a static batch to finish. They stay at near 100% utilization, processing a constant, flowing stream of tokens.
+Under legacy request-level static batching, if 15 requests in a batch finish in 40 tokens while one outlier generates 1,000 tokens, those 15 GPU slots sit idle waiting for the straggler to complete. Because PagedAttention allocates and frees memory at the granularity of individual 16-token blocks, **Continuous Batching** schedules work at every single forward-pass iteration: the instant one sequence emits its end-of-sequence token, its physical blocks return to the free pool immediately and a waiting request enters the active batch on the very next iteration.
 
 <div tabindex="0" role="region" aria-labelledby="paged-table-caption" class="table-wrapper">
   <table>
-    <caption id="paged-table-caption" class="visually-hidden">Contiguous Static Serving vs. PagedAttention and Continuous Batching</caption>
+    <caption id="paged-table-caption" class="visually-hidden">Contiguous static serving compared with PagedAttention, Copy-on-Write sharing, and continuous batching</caption>
     <thead>
       <tr>
-        <th scope="col">System Dimension</th>
-        <th scope="col">Contiguous Static Allocation</th>
-        <th scope="col">PagedAttention + Continuous Batching (vLLM)</th>
+        <th scope="col">System dimension</th>
+        <th scope="col">Contiguous static allocation</th>
+        <th scope="col">PagedAttention + continuous batching</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row">KV-Cache Layout</th>
-        <td>Single pre-allocated contiguous max-length buffer</td>
-        <td>Non-contiguous fixed-size pages mapped via Block Table</td>
+        <th scope="row">KV-cache memory layout</th>
+        <td>Single pre-allocated contiguous buffer sized to max length</td>
+        <td>Non-contiguous fixed-size blocks mapped via Block Table</td>
       </tr>
       <tr>
-        <th scope="row">VRAM Waste / Fragmentation</th>
-        <td>50% - 60%+ wasted ("Swiss Cheese" reservation)</td>
-        <td>Near-zero internal fragmentation (&lt; 4% last-page tail)</td>
+        <th scope="row">Internal and external waste</th>
+        <td>50%-60%+ VRAM stranded in reserved-but-empty slots</td>
+        <td>Under 4% waste (bounded to final partial block only)</td>
       </tr>
       <tr>
-        <th scope="row">Batch Scheduling</th>
-        <td>Request-level static batching (stalls on longest sequence)</td>
-        <td>Iteration-level dynamic insertion &amp; immediate page release</td>
+        <th scope="row">Shared prompt handling</th>
+        <td>Duplicates system prompt KV tensors per active request</td>
+        <td>Copy-on-Write reference counting across shared physical blocks</td>
       </tr>
       <tr>
-        <th scope="row">Production Throughput</th>
-        <td>1x baseline; frequent premature OOM under spikes</td>
-        <td>2x - 3x+ higher tokens/sec on identical H100 hardware</td>
+        <th scope="row">Batch scheduling and yield</th>
+        <td>Request-level static batching stalled by longest output</td>
+        <td>Iteration-level insertion; 2x-4x higher throughput on identical GPUs</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-## Conclusion
+## Conclusion and Architectural Trade-offs
 
-By simply changing the logical mapping of physical silicon, PagedAttention and engines like vLLM can easily yield a 2x to 3x increase in inference throughput compared to naive implementations. 
+Changing how software maps logical sequences onto physical HBM routinely yields a 2x to 4x throughput gain before you spend a dollar on additional accelerators.
 
-Before you beg your CFO for another million dollars in compute budget, ensure you are utilizing the compute you already have. Optimize your memory management first.
+Two tuning trade-offs still require profiling on your real workload. First, **`block_size` (`B`)** trades memory tightness against kernel efficiency: tiny blocks (e.g., `B = 8`) minimize trailing-block waste further but increase block-table indirection and reduce coalesced HBM read efficiency during attention kernels, whereas oversized blocks (`B = 64` or `128`) re-introduce trailing waste on short outputs (`B = 16` or `32` is the standard H100 sweet spot). Second, PagedAttention alone does not cure **prefill-induced tail latency**: if one user submits a 2,048-token image or 12K-token document into a shared continuous batch, pair PagedAttention with [Chunked Prefill](/multimodal-vision-tax-chunked-prefill/) so active text decodes never stall behind a monolithic prefill step.

@@ -159,7 +159,7 @@ The goal of this post is to briefly explain popular (and unpopular) concepts in 
 [Back to Top](#top)
 
 ## I<a name="I"></a>
-* **Information Gain**<a name="IG"></a>: See [Kullback–Leibler Divergence](#KLD).
+* **Information Gain**<a name="IG"></a>: See [Kullback-Leibler Divergence](#KLD).
 
 [Back to Top](#top)
 
@@ -173,7 +173,7 @@ The goal of this post is to briefly explain popular (and unpopular) concepts in 
 ## K<a name="K"></a>
 * **K-Nearest Neighbor**<a name="KNN"></a>: KNN is essentially a classification technique that finds the ($K$) data points in the training data which are most similar to an unseen data point, and takes a majority vote to make classifications. KNN is a non-parametric method which means that it does not make any assumptions on the underlying data distribution. Performance of KNN methods depends on the data representation and the definition of closeness/similarity.
   * Useful links: [Video explanation by Trevor Hastie](https://www.youtube.com/watch?v=vVj2itVNku4) \| [Blog post on Medium](https://medium.com/@adi.bronshtein/a-quick-introduction-to-k-nearest-neighbors-algorithm-62214cea29c7)
-* **Kullback–Leibler Divergence**<a name="KLD"></a>: Kullback–Leibler divergence is a measure of how one probability distribution is different from a second, reference probability distribution. A familiar use case for this is when we replace observed data or complex distributions with a simpler approximating distribution, we can use KL Divergence to measure just how much information we lose when we choose an approximation.
+* **Kullback-Leibler Divergence**<a name="KLD"></a>: Kullback-Leibler divergence is a measure of how one probability distribution is different from a second, reference probability distribution. A familiar use case for this is when we replace observed data or complex distributions with a simpler approximating distribution, we can use KL Divergence to measure just how much information we lose when we choose an approximation.
   * Useful links: [Blog post on countbayesie](https://www.countbayesie.com/blog/2017/5/9/kullback-leibler-divergence-explained) \| [Blog post on towardsdatascience](https://towardsdatascience.com/demystifying-kl-divergence-7ebe4317ee68)
   
 [Back to Top](#top)
@@ -239,7 +239,7 @@ The goal of this post is to briefly explain popular (and unpopular) concepts in 
 * **Regression**<a name="Regression"></a>: Regression is the problem of approximating a mapping function ($f$) from input variables ($X$) to a continuous output variable ($y$), on the basis of a training set of data containing observations in the form of input-output pairs.
   * Also see: [Linear Regression](#LiR)
   * Useful links: [Video Explanation by Trevor Hastie](https://www.youtube.com/watch?v=WjyuiK5taS8)
-* **Relative Entropy**<a name="relative-entropy"></a>: See [Kullback–Leibler Divergence](#KLD). 
+* **Relative Entropy**<a name="relative-entropy"></a>: See [Kullback-Leibler Divergence](#KLD). 
 * **Ridge Regression**<a name="Ridge"></a>:
 
 [Back to Top](#top)
