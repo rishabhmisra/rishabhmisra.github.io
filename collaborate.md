@@ -158,7 +158,7 @@ last_modified_at: 2026-12-23
         <div class="cs-head-copy">
           <span class="cs-kicker">02 · Creator Media Kit &amp; Developer Marketing</span>
           <h2 id="media-kit-heading">AI Go-To-Market &amp; Creator Partnerships</h2>
-          <p class="cs-lead">As a sitting Principal ML Architect building Foundation Models at billion-user scale, I partner selectively with B2B AI infrastructure, LLM/Agentic AI, and DevTools GTM teams across LinkedIn, X, Substack, and GitHub to produce first-principles technical teardowns that Staff+ engineers and VPs trust.</p>
+          <p class="cs-lead">As a Principal ML Architect building Foundation Models at billion-user scale, I partner selectively with B2B AI infrastructure, LLM/Agentic AI, and DevTools GTM teams across LinkedIn, X, Substack, and GitHub to produce first-principles technical teardowns that Staff+ engineers and VPs trust.</p>
         </div>
         <div class="cs-head-actions">
           <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener" class="btn-solid" data-collab-track="gtm_passionfroot">Book on Passionfroot <span aria-hidden="true">↗</span></a>

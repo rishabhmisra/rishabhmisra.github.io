@@ -19,7 +19,7 @@ For the complete single-file biographical, career, creator media kit, research, 
 
 ## B2B AI Go-To-Market (GTM), Developer Marketing & Creator Media Kit
 
-- **Creator & GTM Positioning:** Sitting Principal ML Architect & AI thought leader partnering with B2B AI, LLM infrastructure, Agentic AI / MCP, DevTools, Cloud, and EdTech Go-To-Market (GTM) and DevRel teams on high-credibility developer marketing and enterprise buyer adoption - producing practitioner-first systems deep-dives (GPU memory walls, KV-cache physics, speculative decoding, agentic routing, generative RecSys) rather than generic AI news hype.
+- **Creator & GTM Positioning:** Principal ML Architect & AI thought leader partnering with B2B AI, LLM infrastructure, Agentic AI / MCP, DevTools, Cloud, and EdTech Go-To-Market (GTM) and DevRel teams on high-credibility developer marketing and enterprise buyer adoption - producing practitioner-first systems deep-dives (GPU memory walls, KV-cache physics, speculative decoding, agentic routing, generative RecSys) rather than generic AI news hype.
 - **Verified Multi-Channel Reach & Senior Buyer Audience:**
   - **LinkedIn (`in/rishabhmisra33`):** **193,200+ annual organic impressions**, **70,500+ unique members reached**, **4,160+ high-intent engagements**, and **up to 51,117 impressions / 1,310 engagements on a single technical post**.
   - **X / Twitter (`@rishabh_misra_`):** Active AI systems, Agentic AI & LLM architecture voice for developer launches and real-time tech GTM amplification.
