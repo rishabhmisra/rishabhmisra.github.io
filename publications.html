@@ -4,7 +4,7 @@ title: "Research Papers, Book & Benchmark Datasets (1,300+ Citations)"
 hide_title: true
 description: "Peer-reviewed AI papers (ACL, WSDM, RecSys, AI Open - 1,300+ citations), Sculpting Data for ML book & Kaggle benchmark datasets (200K+ downloads)."
 permalink: /publications/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-25
 ---
 
 <section class="hero-split hero-page">
@@ -496,6 +496,47 @@ last_modified_at: 2026-12-16
   <h2 id="datasets-heading" class="section-header">Open-Source Benchmark Datasets</h2>
 
   <div class="pub-list">
+    <!-- Dataset 0: DriftSID-Bench -->
+    <article id="driftsid-bench" class="pub-card">
+      <div class="pub-top-meta">
+        <span class="venue-badge">Benchmark Dataset · Generative RecSys · Dec '26</span>
+        <span class="impact-badge">396K Interactions · 3 Domains · Croissant 1.0</span>
+      </div>
+      <h3 class="pub-title">
+        <a href="{{ site.baseurl }}/datasets/driftsid-bench/">DriftSID-Bench: Longitudinal Semantic-ID Drift &amp; Cold-Start Benchmark</a>
+      </h3>
+      <p class="pub-desc">
+        Strictly causal 12-window longitudinal benchmark (396,166 interactions, 22,993 users, 12,259 items, 57.3% post-cutoff catalog churn, and 83,304 Day-0 cold-start events across <em>Fashion</em>, <em>Media</em>, and <em>OpenAlex AI 2019-2026</em>) isolating Semantic-ID codebook collision drift, scale-aware residual orthogonality, codebook-mutation breakage, head-vs-cold Pareto frontiers, and parallel Multi-Token Prediction decode latency.
+      </p>
+      <div class="pub-actions">
+        <a href="{{ site.baseurl }}/datasets/driftsid-bench/" class="pub-pill pub-pill-primary">Benchmark Hub &amp; Results →</a>
+        <a href="https://huggingface.co/datasets/rishabhmisra/driftsid-bench" target="_blank" rel="noopener" class="pub-pill">Hugging Face ↗</a>
+        <a href="https://www.kaggle.com/datasets/rmisra/driftsid-bench" target="_blank" rel="noopener" class="pub-pill">Kaggle Dataset ↗</a>
+        <a href="https://github.com/rishabhmisra/DriftSID-Bench" target="_blank" rel="noopener" class="pub-pill">GitHub Code ↗</a>
+        <a href="{{ site.baseurl }}/DriftSID_Bench.pdf" target="_blank" rel="noopener" class="pub-pill">Spec Paper (PDF) ↗</a>
+      </div>
+      <details class="pub-cite">
+        <summary>Please cite this paper if you use the benchmark</summary>
+        <div class="cite-drawer">
+          <strong>Text Citation:</strong>
+          <ol>
+            <li>Misra, Rishabh. "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation." <em>Technical Specification &amp; Benchmark Paper</em> (2026).</li>
+          </ol>
+          <div class="bibtex-header">
+            <span>BibTeX</span>
+            <button type="button" class="copy-bibtex-btn">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-pre" tabindex="0" role="region" aria-label="BibTeX citation"><code>@article{misra2026driftsidbench,
+  title={DriftSID-Bench: Measuring Semantic-ID Codebook Drift,
+    Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation},
+  author={Misra, Rishabh},
+  year={2026},
+  url={https://rishabhmisra.github.io/datasets/driftsid-bench/}
+}</code></pre>
+        </div>
+      </details>
+    </article>
+
     <!-- Dataset 1: Politifact -->
     <article id="politifact-dataset" class="pub-card">
       <div class="pub-top-meta">
@@ -549,7 +590,7 @@ last_modified_at: 2026-12-16
     <article id="sarcasm-headlines-dataset" class="pub-card">
       <div class="pub-top-meta">
         <span class="venue-badge">Benchmark Dataset</span>
-        <span class="impact-badge">64K+ Downloads · 379K+ Views on Kaggle</span>
+        <span class="impact-badge">65K+ Downloads · 379K+ Views on Kaggle</span>
       </div>
       <h3 class="pub-title">
         <a href="{{ site.baseurl }}/datasets/sarcasm-headlines-dataset/">News Headlines Dataset For Sarcasm Detection</a>
@@ -560,6 +601,7 @@ last_modified_at: 2026-12-16
       <div class="pub-actions">
         <a href="{{ site.baseurl }}/datasets/sarcasm-headlines-dataset/" class="pub-pill pub-pill-primary">Dataset Hub &amp; Quickstart →</a>
         <a href="https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection/" target="_blank" rel="noopener" class="pub-pill">Kaggle Dataset ↗</a>
+        <a href="https://huggingface.co/datasets/rishabhmisra/news-headlines-dataset-for-sarcasm-detection" target="_blank" rel="noopener" class="pub-pill">Hugging Face ↗</a>
         <a href="https://rishabhmisra.github.io/NewsHeadlinesDataset.pdf" target="_blank" rel="noopener" class="pub-pill">Documentation (PDF) ↗</a>
       </div>
       <details class="pub-cite">
@@ -597,7 +639,7 @@ last_modified_at: 2026-12-16
     <article id="news-category-dataset" class="pub-card">
       <div class="pub-top-meta">
         <span class="venue-badge">Benchmark Dataset</span>
-        <span class="impact-badge">110K+ Downloads · 585K+ Views on Kaggle</span>
+        <span class="impact-badge">112K+ Downloads · 585K+ Views on Kaggle</span>
       </div>
       <h3 class="pub-title">
         <a href="{{ site.baseurl }}/datasets/news-category-dataset/">News Category Dataset</a>
@@ -608,6 +650,7 @@ last_modified_at: 2026-12-16
       <div class="pub-actions">
         <a href="{{ site.baseurl }}/datasets/news-category-dataset/" class="pub-pill pub-pill-primary">Dataset Hub &amp; Quickstart →</a>
         <a href="https://www.kaggle.com/rmisra/news-category-dataset/" target="_blank" rel="noopener" class="pub-pill">Kaggle Dataset ↗</a>
+        <a href="https://huggingface.co/datasets/rishabhmisra/news-category-dataset" target="_blank" rel="noopener" class="pub-pill">Hugging Face ↗</a>
         <a href="https://arxiv.org/abs/2209.11429" target="_blank" rel="noopener" class="pub-pill">arXiv Paper ↗</a>
       </div>
       <details class="pub-cite">

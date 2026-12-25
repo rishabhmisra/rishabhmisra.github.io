@@ -1,4 +1,127 @@
 items:
+  - slug: "driftsid-bench"
+    name: "DriftSID-Bench"
+    short_name: "DriftSID-Bench"
+    seo_title: "DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark"
+    seo_description: "Open-source 3-domain, 12-window causal benchmark (396,166 interactions, 22,993 users, 12,259 items, 57.3% catalog churn) for Semantic-ID codebook drift and cold-start generative recommendation."
+    eyebrow: "Benchmark Dataset · Generative RecSys & Semantic IDs"
+    headline: "DriftSID-Bench"
+    subtext: "A strictly causal 12-window longitudinal benchmark (396,166 interactions, 22,993 users, and 12,259 items across Fashion, Media, and AI Knowledge through Dec 2026) isolating Semantic-ID codebook collision drift, scale-aware residual orthogonality, codebook-mutation breakage, head-vs-cold trade-offs, and decode latency in generative recommendation."
+    records_display: "396,166"
+    classes_display: "events · 3 domains · 12 windows"
+    stat2_label: "Catalog Churn"
+    downloads_display: "57.3%"
+    views_display: "7,025 post-cutoff OOD items"
+    stat3_label: "Cold-Start Scale"
+    citations_display: "83,304"
+    timespan_display: "Day-0 cold eval · up to Dec '26"
+    pill_stat: "396K events · 3 domains"
+    temporal_coverage: "1998/2026"
+    license_label: "Croissant 1.0 · CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    format_label: "Parquet"
+    format_meta: "Apache Parquet · FP16 · Croissant 1.0"
+    sample_meta: "Parquet Row · Causal Lifecycle Label"
+    quickstart_meta: "datasets · PyTorch"
+    encoding_format: "application/vnd.apache.parquet"
+    primary_cta_url: "https://huggingface.co/datasets/rishabhmisra/driftsid-bench"
+    primary_cta_label: "Explore on Hugging Face ↗"
+    extra_cta_url: "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
+    extra_cta_label: "Kaggle Dataset ↗"
+    kaggle_url: "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
+    paper_url: "/DriftSID_Bench.pdf"
+    paper_label: "Specification Paper (PDF) ↗"
+    pdf_url: "/images/datasets/driftsid-bench/croissant.json"
+    pdf_label: "Croissant 1.0 JSON-LD ↗"
+    mirror_url: "https://github.com/rishabhmisra/DriftSID-Bench"
+    mirror_label: "GitHub Code & Harness ↗"
+    identifier: "github:rishabhmisra/DriftSID-Bench"
+    keywords:
+      - "generative recommendation benchmark"
+      - "semantic ID codebook drift"
+      - "RQ-VAE cold start"
+      - "scale-aware residual quantization"
+      - "sequential recommendation dataset"
+      - "multi-token prediction ranking"
+    adoptions_label: "Benchmark Design & Technical Highlights"
+    adoptions:
+      - "Strictly causal 12-window generative RecSys benchmark eliminating future-item tokenizer leakage and active-user target review leakage (all codebooks frozen at T4, with periodic T8 refit baselines)."
+      - "Ships precomputed 384d BAAI/bge-small-en-v1.5 FP16 item embeddings, 4 PyTorch Semantic-ID tokenizers (RQ-KMeans, RQ-VAE, SRQ-VAE/SIGER, Hybrid Collab-SID), and 6 sequential recommenders (SASRec, Dense-SASRec, TIGER-RQ, SIGER-SRQ, MTP-Rank, Hybrid-CollabSID) evaluated across 3 seeds."
+      - "Compliant with NeurIPS Evaluation & Datasets Track Croissant 1.0 + Responsible AI JSON-LD metadata (100% CC BY 4.0 and CC0-1.0 upstream provenance)."
+    fields:
+      - name: "user_idx / item_idx"
+        type: "int32"
+        description: "Deterministic 0-indexed user and item identifiers (items ordered strictly by causal first_seen_window so 0..N_pre-1 form the pre-cutoff catalog)."
+      - name: "timestamp"
+        type: "datetime64[ns]"
+        description: "Exact interaction timestamp enforcing timestamp-atomic windows and strict past history (τ < t) across both training and evaluation."
+      - name: "window"
+        type: "int32 (1..12)"
+        description: "Timestamp-atomic chronological window T1..T12 (T1..T4 = tokenizer & recommender training; T5..T12 = longitudinal drift evaluation)."
+      - name: "item_first_seen_window"
+        type: "int32 (1..12)"
+        description: "Earliest chronological window in which the target item entered the catalog."
+      - name: "cohort"
+        type: "string"
+        description: "Lifecycle evaluation stratum: head_repeat (top-10% pre-cutoff), torso, recent_warm (5 ≤ first_seen < w), or day0_cold (first_seen == w, zero prior interactions)."
+      - name: "c1, c2, c3 / b1, b2, b3"
+        type: "int32"
+        description: "Reference 3-level Semantic ID tokens (K ∈ {16, 24}) and quantized radial magnitude bins (B = 16 for SRQ-VAE) across Frozen-T4 and Refit-T8 regimes."
+    sample_json: |
+      {
+        "domain": "knowledge",
+        "user_idx": 148,
+        "item_idx": 4812,
+        "item_id": "W4414939355",
+        "timestamp": "2025-05-14T00:00:00Z",
+        "window": 11,
+        "item_first_seen_window": 11,
+        "cohort": "day0_cold",
+        "srq_vae_sid": "14-7-21"
+      }
+    python_snippet: |
+      from datasets import load_dataset
+
+      inter = load_dataset(
+          "rishabhmisra/driftsid-bench",
+          "fashion_interactions",
+          split="train",
+      )
+      sids = load_dataset(
+          "rishabhmisra/driftsid-bench",
+          "fashion_sids_srq_vae_frozenT4",
+          split="train",
+      )
+      print(len(inter), sids[0])
+    bibtex: |
+      @article{misra2026driftsidbench,
+        title={DriftSID-Bench: Measuring Semantic-ID
+          Codebook Drift, Head-vs-Cold Trade-Offs,
+          and Serving Physics in Generative Recommendation},
+        author={Misra, Rishabh},
+        year={2026},
+        url={https://rishabhmisra.github.io/datasets/driftsid-bench/}
+      }
+    course_cta:
+      kicker: "Hands-On Generative RecSys Course"
+      title: "Building LLM-Powered Recommendation Systems (LinkedIn Learning)"
+      desc: "Learn end-to-end semantic retrieval, hybrid two-tower + LLM reranking, and low-latency generative recommender architectures in production."
+      url: "https://www.linkedin.com/learning/building-llm-powered-recommendation-systems"
+      btn: "Explore LinkedIn Learning Course ↗"
+    book_cta:
+      kicker: "Dataset Curation Playbook"
+      title: "Sculpting Data for ML"
+      desc: "Master the leakage-free dataset engineering, temporal validation, and signal-curation principles behind DriftSID-Bench."
+      url: "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T"
+      btn: "Get the Book on Amazon ↗"
+    related_posts:
+      - title: "Generative Recommender Systems"
+        url: "/generative-recommender-systems/"
+      - title: "Debiased Offline Evaluation for RecSys & LLMs"
+        url: "/debiased-offline-evaluation-recsys-llm/"
+      - title: "Advanced LLM Inference Optimization"
+        url: "/advanced-llm-inference-optimization/"
+
   - slug: "news-category-dataset"
     name: "News Category Dataset"
     short_name: "News Category Dataset"
@@ -11,7 +134,7 @@ items:
     classes_display: "headlines · 42 categories"
     timespan_display: "citations · 2012 - 2022"
     temporal_coverage: "2012/2022"
-    downloads_display: "110,900+"
+    downloads_display: "112,000+"
     views_display: "downloads · 585K+ views"
     citations_display: "270+"
     license_label: "CC BY 4.0 License"
@@ -24,8 +147,8 @@ items:
     paper_label: "arXiv Paper (2209.11429) ↗"
     pdf_url: "https://rishabhmisra.github.io/NewsCategoryDataset.pdf"
     pdf_label: "Dataset Spec (PDF) ↗"
-    mirror_url: "https://huggingface.co/datasets/heegyu/news-category-dataset"
-    mirror_label: "Hugging Face Mirror ↗"
+    mirror_url: "https://huggingface.co/datasets/rishabhmisra/news-category-dataset"
+    mirror_label: "Official Hugging Face ↗"
     identifier: "arXiv:2209.11429"
     keywords:
       - "news category dataset"
@@ -127,7 +250,7 @@ items:
     classes_display: "headlines · Binary (0 / 1)"
     timespan_display: "citations · AI Open '23"
     temporal_coverage: "2014/2019"
-    downloads_display: "64,500+"
+    downloads_display: "65,000+"
     views_display: "downloads · 379K+ views"
     citations_display: "350+"
     license_label: "CC BY 4.0 License"
@@ -135,6 +258,8 @@ items:
     format_label: "JSON Lines"
     format_meta: "UTF-8 JSONL (.json)"
     encoding_format: "application/json"
+    extra_cta_url: "https://huggingface.co/datasets/rishabhmisra/news-headlines-dataset-for-sarcasm-detection"
+    extra_cta_label: "Official Hugging Face ↗"
     kaggle_url: "https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection/"
     paper_url: "https://doi.org/10.1016/j.aiopen.2023.01.001"
     paper_label: "AI Open Journal Paper ↗"

@@ -2481,6 +2481,92 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-pill);
       padding: 0.25rem 0.72rem;
+
+      @include mobile {
+        border-radius: var(--radius-sm);
+        line-height: 1.4;
+      }
+    }
+  }
+
+  .dataset-figure-panel {
+    margin: 0;
+    padding: 1.1rem 1.2rem;
+    background-color: #FFFFFF;
+    border-block-end: 1px solid var(--border-subtle);
+
+    img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    figcaption {
+      margin-block-start: 0.65rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+  }
+
+  .dataset-empirical-table {
+    inline-size: 100%;
+    min-inline-size: 46rem;
+    border-collapse: collapse;
+    font-size: 0.845rem;
+    font-variant-numeric: tabular-nums;
+
+    thead th {
+      text-align: end;
+      padding: 0.65rem 0.9rem;
+      background-color: #FAF9F6;
+      border-block-end: 1.5px solid var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+
+      &:first-child,
+      &:nth-child(2) {
+        text-align: start;
+      }
+    }
+
+    tbody tr {
+      border-block-end: 1px solid var(--border-hairline);
+
+      &.domain-group-end {
+        border-block-end: 1.25px solid var(--border-subtle);
+      }
+
+      &:last-child {
+        border-block-end: none;
+      }
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.58rem 0.9rem;
+      text-align: end;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    tbody th {
+      text-align: start;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    tbody td:nth-child(2) {
+      text-align: start;
+      color: var(--ink-primary);
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--ink-primary);
     }
   }
 
@@ -2870,15 +2956,36 @@
 
     .dataset-other-pills {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 0.9rem;
+
+      > .dataset-other-pill {
+        grid-column: span 2;
+      }
+
+      > .dataset-other-pill:nth-child(4),
+      > .dataset-other-pill:nth-child(5) {
+        grid-column: span 3;
+      }
 
       @include tablet {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        > .dataset-other-pill,
+        > .dataset-other-pill:nth-child(4),
+        > .dataset-other-pill:nth-child(5) {
+          grid-column: span 1;
+        }
       }
 
       @include mobile {
         grid-template-columns: 1fr;
+
+        > .dataset-other-pill,
+        > .dataset-other-pill:nth-child(4),
+        > .dataset-other-pill:nth-child(5) {
+          grid-column: span 1;
+        }
       }
     }
 

@@ -17,13 +17,17 @@ layout: default
     <h1 class="hero-headline">{{ ds.headline }}</h1>
     <p class="hero-subtext">{{ ds.subtext }}</p>
     <div class="cta-row">
-      <a href="{{ ds.kaggle_url }}" target="_blank" rel="noopener" class="btn-solid">Download on Kaggle ↗</a>
-      <a href="{{ ds.paper_url }}" target="_blank" rel="noopener" class="btn-outline">{{ ds.paper_label }}</a>
+      {% assign p_url = ds.primary_cta_url | default: ds.kaggle_url %}
+      <a href="{% if p_url contains 'http' %}{{ p_url }}{% else %}{{ site.baseurl }}{{ p_url }}{% endif %}" target="_blank" rel="noopener" class="btn-solid">{{ ds.primary_cta_label | default: "Download on Kaggle ↗" }}</a>
+      {% if ds.extra_cta_url and ds.extra_cta_url != "" %}
+      <a href="{% if ds.extra_cta_url contains 'http' %}{{ ds.extra_cta_url }}{% else %}{{ site.baseurl }}{{ ds.extra_cta_url }}{% endif %}" target="_blank" rel="noopener" class="btn-outline">{{ ds.extra_cta_label }}</a>
+      {% endif %}
+      <a href="{% if ds.paper_url contains 'http' %}{{ ds.paper_url }}{% else %}{{ site.baseurl }}{{ ds.paper_url }}{% endif %}" target="_blank" rel="noopener" class="btn-outline">{{ ds.paper_label }}</a>
       {% if ds.pdf_url != "" and ds.pdf_url != ds.paper_url %}
-      <a href="{{ ds.pdf_url }}" target="_blank" rel="noopener" class="btn-outline">{{ ds.pdf_label }}</a>
+      <a href="{% if ds.pdf_url contains 'http' %}{{ ds.pdf_url }}{% else %}{{ site.baseurl }}{{ ds.pdf_url }}{% endif %}" target="_blank" rel="noopener" class="btn-outline">{{ ds.pdf_label }}</a>
       {% endif %}
       {% if ds.mirror_url != "" %}
-      <a href="{{ ds.mirror_url }}" target="_blank" rel="noopener" class="btn-outline">{{ ds.mirror_label }}</a>
+      <a href="{% if ds.mirror_url contains 'http' %}{{ ds.mirror_url }}{% else %}{{ site.baseurl }}{{ ds.mirror_url }}{% endif %}" target="_blank" rel="noopener" class="btn-outline">{{ ds.mirror_label }}</a>
       {% endif %}
     </div>
   </div>
@@ -37,12 +41,12 @@ layout: default
       <dd class="ds-stat-sub">{{ ds.classes_display }}</dd>
     </div>
     <div class="ds-stat">
-      <dt class="ds-stat-label">Kaggle Adoption</dt>
+      <dt class="ds-stat-label">{{ ds.stat2_label | default: "Kaggle Adoption" }}</dt>
       <dd class="ds-stat-value">{{ ds.downloads_display }}</dd>
       <dd class="ds-stat-sub">{{ ds.views_display }}</dd>
     </div>
     <div class="ds-stat">
-      <dt class="ds-stat-label">Research Impact</dt>
+      <dt class="ds-stat-label">{{ ds.stat3_label | default: "Research Impact" }}</dt>
       <dd class="ds-stat-value">{{ ds.citations_display }}</dd>
       <dd class="ds-stat-sub">{{ ds.timespan_display }}</dd>
     </div>
@@ -55,7 +59,7 @@ layout: default
 
   {% if ds.adoptions.size > 0 %}
   <div class="dataset-adoptions-card" role="region" aria-labelledby="adoptionsHeading">
-    <span id="adoptionsHeading" class="dataset-card-kicker">Institutional &amp; Benchmark Adoption</span>
+    <span id="adoptionsHeading" class="dataset-card-kicker">{{ ds.adoptions_label | default: "Institutional &amp; Benchmark Adoption" }}</span>
     <ul class="dataset-adoptions-list">
       {% for item in ds.adoptions %}
       <li>{{ item }}</li>
@@ -103,7 +107,7 @@ layout: default
     <div class="dataset-card-toolbar">
       <div class="dataset-toolbar-left">
         <h3 id="sampleHeading" class="dataset-toolbar-title">Representative Record</h3>
-        <span class="dataset-toolbar-meta">JSONL · 1 object/line</span>
+        <span class="dataset-toolbar-meta">{{ ds.sample_meta | default: "JSONL · 1 object/line" }}</span>
       </div>
       <span class="ds-copy-wrap">
         <span class="ds-copy-tip" role="status"></span>
@@ -118,7 +122,7 @@ layout: default
       <div class="dataset-card-toolbar">
         <div class="dataset-toolbar-left">
           <h3 id="quickstartHeading" class="dataset-toolbar-title">Python Quickstart</h3>
-          <span class="dataset-toolbar-meta">kagglehub · pandas</span>
+          <span class="dataset-toolbar-meta">{{ ds.quickstart_meta | default: "kagglehub · pandas" }}</span>
         </div>
         <span class="ds-copy-wrap">
           <span class="ds-copy-tip" role="status"></span>
@@ -143,6 +147,13 @@ layout: default
     </div>
   </div>
 </section>
+
+{% assign extra_body = content | strip %}
+{% if extra_body != "" %}
+<section class="dataset-spec-section dataset-empirical-section" aria-label="Empirical benchmark results and visualizations">
+  {{ content }}
+</section>
+{% endif %}
 
 <section class="dataset-funnel-panel" aria-labelledby="funnelHeading">
   <div class="dataset-funnel-head">
@@ -206,7 +217,7 @@ layout: default
       <a href="{{ site.baseurl }}/datasets/{{ other.slug }}/" class="dataset-other-pill">
         <span class="dop-name">{{ other.name }}</span>
         <span class="dop-meta">
-          <span class="dop-stat">{{ other.downloads_display }} downloads</span>
+          <span class="dop-stat">{% if other.pill_stat %}{{ other.pill_stat }}{% else %}{{ other.downloads_display }} downloads{% endif %}</span>
           <span class="dop-arrow" aria-hidden="true">→</span>
         </span>
       </a>
