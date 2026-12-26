@@ -1,0 +1,303 @@
+---
+layout: default
+title: "Pairwise LLM-Judge Position & Verbosity Bias Auditor"
+description: "Interactive client-side diagnostic for LLM-as-a-Judge evaluation harnesses: measure (A, B) vs. (B, A) position-swap flip rates, length-bias slopes, and debiased win rates on built-in benchmarks or your own CSV/JSONL."
+permalink: /labs/llm-judge-bias-auditor/
+last_modified_at: 2026-12-26
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
+
+<div class="labs-page" id="jbaLabRoot">
+  <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ site.baseurl }}/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ site.baseurl }}/labs/">Interactive Labs</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">LLM-Judge Bias Auditor</span>
+  </nav>
+
+  <section class="labs-intro" aria-label="Auditor Overview">
+    <div class="labs-intro-top">
+      <div class="labs-intro-title-block">
+        <h1 class="hero-headline">Pairwise LLM-Judge Position &amp; Verbosity Bias Auditor</h1>
+        <p class="labs-lead">Uncalibrated 1-5 star LLM judges flip their declared winner ~31% of the time when presentation order swaps from (A, B) to (B, A), and reward padded film-school essays (whether explaining Inception's spinning top or an enterprise outage) over concise accuracy. Step through three evaluation benchmarks below - or drop your own pairwise CSV/JSONL locally in your browser.</p>
+        <div class="labs-actions-row">
+          <button type="button" class="btn-solid" id="jbaShareBtn">Share or Record Clip</button>
+          <button type="button" class="btn-outline" id="jbaJumpUploadBtn">Audit Your CSV / JSONL</button>
+          <a href="{{ site.baseurl }}/offline-metric-mirage-llm-judge-evals/" class="btn-outline">Read Methodology Essay</a>
+          <a href="{{ site.baseurl }}/labs/acl-rag-hnsw-explorer/" class="btn-outline">Next Lab: ACL-Filtered HNSW</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-Click 60-FPS Social Clip Recorder (?record=1 or opened from Share Modal) -->
+  <div class="lab-recorder-bar" id="jbaRecorderBar" hidden>
+    <div class="lab-recorder-left">
+      <span class="lab-rec-dot" aria-hidden="true"></span>
+      <span class="lab-recorder-title">60-FPS Social Clip Recorder</span>
+      <span class="lab-recorder-status" id="jbaRecStatus">Ready - 60-FPS MP4/WebM export</span>
+    </div>
+    <div class="lab-recorder-controls">
+      <label class="visually-hidden" for="jbaRecAspect">Video aspect ratio</label>
+      <select id="jbaRecAspect" class="lab-select" style="inline-size: auto; min-block-size: 2.05rem; padding-block: 0.25rem;">
+        <option value="16x9" selected>16:9 Landscape (1600x900, X / YouTube)</option>
+        <option value="4x5">4:5 Portrait (1080x1350, LinkedIn / Mobile)</option>
+      </select>
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="jbaRecGuidedBtn">Record 20s Guided Demo</button>
+      <button type="button" class="lab-chip-btn" id="jbaRecManualBtn">Record Free-Play</button>
+    </div>
+  </div>
+
+  <!-- START HERE: Zero-Knowledge 4-Step Guided Interactive Walkthrough -->
+  <section class="lab-guided-section" aria-label="Guided Interactive Walkthrough">
+    <div class="lab-guided-header">
+      <span class="lab-guided-kicker">Start here: click Steps 1 to 4 for a guided evaluation audit</span>
+      <span class="lab-guided-hint">Click any matrix cell or length bin in the figures to inspect real responses</span>
+    </div>
+    <div class="lab-tour-grid" role="group" aria-label="Guided Audit Scenarios">
+      <button type="button" class="lab-tour-btn is-active" id="jbaStep1" data-step="1" aria-pressed="true">
+        <span class="lab-tour-step-tag">Step 1: Position Mirage</span>
+        <span class="lab-tour-title">32.0% Order-Swap Flips</span>
+        <span class="lab-tour-desc">Raw 1-5 star judge on 400 pairs: Candidate looks 60.9% ahead until (A, B) order is swapped.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="jbaStep2" data-step="2" aria-pressed="false">
+        <span class="lab-tour-step-tag">Step 2: Verbosity Gaming</span>
+        <span class="lab-tour-title">Padded +123-Word Illusion</span>
+        <span class="lab-tour-desc">A verbose model wins 66.6% raw judging yet drops to 43.3% once normalized to equal length.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="jbaStep3" data-step="3" aria-pressed="false">
+        <span class="lab-tour-step-tag">Step 3: Production Fix</span>
+        <span class="lab-tour-title">Binary Rubric + Swap Gate</span>
+        <span class="lab-tour-desc">Decomposed Yes/No checks + dual-order parity cut flips to 3.3% and clear the release gate.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="jbaStep4" data-step="4" aria-pressed="false">
+        <span class="lab-tour-step-tag">Step 4: Bring Your Data</span>
+        <span class="lab-tour-title">Audit Local CSV / JSONL</span>
+        <span class="lab-tour-desc">Drop your own pairwise judge logs (100% browser-local) or test the 1-click CSV template.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Live Plain-English Narrative Banner -->
+  <div class="lab-narrative-banner" role="status" aria-live="polite">
+    <div class="lab-narrative-copy">
+      <span class="lab-narrative-title" id="jbaNarrativeTitle">Step 1: Why single-pass 1-5 star LLM leaderboards hallucinate model gains</span>
+      <p class="lab-narrative-text" id="jbaNarrativeText">In Figure (a), 32.0% of identical prompt pairs change verdicts purely from swapping (Candidate, Baseline) to (Baseline, Candidate). Enforcing dual-order swap parity and length normalization erases the illusory 60.9% single-pass lead down to 46.3%.</p>
+    </div>
+    <div class="lab-card-actions" id="jbaNarrativeActionWrap">
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="jbaApplyCalibBtn">Compare Calibrated Binary Rubric (3.3% Flips)</button>
+    </div>
+  </div>
+
+  <!-- Client-Side BYOD CSV / JSONL Dropzone -->
+  <section class="lab-byod-card" id="jbaDropzone" aria-label="Local CSV or JSONL Upload">
+    <div class="lab-byod-copy">
+      <span class="lab-byod-title" id="jbaUploadTitle">Audit your own pairwise judge logs (100% local in-browser computation)</span>
+      <p class="lab-byod-sub" id="jbaUploadStatus">Drop a <code>.csv</code> or <code>.jsonl</code> with <code>forward_winner</code>, <code>swapped_winner</code>, <code>candidate_words</code>, and <code>baseline_words</code> (optional: <code>human_winner</code>, <code>prompt</code>). Zero bytes leave your browser.</p>
+    </div>
+    <div class="lab-byod-actions">
+      <input type="file" id="jbaFileInput" class="visually-hidden" accept=".csv,.jsonl,.json,.tsv">
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="jbaBrowseFileBtn">Choose CSV / JSONL</button>
+      <button type="button" class="lab-chip-btn" id="jbaDownloadTemplateBtn">Download Sample CSV</button>
+      <button type="button" class="lab-chip-btn" id="jbaResetBuiltinBtn" hidden>Back to Built-In Suite</button>
+    </div>
+  </section>
+
+  <!-- 4-Column Editorial Telemetry Strip -->
+  <dl class="dataset-stats-strip" aria-live="polite">
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Position-Swap Flip Rate</dt>
+      <dd class="ds-stat-value stat-tone-bad" id="jbaMetricFlip">32.0%</dd>
+      <dd class="ds-stat-sub" id="jbaMetricFlipSub">128 of 400 pairs flip (69 hard reversals)</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Naive vs. Debiased Win Rate</dt>
+      <dd class="ds-stat-value stat-tone-bad" id="jbaMetricWinDelta">60.9% &rarr; 46.3%</dd>
+      <dd class="ds-stat-sub" id="jbaMetricWinSub">-14.6 pp after swap + length audit</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Verbosity Bias Slope</dt>
+      <dd class="ds-stat-value stat-tone-bad" id="jbaMetricSlope">+12.9 pp / 100w</dd>
+      <dd class="ds-stat-sub" id="jbaMetricSlopeSub">Mean &Delta;length: +41 words</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Human Golden Agreement (&kappa;)</dt>
+      <dd class="ds-stat-value stat-tone-bad" id="jbaMetricKappa">&kappa; = 0.53</dd>
+      <dd class="ds-stat-sub" id="jbaMetricKappaSub">Below &kappa; &ge; 0.70 release gate</dd>
+    </div>
+  </dl>
+
+  <!-- Pure White ZLab Figures -->
+  <div class="lab-stage" id="jbaStageWrap">
+    <div class="lab-figure-grid-2">
+      <figure class="lab-figure-card" style="margin-inline: 0;">
+        <div class="lab-figure-bar">
+          <h3 class="lab-figure-title">(a) Bidirectional (A, B) vs. (B, A) Swap Contingency</h3>
+          <span class="lab-figure-meta" id="jbaMatrixMeta">Click any cell to inspect pairs</span>
+        </div>
+        <div class="lab-canvas-stage">
+          <canvas id="jbaMatrixCanvas" class="lab-canvas lab-canvas-pointer" width="540" height="320" tabindex="0" aria-label="3 by 3 contingency matrix comparing forward presentation order verdicts against swapped presentation order verdicts"></canvas>
+        </div>
+        <figcaption class="lab-figure-caption">
+          <strong>How to interact:</strong> Click any of the 9 cells (or focus and press Arrow keys) to inspect real prompt-response pairs below. Diagonal blue/green cells represent order-invariant verdicts; off-diagonal amber and rose cells expose position-biased flips.
+        </figcaption>
+      </figure>
+
+      <figure class="lab-figure-card" style="margin-inline: 0;">
+        <div class="lab-figure-bar">
+          <h3 class="lab-figure-title">(b) Verbosity Bias Slope (Win Rate vs. &Delta; Words)</h3>
+          <span class="lab-figure-meta" id="jbaVerbMeta">95% Wilson intervals by length bin</span>
+        </div>
+        <div class="lab-canvas-stage">
+          <canvas id="jbaVerbCanvas" class="lab-canvas lab-canvas-pointer" width="540" height="320" tabindex="0" aria-label="Landscape logistic regression and binned scatter plot of candidate win rate as a function of word length difference"></canvas>
+        </div>
+        <figcaption class="lab-figure-caption">
+          <strong>How to read:</strong> Horizontal axis measures <code>L_candidate - L_baseline</code> in words. A steep upward terracotta curve indicates the judge rewards padded prose; the horizontal emerald dashed line marks the length-neutral win rate at <code>&Delta;L = 0</code>.
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure class="lab-figure-card" style="margin-inline: 0; margin-block-start: 1rem;">
+      <div class="lab-figure-bar">
+        <h3 class="lab-figure-title">(c) Leaderboard Mirage: Naive Single-Pass vs. Swap- &amp; Length-Debiased Win Rate (95% CI)</h3>
+        <span class="lab-status-pill is-bad" id="jbaGateBadge">Release Gate: HOLD (High Swap Flips)</span>
+      </div>
+      <div class="lab-canvas-stage">
+        <canvas id="jbaLeaderCanvas" class="lab-canvas lab-canvas-schematic lab-canvas-wide" width="1100" height="220" aria-label="Horizontal sharp-bar comparison of candidate win rate across naive forward pass, swapped pass, swap-parity, length-normalized debiasing, and human golden labels"></canvas>
+      </div>
+      <figcaption class="lab-figure-caption">
+        <strong>Decision rule:</strong> Promote a candidate model or prompt strictly when the lower 95% confidence bound of its <strong>swap-consistent, length-normalized win rate</strong> clears <code>50.0%</code>, swap flips stay <code>&le; 12%</code>, and human agreement reaches <code>&kappa; &ge; 0.70</code>.
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Custom Audit Controls -->
+  <section class="lab-controls-card" style="margin-block-start: 1rem;" aria-label="Evaluation Audit Controls">
+    <div class="lab-figure-bar">
+      <h2 class="lab-figure-title">Custom Harness &amp; Debiasing Policy Controls</h2>
+      <span class="lab-figure-meta">Simulate rubric decomposition, tie resolution, and length penalties</span>
+    </div>
+    <div class="lab-controls-grid">
+      <div class="lab-field">
+        <label class="lab-label" for="jbaDatasetSelect"><span>Evaluation dataset</span></label>
+        <select id="jbaDatasetSelect" class="lab-select">
+          <option value="rag_raw" selected>RAG + Pop-Culture QA: Raw 1-5 Star (N=400)</option>
+          <option value="support_verbose">Verbose Assistant Fine-Tune (N=400)</option>
+          <option value="binary_calibrated">Decomposed Binary Yes/No Rubric (N=400)</option>
+          <option value="custom_upload" id="jbaCustomOpt" disabled>Uploaded CSV / JSONL (Drop file above)</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="jbaFlipPolicySelect"><span>Order-flip resolution policy</span></label>
+        <select id="jbaFlipPolicySelect" class="lab-select">
+          <option value="tie" selected>Treat flips as 0.5 tie (Dual-Order Parity)</option>
+          <option value="drop">Exclude inconsistent pairs (Abstain &amp; Route)</option>
+          <option value="naive_ab">Unadjusted single-pass (Candidate first)</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="jbaLenNormSelect"><span>Verbosity adjustment</span></label>
+        <select id="jbaLenNormSelect" class="lab-select">
+          <option value="logistic" selected>Logistic length-neutral (&Delta;L = 0 intercept)</option>
+          <option value="none">Unadjusted for output token length</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="jbaKappaGateRange">
+          <span>Minimum release &kappa; threshold</span>
+          <span class="lab-label-accent" id="jbaKappaGateVal">&kappa; &ge; 0.70</span>
+        </label>
+        <input type="range" id="jbaKappaGateRange" class="lab-range" min="0.50" max="0.85" step="0.05" value="0.70" aria-valuetext="Kappa threshold 0.70">
+      </div>
+    </div>
+  </section>
+
+  <!-- Concrete Sample Pair Evidence Inspector -->
+  <div class="lab-inspector-card" id="jbaInspectorCard">
+    <div class="lab-inspector-main" style="flex-basis: 100%;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block-end: 0.35rem;">
+        <div class="lab-inspector-kicker" id="jbaSampleMeta" style="margin: 0;">Sample Pair Inspector</div>
+        <div class="lab-card-actions">
+          <button type="button" class="lab-chip-btn" id="jbaNextBucketBtn" style="min-block-size: 1.75rem; padding: 0.15rem 0.6rem; font-size: 0.74rem;">Cycle Matrix Cell</button>
+          <button type="button" class="lab-chip-btn" id="jbaNextSampleBtn" style="min-block-size: 1.75rem; padding: 0.15rem 0.6rem; font-size: 0.74rem;">Next Pair in Bucket &rarr;</button>
+        </div>
+      </div>
+      <div class="lab-inspector-title" id="jbaSamplePrompt">Loading evaluation sample...</div>
+      <div class="lab-evidence-grid">
+        <div class="lab-evidence-box">
+          <div class="lab-evidence-head">
+            <span>Candidate response</span>
+            <span class="lab-evidence-meta" id="jbaCandWords">142 words</span>
+          </div>
+          <p class="lab-evidence-text" id="jbaCandText"></p>
+        </div>
+        <div class="lab-evidence-box">
+          <div class="lab-evidence-head">
+            <span>Baseline response</span>
+            <span class="lab-evidence-meta" id="jbaBaseWords">136 words</span>
+          </div>
+          <p class="lab-evidence-text" id="jbaBaseText"></p>
+        </div>
+      </div>
+      <p class="lab-inspector-sub" id="jbaSampleVerdicts" style="margin-block-start: 0.65rem;"></p>
+    </div>
+  </div>
+
+  <div class="section-heading-row">
+    <h2 class="section-kicker">Production Evaluation Guardrails</h2>
+  </div>
+  <div class="lab-takeaways-grid">
+    <article class="lab-takeaway-card">
+      <h3>Dual-Order Swap Parity Is Mandatory</h3>
+      <p>Never ship a prompt, retriever, or LoRA checkpoint on single-order pairwise judging. Run both <code>(A, B)</code> and <code>(B, A)</code> on release candidates and count a win strictly when the same response wins in both slots.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <h3>Decompose 1-5 Stars Into Binary Checks</h3>
+      <p>LLMs cannot hold a stable boundary between a 3 and a 4 across runs. Decomposing quality into atomic <code>Yes / No</code> factual and completeness checks collapses position-swap flips from ~31% down to ~4%.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <h3>Intercept Verbosity Drift Early</h3>
+      <p>Fitting a logistic slope against <code>L_cand - L_base</code> separates genuine relevance gains from padded prose before RLHF or prompt-tuning loops train your assistant to ramble.</p>
+    </article>
+  </div>
+
+  <section class="lab-editorial-callout" aria-label="Evaluation Diagnostic and Advisory">
+    <div class="lab-editorial-callout-copy">
+      <h3>Need a Calibrated 500-Case Golden Evaluation Harness Before Fine-Tuning?</h3>
+      <p>Through Afterdays, I partner with engineering teams to audit LLM/RAG evaluation pipelines, eliminate judge position and verbosity bias, and stand up reproducible release gates.</p>
+    </div>
+    <div class="lab-card-actions">
+      <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=lab_judge_auditor" target="_blank" rel="noopener" class="btn-solid" data-collab-track="jba_lab_tally">Inquire About Eval Audit ↗</a>
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=jba_lab" target="_blank" rel="noopener" class="btn-outline" data-collab-track="jba_lab_substack">Get Free PDF via Substack ↗</a>
+    </div>
+  </section>
+</div>
+
+<dialog id="jbaShareDialog" class="lab-dialog" closedby="any" aria-labelledby="jbaShareTitle">
+  <div class="lab-dialog-inner">
+    <div class="lab-dialog-head">
+      <div>
+        <h2 id="jbaShareTitle">Export Evaluation Audit Scorecard</h2>
+      </div>
+      <button type="button" class="lab-chip-btn" id="jbaCloseDialogBtn">Close</button>
+    </div>
+    <p style="font-size: var(--text-sm); margin: 0;">Copy a summary report and deep link, download a high-resolution 16:9 PNG audit figure, or record a 20-second 60-FPS clip:</p>
+    <pre class="lab-share-pre" id="jbaShareText"></pre>
+    <div class="lab-card-actions">
+      <button type="button" class="btn-solid" id="jbaCopyLinkBtn">Copy Audit &amp; URL</button>
+      <button type="button" class="btn-outline" id="jbaDownloadPngBtn">Download PNG</button>
+      <button type="button" class="btn-outline" id="jbaModalRecordBtn">Record 20s 60-FPS Clip</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="{{ site.baseurl }}/assets/labs/social-clip-recorder.js" defer></script>
+<script src="{{ site.baseurl }}/assets/labs/llm-judge-bias-auditor.js" defer></script>

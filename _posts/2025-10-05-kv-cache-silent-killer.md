@@ -7,7 +7,8 @@ mathjax: true
 summary: "Derive the exact KV-cache memory equation on a 70B LLM, see why Grouped-Query Attention cuts VRAM 8x, and understand how contiguous allocation turns H100s into Swiss cheese."
 image: "/images/blog/kv-cache-budget.svg"
 show_hero: true
-last_modified_at: 2026-12-23
+executable_figure: true
+last_modified_at: 2026-12-26
 ---
 
 Nearly every team scaling a Large Language Model (LLM) hits the same wall: a Retrieval-Augmented Generation (RAG) assistant runs smoothly on short demo prompts, then crashes the entire GPU cluster with an Out-Of-Memory (OOM) error the moment concurrent users paste 10-page documents. The culprit is rarely the static model weights. The memory tax eating your inference budget under load is the **Key-Value (KV) cache**.
@@ -30,6 +31,8 @@ Here $L$ is the number of layers, $H_{\mathrm{kv}}$ is the number of Key-Value a
 
 *   **Standard Multi-Head Attention (MHA, $H_{\mathrm{kv}} = 64$):** Each token consumes $2 \times 80 \times 64 \times 128 \times 2 = \mathbf{2.62\text{ MB / token}}$. A single 8,192-token RAG request consumes **21.5 GB** of KV cache alone - exhausting remaining headroom on a 2x H100 node with just a single user.
 *   **Grouped-Query Attention (GQA, $H_{\mathrm{kv}} = 8$):** Sharing 8 KV heads across 64 Query heads (as in Llama-3-70B) cuts the cache footprint $8\times$ to **328 KB / token**, or **2.68 GB** per 8,192-token request. Even with GQA, however, 32 concurrent 8K-token sessions require **85.8 GB** of dynamic KV state on top of 140 GB of static weights - instantly saturating a 2x80 GB node and forcing a 4-GPU topology unless you optimize both allocation and precision.
+
+{% include executable-figure.html type="kv-cache-math" %}
 
 ## Why Contiguous Allocation Wastes Over Half Your VRAM
 

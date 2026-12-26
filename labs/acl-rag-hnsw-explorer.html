@@ -1,0 +1,268 @@
+---
+layout: default
+title: "Enterprise RAG: ACL-Filtered HNSW & Multi-Tenant KV Cache Explorer"
+description: "Interactive simulation of multi-tenant RBAC vector search and LLM prefix caching: visualize why post-filtering HNSW collapses to ~0% recall below 2% selectivity, how two-hop ACORN and inverted-ACL SIMD scans restore 98% recall, and how prompt block ordering preserves Copy-on-Write KV prefix isolation."
+permalink: /labs/acl-rag-hnsw-explorer/
+last_modified_at: 2026-12-26
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
+
+<div class="labs-page" id="aclLabRoot">
+  <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ site.baseurl }}/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ site.baseurl }}/labs/">Interactive Labs</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">ACL-Filtered HNSW &amp; RAG Cache</span>
+  </nav>
+
+  <section class="labs-intro" aria-label="Enterprise RAG Explorer Overview">
+    <div class="labs-intro-top">
+      <div class="labs-intro-title-block">
+        <h1 class="hero-headline">Enterprise RAG: ACL-Filtered HNSW &amp; KV Prefix-Cache Lab</h1>
+        <p class="labs-lead">Imagine a localization contractor cleared for 1.5% of a studio &amp; engineering workspace (Dune subtitle specs and Confluence RFCs) while 98.5% of the shared 10M-chunk index holds restricted Severance finale vaults and M&amp;A memos. Under naive ANN post-filtering, global top-K returns zero authorized chunks - and putting RBAC headers at token 0 destroys PagedAttention KV prefix reuse. Step through the 4-part walkthrough or click anywhere on the HNSW graph to relocate query q.</p>
+        <div class="labs-actions-row">
+          <button type="button" class="btn-solid" id="aclShareBtn">Share or Record Clip</button>
+          <a href="{{ site.baseurl }}/notebook-demo-to-enterprise-production/" class="btn-outline">Enterprise RAG Gaps Essay</a>
+          <a href="{{ site.baseurl }}/pagedattention-vllm/" class="btn-outline">PagedAttention &amp; CoW Essay</a>
+          <a href="{{ site.baseurl }}/labs/semantic-id-explainer/" class="btn-outline">Next Lab: Semantic-ID Drift</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-Click 60-FPS Social Clip Recorder (?record=1 or opened from Share Modal) -->
+  <div class="lab-recorder-bar" id="aclRecorderBar" hidden>
+    <div class="lab-recorder-left">
+      <span class="lab-rec-dot" aria-hidden="true"></span>
+      <span class="lab-recorder-title">60-FPS Social Clip Recorder</span>
+      <span class="lab-recorder-status" id="aclRecStatus">Ready - 60-FPS MP4/WebM export</span>
+    </div>
+    <div class="lab-recorder-controls">
+      <label class="visually-hidden" for="aclRecAspect">Video aspect ratio</label>
+      <select id="aclRecAspect" class="lab-select" style="inline-size: auto; min-block-size: 2.05rem; padding-block: 0.25rem;">
+        <option value="16x9" selected>16:9 Landscape (1600x900, X / YouTube)</option>
+        <option value="4x5">4:5 Portrait (1080x1350, LinkedIn / Mobile)</option>
+      </select>
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="aclRecGuidedBtn">Record 20s Guided Demo</button>
+      <button type="button" class="lab-chip-btn" id="aclRecManualBtn">Record Free-Play</button>
+    </div>
+  </div>
+
+  <!-- START HERE: Zero-Knowledge 4-Step Guided Interactive Walkthrough -->
+  <section class="lab-guided-section" aria-label="Guided Interactive Walkthrough">
+    <div class="lab-guided-header">
+      <span class="lab-guided-kicker">Start here: click Steps 1 to 4 to inspect RBAC vector retrieval &amp; KV isolation</span>
+      <span class="lab-guided-hint">Click anywhere inside Figure (a) to relocate the live query vector q</span>
+    </div>
+    <div class="lab-tour-grid" role="group" aria-label="Guided Enterprise RAG Scenarios">
+      <button type="button" class="lab-tour-btn is-active" id="aclStep1" data-step="1" aria-pressed="true">
+        <span class="lab-tour-step-tag">Step 1: Post-Filter Cliff</span>
+        <span class="lab-tour-title">0-Chunk Recall Collapse</span>
+        <span class="lab-tour-desc">At 1.5% RBAC access, global top-K hits restricted Severance/GTA vaults and gets dropped.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="aclStep2" data-step="2" aria-pressed="false">
+        <span class="lab-tour-step-tag">Step 2: Broken Bridges</span>
+        <span class="lab-tour-title">Naive Bitmask Dead-Ends</span>
+        <span class="lab-tour-desc">Skipping unauthorized hubs during HNSW search severs Layer-1 highways (~37% recall).</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="aclStep3" data-step="3" aria-pressed="false">
+        <span class="lab-tour-step-tag">Step 3: Hybrid Planner</span>
+        <span class="lab-tour-title">ACORN + &le;1.5% SIMD Scan</span>
+        <span class="lab-tour-desc">2-hop bridge expansion + inverted-ACL exact scan at &le;1.5% restores 97% recall in 8.7 ms.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="aclStep4" data-step="4" aria-pressed="false">
+        <span class="lab-tour-step-tag">Step 4: KV Cache Leak</span>
+        <span class="lab-tour-title">Prompt Prefix Isolation</span>
+        <span class="lab-tour-desc">Move immutable tool schemas ahead of tenant-salted RAG blocks for 78% safe CoW reuse.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Live Plain-English Narrative Banner -->
+  <div class="lab-narrative-banner" role="status" aria-live="polite">
+    <div class="lab-narrative-copy">
+      <span class="lab-narrative-title" id="aclNarrativeTitle">Step 1: Why global ANN search followed by permission post-filtering fails</span>
+      <p class="lab-narrative-text" id="aclNarrativeText">When a contractor holds permission to 1.5% of a shared workspace, global HNSW hops straight to query q yet fills its top-K slate with restricted vault docs nearby (red crosses in Figure a). Post-filtering drops every forbidden hit, starving the LLM of authorized context.</p>
+    </div>
+    <div class="lab-card-actions" id="aclNarrativeActionWrap">
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="aclQuickFixBtn">Enable Selectivity-Gated Hybrid Planner (97% Recall)</button>
+    </div>
+  </div>
+
+  <!-- 4-Column Editorial Telemetry Strip -->
+  <dl class="dataset-stats-strip" aria-live="polite">
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Authorized Recall@10</dt>
+      <dd class="ds-stat-value stat-tone-bad" id="aclMetricRecall">9.8%</dd>
+      <dd class="ds-stat-sub" id="aclMetricSurviving">~1 of 10 authorized chunks recovered</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Retrieval P99 Latency</dt>
+      <dd class="ds-stat-value stat-tone-good" id="aclMetricRetLat">6.4 ms</dd>
+      <dd class="ds-stat-sub" id="aclMetricPlanner">Global HNSW top-K &rarr; post-filter bitmask</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">CoW KV Prefix Reuse</dt>
+      <dd class="ds-stat-value stat-tone-good" id="aclMetricKvHit">78%</dd>
+      <dd class="ds-stat-sub" id="aclMetricTtft">Prefill TTFT: 56 ms</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Tenant Security Boundary</dt>
+      <dd class="ds-stat-value stat-tone-good" id="aclMetricSec">0 Leaks (Salted)</dd>
+      <dd class="ds-stat-sub" id="aclMetricSecSub">Shared tool prefix + (tenant_id, acl_epoch) RAG salt</dd>
+    </div>
+  </dl>
+
+  <!-- Pure White ZLab Figures -->
+  <div class="lab-stage" id="aclStageWrap">
+    <div class="lab-figure-grid-2">
+      <figure class="lab-figure-card" style="margin-inline: 0;">
+        <div class="lab-figure-bar">
+          <h3 class="lab-figure-title">(a) 2D HNSW Graph Traversal Under RBAC Selectivity</h3>
+          <button type="button" class="lab-chip-btn" id="aclRelocateQueryBtn" style="min-block-size: 1.75rem; padding: 0.18rem 0.58rem; font-size: 0.74rem;">Move Query q</button>
+        </div>
+        <div class="lab-canvas-stage">
+          <canvas id="aclGraphCanvas" class="lab-canvas lab-canvas-pointer" width="540" height="325" aria-label="2D multi-layer HNSW vector graph showing permitted blue chunks, restricted gray rings, greedy search path, post-filtered red crosses, and retrieved emerald hits"></canvas>
+        </div>
+        <figcaption class="lab-figure-caption">
+          <strong>How to interact:</strong> Click anywhere on the plane to move query <code>q</code> (black target). Solid blue dots are chunks permitted by the caller's RBAC bitmask; hollow gray rings are restricted vaults; red crosses mark post-filtered drops; emerald rings mark valid retrieved matches.
+        </figcaption>
+      </figure>
+
+      <figure class="lab-figure-card" style="margin-inline: 0;">
+        <div class="lab-figure-bar">
+          <h3 class="lab-figure-title">(b) Authorized Recall@10 Across Corpus Selectivity (0.3% &rarr; 50%)</h3>
+          <span class="lab-figure-meta" id="aclCurveMeta">Caller access: 1.5% (150,000 / 10M chunks)</span>
+        </div>
+        <div class="lab-canvas-stage">
+          <canvas id="aclCurveCanvas" class="lab-canvas lab-canvas-pointer" width="540" height="325" aria-label="Landscape line plot comparing Authorized Recall at 10 across corpus RBAC selectivity from 0.3 percent to 50 percent"></canvas>
+        </div>
+        <figcaption class="lab-figure-caption">
+          <strong>How to read:</strong> Drag horizontally to sweep caller access selectivity. Below <code>~3%</code> selectivity (shaded rose cliff), post-filtering and naive bitmasking collapse while selectivity-gated 2-hop + exact SIMD routing sustains <code>&gt;96%</code> recall.
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure class="lab-figure-card" style="margin-inline: 0; margin-block-start: 1rem;">
+      <div class="lab-figure-bar">
+        <h3 class="lab-figure-title">(c) Multi-Tenant Prompt Block Ordering &amp; PagedAttention KV Prefix Isolation</h3>
+        <button type="button" class="lab-chip-btn" id="aclTogglePromptBtn" style="min-block-size: 1.75rem; padding: 0.18rem 0.62rem; font-size: 0.74rem;">Switch Prompt Layout</button>
+      </div>
+      <div class="lab-canvas-stage">
+        <canvas id="aclKvCanvas" class="lab-canvas lab-canvas-schematic lab-canvas-wide" width="1100" height="215" aria-label="Side-by-side architectural block schematic comparing dynamic RBAC header at token 0 with 0 percent KV cache reuse against canonical immutable tool prefix first plus tenant-salted RAG blocks"></canvas>
+      </div>
+      <figcaption class="lab-figure-caption">
+        <strong>KV prefix rule:</strong> Copy-on-Write PagedAttention hashes KV blocks sequentially from token 0. Injecting caller RBAC metadata at token 0 invalidates every downstream block (top row: <code>0%</code> cache hit). Placing immutable system and MCP tool schemas first (bottom row) shares prefix KV safely while tenant-salting retrieved chunk hashes.
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Custom Enterprise RAG & KV Controls -->
+  <section class="lab-controls-card" style="margin-block-start: 1rem;" aria-label="Enterprise RAG and KV Controls">
+    <div class="lab-figure-bar">
+      <h2 class="lab-figure-title">Custom RBAC Selectivity, HNSW Strategy &amp; Prompt Prefix Controls</h2>
+      <span class="lab-figure-meta">Simulate contractor, IC, and executive access profiles</span>
+    </div>
+
+    <div class="lab-controls-grid">
+      <div class="lab-field">
+        <label class="lab-label" for="aclStrategySelect"><span>Vector ACL strategy</span></label>
+        <select id="aclStrategySelect" class="lab-select">
+          <option value="post_filter" selected>Global ANN &rarr; Post-Filter (Prototype Trap)</option>
+          <option value="naive_bitmask">Naive In-Graph Bitmask (Bridge Drop)</option>
+          <option value="hybrid_acorn">ACORN 2-Hop + &le;1.5% Exact SIMD (Prod)</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="aclSelectivityRange">
+          <span>Caller RBAC selectivity</span>
+          <span class="lab-label-accent" id="aclSelectivityVal">1.5% access</span>
+        </label>
+        <input type="range" id="aclSelectivityRange" class="lab-range" min="0" max="100" step="1" value="31" aria-valuetext="1.5 percent corpus access">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="aclEfRange">
+          <span>HNSW beam width (efSearch)</span>
+          <span class="lab-label-accent" id="aclEfVal">ef = 32</span>
+        </label>
+        <input type="range" id="aclEfRange" class="lab-range" min="16" max="128" step="16" value="32" aria-valuetext="efSearch 32">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="aclPromptSelect"><span>Prompt &amp; KV cache layout</span></label>
+        <select id="aclPromptSelect" class="lab-select">
+          <option value="canonical_salted" selected>Tool Prefix First + Tenant-Salted KV (Safe)</option>
+          <option value="acl_token0">Dynamic RBAC Header @ Token 0 (0% Hit)</option>
+          <option value="unsalted_shared">Unsalted Global Cache (Spoiler Bleed!)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concrete Retrieved Slate Inspector -->
+  <div class="lab-inspector-card">
+    <div class="lab-inspector-main">
+      <div class="lab-inspector-kicker" id="aclInspectorKicker">Live Query Planner &amp; Retrieved Top-K Audit</div>
+      <div class="lab-inspector-title" id="aclInspectorTitle">Loading retrieval diagnosis...</div>
+      <p class="lab-inspector-sub" id="aclInspectorSub"></p>
+    </div>
+    <div class="lab-inspector-badge-box" id="aclInspectorBox"></div>
+  </div>
+
+  <div class="section-heading-row">
+    <h2 class="section-kicker">Enterprise RAG Systems Blueprint</h2>
+  </div>
+  <div class="lab-takeaways-grid">
+    <article class="lab-takeaway-card">
+      <h3>Never Post-Filter Multi-Tenant ANN</h3>
+      <p>When a caller holds permissions to 1% of a shared index, global top-20 HNSW returns almost zero authorized chunks. Push ACL bitmasks directly into the vector query planner.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <h3>Route Selectivity &le; 1.5% to SIMD Scans</h3>
+      <p>Sparse predicates disconnect HNSW small-world bridges. At or below 1.5% selectivity on a 10M-chunk shard, scanning the caller's inverted ACL posting list directly with SIMD + BM25 is faster and 100% exact.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <h3>Salt KV Block Hashes After Tool Schemas</h3>
+      <p>Place immutable system instructions and MCP tool definitions in blocks <code>0..K</code> for fleet-wide Copy-on-Write sharing, then salt every retrieved RAG block hash with <code>(tenant_id, acl_epoch)</code>.</p>
+    </article>
+  </div>
+
+  <section class="lab-editorial-callout" aria-label="Enterprise RAG and Search Advisory">
+    <div class="lab-editorial-callout-copy">
+      <h3>Scaling Permission-Aware Enterprise Search, RAG, or Agent Infrastructure?</h3>
+      <p>Through Afterdays, I partner with enterprise engineering teams and vector/search platforms on permission-aware retrieval, hybrid ranking, and virtual team workshops.</p>
+    </div>
+    <div class="lab-card-actions">
+      <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=lab_acl_hnsw" target="_blank" rel="noopener" class="btn-solid" data-collab-track="acl_lab_tally">Inquire via Afterdays ↗</a>
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=acl_lab" target="_blank" rel="noopener" class="btn-outline" data-collab-track="acl_lab_substack">Subscribe on Substack ↗</a>
+    </div>
+  </section>
+</div>
+
+<dialog id="aclShareDialog" class="lab-dialog" closedby="any" aria-labelledby="aclShareTitle">
+  <div class="lab-dialog-inner">
+    <div class="lab-dialog-head">
+      <div>
+        <h2 id="aclShareTitle">Share Enterprise RAG &amp; ACL Simulation</h2>
+      </div>
+      <button type="button" class="lab-chip-btn" id="aclCloseDialogBtn">Close</button>
+    </div>
+    <p style="font-size: var(--text-sm); margin: 0;">Copy a reproducible simulation URL, download a 2400x1350 pure-vector PNG figure, or record a 20-second 60-FPS clip:</p>
+    <pre class="lab-share-pre" id="aclShareText"></pre>
+    <div class="lab-card-actions">
+      <button type="button" class="btn-solid" id="aclCopyLinkBtn">Copy Summary &amp; URL</button>
+      <button type="button" class="btn-outline" id="aclDownloadPngBtn">Download PNG</button>
+      <button type="button" class="btn-outline" id="aclModalRecordBtn">Record 20s 60-FPS Clip</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="{{ site.baseurl }}/assets/labs/social-clip-recorder.js" defer></script>
+<script src="{{ site.baseurl }}/assets/labs/acl-rag-hnsw-explorer.js" defer></script>

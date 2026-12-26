@@ -7,7 +7,8 @@ mathjax: false
 summary: "How PagedAttention decouples logical and physical VRAM to cut KV-cache waste from 60% to under 4%, unlock Copy-on-Write prefix sharing, and enable continuous batching."
 image: "/images/blog/paged-attention.svg"
 show_hero: true
-last_modified_at: 2026-12-23
+executable_figure: true
+last_modified_at: 2026-12-26
 ---
 
 "We are hitting Out-Of-Memory crashes under peak traffic; we need to order more H100s." That reflex is one of the costliest mistakes engineering teams make when scaling Large Language Models (LLMs). Before adding silicon, inspect your actual KV-cache utilization: under naive contiguous allocation, teams routinely leave 50% to 60% of physical GPU VRAM reserved yet empty.
@@ -25,6 +26,8 @@ In real traffic where median answers are 180 tokens against a 4,096-token ceilin
 PagedAttention resolves all three leaks by applying OS virtual memory directly to attention tensors. Instead of allocating one monolithic buffer per sequence, the runtime divides physical GPU KV memory into fixed-size **physical blocks**, each holding the Key and Value vectors for exactly `B` tokens (typically `B = 16`). From the model's perspective, a request's token sequence remains a clean contiguous array of **logical blocks** (`Logical Block 0`, `Logical Block 1`, ...).
 
 A lightweight per-request **Block Table** translates each logical block index to its physical block address in VRAM alongside a fill counter tracking how many of the `B` slots are occupied. Physical blocks can live scattered anywhere across GPU memory, and a new physical block is claimed lazily only when the previous block reaches token `B`. Internal waste can occur strictly in the single trailing block of an active sequence - bounding average memory waste to `B / 2` tokens per request (under 4% in practice).
+
+{% include executable-figure.html type="paged-attention" %}
 
 ## Copy-on-Write Prefix Sharing and Continuous Batching
 

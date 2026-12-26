@@ -38,7 +38,7 @@
   var DOMAIN_LABELS = {
     knowledge: 'Knowledge (OpenAlex AI)',
     fashion: 'Fashion (ModCloth / RTR)',
-    media: 'Media (IMDb Synopses)'
+    media: 'Media (IMDb Films & Series)'
   };
 
   var NODE_PALETTE = [
@@ -220,7 +220,9 @@
     for (var i = 0; i < dom.tourBtns.length; i++) {
       var btn = dom.tourBtns[i];
       if (!btn) continue;
-      btn.classList.toggle('is-active', state.activeTourStep === (i + 1));
+      var act = state.activeTourStep === (i + 1);
+      btn.classList.toggle('is-active', act);
+      btn.setAttribute('aria-pressed', act ? 'true' : 'false');
     }
   }
 
@@ -291,11 +293,11 @@
       populateItemDropdown();
       state.selectedItemIndex = findItemIndexBySubstring('Emergent Tool Use');
     } else if (stepNum === 4) {
-      state.domain = 'knowledge';
+      state.domain = 'media';
       state.tokenizer = 'srq_vae';
       state.policy = 'frozenT4';
       state.window = 12;
-      state.customQuery = 'Sub-15ms SLM Complexity Router for MCP Tool Agents';
+      state.customQuery = 'Dune: Part Two - Arrakis Desert Sci-Fi Adventure Epic';
       populateItemDropdown();
     }
 
@@ -1312,10 +1314,10 @@
   function drawExportPanel(c, x, y, w, h, title, rightMeta, sceneFn) {
     c.save();
     c.fillStyle = '#FFFFFF';
-    c.strokeStyle = '#CBD5E1';
-    c.lineWidth = 1.25;
+    c.strokeStyle = '#111111';
+    c.lineWidth = 1.3;
     c.beginPath();
-    c.roundRect(x, y, w, h, 6);
+    c.roundRect(x, y, w, h, 5);
     c.fill();
     c.stroke();
 
@@ -1383,7 +1385,7 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('DRIFTSID-BENCH · GENERATIVE RECOMMENDER SYSTEMS', pad, 32);
+    c.fillText('DriftSID-Bench · Generative Recommender Systems', pad, 32);
 
     c.fillStyle = '#64748B';
     c.font = '13px Arial, Helvetica, sans-serif';
@@ -1403,10 +1405,10 @@
     var kpiY = 104;
     var kpiH = 68;
     c.fillStyle = '#FFFFFF';
-    c.strokeStyle = '#CBD5E1';
+    c.strokeStyle = '#111111';
     c.lineWidth = 1.25;
     c.beginPath();
-    c.roundRect(pad, kpiY, contentW, kpiH, 6);
+    c.roundRect(pad, kpiY, contentW, kpiH, 5);
     c.fill();
     c.stroke();
 
@@ -1414,10 +1416,10 @@
     var activeItem = getActiveItem();
     var mutated = useRefit && sidKey(getItemSid(activeItem, 'frozenT4')) !== sidKey(getItemSid(activeItem));
     var tiles = [
-      { k: 'QUANTIZED SEMANTIC ID', v: dom.metricSidCode.textContent, col: (state.policy === 'naiveT8' && mutated) ? '#B91C1C' : '#0F172A' },
-      { k: 'COLLISION RATE @ T' + state.window, v: dom.metricCollPct.textContent, col: '#B45309' },
-      { k: 'RESIDUAL COUPLING |COS|', v: dom.metricCosOrth.textContent, col: '#047857' },
-      { k: 'DOWNSTREAM NDCG@10', v: dom.metricLifecycleImpact.textContent, col: state.policy === 'naiveT8' && state.window >= 8 ? '#B91C1C' : '#047857' }
+      { k: 'Quantized Semantic ID', v: dom.metricSidCode.textContent, col: (state.policy === 'naiveT8' && mutated) ? '#B91C1C' : '#0F172A' },
+      { k: 'Collision rate @ T' + state.window, v: dom.metricCollPct.textContent, col: '#B45309' },
+      { k: 'Residual coupling |cos|', v: dom.metricCosOrth.textContent, col: '#047857' },
+      { k: 'Downstream NDCG@10', v: dom.metricLifecycleImpact.textContent, col: state.policy === 'naiveT8' && state.window >= 8 ? '#B91C1C' : '#047857' }
     ];
     var colW = contentW / 4;
     for (var i = 0; i < 4; i++) {
@@ -1430,8 +1432,8 @@
         c.lineTo(tx, kpiY + kpiH - 10);
         c.stroke();
       }
-      c.fillStyle = '#64748B';
-      c.font = 'bold 11px Arial, Helvetica, sans-serif';
+      c.fillStyle = '#475569';
+      c.font = '12px Arial, Helvetica, sans-serif';
       c.fillText(tiles[i].k, tx + 16, kpiY + 23);
       c.fillStyle = tiles[i].col;
       c.font = 'bold ' + (i === 0 && tiles[i].v.length > 14 ? '18px' : '22px') + ' Arial, Helvetica, sans-serif';
@@ -1743,6 +1745,7 @@
 
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       dom.shareDialog.addEventListener('click', function (e) {
+        if (e.target !== dom.shareDialog) return;
         var rect = dom.shareDialog.getBoundingClientRect();
         var inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
         if (!inside) dom.shareDialog.close();

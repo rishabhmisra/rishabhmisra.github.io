@@ -171,7 +171,7 @@
     sim.waveIndex = 1;
     sim.waveName = sim.mode === 'sandbox'
       ? 'Sandbox mode active - adjust traffic or click Switches 1-5'
-      : (sim.running ? 'Wave 1 of 5: Unrouted 70B Cost Bleed' : 'Waiting to start - click Start 90-Second Simulation');
+      : (sim.running ? 'Wave 1 of 5: Morning Standup & Routine Jira Lookups (85% Simple)' : 'Waiting to start - click Start 90-Second Simulation');
     sim.activeAlert = '';
     sim.waveBreachTicks = [0, 0, 0, 0, 0];
     sim.waveTotalTicks = [0, 0, 0, 0, 0];
@@ -237,30 +237,30 @@
 
       if (t < 18) {
         sim.waveIndex = 1;
-        sim.waveName = 'Wave 1 of 5: Unrouted 70B Cost Bleed (85% Simple Queries)';
+        sim.waveName = 'Wave 1 of 5: Morning Standup & Routine Lookups (85% Simple Traffic)';
         sim.qpsM = (0.15 + (t / 18) * 1.35) * waveJitter;
         sim.alpha = 0.78;
       } else if (t < 38) {
         sim.waveIndex = 2;
-        sim.waveName = 'Wave 2 of 5: 2,048-Token Multimodal Image Prefill Burst';
+        sim.waveName = 'Wave 2 of 5: Eras Tour Presale - 2K Seat-Map Image Uploads';
         sim.qpsM = (1.5 + ((t - 18) / 20) * 2.2) * waveJitter;
         sim.alpha = 0.76;
         visionActive = true;
       } else if (t < 56) {
         sim.waveIndex = 3;
-        sim.waveName = 'Wave 3 of 5: Structured Code Surge (Batch >= 64 Crossover)';
+        sim.waveName = 'Wave 3 of 5: Super Bowl Halftime Live-Thread Surge (Batch >= 64)';
         sim.qpsM = (3.7 + ((t - 38) / 18) * 2.7) * waveJitter;
         sim.alpha = 0.81;
         visionActive = (t % 7) < 2.4;
       } else if (t < 74) {
         sim.waveIndex = 4;
-        sim.waveName = 'Wave 4 of 5: High-Entropy Reasoning Spike (\u03b1 Drops to 0.31)';
+        sim.waveName = 'Wave 4 of 5: Severance Finale Debate - High-Entropy Theories (\u03b1 = 0.31)';
         sim.qpsM = (6.4 + ((t - 56) / 18) * 2.0) * waveJitter;
         sim.alpha = 0.31;
         visionActive = true;
       } else {
         sim.waveIndex = 5;
-        sim.waveName = 'Wave 5 of 5: 10.0M QPS Peak + Downstream MCP 504 Timeout Storm';
+        sim.waveName = 'Wave 5 of 5: World Cup Shootout + Ticket-Booking MCP 504 Storm';
         sim.qpsM = Math.min(10.2, (8.4 + ((t - 74) / 16) * 1.65) * waveJitter);
         sim.alpha = 0.34;
         visionActive = true;
@@ -885,7 +885,7 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('AI SYSTEMS AT SCALE · 8x H100 SERVING SIMULATOR', pad, 32);
+    c.fillText('AI Systems at Scale · 8x H100 Serving Simulator', pad, 32);
 
     var slaPct = ((sim.slaTicksGood / Math.max(1, sim.slaTicksTotal)) * 100).toFixed(1) + '%';
     c.fillStyle = '#64748B';
@@ -909,10 +909,10 @@
     var kpiY = 104;
     var kpiH = 68;
     c.fillStyle = '#FFFFFF';
-    c.strokeStyle = '#CBD5E1';
+    c.strokeStyle = '#111111';
     c.lineWidth = 1.25;
     c.beginPath();
-    c.roundRect(pad, kpiY, contentW, kpiH, 6);
+    c.roundRect(pad, kpiY, contentW, kpiH, 5);
     c.fill();
     c.stroke();
 
@@ -920,10 +920,10 @@
     var p99Col = p99Round <= 240 ? '#047857' : (p99Round <= SLA_CEILING_MS ? '#B45309' : '#B91C1C');
     var gmCol = sim.grossMargin >= 60 ? '#047857' : (sim.grossMargin >= 20 ? '#B45309' : '#B91C1C');
     var tiles = [
-      { k: 'INGRESS LOAD', v: sim.finished ? ('Peak ' + sim.peakQpsM.toFixed(2) + 'M QPS') : dom.metricLoad.textContent, col: '#0F172A' },
-      { k: 'P99 TAIL LATENCY (<350 MS)', v: p99Round + ' ms', col: p99Col },
-      { k: 'MICRO-BATCH & DRAFT \u03b1', v: 'Batch ' + sim.batchSize + ' · \u03b1=' + sim.alpha.toFixed(2), col: '#0F172A' },
-      { k: 'GROSS MARGIN', v: sim.grossMargin.toFixed(1) + '%', col: gmCol }
+      { k: 'Ingress load', v: sim.finished ? ('Peak ' + sim.peakQpsM.toFixed(2) + 'M QPS') : dom.metricLoad.textContent, col: '#0F172A' },
+      { k: 'P99 tail latency (<350 ms)', v: p99Round + ' ms', col: p99Col },
+      { k: 'Micro-batch & draft \u03b1', v: 'Batch ' + sim.batchSize + ', \u03b1=' + sim.alpha.toFixed(2), col: '#0F172A' },
+      { k: 'Gross margin', v: sim.grossMargin.toFixed(1) + '%', col: gmCol }
     ];
     var colW = contentW / 4;
     for (var i = 0; i < 4; i++) {
@@ -936,8 +936,8 @@
         c.lineTo(tx, kpiY + kpiH - 10);
         c.stroke();
       }
-      c.fillStyle = '#64748B';
-      c.font = 'bold 11px Arial, Helvetica, sans-serif';
+      c.fillStyle = '#475569';
+      c.font = '12px Arial, Helvetica, sans-serif';
       c.fillText(tiles[i].k, tx + 16, kpiY + 23);
       c.fillStyle = tiles[i].col;
       c.font = 'bold 22px Arial, Helvetica, sans-serif';
@@ -956,10 +956,10 @@
       var barH = 32;
       c.save();
       c.fillStyle = '#FFFFFF';
-      c.strokeStyle = '#CBD5E1';
-      c.lineWidth = 1.25;
+      c.strokeStyle = '#111111';
+      c.lineWidth = 1.3;
       c.beginPath();
-      c.roundRect(cardX, cardY, cardW, cardH, 6);
+      c.roundRect(cardX, cardY, cardW, cardH, 5);
       c.fill();
       c.stroke();
 
@@ -1213,6 +1213,7 @@
 
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       dom.scoreDialog.addEventListener('click', function (e) {
+        if (e.target !== dom.scoreDialog) return;
         var rect = dom.scoreDialog.getBoundingClientRect();
         var inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
         if (!inside) dom.scoreDialog.close();

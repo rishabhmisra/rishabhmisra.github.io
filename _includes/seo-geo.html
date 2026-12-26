@@ -815,6 +815,57 @@ and Top 1% cited researcher (1,300+ citations, 200K+ Kaggle downloads)." %}
           { "@type": "ListItem", "position": 2, "name": "Research & Book", "item": "https://rishabhmisra.github.io/publications/#book" },
           { "@type": "ListItem", "position": 3, "name": {{ clean_page_title | jsonify }}, "item": {{ canonical_url | jsonify }} }
         ]
+      }{% elsif canonical_path == "/labs/" %}{
+        "@type": "CollectionPage",
+        "@id": "https://rishabhmisra.github.io/labs/#collection",
+        "url": "https://rishabhmisra.github.io/labs/",
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "dateModified": {{ seo_date_modified | jsonify }},
+        "inLanguage": "en-US",
+        "about": { "@id": "https://rishabhmisra.github.io/#person" },
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" },
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": 5,
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Semantic-ID, Prefix-Trie & Catalog-Drift Explorer", "url": "https://rishabhmisra.github.io/labs/semantic-id-explainer/" },
+            { "@type": "ListItem", "position": 2, "name": "Survive 10M QPS: GPU & Agent Serving Simulator", "url": "https://rishabhmisra.github.io/labs/survive-10m-qps/" },
+            { "@type": "ListItem", "position": 3, "name": "GPU Roofline, Prefix-Cache & Agent Gross-Margin Simulator", "url": "https://rishabhmisra.github.io/labs/gpu-roofline-margin-calculator/" },
+            { "@type": "ListItem", "position": 4, "name": "Pairwise LLM-Judge Position & Verbosity Bias Auditor", "url": "https://rishabhmisra.github.io/labs/llm-judge-bias-auditor/" },
+            { "@type": "ListItem", "position": 5, "name": "Enterprise RAG: ACL-Filtered HNSW & KV Prefix-Cache Lab", "url": "https://rishabhmisra.github.io/labs/acl-rag-hnsw-explorer/" }
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://rishabhmisra.github.io/labs/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Interactive AI Architecture Labs", "item": "https://rishabhmisra.github.io/labs/" }
+        ]
+      }{% elsif canonical_path contains "/labs/" %}{
+        "@type": "WebApplication",
+        "@id": {{ canonical_url | append: "#webapp" | jsonify }},
+        "url": {{ canonical_url | jsonify }},
+        "name": {{ clean_page_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Browser-Native HTML5 Canvas)",
+        "isAccessibleForFree": true,
+        "dateModified": {{ seo_date_modified | jsonify }},
+        "inLanguage": "en-US",
+        "author": { "@id": "https://rishabhmisra.github.io/#person" },
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": {{ canonical_url | append: "#breadcrumb" | jsonify }},
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Interactive AI Architecture Labs", "item": "https://rishabhmisra.github.io/labs/" },
+          { "@type": "ListItem", "position": 3, "name": {{ clean_page_title | jsonify }}, "item": {{ canonical_url | jsonify }} }
+        ]
       }{% else %}{
         "@type": "WebPage",
         "@id": {{ canonical_url | append: "#webpage" | jsonify }},

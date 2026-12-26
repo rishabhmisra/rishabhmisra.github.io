@@ -1,14 +1,14 @@
 ---
 layout: default
 title: "Interactive AI Architecture Labs"
-description: "Browser-native interactive simulations for machine learning modeling, retrieval, evaluation, and production AI systems architecture."
+description: "Browser-native interactive simulations for machine learning modeling, GPU roofline physics, enterprise RAG permissions, and LLM evaluation harnesses."
 permalink: /labs/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 ---
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
 
-<div class="labs-page">
+<div class="labs-page" id="labsHubRoot">
   <section class="labs-intro" aria-label="Interactive Labs Overview">
     <div class="labs-intro-title-block">
       <h1 class="hero-headline">Interactive AI Architecture Labs</h1>
@@ -16,9 +16,28 @@ last_modified_at: 2026-12-25
     </div>
   </section>
 
-  <div class="labs-hub-grid">
+  <!-- Scalable Category Filter Bar (?topic=...) -->
+  <div class="labs-filter-bar" role="group" aria-label="Filter interactive labs by systems domain">
+    <button type="button" class="labs-filter-pill" data-lab-filter="all" aria-pressed="true">
+      <span>All Labs</span><span class="labs-filter-count">(5)</span>
+    </button>
+    <button type="button" class="labs-filter-pill" data-lab-filter="serving" aria-pressed="false">
+      <span>LLM &amp; GPU Serving</span><span class="labs-filter-count">(2)</span>
+    </button>
+    <button type="button" class="labs-filter-pill" data-lab-filter="recsys" aria-pressed="false">
+      <span>Generative RecSys</span><span class="labs-filter-count">(1)</span>
+    </button>
+    <button type="button" class="labs-filter-pill" data-lab-filter="rag" aria-pressed="false">
+      <span>Enterprise RAG &amp; ACLs</span><span class="labs-filter-count">(1)</span>
+    </button>
+    <button type="button" class="labs-filter-pill" data-lab-filter="evals" aria-pressed="false">
+      <span>Evaluation &amp; Judges</span><span class="labs-filter-count">(1)</span>
+    </button>
+  </div>
+
+  <div class="labs-hub-grid" id="labsHubGrid">
     <!-- LAB 01: SEMANTIC-ID & CATALOG-DRIFT EXPLORER -->
-    <article class="lab-card">
+    <article class="lab-card" data-lab-category="recsys">
       <div class="lab-card-bar">
         <span class="lab-card-num">Generative Recommender Systems</span>
         <span>DriftSID-Bench Companion</span>
@@ -32,19 +51,16 @@ last_modified_at: 2026-12-25
           </defs>
           <rect x="0" y="0" width="460" height="124" fill="#FFFFFF"/>
 
-          <!-- Dense vector input (ZLab crisp black border + Arial sans) -->
           <rect x="10" y="42" width="84" height="40" rx="3" fill="#F0F9FF" stroke="#111111" stroke-width="1.5"/>
           <text x="52" y="59" text-anchor="middle" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Item vector</text>
           <text x="52" y="74" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="10">384-d content</text>
 
           <line x1="96" y1="62" x2="128" y2="62" stroke="#111111" stroke-width="1.5" marker-end="url(#zArrow1)"/>
 
-          <!-- 3-Tuple Semantic ID -->
           <rect x="132" y="42" width="118" height="40" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
           <text x="191" y="59" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="11.5">[01, 16, 11]</text>
           <text x="191" y="74" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="10">3-hop SRQ code</text>
 
-          <!-- Short sharp arrows to Prefix-Trie leaves -->
           <line x1="252" y1="54" x2="298" y2="28" stroke="#111111" stroke-width="1.5" marker-end="url(#zArrow1)"/>
           <line x1="252" y1="62" x2="298" y2="62" stroke="#111111" stroke-width="1.3" marker-end="url(#zArrow1)"/>
           <line x1="252" y1="70" x2="298" y2="96" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="3 2.5"/>
@@ -84,7 +100,7 @@ last_modified_at: 2026-12-25
     </article>
 
     <!-- LAB 02: SURVIVE 10M QPS SERVING SIMULATOR -->
-    <article class="lab-card">
+    <article class="lab-card" data-lab-category="serving">
       <div class="lab-card-bar">
         <span class="lab-card-num">LLM &amp; GPU Serving Physics</span>
         <span>90s Simulation + Sandbox</span>
@@ -98,7 +114,6 @@ last_modified_at: 2026-12-25
           </defs>
           <rect x="0" y="0" width="460" height="124" fill="#FFFFFF"/>
 
-          <!-- Left Routing Schematic -->
           <rect x="10" y="18" width="114" height="36" rx="3" fill="#ECFDF5" stroke="#111111" stroke-width="1.4"/>
           <text x="67" y="34" text-anchor="middle" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="11">15 ms SLM router</text>
           <text x="67" y="47" text-anchor="middle" fill="#065F46" font-family="Arial, Helvetica, sans-serif" font-size="9.5">85% fast-path traffic</text>
@@ -116,7 +131,6 @@ last_modified_at: 2026-12-25
 
           <line x1="266" y1="62" x2="286" y2="62" stroke="#111111" stroke-width="1.4" marker-end="url(#zArrow2)"/>
 
-          <!-- Right Landscape Latency Plot -->
           <rect x="290" y="14" width="158" height="34" fill="#FEF2F2"/>
           <line x1="290" y1="48" x2="448" y2="48" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="3 2.5"/>
           <text x="296" y="27" fill="#991B1B" font-family="Arial, Helvetica, sans-serif" font-size="9.5">&gt; 350 ms SLA breach</text>
@@ -127,7 +141,7 @@ last_modified_at: 2026-12-25
       </div>
       <div class="lab-card-body">
         <h2 class="lab-card-title">Survive 10M QPS: GPU &amp; Agent Serving Simulator</h2>
-        <p class="lab-card-desc">Toggle five real serving optimizations live as traffic scales from 150K to 10M QPS - and see why leaving W4A16 INT4 or speculative draft heads active in the wrong regime slows you down.</p>
+        <p class="lab-card-desc">Toggle five real serving optimizations across live-event traffic shocks (Eras Tour seat-map uploads, Super Bowl threads, Severance finale debates, and World Cup MCP timeouts) scaling to 10M QPS.</p>
         <div class="lab-card-metrics">
           <div class="lab-mini-stat">
             <span class="lab-mini-k">Load envelope</span>
@@ -148,6 +162,206 @@ last_modified_at: 2026-12-25
         </div>
       </div>
     </article>
+
+    <!-- LAB 03: GPU ROOFLINE, PREFIX-CACHE & GROSS-MARGIN SIMULATOR -->
+    <article class="lab-card" data-lab-category="serving">
+      <div class="lab-card-bar">
+        <span class="lab-card-num">Silicon Roofline &amp; Unit Economics</span>
+        <span>H100 / H200 / B200 / L40S</span>
+      </div>
+      <div class="lab-card-diagram">
+        <svg class="lab-card-svg" viewBox="0 0 460 124" role="img" aria-label="Log-log GPU roofline slope connected to a SaaS gross-margin cost waterfall">
+          <defs>
+            <marker id="zArrow4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111111"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="124" fill="#FFFFFF"/>
+
+          <!-- Left Roofline Plot -->
+          <rect x="12" y="14" width="184" height="94" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+          <line x1="110" y1="14" x2="110" y2="108" stroke="#64748B" stroke-width="1.1" stroke-dasharray="3 2.5"/>
+          <path d="M22 96 L110 34 L188 34" fill="none" stroke="#047857" stroke-width="2"/>
+          <path d="M22 96 L92 52 L188 52" fill="none" stroke="#1b76d2" stroke-width="1.6" stroke-dasharray="3.5 2.5"/>
+          <circle cx="62" cy="68" r="4.5" fill="#C2410C" stroke="#FFFFFF" stroke-width="1.2"/>
+          <text x="20" y="28" fill="#065F46" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Native FP8 roof</text>
+          <text x="116" y="65" fill="#1b76d2" font-family="Arial, Helvetica, sans-serif" font-size="9.5">W4A16 cap</text>
+          <text x="20" y="102" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="9.5">HBM slope (Ops/B)</text>
+
+          <line x1="202" y1="62" x2="228" y2="62" stroke="#111111" stroke-width="1.4" marker-end="url(#zArrow4)"/>
+
+          <!-- Right Sharp-Bar Gross Margin Waterfall -->
+          <rect x="234" y="14" width="214" height="94" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+          <rect x="392" y="15" width="55" height="92" fill="#FEF2F2"/>
+          <line x1="392" y1="14" x2="392" y2="108" stroke="#111111" stroke-width="1.3" stroke-dasharray="3.5 2.5"/>
+          <text x="396" y="27" fill="#991B1B" font-family="Arial, Helvetica, sans-serif" font-size="9">$18 cap</text>
+
+          <rect x="242" y="34" width="194" height="14" fill="#dc8969" stroke="#111111" stroke-width="1"/>
+          <text x="246" y="45" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Unrouted 5-hop ($49.9 / 1K)</text>
+
+          <rect x="242" y="58" width="72" height="14" fill="#1b76d2" stroke="#111111" stroke-width="1"/>
+          <text x="319" y="69" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="9.5">+75% cache</text>
+
+          <rect x="242" y="82" width="32" height="14" fill="#047857" stroke="#111111" stroke-width="1"/>
+          <text x="280" y="93" fill="#065F46" font-family="Arial, Helvetica, sans-serif" font-size="9.5">+15ms SLM (+90% GM)</text>
+        </svg>
+      </div>
+      <div class="lab-card-body">
+        <h2 class="lab-card-title">GPU Roofline, Prefix-Cache &amp; Agent Gross-Margin Simulator</h2>
+        <p class="lab-card-desc">Drag along H100, H200, B200, and L40S log-log rooflines to model Batch-64 quantization crossovers, MoE expert-union bandwidth, Copy-on-Write prefix caching, and 15 ms SLM query routing margins.</p>
+        <div class="lab-card-metrics">
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Accelerators</span>
+            <span class="lab-mini-v">H100 / H200 / B200</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Architectures</span>
+            <span class="lab-mini-v">70B, 8B, 235B MoE</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Output</span>
+            <span class="lab-mini-v">$ / 1K &amp; Margin %</span>
+          </div>
+        </div>
+        <div class="lab-card-actions">
+          <a href="{{ site.baseurl }}/labs/gpu-roofline-margin-calculator/" class="btn-solid">Launch Calculator</a>
+          <a href="{{ site.baseurl }}/quantization-tradeoffs-unpacking-tax/" class="btn-outline">Unpacking Tax Essay</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 04: PAIRWISE LLM-JUDGE POSITION & VERBOSITY BIAS AUDITOR -->
+    <article class="lab-card" data-lab-category="evals">
+      <div class="lab-card-bar">
+        <span class="lab-card-num">Evaluation &amp; Release Gates</span>
+        <span>Built-In + Local CSV / JSONL</span>
+      </div>
+      <div class="lab-card-diagram">
+        <svg class="lab-card-svg" viewBox="0 0 460 124" role="img" aria-label="Schematic of 3x3 bidirectional swap contingency matrix and length-debiased win-rate comparison">
+          <defs>
+            <marker id="zArrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111111"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="124" fill="#FFFFFF"/>
+
+          <!-- Left 2x2 Swap Contingency Mini-Grid -->
+          <text x="92" y="22" text-anchor="middle" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="10.5">(A, B) vs. (B, A) swap parity</text>
+          <rect x="16" y="30" width="74" height="36" fill="#EFF6FF" stroke="#111111" stroke-width="1.3"/>
+          <text x="53" y="52" text-anchor="middle" fill="#1b76d2" font-family="Arial, Helvetica, sans-serif" font-size="10.5">Stable A</text>
+
+          <rect x="92" y="30" width="74" height="36" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.3"/>
+          <text x="129" y="52" text-anchor="middle" fill="#991B1B" font-family="Arial, Helvetica, sans-serif" font-size="10.5">32.0% flip!</text>
+
+          <rect x="16" y="68" width="74" height="36" fill="#FFFBEB" stroke="#111111" stroke-width="1.3"/>
+          <text x="53" y="90" text-anchor="middle" fill="#92400E" font-family="Arial, Helvetica, sans-serif" font-size="10.5">Order bias</text>
+
+          <rect x="92" y="68" width="74" height="36" fill="#ECFDF5" stroke="#111111" stroke-width="1.3"/>
+          <text x="129" y="90" text-anchor="middle" fill="#065F46" font-family="Arial, Helvetica, sans-serif" font-size="10.5">Stable B</text>
+
+          <line x1="174" y1="67" x2="202" y2="67" stroke="#111111" stroke-width="1.4" marker-end="url(#zArrow3)"/>
+
+          <!-- Right Leaderboard Debiasing Frame -->
+          <rect x="208" y="16" width="240" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+          <line x1="328" y1="16" x2="328" y2="108" stroke="#111111" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+          <text x="328" y="29" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="9.5">50% parity</text>
+
+          <rect x="328" y="40" width="74" height="16" fill="#dc8969" stroke="#111111" stroke-width="1"/>
+          <text x="216" y="52" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="10">Naive 1-pass (61%)</text>
+
+          <rect x="298" y="72" width="30" height="16" fill="#B91C1C" stroke="#111111" stroke-width="1"/>
+          <text x="336" y="84" fill="#991B1B" font-family="Arial, Helvetica, sans-serif" font-size="10">Debiased (46% - Hold)</text>
+        </svg>
+      </div>
+      <div class="lab-card-body">
+        <h2 class="lab-card-title">Pairwise LLM-Judge Position &amp; Verbosity Bias Auditor</h2>
+        <p class="lab-card-desc">Inspect how single-pass 1-5 star LLM judges hallucinate offline wins via position flips and verbosity padding - or drop your own pairwise CSV/JSONL locally in your browser to compute debiased 95% CIs.</p>
+        <div class="lab-card-metrics">
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Local BYOD</span>
+            <span class="lab-mini-v">CSV / JSONL Drop</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Calibrations</span>
+            <span class="lab-mini-v">Swap + &Delta;L Logistic</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Agreement</span>
+            <span class="lab-mini-v">Wilson CI &amp; &kappa;</span>
+          </div>
+        </div>
+        <div class="lab-card-actions">
+          <a href="{{ site.baseurl }}/labs/llm-judge-bias-auditor/" class="btn-solid">Launch Auditor</a>
+          <a href="{{ site.baseurl }}/offline-metric-mirage-llm-judge-evals/" class="btn-outline">Metric Mirage Essay</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 05: ENTERPRISE RAG ACL-FILTERED HNSW & KV ISOLATION LAB -->
+    <article class="lab-card" data-lab-category="rag">
+      <div class="lab-card-bar">
+        <span class="lab-card-num">Enterprise Search, RAG &amp; Security</span>
+        <span>HNSW RBAC + Multi-Tenant KV</span>
+      </div>
+      <div class="lab-card-diagram">
+        <svg class="lab-card-svg" viewBox="0 0 460 124" role="img" aria-label="Schematic of RBAC-filtered HNSW small-world graph traversal and tenant-salted KV prefix blocks">
+          <defs>
+            <marker id="zArrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111111"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="124" fill="#FFFFFF"/>
+
+          <!-- Left HNSW RBAC Graph -->
+          <rect x="12" y="14" width="192" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+          <line x1="34" y1="34" x2="104" y2="30" stroke="#047857" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+          <line x1="104" y1="30" x2="168" y2="78" stroke="#047857" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+          <line x1="34" y1="34" x2="82" y2="76" stroke="#047857" stroke-width="1.8"/>
+          <line x1="82" y1="76" x2="168" y2="78" stroke="#047857" stroke-width="1.8"/>
+
+          <circle cx="34" cy="34" r="4.5" fill="#1b76d2"/>
+          <circle cx="104" cy="30" r="4.2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.3"/>
+          <circle cx="82" cy="76" r="4.5" fill="#1b76d2"/>
+          <circle cx="144" cy="64" r="4" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.4"/>
+          <circle cx="168" cy="78" r="6" fill="#ECFDF5" stroke="#047857" stroke-width="1.8"/>
+          <circle cx="182" cy="84" r="4.5" fill="#111111"/>
+          <text x="22" y="101" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="9.5">1.5% ACL: 2-hop + SIMD (97%)</text>
+
+          <line x1="210" y1="62" x2="236" y2="62" stroke="#111111" stroke-width="1.4" marker-end="url(#zArrow5)"/>
+
+          <!-- Right Canonical KV Prefix Isolation Stack -->
+          <rect x="242" y="20" width="206" height="36" rx="3" fill="#EFF6FF" stroke="#111111" stroke-width="1.4"/>
+          <text x="345" y="36" text-anchor="middle" fill="#1b76d2" font-family="Arial, Helvetica, sans-serif" font-size="10.5">Blocks 0..K: Immutable MCP tools</text>
+          <text x="345" y="49" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="9.5">78% fleet-wide CoW prefix reuse</text>
+
+          <rect x="242" y="68" width="206" height="36" rx="3" fill="#ECFDF5" stroke="#047857" stroke-width="1.4"/>
+          <text x="345" y="84" text-anchor="middle" fill="#065F46" font-family="Arial, Helvetica, sans-serif" font-size="10.5">Salted RAG: H(tenant, acl_epoch)</text>
+          <text x="345" y="97" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="9.5">56 ms TTFT, 0 cross-tenant bleed</text>
+        </svg>
+      </div>
+      <div class="lab-card-body">
+        <h2 class="lab-card-title">Enterprise RAG: ACL-Filtered HNSW &amp; KV Prefix-Cache Lab</h2>
+        <p class="lab-card-desc">Click anywhere on a 2D HNSW graph to see why global ANN post-filtering returns 0 chunks at 1.5% RBAC access, how 2-hop ACORN + SIMD scans restore 97%+ recall, and how prompt block ordering prevents KV cache leaks.</p>
+        <div class="lab-card-metrics">
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Selectivity</span>
+            <span class="lab-mini-v">0.3% &rarr; 50% RBAC</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Planners</span>
+            <span class="lab-mini-v">Post / Mask / ACORN</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">KV boundary</span>
+            <span class="lab-mini-v">CoW Prefix + Salt</span>
+          </div>
+        </div>
+        <div class="lab-card-actions">
+          <a href="{{ site.baseurl }}/labs/acl-rag-hnsw-explorer/" class="btn-solid">Launch Explorer</a>
+          <a href="{{ site.baseurl }}/notebook-demo-to-enterprise-production/" class="btn-outline">Enterprise Gaps Essay</a>
+        </div>
+      </div>
+    </article>
   </div>
 
   <section class="lab-editorial-callout" aria-label="Advisory and Architecture Partnerships">
@@ -161,3 +375,48 @@ last_modified_at: 2026-12-25
     </div>
   </section>
 </div>
+
+<script>
+  (function () {
+    var pills = document.querySelectorAll('[data-lab-filter]');
+    var cards = document.querySelectorAll('[data-lab-category]');
+    if (!pills.length || !cards.length) return;
+
+    function applyFilter(cat, syncUrl) {
+      var matched = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var c = cards[i].getAttribute('data-lab-category');
+        var show = (cat === 'all' || c === cat);
+        cards[i].hidden = !show;
+        if (show) matched++;
+      }
+      if (matched === 0 && cat !== 'all') {
+        applyFilter('all', false);
+        return;
+      }
+      for (var p = 0; p < pills.length; p++) {
+        var active = pills[p].getAttribute('data-lab-filter') === cat;
+        pills[p].setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      if (syncUrl && window.history && window.history.replaceState) {
+        var u = new URL(window.location.href);
+        if (cat === 'all') u.searchParams.delete('topic');
+        else u.searchParams.set('topic', cat);
+        window.history.replaceState({}, '', u.toString());
+      }
+    }
+
+    for (var j = 0; j < pills.length; j++) {
+      pills[j].addEventListener('click', function () {
+        applyFilter(this.getAttribute('data-lab-filter') || 'all', true);
+        if (this.scrollIntoView) {
+          this.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+    }
+
+    var qp = new URLSearchParams(window.location.search);
+    var initTopic = qp.get('topic');
+    if (initTopic) applyFilter(initTopic, false);
+  })();
+</script>

@@ -489,6 +489,11 @@
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
+.lab-select {
+  padding-inline-end: 1.85rem;
+  text-overflow: ellipsis;
+}
+
 .lab-select:hover,
 .lab-input:hover {
   border-color: #111111;
@@ -656,8 +661,7 @@
    Pure White ZLab Figure Panels & Stage Start Briefing Overlay
    ========================================================================== */
 .lab-stage {
-  content-visibility: auto;
-  contain-intrinsic-size: auto none auto 540px;
+  position: relative;
 }
 
 .lab-figure-grid-2 {
@@ -703,6 +707,9 @@
   .lab-figure-bar {
     flex-wrap: wrap;
   }
+  .lab-figure-meta {
+    white-space: normal;
+  }
 }
 
 .lab-figure-title {
@@ -718,6 +725,8 @@
   font-family: var(--font-sans);
   font-size: 0.75rem;
   color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .lab-status-pill {
@@ -1218,4 +1227,288 @@
   white-space: pre-wrap;
   margin-block: 0.75rem 1.05rem;
   border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Scalable Labs Hub Category Filter Bar (/labs/)
+   ========================================================================== */
+.labs-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-block: 0.15rem 0.45rem;
+  margin-block-end: 1.15rem;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.labs-filter-pill {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-block-size: 2.15rem;
+  padding: 0.34rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.labs-filter-pill:hover {
+  color: var(--ink-primary);
+  border-color: #111111;
+}
+
+.labs-filter-pill:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
+.labs-filter-pill[aria-pressed="true"] {
+  color: #FFFFFF;
+  background-color: #111111;
+  border-color: #111111;
+}
+
+.labs-filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  opacity: 0.82;
+}
+
+.lab-card[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Client-Side BYOD CSV/JSONL Dropzone & Audit Evidence Table (Lab 03)
+   ========================================================================== */
+.lab-byod-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 1rem 1.2rem;
+  margin-block-end: 1rem;
+  background-color: #FFFFFF;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lab-byod-card.is-dragover {
+  border-color: var(--brand-accent);
+  background-color: #FFF7ED;
+}
+
+.lab-byod-copy {
+  flex: 1 1 26rem;
+  min-inline-size: 0;
+}
+
+.lab-byod-title {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-block-end: 0.2rem;
+}
+
+.lab-byod-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.lab-byod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lab-evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-block-top: 0.7rem;
+}
+
+@container (max-width: 760px) {
+  .lab-evidence-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-evidence-box {
+  padding: 0.78rem 0.92rem;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.lab-evidence-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-block-end: 0.32rem;
+}
+
+.lab-evidence-meta {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.lab-evidence-text {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Inline Blog "Executable Figures" (Angle #1 - Pure White ZLab Micro-Labs)
+   ========================================================================== */
+.exec-fig-card {
+  container-type: inline-size;
+  margin-block: 1.75rem;
+  margin-inline: 0;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: clip;
+}
+
+.exec-fig-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.9rem;
+  padding: 0.62rem 1rem;
+  background-color: var(--bg-subtle);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.exec-fig-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+}
+
+.exec-fig-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.1rem 0.44rem;
+  border-radius: 3px;
+  background-color: #FFFFFF;
+  border: 1px solid #111111;
+  color: #111111;
+}
+
+.exec-fig-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.exec-fig-link {
+  font-family: var(--font-sans);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.exec-fig-link:hover {
+  text-decoration: underline;
+}
+
+.exec-fig-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
+  background-color: var(--bg-surface);
+  border-block-end: 1px solid var(--border-hairline);
+  align-items: end;
+}
+
+@container (max-width: 680px) {
+  .exec-fig-controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+.exec-fig-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 0.85rem;
+  padding: 0.6rem 1rem;
+  background-color: #FAF9F6;
+  border-block-end: 1px solid var(--border-hairline);
+}
+
+@container (max-width: 560px) {
+  .exec-fig-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.exec-fig-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.exec-fig-stat-k {
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  color: var(--ink-tertiary);
+}
+
+.exec-fig-stat-v {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.exec-fig-canvas-wrap {
+  background-color: #FFFFFF;
+  padding: 0.5rem 0.75rem 0.35rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.exec-fig-canvas {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 520px;
+  block-size: auto;
+  background-color: #FFFFFF;
 }

@@ -56,28 +56,28 @@ last_modified_at: 2026-12-25
       <span class="lab-guided-hint">Or customize any parameter in the control bar below</span>
     </div>
     <div class="lab-tour-grid" role="group" aria-label="Guided Scenarios">
-      <button type="button" class="lab-tour-btn is-active" id="tourStep1" data-step="1">
+      <button type="button" class="lab-tour-btn is-active" id="tourStep1" data-step="1" aria-pressed="true">
         <span class="lab-tour-step-tag">Step 1: Baseline at T4</span>
         <span class="lab-tour-title">3 Tokens Replace 5,191 IDs</span>
         <span class="lab-tour-desc">See how BERT quantizes into 3 hops [21, 13, 16] and decodes along an in-stock Prefix Trie.</span>
       </button>
 
-      <button type="button" class="lab-tour-btn" id="tourStep2" data-step="2">
+      <button type="button" class="lab-tour-btn" id="tourStep2" data-step="2" aria-pressed="false">
         <span class="lab-tour-step-tag">Step 2: T4 &rarr; T12 Churn</span>
         <span class="lab-tour-title">Watch 8 Months of New Arrivals</span>
         <span class="lab-tour-desc">Animate 2,877 new papers entering the catalog and compare collision drift across tokenizers.</span>
       </button>
 
-      <button type="button" class="lab-tour-btn" id="tourStep3" data-step="3">
+      <button type="button" class="lab-tour-btn" id="tourStep3" data-step="3" aria-pressed="false">
         <span class="lab-tour-step-tag">Step 3: Lifecycle Failure</span>
         <span class="lab-tour-title">Trigger the T8 Refit Trap (-68%)</span>
         <span class="lab-tour-desc">Refit the codebook at T8 without retraining the ranker and watch token-ID mutation hit.</span>
       </button>
 
-      <button type="button" class="lab-tour-btn" id="tourStep4" data-step="4">
-        <span class="lab-tour-step-tag">Step 4: Cold-Start Test</span>
-        <span class="lab-tour-title">Synthesize a Day-0 Cold Item</span>
-        <span class="lab-tour-desc">Type any brand-new paper title and watch it inherit a live coarse prefix with 0 clicks.</span>
+      <button type="button" class="lab-tour-btn" id="tourStep4" data-step="4" aria-pressed="false">
+        <span class="lab-tour-step-tag">Step 4: Friday Premiere</span>
+        <span class="lab-tour-title">Day-0 Blockbuster Drop</span>
+        <span class="lab-tour-desc">Drop "Dune: Part Two" into the IMDb catalog with 0 clicks and watch it share The Martian's prefix.</span>
       </button>
     </div>
   </section>
@@ -174,7 +174,7 @@ last_modified_at: 2026-12-25
         <select id="sidDomainSelect" class="lab-select">
           <option value="knowledge" selected>Knowledge: OpenAlex AI (K=24)</option>
           <option value="fashion">Fashion: ModCloth / RTR (K=24)</option>
-          <option value="media">Media: IMDb Synopses (K=16)</option>
+          <option value="media">Media: IMDb Films &amp; Series (K=16)</option>
         </select>
       </div>
 
@@ -218,7 +218,7 @@ last_modified_at: 2026-12-25
           <span class="lab-label-accent" id="sidCustomBadge">Content-only quantizer</span>
         </label>
         <div class="lab-input-group">
-          <input type="text" id="sidCustomInput" class="lab-input" placeholder="e.g., Sub-15ms SLM Router for MCP Agents..." maxlength="110">
+          <input type="text" id="sidCustomInput" class="lab-input" placeholder="e.g., Dune: Part Two - Arrakis Sci-Fi Space Epic..." maxlength="110">
           <button type="button" class="lab-chip-btn" id="sidClearCustomBtn">Reset</button>
         </div>
       </div>

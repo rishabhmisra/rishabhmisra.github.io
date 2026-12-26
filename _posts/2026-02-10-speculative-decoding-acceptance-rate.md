@@ -7,7 +7,8 @@ mathjax: true
 summary: "Speculative decoding can accelerate 70B LLMs nearly 3x with lossless outputs - or slow throughput 11% while burning extra VRAM. Derive the acceptance-rate math and batch cutoffs."
 image: "/images/blog/speculative-decoding.svg"
 show_hero: true
-last_modified_at: 2026-12-23
+executable_figure: true
+last_modified_at: 2026-12-26
 ---
 
 A team recently put an off-the-shelf 7B draft model in front of their 70B LLM to enable **Speculative Decoding**. VRAM consumption jumped by 16 GB, engineering complexity doubled, and end-to-end throughput *dropped* by 11% (`0.89x`).
@@ -39,6 +40,8 @@ Plug in real production numbers for $\gamma = 5$:
 *   **Off-the-shelf 7B draft on open creative chat ($c \approx 0.14$, $\alpha \approx 0.34$):** Expected tokens per cycle is only $E[\text{tokens}] = (1 - 0.34^6) / 0.66 \approx 1.51$, while cycle time grows by $1 + 5(0.14) = 1.70\times$. Net throughput lands at $1.51 / 1.70 = \mathbf{0.89\times}$ - you are paying 16 GB of extra VRAM and a second KV cache to run **11% slower**.
 *   **Break-even cutoff ($\alpha \approx 0.40 - 0.45$):** Below $\alpha \approx 0.45$ with a separate draft model, rejected drafts and dual-model overhead erase the parallel-verification gain. Disable speculation on high-entropy tasks such as open-ended brainstorming and creative prose.
 *   **Low-entropy production workloads ($\alpha = 0.75 - 0.85$):** Code generation, SQL synthesis, strict JSON tool schemas, and RAG extraction exhibit highly predictable local syntax. At $\alpha = 0.80$ with a fast draft head ($c \approx 0.04$), expected yield jumps to $3.69$ tokens per cycle against $1.20\times$ step cost - delivering a lossless **2.8x to 3.0x speedup**.
+
+{% include executable-figure.html type="speculative-alpha" %}
 
 ## Why Alignment Beats Parameter Count: Lightweight EAGLE Draft Heads
 

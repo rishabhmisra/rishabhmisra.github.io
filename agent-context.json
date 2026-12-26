@@ -82,6 +82,7 @@ permalink: /agent-context.json
     "experience": "https://rishabhmisra.github.io/experience/",
     "publications_and_datasets": "https://rishabhmisra.github.io/publications/",
     "blog": "https://rishabhmisra.github.io/blog/",
+    "interactive_labs": "https://rishabhmisra.github.io/labs/",
     "media_features": "https://rishabhmisra.github.io/features/",
     "reviews": "https://rishabhmisra.github.io/reviews/",
     "collaborate": "https://rishabhmisra.github.io/collaborate/",
@@ -474,6 +475,33 @@ permalink: /agent-context.json
       }
     ]
   },
+  "interactive_labs": [
+    {
+      "name": "Semantic-ID, Prefix-Trie & Catalog-Drift Explorer",
+      "category": "Generative Recommender Systems",
+      "url": "https://rishabhmisra.github.io/labs/semantic-id-explainer/"
+    },
+    {
+      "name": "Survive 10M QPS: GPU & Agent Serving Simulator",
+      "category": "LLM & GPU Serving Physics",
+      "url": "https://rishabhmisra.github.io/labs/survive-10m-qps/"
+    },
+    {
+      "name": "GPU Roofline, Prefix-Cache & Agent Gross-Margin Simulator",
+      "category": "Silicon Roofline & Unit Economics",
+      "url": "https://rishabhmisra.github.io/labs/gpu-roofline-margin-calculator/"
+    },
+    {
+      "name": "Pairwise LLM-Judge Position & Verbosity Bias Auditor",
+      "category": "Evaluation & Release Gates",
+      "url": "https://rishabhmisra.github.io/labs/llm-judge-bias-auditor/"
+    },
+    {
+      "name": "Enterprise RAG: ACL-Filtered HNSW & KV Prefix-Cache Lab",
+      "category": "Enterprise Search, RAG & Security",
+      "url": "https://rishabhmisra.github.io/labs/acl-rag-hnsw-explorer/"
+    }
+  ],
   "articles": [
 {% for post in site.posts %}{% capture post_summary %}{% if post.summary %}{{ post.summary | strip_html | strip_newlines | strip }}{% else %}{{ post.excerpt | strip_html | strip_newlines | strip | truncate: 240 }}{% endif %}{% endcapture %}    {
       "title": {{ post.title | strip_html | strip | jsonify }},

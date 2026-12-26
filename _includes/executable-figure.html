@@ -1,0 +1,161 @@
+{% if include.type == "kv-cache-math" %}
+<figure class="exec-fig-card" data-exec-fig="kv-cache-math" aria-label="Interactive KV-cache memory footprint simulator">
+<div class="exec-fig-bar">
+<div class="exec-fig-title-wrap">
+<span class="exec-fig-badge">Interactive Figure</span>
+<h3 class="exec-fig-title">70B Static Weights vs. Dynamic KV-Cache HBM Growth</h3>
+</div>
+<a href="{{ site.baseurl }}/labs/gpu-roofline-margin-calculator/" class="exec-fig-link" data-collab-track="execfig_kv_to_roofline">Full Roofline Simulator &rarr;</a>
+</div>
+<div class="exec-fig-controls">
+<div class="lab-field">
+<label class="lab-label" for="efKvCtx"><span>Context length</span><span class="lab-label-accent" id="efKvCtxVal">8,192 tok</span></label>
+<input type="range" id="efKvCtx" class="lab-range" min="1024" max="65536" step="1024" value="8192">
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efKvBatch"><span>Concurrent sessions</span><span class="lab-label-accent" id="efKvBatchVal">16 users</span></label>
+<input type="range" id="efKvBatch" class="lab-range" min="1" max="64" step="1" value="16">
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efKvMode"><span>Attention &amp; allocator</span></label>
+<select id="efKvMode" class="lab-select">
+<option value="mha_contig">MHA FP16 + Contiguous (2.62 MB/tok)</option>
+<option value="gqa_contig" selected>GQA-8 FP16 + Contiguous (328 KB/tok)</option>
+<option value="gqa_paged">GQA-8 FP16 + PagedAttention (&lt;4% waste)</option>
+<option value="gqa_fp8">GQA-8 FP8 KV + PagedAttention (164 KB/tok)</option>
+</select>
+</div>
+</div>
+<div class="exec-fig-stats" aria-live="polite">
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Per-session KV state</span><span class="exec-fig-stat-v" id="efKvPerReq">2.68 GB</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Total HBM footprint (weights + KV + waste)</span><span class="exec-fig-stat-v" id="efKvTotal">229.5 GB</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Minimum 80 GB H100 topology</span><span class="exec-fig-stat-v stat-tone-warn" id="efKvGpus">4x H100 (320 GB)</span></div>
+</div>
+<div class="exec-fig-canvas-wrap">
+<canvas id="efKvCanvas" class="exec-fig-canvas" width="760" height="196" aria-label="Stacked horizontal HBM bar chart comparing 140 GB model weights, active KV tensors, and contiguous fragmentation waste across H100 GPU boundaries"></canvas>
+</div>
+<figcaption class="lab-figure-caption">
+<strong>How to interact:</strong> Drag context length or concurrent sessions and switch from contiguous allocation to <code>PagedAttention</code> and <code>FP8 KV</code>. Dashed vertical lines mark <code>2x</code> (160 GB), <code>4x</code> (320 GB), and <code>8x</code> (640 GB) H100 80 GB node capacities.
+</figcaption>
+</figure>
+{% elsif include.type == "paged-attention" %}
+<figure class="exec-fig-card" data-exec-fig="paged-attention" aria-label="Interactive PagedAttention block virtualization and Copy-on-Write prefix simulator">
+<div class="exec-fig-bar">
+<div class="exec-fig-title-wrap">
+<span class="exec-fig-badge">Interactive Figure</span>
+<h3 class="exec-fig-title">Contiguous Reservation vs. PagedAttention + CoW Prefix Sharing</h3>
+</div>
+<a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="exec-fig-link" data-collab-track="execfig_paged_to_qps">10M-QPS Serving Lab &rarr;</a>
+</div>
+<div class="exec-fig-controls">
+<div class="lab-field">
+<label class="lab-label" for="efPaReqs"><span>Active sequences</span><span class="lab-label-accent" id="efPaReqsVal">12 seqs</span></label>
+<input type="range" id="efPaReqs" class="lab-range" min="4" max="24" step="2" value="12">
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efPaPrefix"><span>Shared system prefix</span><span class="lab-label-accent" id="efPaPrefixVal">1,536 tok</span></label>
+<input type="range" id="efPaPrefix" class="lab-range" min="0" max="3072" step="512" value="1536">
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efPaBlock"><span>Physical block size (B)</span></label>
+<select id="efPaBlock" class="lab-select">
+<option value="8">B = 8 tokens (tightest packing)</option>
+<option value="16" selected>B = 16 tokens (H100 sweet spot)</option>
+<option value="64">B = 64 tokens (coarser trailing block)</option>
+<option value="128">B = 128 tokens (higher internal waste)</option>
+</select>
+</div>
+</div>
+<div class="exec-fig-stats" aria-live="polite">
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Contiguous KV waste (4,096-tok ceiling)</span><span class="exec-fig-stat-v stat-tone-bad" id="efPaContigWaste">54.2% stranded</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Paged + CoW physical KV savings</span><span class="exec-fig-stat-v stat-tone-good" id="efPaPagedSave">8.5x less VRAM</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Trailing-block internal fragmentation</span><span class="exec-fig-stat-v stat-tone-good" id="efPaFrag">1.7% (8 tok/seq)</span></div>
+</div>
+<div class="exec-fig-canvas-wrap">
+<canvas id="efPaCanvas" class="exec-fig-canvas" width="760" height="204" aria-label="Side-by-side physical VRAM grid comparing contiguous 4096-token slots with fragmented gaps against reference-counted PagedAttention 16-token blocks"></canvas>
+</div>
+<figcaption class="lab-figure-caption">
+<strong>How to read:</strong> Left grid shows contiguous <code>max_model_len = 4,096</code> reservations duplicating the system prompt per request and stranding terracotta empty slots. Right grid maps shared prefix blocks once via Copy-on-Write reference counting (indigo) and packs generated tokens (blue) with waste bounded strictly to the final partial block.
+</figcaption>
+</figure>
+{% elsif include.type == "quantization-crossover" %}
+<figure class="exec-fig-card" data-exec-fig="quantization-crossover" aria-label="Interactive W4A16 unpacking tax vs native FP8 batch-size crossover plot">
+<div class="exec-fig-bar">
+<div class="exec-fig-title-wrap">
+<span class="exec-fig-badge">Interactive Figure</span>
+<h3 class="exec-fig-title">70B Decode Step Time &amp; Batch-64 W4A16-to-FP8 Crossover (H100)</h3>
+</div>
+<a href="{{ site.baseurl }}/labs/gpu-roofline-margin-calculator/" class="exec-fig-link" data-collab-track="execfig_quant_to_roofline">Open Roofline &amp; Margin Lab &rarr;</a>
+</div>
+<div class="exec-fig-controls">
+<div class="lab-field">
+<label class="lab-label" for="efQtBatch"><span>Operational batch size</span><span class="lab-label-accent" id="efQtBatchVal">Batch 24</span></label>
+<input type="range" id="efQtBatch" class="lab-range" min="1" max="128" step="1" value="24">
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efQtKernel"><span>W4A16 dequant kernel</span></label>
+<select id="efQtKernel" class="lab-select">
+<option value="marlin" selected>Fused SRAM kernel (Marlin / TRT-LLM)</option>
+<option value="unfused">Naive unfused dequant-then-GEMM</option>
+</select>
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efQtMetric"><span>Plotted metric</span></label>
+<select id="efQtMetric" class="lab-select">
+<option value="latency" selected>Decode step latency (ms / token)</option>
+<option value="throughput">Cluster token throughput (tok / s)</option>
+</select>
+</div>
+</div>
+<div class="exec-fig-stats" aria-live="polite">
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">W4A16 step latency (HBM + unpack)</span><span class="exec-fig-stat-v" id="efQtW4">10.9 ms / step</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Native FP8 step latency (0 unpack)</span><span class="exec-fig-stat-v" id="efQtFp8">15.4 ms / step</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Winning precision at current batch</span><span class="exec-fig-stat-v stat-tone-good" id="efQtWinner">W4A16 (1.41x faster)</span></div>
+</div>
+<div class="exec-fig-canvas-wrap">
+<canvas id="efQtCanvas" class="exec-fig-canvas" width="760" height="214" aria-label="Landscape line plot comparing FP16, W4A16 INT4, and Native FP8 decode latency and throughput from Batch 1 to Batch 128"></canvas>
+</div>
+<figcaption class="lab-figure-caption">
+<strong>How to interact:</strong> Scrub batch size from <code>1</code> to <code>128</code> (or click directly on the plot) and toggle fused vs. unfused 4-bit kernels. Below Batch ~58, <code>W4A16</code> wins on 4x lower HBM reads; past Batch ~58, Tensor Cores saturate and <code>Native FP8</code> overtakes <code>W4A16</code> by avoiding SRAM bit-unpacking.
+</figcaption>
+</figure>
+{% elsif include.type == "speculative-alpha" %}
+<figure class="exec-fig-card" data-exec-fig="speculative-alpha" aria-label="Interactive speculative decoding acceptance rate speedup calculator">
+<div class="exec-fig-bar">
+<div class="exec-fig-title-wrap">
+<span class="exec-fig-badge">Interactive Figure</span>
+<h3 class="exec-fig-title">Speculative Decoding Net Speedup Across Acceptance Rate (&alpha;)</h3>
+</div>
+<a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="exec-fig-link" data-collab-track="execfig_spec_to_qps">Test in 10M-QPS Simulator &rarr;</a>
+</div>
+<div class="exec-fig-controls">
+<div class="lab-field">
+<label class="lab-label" for="efSpAlpha"><span>Draft acceptance rate (&alpha;)</span><span class="lab-label-accent" id="efSpAlphaVal">&alpha; = 0.80</span></label>
+<input type="range" id="efSpAlpha" class="lab-range" min="0.20" max="0.94" step="0.01" value="0.80">
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efSpGamma"><span>Draft lookahead (&gamma;)</span><span class="lab-label-accent" id="efSpGammaVal">&gamma; = 5 tokens</span></label>
+<input type="range" id="efSpGamma" class="lab-range" min="2" max="8" step="1" value="5">
+</div>
+<div class="lab-field">
+<label class="lab-label" for="efSpDraft"><span>Draft mechanism &amp; batch regime</span></label>
+<select id="efSpDraft" class="lab-select">
+<option value="eagle_low" selected>150M EAGLE head (c = 0.04, Batch &le; 24)</option>
+<option value="7b_low">Separate 7B draft (c = 0.14, +16 GB VRAM)</option>
+<option value="eagle_high">150M EAGLE under surge (Batch 48 saturation)</option>
+</select>
+</div>
+</div>
+<div class="exec-fig-stats" aria-live="polite">
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Expected tokens / verify pass</span><span class="exec-fig-stat-v" id="efSpYield">3.69 tokens</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Cycle wall-clock cost (1 + &gamma;c)</span><span class="exec-fig-stat-v" id="efSpCost">1.20x target pass</span></div>
+<div class="exec-fig-stat"><span class="exec-fig-stat-k">Net lossless wall-clock speedup</span><span class="exec-fig-stat-v stat-tone-good" id="efSpSpeedup">3.07x speedup</span></div>
+</div>
+<div class="exec-fig-canvas-wrap">
+<canvas id="efSpCanvas" class="exec-fig-canvas" width="760" height="214" aria-label="Landscape speedup curve as a function of draft acceptance rate alpha showing rose slowdown zone below break-even"></canvas>
+</div>
+<figcaption class="lab-figure-caption">
+<strong>How to interact:</strong> Drag <code>&alpha;</code> down to <code>0.34</code> and switch to <code>Separate 7B draft (c = 0.14)</code> to reproduce the <code>0.89x</code> (-11%) slowdown trap, or switch to <code>Batch 48 saturation</code> to see why dynamic batch-gating disables drafting during traffic spikes.
+</figcaption>
+</figure>
+{% endif %}

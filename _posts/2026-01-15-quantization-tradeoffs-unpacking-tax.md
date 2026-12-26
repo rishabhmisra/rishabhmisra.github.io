@@ -7,7 +7,8 @@ mathjax: false
 summary: "Quantizing a 70B LLM to 4-bit does not guarantee lower latency. Learn how SRAM dequantization ('Unpacking Tax') and batch size dictate whether W4A16 or native FP8 wins."
 image: "/images/blog/quantization-unpacking.svg"
 show_hero: true
-last_modified_at: 2026-12-23
+executable_figure: true
+last_modified_at: 2026-12-26
 ---
 
 Recently, I watched an experienced ML engineer spend three weeks quantizing a 70B-parameter Large Language Model (LLM) down to 4-bit precision to cut serving latency and GPU spend. The checkpoint shrank 4x on disk and passed accuracy checks, yet under live production traffic, P99 latency actually regressed.
@@ -31,6 +32,8 @@ Whether `W4A16` speeds up or slows down your service depends directly on your op
 1.  **Batch 1 (Single-Stream / Edge Serving):** Memory movement is strictly bandwidth-bound, so 4-bit weights save substantial HBM time - *provided* you run hardware-fused dequantization kernels such as **Marlin** or TensorRT-LLM's fused `W4A16` GEMV kernels. With naive, unfused PyTorch or generic `bitsandbytes` dequantize-then-matmul paths, kernel launch overhead and register unpacking stall execution and regularly make Batch-1 latency slower than FP16.
 2.  **Batch 8 to 32 (Mid-Concurrency Sweet Spot):** The workload remains firmly memory-bandwidth-bound while offering enough parallel work per weight fetch to hide fused SRAM unpacking behind HBM transfers. In this regime, `W4A16` (AWQ / GPTQ with fused kernels) delivers its headline **2.5x to 3x throughput lift** and lets a 70B model fit onto fewer GPUs.
 3.  **Batch 64+ (High-Concurrency Compute-Bound Crossover):** Once concurrent tokens per iteration cross roughly 48 to 64 on Hopper GPUs, arithmetic intensity rises into the **compute-bound** regime. Here HBM weight reads are already amortized across dozens of requests, so unpacking INT4 bits back into FP16 on every pass wastes precious compute cycles. **Native hardware `FP8` (`W8A8` on H100/B200)** wins cleanly above Batch 64 because Tensor Cores execute 8-bit floating-point matrix math directly with **zero unpacking tax** and double the FP16 Tensor Core FLOPs.
+
+{% include executable-figure.html type="quantization-crossover" %}
 
 ## Choosing Calibration Methods: PTQ, QAT, and FP8 KV Cache
 
