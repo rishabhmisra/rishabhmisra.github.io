@@ -7,6 +7,14 @@ permalink: /datasets/driftsid-bench/
 last_modified_at: 2026-12-25
 ---
 
+<div class="dataset-adoptions-card" style="margin-block-end: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem 1.5rem;">
+  <div style="flex: 1 1 30rem; min-inline-size: 0;">
+    <span class="dataset-card-kicker" style="margin-block-end: 0.25rem;">Interactive 3D &amp; Prefix-Trie Companion</span>
+    <p style="margin: 0; font-size: 0.875rem; line-height: 1.58; color: var(--ink-secondary);">Orbit the 3D embedding manifold, synthesize Day-0 cold arrivals, scrub T4 &rarr; T12 catalog churn, and inspect T8 token-ID mutation directly in your browser.</p>
+  </div>
+  <a href="{{ site.baseurl }}/labs/semantic-id-explainer/" class="btn-solid" style="white-space: nowrap;">Open Interactive Explorer</a>
+</div>
+
 <div class="section-heading-row dataset-spec-heading">
   <h2 id="empiricalHeading" class="section-kicker">Reference Empirical Benchmarks (3-Seed Mean &plusmn; Std, Apple M2 Pro MPS)</h2>
   <span class="dataset-spec-badge">4 Tokenizers · 6 Models · Zero Leakage</span>

@@ -1,0 +1,293 @@
+---
+layout: default
+title: "Semantic-ID, Prefix-Trie & Catalog-Drift Explorer"
+description: "Guided interactive walkthrough of 3D RQ-VAE and SRQ-VAE Semantic-ID quantization, constrained Prefix-Trie decoding, and longitudinal catalog churn powered by DriftSID-Bench."
+permalink: /labs/semantic-id-explainer/
+last_modified_at: 2026-12-25
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
+
+<div class="labs-page" id="sidLabRoot">
+  <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ site.baseurl }}/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ site.baseurl }}/labs/">Interactive Labs</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Semantic-ID &amp; Catalog-Drift Explorer</span>
+  </nav>
+
+  <section class="labs-intro" aria-label="Explorer Overview">
+    <div class="labs-intro-top">
+      <div class="labs-intro-title-block">
+        <span class="eyebrow">Lab 01 · Generative Recommender Systems · DriftSID-Bench Companion</span>
+        <h1 class="hero-headline">Semantic-ID, Prefix-Trie &amp; Catalog-Drift Explorer</h1>
+        <p class="labs-lead">Generative recommenders replace millions of arbitrary item IDs with short 3-token Semantic IDs quantized from content embeddings. Step through the 4-part guided tour below to see how 3-hop quantization works, why brand-new items inherit traffic on Day 0, and how mid-stream codebook updates break frozen rankers.</p>
+        <div class="labs-actions-row">
+          <button type="button" class="btn-solid" id="sidShareBtn">Share or Record Clip</button>
+          <a href="{{ site.baseurl }}/datasets/driftsid-bench/" class="btn-outline">Read DriftSID-Bench Paper</a>
+          <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-outline">Next Lab: Survive 10M QPS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-Click 60-FPS Author Social Clip Studio (?record=1 or opened from Share Modal) -->
+  <div class="lab-recorder-bar" id="sidRecorderBar" hidden>
+    <div class="lab-recorder-left">
+      <span class="lab-rec-dot" aria-hidden="true"></span>
+      <span class="lab-recorder-title">60-FPS Social Clip Recorder</span>
+      <span class="lab-recorder-status" id="sidRecStatus">Ready · Pure white 60-FPS MP4/WebM export</span>
+    </div>
+    <div class="lab-recorder-controls">
+      <label class="visually-hidden" for="sidRecAspect">Video aspect ratio</label>
+      <select id="sidRecAspect" class="lab-select" style="inline-size: auto; min-block-size: 2.05rem; padding-block: 0.25rem;">
+        <option value="16x9" selected>16:9 Landscape (1600x900 · X / YouTube)</option>
+        <option value="4x5">4:5 Portrait (1080x1350 · LinkedIn / Mobile)</option>
+      </select>
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="sidRecGuidedBtn">Record 20s Guided Demo</button>
+      <button type="button" class="lab-chip-btn" id="sidRecManualBtn">Record Free-Play</button>
+    </div>
+  </div>
+
+  <!-- START HERE: Zero-Knowledge 4-Step Guided Interactive Walkthrough -->
+  <section class="lab-guided-section" aria-label="Guided Interactive Walkthrough">
+    <div class="lab-guided-header">
+      <span class="lab-guided-kicker">Start here: click Steps 1 to 4 for a guided walkthrough</span>
+      <span class="lab-guided-hint">Or customize any parameter in the control bar below</span>
+    </div>
+    <div class="lab-tour-grid" role="group" aria-label="Guided Scenarios">
+      <button type="button" class="lab-tour-btn is-active" id="tourStep1" data-step="1">
+        <span class="lab-tour-step-tag">Step 1 · Baseline @ T4</span>
+        <span class="lab-tour-title">3 Tokens Replace 5,191 IDs</span>
+        <span class="lab-tour-desc">See how BERT quantizes into 3 hops [21, 13, 16] and decodes along an in-stock Prefix Trie.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="tourStep2" data-step="2">
+        <span class="lab-tour-step-tag">Step 2 · Play T4 &rarr; T12 Churn</span>
+        <span class="lab-tour-title">Watch 8 Months of New Arrivals</span>
+        <span class="lab-tour-desc">Animate 2,877 new papers entering the catalog and compare collision drift across tokenizers.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="tourStep3" data-step="3">
+        <span class="lab-tour-step-tag">Step 3 · Lifecycle Failure</span>
+        <span class="lab-tour-title">Trigger the T8 Refit Trap (-68%)</span>
+        <span class="lab-tour-desc">Refit the codebook at T8 without retraining the ranker and watch token-ID mutation hit.</span>
+      </button>
+
+      <button type="button" class="lab-tour-btn" id="tourStep4" data-step="4">
+        <span class="lab-tour-step-tag">Step 4 · Cold-Start Test</span>
+        <span class="lab-tour-title">Synthesize a Day-0 Cold Item</span>
+        <span class="lab-tour-desc">Type any brand-new paper title and watch it inherit a live coarse prefix with 0 clicks.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Live Plain-English Narrative Explanation Banner -->
+  <div class="lab-narrative-banner" role="status" aria-live="polite">
+    <div class="lab-narrative-copy">
+      <span class="lab-narrative-title" id="sidNarrativeTitle">Step 1: How 3-hop Semantic IDs replace a 5,191-way atomic softmax</span>
+      <p class="lab-narrative-text" id="sidNarrativeText">In Figure (a), the 384-d content vector for BERT is quantized in 3 residual steps into [21, 13, 16]. In Figure (b), constraining beam search to the Prefix Trie masks out-of-stock branches so the model only predicts valid items.</p>
+    </div>
+    <div class="lab-card-actions" id="sidNarrativeActionWrap" hidden>
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="sidFixJointBtn">Fix With Joint T8 Refresh (+48.3%)</button>
+    </div>
+  </div>
+
+  <!-- Native 4-Column Editorial Telemetry Strip -->
+  <dl class="dataset-stats-strip" aria-live="polite">
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Quantized Semantic ID</dt>
+      <dd class="ds-stat-value" id="metricSidCode">[21, 13, 16]</dd>
+      <dd class="ds-stat-sub" id="metricMutationNote">3 steps over K=24 replaces 5,191-way softmax</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Collision Rate @ <span id="metricWinTag">T4</span></dt>
+      <dd class="ds-stat-value stat-tone-good" id="metricCollPct">22.6%</dd>
+      <dd class="ds-stat-sub" id="metricDriftDelta">0.0 pp vs. T4 · 2,314 active items</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Residual Coupling |cos|</dt>
+      <dd class="ds-stat-value stat-tone-good" id="metricCosOrth">0.0127</dd>
+      <dd class="ds-stat-sub" id="metricOrthSub">Orthogonal projection decouples levels</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Downstream NDCG@10</dt>
+      <dd class="ds-stat-value stat-tone-good" id="metricLifecycleImpact">Stable (1.00x)</dd>
+      <dd class="ds-stat-sub" id="metricLatencySub">Trie Beam p99: 4.7 ms · 0% fake IDs</dd>
+    </div>
+  </dl>
+
+  <!-- Pure White ZLab Figures -->
+  <div class="lab-stage" id="sidStageWrap">
+    <div class="lab-figure-grid-2">
+      <figure class="lab-figure-card" style="margin-inline: 0;">
+        <div class="lab-figure-bar">
+          <h3 class="lab-figure-title">(a) 3D Embedding Manifold &amp; 3-Hop Quantization</h3>
+          <button type="button" class="lab-chip-btn" id="sidPauseMotionBtn" style="min-block-size: 1.75rem; padding: 0.18rem 0.58rem; font-size: 0.74rem;">Pause Rotation</button>
+        </div>
+        <div class="lab-canvas-stage">
+          <canvas id="sidManifoldCanvas" class="lab-canvas" width="540" height="330" aria-label="3D embedding projection showing chained Level 1, Level 2, and Level 3 residual quantization hops"></canvas>
+        </div>
+        <figcaption class="lab-figure-caption">
+          <strong>How to interact:</strong> Drag anywhere on the sphere to rotate in 3D, or click any dot to inspect that item. Solid dots are in-stock items at the current time window; hollow rings have not arrived yet; orange halos mark items colliding on the same leaf tuple.
+        </figcaption>
+      </figure>
+
+      <figure class="lab-figure-card" style="margin-inline: 0;">
+        <div class="lab-figure-bar">
+          <h3 class="lab-figure-title">(b) Constrained Prefix-Trie Decoding</h3>
+          <button type="button" class="lab-chip-btn" id="sidDecodeModeBtn" style="min-block-size: 1.75rem; padding: 0.18rem 0.58rem; font-size: 0.74rem;">Mode: Trie Beam (B=16)</button>
+        </div>
+        <div class="lab-canvas-stage">
+          <canvas id="sidTrieCanvas" class="lab-canvas lab-canvas-schematic lab-canvas-trie" width="540" height="330" aria-label="Hierarchical prefix trie showing active beam path and masked out-of-stock branches"></canvas>
+        </div>
+        <figcaption class="lab-figure-caption">
+          <strong>How to read:</strong> Autoregressive decoding steps left-to-right from user state <code>h_t</code> through Level 1, Level 2, and Level 3. Dashed red branches are masked before softmax because those items are out-of-stock or not yet published at this window (<span id="sidTrieStatusInline">valid in-stock leaf</span>).
+        </figcaption>
+      </figure>
+    </div>
+
+    <figure class="lab-figure-card" style="margin-inline: 0; margin-block-start: 1rem;">
+      <div class="lab-figure-bar">
+        <h3 class="lab-figure-title">(c) Longitudinal Codebook Collision Drift Across Catalog Churn (T4 &rarr; T12)</h3>
+        <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="sidPlayTimelineBtn" style="min-block-size: 1.75rem; padding: 0.18rem 0.65rem; font-size: 0.74rem;">Play T4 &rarr; T12 Drift</button>
+      </div>
+      <div class="lab-canvas-stage">
+        <canvas id="sidCurveCanvas" class="lab-canvas lab-canvas-pointer" width="1100" height="225" aria-label="Landscape line plot of cumulative Semantic-ID collision rates from T4 through T12"></canvas>
+      </div>
+      <figcaption class="lab-figure-caption">
+        <strong>How to interact:</strong> Click or drag anywhere across the plot to scrub time from <code>T4</code> (training freeze) to <code>T12</code> (57% new catalog arrivals). Scale-aware orthogonal quantization (<code>SRQ-VAE</code>) maintains the lowest collision curve without mid-stream refits.
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Custom Parameter Workbench (Clear Labels for Free Exploration) -->
+  <section class="lab-controls-card" style="margin-block-start: 1rem;" aria-label="Custom Explorer Parameters">
+    <div class="lab-figure-bar">
+      <h2 class="lab-figure-title">Custom Parameters (Explore All 3 Domains &amp; 120 Sampled Items)</h2>
+      <span class="lab-figure-meta">Adjusting any control updates all three figures live</span>
+    </div>
+
+    <div class="lab-controls-grid">
+      <div class="lab-field">
+        <label class="lab-label" for="sidDomainSelect"><span>Benchmark domain</span></label>
+        <select id="sidDomainSelect" class="lab-select">
+          <option value="knowledge" selected>Knowledge · OpenAlex AI (K=24)</option>
+          <option value="fashion">Fashion · ModCloth / RTR (K=24)</option>
+          <option value="media">Media · IMDb Synopses (K=16)</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidTokenizerSelect"><span>Semantic tokenizer</span></label>
+        <select id="sidTokenizerSelect" class="lab-select">
+          <option value="srq_vae" selected>SRQ-VAE (SIGER Orthogonal)</option>
+          <option value="rq_vae">Vanilla RQ-VAE (lambda = 1)</option>
+          <option value="rq_kmeans">RQ-KMeans (Euclidean)</option>
+          <option value="hybrid_sid">Hybrid Collab-SID (L3 Graph)</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidPolicySelect"><span>Codebook update policy</span></label>
+        <select id="sidPolicySelect" class="lab-select">
+          <option value="frozenT4" selected>Frozen T4 Codebook (Stable IDs)</option>
+          <option value="naiveT8">Naive T8 Refit + Frozen Ranker</option>
+          <option value="jointT8">Joint T8 Codebook + Ranker Refresh</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidWindowRange">
+          <span>Time window</span>
+          <span class="lab-label-accent" id="sidWindowLabel">T4 (Freeze)</span>
+        </label>
+        <input type="range" id="sidWindowRange" class="lab-range" min="4" max="12" step="1" value="4" aria-valuetext="Window T4">
+      </div>
+    </div>
+
+    <div class="lab-controls-grid-row2">
+      <div class="lab-field">
+        <label class="lab-label" for="sidItemSelect"><span>Inspect real catalog item</span></label>
+        <select id="sidItemSelect" class="lab-select"></select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidCustomInput">
+          <span>Or type any unseen Day-0 cold item</span>
+          <span class="lab-label-accent" id="sidCustomBadge">Content-only quantizer</span>
+        </label>
+        <div class="lab-input-group">
+          <input type="text" id="sidCustomInput" class="lab-input" placeholder="e.g., Sub-15ms SLM Router for MCP Agents..." maxlength="110">
+          <button type="button" class="lab-chip-btn" id="sidClearCustomBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Item Readout -->
+  <div class="lab-inspector-card">
+    <div class="lab-inspector-main">
+      <div class="lab-inspector-kicker" id="inspectorItemMeta">Selected Catalog Record</div>
+      <div class="lab-inspector-title" id="inspectorItemTitle">Loading DriftSID-Bench sample...</div>
+      <p class="lab-inspector-sub" id="inspectorItemSnippet"></p>
+    </div>
+    <div class="lab-inspector-badge-box" id="inspectorCollisionBox"></div>
+  </div>
+
+  <div class="section-heading-row">
+    <h2 class="section-kicker">Key Architectural Findings</h2>
+  </div>
+  <div class="lab-takeaways-grid">
+    <article class="lab-takeaway-card">
+      <span class="lab-takeaway-num">01 · Cold-start prefix sharing</span>
+      <h3>Why Day-0 Arrivals Inherit Traffic</h3>
+      <p>Atomic item IDs initialize unseen arrivals with zero gradients. Quantizing content features into <code>[c1, c2, c3]</code> maps a Day-0 arrival onto a calibrated coarse <code>[c1, c2]</code> prefix immediately, while Prefix-Trie masking guarantees zero out-of-stock hallucinations.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <span class="lab-takeaway-num">02 · Lifecycle governance</span>
+      <h3>The T8 Token-ID Mutation Trap</h3>
+      <p>Click Step 3 in the guided tour above. Refitting codebooks mid-stream reduces collisions slightly, yet mutates existing items' token tuples - dropping frozen ranker NDCG@10 by 34% to 68% without a joint warm-start refresh.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <span class="lab-takeaway-num">03 · Residual decoupling</span>
+      <h3>Scale-Aware Orthogonality (SRQ-VAE)</h3>
+      <p>Vanilla RQ-VAE exhibits inter-level residual collinearity (|cos| = 0.08 to 0.18), wasting fine-level codebook capacity. Orthogonal projection drives coupling down to 0.0125 and sustains the lowest cumulative collision curve through T12.</p>
+    </article>
+  </div>
+
+  <section class="lab-editorial-callout" aria-label="Next Interactive Lab">
+    <div class="lab-editorial-callout-copy">
+      <span class="eyebrow">Next Simulation · LLM &amp; GPU Serving Physics</span>
+      <h3>Stress-Test Production H100 Serving in Lab 02: Survive 10M QPS</h3>
+      <p>Toggle 15ms SLM complexity routers, 256-token chunked prefill, Batch-64 W4A16-to-FP8 crossovers, and speculative acceptance thresholds live across five traffic waves.</p>
+    </div>
+    <div class="lab-card-actions">
+      <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-solid">Open 10M-QPS Simulator</a>
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=sid_lab" target="_blank" rel="noopener" class="btn-outline" data-collab-track="sid_lab_substack">Subscribe on Substack ↗</a>
+    </div>
+  </section>
+</div>
+
+<dialog id="sidShareDialog" class="lab-dialog" closedby="any" aria-labelledby="sidShareTitle">
+  <div class="lab-dialog-inner">
+    <div class="lab-dialog-head">
+      <div>
+        <span class="eyebrow">Deep Link, Figure PNG &amp; 60-FPS Video</span>
+        <h2 id="sidShareTitle">Share or Export Current State</h2>
+      </div>
+      <button type="button" class="lab-chip-btn" id="sidCloseDialogBtn">Close</button>
+    </div>
+    <p style="font-size: var(--text-sm); margin: 0;">Copy a reproducible deep link, download a high-resolution 16:9 PNG figure, or record a 20-second 60-FPS social demo clip:</p>
+    <pre class="lab-share-pre" id="sidShareText"></pre>
+    <div class="lab-card-actions">
+      <button type="button" class="btn-solid" id="sidCopyLinkBtn">Copy Summary &amp; URL</button>
+      <button type="button" class="btn-outline" id="sidDownloadPngBtn">Download PNG</button>
+      <button type="button" class="btn-outline" id="sidModalRecordBtn">Record 20s 60-FPS Clip</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="{{ site.baseurl }}/assets/labs/social-clip-recorder.js" defer></script>
+<script src="{{ site.baseurl }}/assets/labs/semantic-id-explainer.js" defer></script>

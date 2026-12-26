@@ -1,0 +1,252 @@
+---
+layout: default
+title: "Survive 10M QPS: GPU & Agent Serving Simulator"
+description: "Interactive 90-second simulation and sandbox modeling H100 HBM3e bandwidth, 15ms SLM complexity routers, 256-token chunked prefill, Batch-64 quantization crossovers, speculative decoding thresholds, and MCP retry storms."
+permalink: /labs/survive-10m-qps/
+last_modified_at: 2026-12-25
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
+
+<div class="labs-page" id="qpsLabRoot">
+  <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ site.baseurl }}/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ site.baseurl }}/labs/">Interactive Labs</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Survive 10M QPS</span>
+  </nav>
+
+  <section class="labs-intro" aria-label="Simulator Overview">
+    <div class="labs-intro-top">
+      <div class="labs-intro-title-block">
+        <span class="eyebrow">Lab 02 · LLM &amp; GPU Serving Physics · 90-Second Daily Seed + Sandbox</span>
+        <h1 class="hero-headline">Survive 10M QPS: GPU &amp; Agent Serving Simulator</h1>
+        <p class="labs-lead">Defend an 8x H100 80GB SXM5 serving cluster across five deterministic traffic waves scaling from 150K to 10.0M QPS. Toggle real architectural optimizations ON and OFF as traffic shifts - and watch out for regimes where W4A16 INT4 or speculative draft heads turn into latency traps.</p>
+        <div class="labs-actions-row">
+          <button type="button" class="btn-solid" id="qpsStartBtn">Start 90-Second Simulation</button>
+          <button type="button" class="btn-outline" id="qpsModeToggleBtn">Explore Sandbox (No Timer)</button>
+          <button type="button" class="btn-outline" id="qpsOpenScoreBtn">Share or Record Clip</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-Click 60-FPS Author Social Clip Studio (?record=1 or opened from Report Modal) -->
+  <div class="lab-recorder-bar" id="qpsRecorderBar" hidden>
+    <div class="lab-recorder-left">
+      <span class="lab-rec-dot" aria-hidden="true"></span>
+      <span class="lab-recorder-title">60-FPS Social Clip Recorder</span>
+      <span class="lab-recorder-status" id="qpsRecStatus">Ready · Pure white 60-FPS MP4/WebM export</span>
+    </div>
+    <div class="lab-recorder-controls">
+      <label class="visually-hidden" for="qpsRecAspect">Video aspect ratio</label>
+      <select id="qpsRecAspect" class="lab-select" style="inline-size: auto; min-block-size: 2.05rem; padding-block: 0.25rem;">
+        <option value="16x9" selected>16:9 Landscape (1600x900 · X / YouTube)</option>
+        <option value="4x5">4:5 Portrait (1080x1350 · LinkedIn / Mobile)</option>
+      </select>
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="qpsRecGuidedBtn">Record 20s Guided Demo</button>
+      <button type="button" class="lab-chip-btn" id="qpsRecManualBtn">Record Free-Play</button>
+    </div>
+  </div>
+
+  <!-- Native 4-Column Editorial Telemetry Strip -->
+  <dl class="dataset-stats-strip" aria-live="polite">
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Ingress Load &amp; Clock</dt>
+      <dd class="ds-stat-value" id="qpsMetricLoad">0.15M QPS</dd>
+      <dd class="ds-stat-sub" id="qpsMetricClock">Ready · 90.0s run</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">P99 Tail Latency (&lt;350ms)</dt>
+      <dd class="ds-stat-value stat-tone-good" id="qpsMetricP99">118 ms</dd>
+      <dd class="ds-stat-sub" id="qpsMetricSla">SLA compliance: 100.0%</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Micro-Batch &amp; Draft <span class="no-upper">&alpha;</span></dt>
+      <dd class="ds-stat-value" id="qpsMetricBatch">Batch 18 · α=0.79</dd>
+      <dd class="ds-stat-sub" id="qpsMetricHbm">HBM3e: 34% · KV waste: 42%</dd>
+    </div>
+    <div class="ds-stat">
+      <dt class="ds-stat-label">Gross Margin &amp; Runway</dt>
+      <dd class="ds-stat-value stat-tone-good" id="qpsMetricMargin">74.0%</dd>
+      <dd class="ds-stat-sub" id="qpsMetricHealth">Cluster runway: 100%</dd>
+    </div>
+  </dl>
+
+  <!-- Unmistakable Interactive Toggle Switches Placed RIGHT ABOVE the Diagram -->
+  <section class="lab-switch-section" aria-label="Interactive Architecture Switches">
+    <div class="lab-switch-banner">
+      <span class="lab-switch-heading">Interactive Architecture Switches: click any card below to toggle ON / OFF (or press keys 1-5)</span>
+      <span class="lab-switch-sub">Numbers [1]-[5] correspond directly to the stages in the diagram below</span>
+    </div>
+
+    <div class="lab-defense-deck" role="group" aria-label="Tactical Architecture Controls">
+      <button type="button" class="lab-def-card" id="defBtn1" aria-pressed="false">
+        <span class="lab-def-head">
+          <span class="lab-def-key">Switch 1</span>
+          <span class="lab-switch-pill"><span class="lab-switch-dot"></span><span id="defState1">OFF · Click</span></span>
+        </span>
+        <span class="lab-def-title">15 ms SLM Router</span>
+        <span class="lab-def-copy">Routes 85% simple queries to a $0.08/1M fast lane to stop margin bleed.</span>
+      </button>
+
+      <button type="button" class="lab-def-card" id="defBtn2" aria-pressed="false">
+        <span class="lab-def-head">
+          <span class="lab-def-key">Switch 2</span>
+          <span class="lab-switch-pill"><span class="lab-switch-dot"></span><span id="defState2">OFF · Click</span></span>
+        </span>
+        <span class="lab-def-title">Paged KV + 256-Tok Chunked</span>
+        <span class="lab-def-copy">Cuts KV waste 42% &rarr; 4% and slices 2K image blocks to prevent stalls.</span>
+      </button>
+
+      <button type="button" class="lab-def-card is-on" id="defBtn3" aria-pressed="true">
+        <span class="lab-def-head">
+          <span class="lab-def-key">Switch 3</span>
+          <span class="lab-switch-pill"><span class="lab-switch-dot"></span><span id="defState3">W4A16 INT4</span></span>
+        </span>
+        <span class="lab-def-title">Precision: W4A16 &harr; FP8</span>
+        <span class="lab-def-copy">W4A16 wins at low batch; click to switch to Native FP8 once Batch &ge; 64.</span>
+      </button>
+
+      <button type="button" class="lab-def-card" id="defBtn4" aria-pressed="false">
+        <span class="lab-def-head">
+          <span class="lab-def-key">Switch 4</span>
+          <span class="lab-switch-pill"><span class="lab-switch-dot"></span><span id="defState4">OFF · Click</span></span>
+        </span>
+        <span class="lab-def-title">EAGLE Draft Head</span>
+        <span class="lab-def-copy">2.4x speedup when &alpha; &gt; 0.45, but turn OFF if &alpha; drops below 0.45.</span>
+      </button>
+
+      <button type="button" class="lab-def-card" id="defBtn5" aria-pressed="false">
+        <span class="lab-def-head">
+          <span class="lab-def-key">Switch 5</span>
+          <span class="lab-switch-pill"><span class="lab-switch-dot"></span><span id="defState5">OFF · Click</span></span>
+        </span>
+        <span class="lab-def-title">MCP Idempotency Cap</span>
+        <span class="lab-def-copy">Stops downstream 504 tool timeouts from multiplying into 8x retries.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Active Wave Bar + Hidden-Until-Running Pause/Reset + Sandbox Controls -->
+  <section class="lab-controls-card" aria-label="Simulation Status and Sandbox Controls">
+    <div class="lab-figure-bar">
+      <div>
+        <span class="lab-figure-title" id="qpsWaveStatus">Waiting to start · Click Start Simulation below</span>
+        <span class="lab-figure-meta" style="margin-inline-start: 0.65rem;" id="qpsSeedBadge">Daily seed</span>
+      </div>
+      <div class="lab-card-actions">
+        <span class="lab-status-pill" id="qpsHudAlertBadge">Ready</span>
+        <button type="button" class="lab-chip-btn" id="qpsPauseBtn" hidden>Pause</button>
+        <button type="button" class="lab-chip-btn" id="qpsResetBtn" hidden>Reset</button>
+      </div>
+    </div>
+
+    <div class="lab-sandbox-grid" id="qpsSandboxControls" hidden>
+      <div class="lab-field">
+        <label class="lab-label" for="qpsSandboxRange">
+          <span>Sandbox traffic load</span>
+          <span class="lab-label-accent" id="qpsSandboxVal">2.5M QPS</span>
+        </label>
+        <input type="range" id="qpsSandboxRange" class="lab-range" min="2" max="100" step="2" value="25" aria-valuetext="2.5 Million QPS">
+      </div>
+
+      <div class="lab-field">
+        <span class="lab-label"><span>Inject traffic anomalies (Sandbox)</span></span>
+        <div class="lab-card-actions">
+          <button type="button" class="lab-chip-btn" id="chaosVisionBtn">+ 2K Vision Burst</button>
+          <button type="button" class="lab-chip-btn" id="chaosEntropyBtn">Entropy <span class="no-upper">&alpha;</span>: 0.79 &harr; 0.31</button>
+          <button type="button" class="lab-chip-btn" id="chaosMcpBtn">+ MCP 504 Storm</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pure White ZLab Architectural Schematic + Start Briefing Overlay -->
+  <div class="lab-stage" id="qpsStageWrap">
+    <figure class="lab-figure-card" style="margin-inline: 0;">
+      <div class="lab-canvas-stage">
+        <!-- Zero-Knowledge Start Briefing Overlay (Disappears as soon as Run or Sandbox starts!) -->
+        <div class="lab-start-overlay" id="qpsStartOverlay">
+          <div class="lab-start-card">
+            <span class="eyebrow">How to Play · 15-Second Briefing</span>
+            <h3>Keep P99 Latency Under 350 ms Across 5 Traffic Waves</h3>
+            <ol class="lab-start-steps">
+              <li>Click <strong>Start 90-Second Simulation</strong> below to begin traffic (150K &rarr; 10M QPS).</li>
+              <li>Click <strong>Switches 1 to 5</strong> right above this diagram to turn optimizations ON or OFF as bottleneck alerts appear.</li>
+              <li>Watch for two regime traps: switch <strong>W4A16 &rarr; FP8</strong> once Batch &ge; 64, and turn <strong>EAGLE OFF</strong> when acceptance &alpha; drops to 0.31.</li>
+            </ol>
+            <div class="lab-card-actions">
+              <button type="button" class="btn-solid" id="qpsOverlayStartBtn">Start 90-Second Simulation</button>
+              <button type="button" class="btn-outline" id="qpsOverlaySandboxBtn">Explore Sandbox (No Timer)</button>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="qpsArenaCanvas" class="lab-canvas lab-canvas-schematic lab-canvas-wide" width="1100" height="380" aria-label="Pure white architectural schematic showing request routing across 15ms SLM gate, prefill queue, 8x H100 KV-cache pages, MCP gateway, and rolling P99 latency chart"></canvas>
+      </div>
+      <figcaption class="lab-figure-caption">
+        <strong>Figure guide:</strong> Top schematic shows live request packets flowing across the four serving stages (blue = routine queries, black = complex reasoning, orange blocks = 2,048-token vision prefills, red rings = MCP tool calls). Bottom plot tracks rolling p99 latency against the 350 ms SLA ceiling (shaded rose region).
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- 3 Architectural Takeaways -->
+  <div class="section-heading-row" style="margin-block-start: 1.5rem;">
+    <h2 class="section-kicker">Production Roofline Principles</h2>
+  </div>
+  <div class="lab-takeaways-grid">
+    <article class="lab-takeaway-card">
+      <span class="lab-takeaway-num">01 · Arithmetic intensity crossover</span>
+      <h3>The Batch-64 W4A16 Unpacking Tax</h3>
+      <p>Weight-only W4A16 INT4 reduces HBM reads at low concurrency. Past Batch 64, kernels become compute-bound and on-the-fly INT4 &rarr; FP16 dequantization adds latency compared to native FP8 Tensor Cores.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <span class="lab-takeaway-num">02 · Draft acceptance physics</span>
+      <h3>Speculative Decoding Below &alpha; = 0.45</h3>
+      <p>Draft verification trades idle FLOPs for fewer memory reads on structured code and JSON (&alpha; &approx; 0.79). During open-ended reasoning spikes (&alpha; &lt; 0.45), discarding rejected draft tokens slows end-to-end throughput.</p>
+    </article>
+    <article class="lab-takeaway-card">
+      <span class="lab-takeaway-num">03 · Queue &amp; agentic isolation</span>
+      <h3>Chunked Prefill &amp; MCP Circuit Caps</h3>
+      <p>Unchunked 2,048-token multimodal prompts stall co-scheduled decode batches by 6x. Downstream, unguarded MCP tool calls turn transient 504 gateway timeouts into recursive token and margin meltdowns.</p>
+    </article>
+  </div>
+
+  <section class="lab-editorial-callout" aria-label="Reference Pack and Advisory">
+    <div class="lab-editorial-callout-copy">
+      <span class="eyebrow">AI Systems at Scale · Reference Pack &amp; Advisory</span>
+      <h3>Get the 3-Page Production AI Architect Reference Pack</h3>
+      <p>Download the concise reference equations covering GPU roofline crossovers, 15ms SLM complexity routing, and debiased evaluation - or inquire via Afterdays for production architecture reviews.</p>
+    </div>
+    <div class="lab-card-actions">
+      <a href="{{ site.baseurl }}/assets/Production_AI_Architect_Reference_Pack.pdf" target="_blank" rel="noopener" class="btn-solid" data-collab-track="qps_lab_pdf">Download 3-Page PDF</a>
+      <a href="{{ site.baseurl }}/labs/semantic-id-explainer/" class="btn-outline">Open Lab 01: Semantic IDs</a>
+      <a href="{{ site.baseurl }}/collaborate/#advisory" class="btn-outline" data-collab-track="qps_lab_advisory">Afterdays Advisory</a>
+    </div>
+  </section>
+</div>
+
+<dialog id="qpsScoreDialog" class="lab-dialog" closedby="any" aria-labelledby="qpsScoreTitle">
+  <div class="lab-dialog-inner">
+    <div class="lab-dialog-head">
+      <div>
+        <span class="eyebrow" id="qpsScoreEyebrow">90-Second Principal Architect Run</span>
+        <h2 id="qpsScoreTitle">Cluster Post-Mortem &amp; Export</h2>
+      </div>
+      <button type="button" class="lab-chip-btn" id="qpsCloseScoreBtn">Close</button>
+    </div>
+    <p style="font-size: var(--text-sm); margin: 0;" id="qpsScoreDiagnosis">Complete a 90-second run to generate your cluster report, seed URL, or 60-FPS clip.</p>
+    <pre class="lab-share-pre" id="qpsScorePre"></pre>
+    <div class="lab-card-actions">
+      <button type="button" class="btn-solid" id="qpsCopyScoreBtn">Copy Report &amp; Seed URL</button>
+      <button type="button" class="btn-outline" id="qpsDownloadCardBtn">Download PNG</button>
+      <button type="button" class="btn-outline" id="qpsModalRecordBtn">Record 20s 60-FPS Clip</button>
+      <button type="button" class="btn-outline" id="qpsPlayAgainBtn">Run Again</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="{{ site.baseurl }}/assets/labs/social-clip-recorder.js" defer></script>
+<script src="{{ site.baseurl }}/assets/labs/survive-10m-qps.js" defer></script>

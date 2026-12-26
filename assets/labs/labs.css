@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   Interactive AI Systems & Modeling Labs (/labs/*)
+   Princeton ZLab Figure Guide + Executive Editorial Visual System
+   ========================================================================== */
+
+.labs-page {
+  padding-block-end: 2.75rem;
+  container-type: inline-size;
+}
+
+.labs-intro {
+  padding-block: clamp(1.75rem, 3.2vw, 2.4rem) 1.35rem;
+  border-block-end: 1px solid var(--border-hairline);
+  margin-block-end: 1.5rem;
+}
+
+.labs-intro-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+}
+
+.labs-intro-title-block {
+  flex: 1 1 36rem;
+  min-inline-size: 0;
+}
+
+.labs-intro .hero-headline {
+  margin-block: 0.25rem 0.6rem;
+}
+
+.labs-lead {
+  margin: 0;
+  max-inline-size: none;
+  font-size: var(--text-body-lg);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.labs-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-start: 1.1rem;
+}
+
+.no-upper {
+  text-transform: none;
+}
+
+/* ==========================================================================
+   60-FPS Author Social Clip Recorder Bar (?record=1 or Triggered from Modal)
+   ========================================================================== */
+.lab-recorder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.75rem 1.1rem;
+  margin-block-end: 1.15rem;
+  background-color: #FFF7ED;
+  border: 1.5px solid #C2410C;
+  border-radius: var(--radius-md);
+}
+
+.lab-recorder-bar[hidden] {
+  display: none !important;
+}
+
+.lab-recorder-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+}
+
+.lab-rec-dot {
+  display: inline-block;
+  inline-size: 0.55rem;
+  block-size: 0.55rem;
+  border-radius: 50%;
+  background-color: #C2410C;
+}
+
+.lab-recorder-bar.is-recording .lab-rec-dot {
+  background-color: #DC2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18);
+}
+
+.lab-recorder-title {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.lab-recorder-status {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #9A3412;
+}
+
+.lab-recorder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Zero-Knowledge Guided Walkthrough Strip (Lab 01 & Pedagogical Onboarding)
+   ========================================================================== */
+.lab-guided-section {
+  margin-block-end: 1.1rem;
+}
+
+.lab-guided-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-block-end: 0.6rem;
+}
+
+.lab-guided-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.lab-guided-hint {
+  font-size: 0.8rem;
+  color: var(--ink-tertiary);
+}
+
+.lab-tour-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@container (max-width: 900px) {
+  .lab-tour-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 520px) {
+  .lab-tour-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-tour-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  gap: 0.25rem;
+  padding: 0.82rem 0.95rem 0.9rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lab-tour-btn:hover {
+  border-color: #111111;
+  box-shadow: var(--shadow-xs);
+}
+
+.lab-tour-btn.is-active {
+  background-color: #FFFFFF;
+  border-color: #111111;
+  box-shadow: var(--shadow-xs);
+}
+
+.lab-tour-btn.is-active::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--brand-accent);
+}
+
+.lab-tour-step-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+}
+
+.lab-tour-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.28;
+}
+
+.lab-tour-desc {
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+/* Live "What You Are Seeing" Plain-English Narrative Callout */
+.lab-narrative-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.88rem 1.15rem;
+  margin-block-end: 1rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid #111111;
+  border-radius: var(--radius-sm);
+}
+
+.lab-narrative-copy {
+  flex: 1 1 32rem;
+  min-inline-size: 0;
+}
+
+.lab-narrative-title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-block-end: 0.18rem;
+}
+
+.lab-narrative-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.54;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Hub Grid (/labs/) - Pure White ZLab Architectural Cards
+   ========================================================================== */
+.labs-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-block-end: 2.25rem;
+}
+
+@container (max-width: 920px) {
+  .labs-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: clip;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.lab-card:hover {
+  border-color: #111111;
+  box-shadow: var(--shadow-sm);
+}
+
+.lab-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.2rem;
+  background-color: var(--bg-subtle);
+  border-block-end: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.lab-card-num {
+  color: var(--brand-accent);
+}
+
+.lab-card-diagram {
+  background-color: #FFFFFF;
+  padding: 1rem 1.2rem;
+  border-block-end: 1px solid var(--border-hairline);
+}
+
+.lab-card-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.lab-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+
+.lab-card-title {
+  font-size: 1.22rem;
+  line-height: 1.26;
+  margin-block: 0 0.55rem;
+  color: var(--ink-primary);
+}
+
+.lab-card-desc {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  margin-block: 0 1.1rem;
+  flex: 1;
+}
+
+.lab-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--border-hairline);
+  padding-block: 0.7rem;
+  margin-block-end: 1.1rem;
+  gap: 0.5rem;
+}
+
+.lab-mini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.lab-mini-stat:not(:last-child) {
+  border-inline-end: 1px solid var(--border-hairline);
+  padding-inline-end: 0.5rem;
+}
+
+.lab-mini-k {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  color: var(--ink-tertiary);
+}
+
+.lab-mini-v {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+@container (max-width: 460px) {
+  .lab-card-metrics {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .lab-mini-stat:not(:last-child) {
+    border-inline-end: 0;
+    padding-inline-end: 0;
+    padding-block-end: 0.4rem;
+    border-block-end: 1px solid var(--border-hairline);
+  }
+}
+
+.lab-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* ==========================================================================
+   Workbench Controls & Collapsible/Clean Parameter Drawer
+   ========================================================================== */
+.lab-controls-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-block-end: 1rem;
+  overflow: clip;
+}
+
+.lab-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem 1.05rem;
+  padding: 0.95rem 1.15rem;
+  align-items: end;
+}
+
+.lab-controls-grid-row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.05rem;
+  padding: 0 1.15rem 1rem;
+  align-items: end;
+}
+
+.lab-sandbox-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 0.9rem 1.25rem;
+  padding: 0.95rem 1.15rem 1rem;
+  align-items: start;
+}
+
+.lab-sandbox-grid[hidden] {
+  display: none !important;
+}
+
+@container (max-width: 860px) {
+  .lab-controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lab-controls-grid-row2,
+  .lab-sandbox-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (max-width: 520px) {
+  .lab-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  min-inline-size: 0;
+}
+
+.lab-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.lab-label-accent {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--brand-accent);
+  font-weight: 600;
+}
+
+.lab-select,
+.lab-input {
+  inline-size: 100%;
+  min-block-size: 2.32rem;
+  padding: 0.4rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  line-height: 1.35;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lab-select:hover,
+.lab-input:hover {
+  border-color: #111111;
+  background-color: var(--bg-surface);
+}
+
+.lab-select:focus-visible,
+.lab-input:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 1px;
+  background-color: var(--bg-surface);
+}
+
+.lab-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Native Range Slider (Separate vendor blocks per Modern Web Guidance) */
+.lab-range {
+  --slider-track-size: 0.38rem;
+  --slider-thumb-size: 1.08rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #CBD5E1;
+  --slider-fill-color: #111111;
+  --slider-thumb-color: #C2410C;
+  --slider-direction: to right;
+  --attr-min: 0;
+  --attr-max: 100;
+  --control-value: 50;
+  --slider-progress: calc(
+    (var(--control-value) - var(--attr-min)) /
+    (var(--attr-max) - var(--attr-min)) * 100%
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.32rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lab-range:dir(rtl) {
+  --slider-direction: to left;
+}
+
+.lab-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.lab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.32);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+.lab-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+.lab-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+.lab-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.32);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+
+.lab-range:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lab-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-block-size: 2.05rem;
+  padding: 0.32rem 0.72rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lab-chip-btn[hidden] {
+  display: none !important;
+}
+
+.lab-chip-btn:hover {
+  background-color: var(--bg-subtle);
+  border-color: #111111;
+}
+
+.lab-chip-btn-accent {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: #FFFFFF;
+}
+
+.lab-chip-btn-accent:hover {
+  background-color: var(--brand-accent-hover);
+  border-color: var(--brand-accent-hover);
+  color: #FFFFFF;
+}
+
+.labs-page .dataset-stats-strip {
+  margin-block-end: 1rem;
+}
+
+.labs-page .ds-stat-value.is-compact {
+  font-size: clamp(1.06rem, 0.96rem + 0.35vw, 1.26rem);
+  letter-spacing: -0.01em;
+}
+
+.stat-tone-good {
+  color: #047857 !important;
+}
+
+.stat-tone-warn {
+  color: #B45309 !important;
+}
+
+.stat-tone-bad {
+  color: #B91C1C !important;
+}
+
+/* ==========================================================================
+   Pure White ZLab Figure Panels & Stage Start Briefing Overlay
+   ========================================================================== */
+.lab-stage {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 540px;
+}
+
+.lab-figure-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 1rem;
+}
+
+@container (max-width: 860px) {
+  .lab-figure-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-figure-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: clip;
+  margin-block-end: 1rem;
+}
+
+.lab-figure-grid-2 .lab-figure-card {
+  margin-block-end: 0;
+}
+
+.lab-figure-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.6rem 1rem;
+  background-color: var(--bg-subtle);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+@container (max-width: 560px) {
+  .lab-figure-bar {
+    flex-wrap: wrap;
+  }
+}
+
+.lab-figure-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+.lab-figure-meta {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+
+.lab-status-pill {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.16rem 0.58rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid #A7F3D0;
+  background-color: #ECFDF5;
+  color: #065F46;
+  white-space: nowrap;
+}
+
+.lab-status-pill.is-warn {
+  border-color: #FDE68A;
+  background-color: #FFFBEB;
+  color: #92400E;
+}
+
+.lab-status-pill.is-bad {
+  border-color: #FECACA;
+  background-color: #FEF2F2;
+  color: #991B1B;
+}
+
+.lab-canvas-stage {
+  position: relative;
+  background-color: #FFFFFF;
+  padding: 0.55rem 0.75rem 0.4rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lab-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  background-color: #FFFFFF;
+  touch-action: none;
+  cursor: grab;
+}
+
+.lab-canvas:active {
+  cursor: grabbing;
+}
+
+.lab-canvas-pointer {
+  cursor: pointer;
+}
+
+.lab-canvas-schematic {
+  cursor: default;
+}
+
+.lab-canvas-wide {
+  min-inline-size: 680px;
+}
+
+.lab-canvas-trie {
+  min-inline-size: 460px;
+}
+
+/* Lab 02 Zero-Knowledge Start Overlay Card (Pure White ZLab Frame) */
+.lab-start-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(2px);
+}
+
+.lab-start-overlay[hidden] {
+  display: none !important;
+}
+
+.lab-start-card {
+  max-inline-size: 34rem;
+  inline-size: 100%;
+  padding: 1.3rem 1.45rem;
+  background-color: #FFFFFF;
+  border: 1.5px solid #111111;
+  border-radius: var(--radius-sm);
+}
+
+.lab-start-card h3 {
+  font-size: 1.08rem;
+  margin-block: 0.15rem 0.45rem;
+}
+
+.lab-start-steps {
+  margin: 0 0 1.05rem;
+  padding-inline-start: 1.2rem;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.lab-start-steps li {
+  margin-block-end: 0.3rem;
+}
+
+/* Substantive Below-Figure ZLab Captions */
+.lab-figure-caption {
+  padding: 0.62rem 1rem 0.7rem;
+  background-color: #FFFFFF;
+  border-block-start: 1px solid var(--border-hairline);
+  font-size: 0.8rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+
+/* Inspector Readout Card */
+.lab-inspector-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem 1.2rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-block: 1rem 1.75rem;
+}
+
+.lab-inspector-main {
+  flex: 1 1 26rem;
+  min-inline-size: 0;
+}
+
+.lab-inspector-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+  margin-block-end: 0.22rem;
+}
+
+.lab-inspector-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-block-end: 0.2rem;
+}
+
+.lab-inspector-sub {
+  font-size: 0.83rem;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.lab-inspector-badge-box {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.48;
+  padding: 0.55rem 0.82rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  max-inline-size: 25rem;
+}
+
+/* ==========================================================================
+   Unmistakable Interactive Toggle Switch Deck (Lab 02)
+   ========================================================================== */
+.lab-switch-section {
+  margin-block: 0.25rem 1.1rem;
+}
+
+.lab-switch-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-block-end: 0.55rem;
+}
+
+.lab-switch-heading {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.lab-switch-sub {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+.lab-defense-deck {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@container (max-width: 960px) {
+  .lab-defense-deck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 540px) {
+  .lab-defense-deck {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-def-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  gap: 0.36rem;
+  padding: 0.85rem 0.92rem 0.92rem;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lab-def-card:hover {
+  border-color: #111111;
+  box-shadow: var(--shadow-xs);
+}
+
+.lab-def-card:active {
+  transform: translateY(1px);
+}
+
+.lab-def-card.is-on {
+  background-color: #F0FDF4;
+  border-color: #047857;
+}
+
+.lab-def-card.is-trap {
+  background-color: #FFFBEB;
+  border-color: #D97706;
+}
+
+.lab-def-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  inline-size: 100%;
+}
+
+.lab-def-key {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.1rem 0.38rem;
+  border-radius: 3px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+/* Explicit Physical Switch Pill Affordance */
+.lab-switch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.14rem 0.48rem 0.14rem 0.34rem;
+  border-radius: 999px;
+  background-color: #E2E8F0;
+  color: #334155;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lab-switch-dot {
+  inline-size: 0.48rem;
+  block-size: 0.48rem;
+  border-radius: 50%;
+  background-color: #64748B;
+}
+
+.lab-def-card.is-on .lab-switch-pill {
+  background-color: #047857;
+  color: #FFFFFF;
+}
+
+.lab-def-card.is-on .lab-switch-dot {
+  background-color: #FFFFFF;
+}
+
+.lab-def-card.is-trap .lab-switch-pill {
+  background-color: #B45309;
+  color: #FFFFFF;
+}
+
+.lab-def-card.is-trap .lab-switch-dot {
+  background-color: #FEF3C7;
+}
+
+.lab-def-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.28;
+}
+
+.lab-def-copy {
+  font-size: 0.75rem;
+  line-height: 1.44;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   Editorial Architectural Takeaways & Full-Width Callout
+   ========================================================================== */
+.lab-takeaways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 0.75rem 2rem;
+}
+
+@container (max-width: 820px) {
+  .lab-takeaways-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-takeaway-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+}
+
+.lab-takeaway-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+  margin-block-end: 0.28rem;
+}
+
+.lab-takeaway-card h3 {
+  font-size: 0.98rem;
+  margin-block: 0 0.42rem;
+}
+
+.lab-takeaway-card p {
+  font-size: 0.85rem;
+  line-height: 1.58;
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.lab-editorial-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+  padding: 1.3rem 1.45rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.lab-editorial-callout-copy {
+  flex: 1 1 32rem;
+  min-inline-size: 0;
+}
+
+.lab-editorial-callout-copy h3 {
+  font-size: 1.06rem;
+  margin-block: 0.2rem 0.35rem;
+}
+
+.lab-editorial-callout-copy p {
+  font-size: var(--text-sm);
+  line-height: 1.58;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Editorial Light-Dismiss Dialogs (Centered)
+   ========================================================================== */
+.lab-dialog {
+  margin: auto;
+  max-inline-size: min(92vw, 35rem);
+  inline-size: 100%;
+  border: 1.5px solid #111111;
+  border-radius: var(--radius-md);
+  padding: 0;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.lab-dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.lab-dialog-inner {
+  padding: 1.35rem 1.45rem 1.45rem;
+}
+
+.lab-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 0.75rem;
+  margin-block-end: 0.85rem;
+  border-block-end: 1px solid var(--border-hairline);
+}
+
+.lab-dialog-head h2 {
+  font-size: 1.18rem;
+  margin: 0.15rem 0 0;
+}
+
+.lab-share-pre {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  line-height: 1.58;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  margin-block: 0.75rem 1.05rem;
+  border: 1px solid var(--border-subtle);
+}

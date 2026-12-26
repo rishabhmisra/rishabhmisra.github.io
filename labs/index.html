@@ -1,0 +1,165 @@
+---
+layout: default
+title: "Interactive AI Architecture Labs"
+description: "Browser-native interactive simulations for machine learning modeling, retrieval, evaluation, and production AI systems architecture."
+permalink: /labs/
+last_modified_at: 2026-12-25
+---
+
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
+
+<div class="labs-page">
+  <section class="labs-intro" aria-label="Interactive Labs Overview">
+    <div class="labs-intro-title-block">
+      <span class="eyebrow">Interactive Systems &amp; Modeling</span>
+      <h1 class="hero-headline">Interactive AI Architecture Labs</h1>
+      <p class="labs-lead">Static figures capture steady-state averages while hiding where production systems break. Each interactive lab turns a core AI modeling, retrieval, evaluation, or serving mechanism into a live model you can manipulate directly in your browser to build first-principles intuition - paired with biweekly deep-dives on <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=labs_hero" target="_blank" rel="noopener" data-collab-track="labs_hub_substack"><b>AI Systems at Scale ↗</b></a>.</p>
+    </div>
+  </section>
+
+  <div class="labs-hub-grid">
+    <!-- LAB 01: SEMANTIC-ID & CATALOG-DRIFT EXPLORER -->
+    <article class="lab-card">
+      <div class="lab-card-bar">
+        <span class="lab-card-num">01 · Generative Recommender Systems</span>
+        <span>DriftSID-Bench Companion</span>
+      </div>
+      <div class="lab-card-diagram">
+        <svg class="lab-card-svg" viewBox="0 0 460 124" role="img" aria-label="Schematic of chained residual quantization into constrained prefix-trie branches">
+          <defs>
+            <marker id="zArrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111111"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="124" fill="#FFFFFF"/>
+
+          <!-- Dense vector input (ZLab crisp black border + Arial sans) -->
+          <rect x="10" y="42" width="84" height="40" rx="3" fill="#F0F9FF" stroke="#111111" stroke-width="1.5"/>
+          <text x="52" y="59" text-anchor="middle" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="11.5">Item vector</text>
+          <text x="52" y="74" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="10">384-d content</text>
+
+          <line x1="96" y1="62" x2="128" y2="62" stroke="#111111" stroke-width="1.5" marker-end="url(#zArrow1)"/>
+
+          <!-- 3-Tuple Semantic ID -->
+          <rect x="132" y="42" width="118" height="40" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+          <text x="191" y="59" text-anchor="middle" fill="#111111" font-family="JetBrains Mono, monospace" font-size="11.5">[01, 16, 11]</text>
+          <text x="191" y="74" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="10">3-hop SRQ code</text>
+
+          <!-- Short sharp arrows to Prefix-Trie leaves -->
+          <line x1="252" y1="54" x2="298" y2="28" stroke="#111111" stroke-width="1.5" marker-end="url(#zArrow1)"/>
+          <line x1="252" y1="62" x2="298" y2="62" stroke="#111111" stroke-width="1.3" marker-end="url(#zArrow1)"/>
+          <line x1="252" y1="70" x2="298" y2="96" stroke="#B91C1C" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+
+          <rect x="302" y="14" width="146" height="28" rx="3" fill="#ECFDF5" stroke="#111111" stroke-width="1.4"/>
+          <text x="375" y="32" text-anchor="middle" fill="#065F46" font-family="Arial, Helvetica, sans-serif" font-size="11">Valid in-stock item</text>
+
+          <rect x="302" y="48" width="146" height="28" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+          <text x="375" y="66" text-anchor="middle" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11">Shared prefix [01, 16, *]</text>
+
+          <rect x="302" y="82" width="146" height="28" rx="3" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.3"/>
+          <text x="375" y="100" text-anchor="middle" fill="#991B1B" font-family="Arial, Helvetica, sans-serif" font-size="11">Masked out-of-stock</text>
+        </svg>
+      </div>
+      <div class="lab-card-body">
+        <h2 class="lab-card-title">Semantic-ID, Prefix-Trie &amp; Catalog-Drift Explorer</h2>
+        <p class="lab-card-desc">Step through a guided 4-part interactive tour of hierarchical Semantic IDs across 396K real interactions - from Day-0 cold-start prefix sharing to the T8 codebook-mutation failure mode.</p>
+        <div class="lab-card-metrics">
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Empirical corpus</span>
+            <span class="lab-mini-v">396K Events</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Tokenizers</span>
+            <span class="lab-mini-v">SRQ · RQ · Hybrid</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Guided tour</span>
+            <span class="lab-mini-v">4-Step Walkthrough</span>
+          </div>
+        </div>
+        <div class="lab-card-actions">
+          <a href="{{ site.baseurl }}/labs/semantic-id-explainer/" class="btn-solid">Launch Explorer</a>
+          <a href="{{ site.baseurl }}/datasets/driftsid-bench/" class="btn-outline">DriftSID-Bench Paper</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LAB 02: SURVIVE 10M QPS SERVING SIMULATOR -->
+    <article class="lab-card">
+      <div class="lab-card-bar">
+        <span class="lab-card-num">02 · LLM &amp; GPU Serving Physics</span>
+        <span>90s Simulation + Sandbox</span>
+      </div>
+      <div class="lab-card-diagram">
+        <svg class="lab-card-svg" viewBox="0 0 460 124" role="img" aria-label="Schematic of 15ms SLM complexity router, chunked prefill, and 8x H100 latency threshold">
+          <defs>
+            <marker id="zArrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#111111"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="460" height="124" fill="#FFFFFF"/>
+
+          <!-- Left Routing Schematic -->
+          <rect x="10" y="18" width="114" height="36" rx="3" fill="#ECFDF5" stroke="#111111" stroke-width="1.4"/>
+          <text x="67" y="34" text-anchor="middle" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="11">15 ms SLM router</text>
+          <text x="67" y="47" text-anchor="middle" fill="#065F46" font-family="Arial, Helvetica, sans-serif" font-size="9.5">85% fast-path traffic</text>
+
+          <rect x="10" y="70" width="114" height="36" rx="3" fill="#FFFBEB" stroke="#111111" stroke-width="1.4"/>
+          <text x="67" y="86" text-anchor="middle" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="11">256-tok prefill</text>
+          <text x="67" y="99" text-anchor="middle" fill="#92400E" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Slices 2K image stalls</text>
+
+          <line x1="126" y1="36" x2="152" y2="56" stroke="#111111" stroke-width="1.4" marker-end="url(#zArrow2)"/>
+          <line x1="126" y1="88" x2="152" y2="68" stroke="#111111" stroke-width="1.4" marker-end="url(#zArrow2)"/>
+
+          <rect x="156" y="38" width="108" height="48" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+          <text x="210" y="59" text-anchor="middle" fill="#111111" font-family="Arial, Helvetica, sans-serif" font-size="11.5">8x H100 cluster</text>
+          <text x="210" y="74" text-anchor="middle" fill="#475569" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Paged KV + FP8</text>
+
+          <line x1="266" y1="62" x2="286" y2="62" stroke="#111111" stroke-width="1.4" marker-end="url(#zArrow2)"/>
+
+          <!-- Right Landscape Latency Plot -->
+          <rect x="290" y="14" width="158" height="34" fill="#FEF2F2"/>
+          <line x1="290" y1="48" x2="448" y2="48" stroke="#B91C1C" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+          <text x="296" y="27" fill="#991B1B" font-family="Arial, Helvetica, sans-serif" font-size="9.5">&gt; 350 ms SLA breach</text>
+          <rect x="290" y="14" width="158" height="96" fill="none" stroke="#111111" stroke-width="1.4"/>
+          <path d="M296 90 L324 84 L350 40 L376 72 L408 75 L442 68" fill="none" stroke="#1b76d2" stroke-width="2"/>
+          <text x="296" y="103" fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="9.5">Batch 64: W4A16 &rarr; FP8</text>
+        </svg>
+      </div>
+      <div class="lab-card-body">
+        <h2 class="lab-card-title">Survive 10M QPS: GPU &amp; Agent Serving Simulator</h2>
+        <p class="lab-card-desc">Toggle five real serving optimizations live as traffic scales from 150K to 10M QPS - and see why leaving W4A16 INT4 or speculative draft heads active in the wrong regime slows you down.</p>
+        <div class="lab-card-metrics">
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Load envelope</span>
+            <span class="lab-mini-v">150K &rarr; 10M QPS</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Interactive levers</span>
+            <span class="lab-mini-v">5 Live Switches</span>
+          </div>
+          <div class="lab-mini-stat">
+            <span class="lab-mini-k">Modes</span>
+            <span class="lab-mini-v">90s Run + Sandbox</span>
+          </div>
+        </div>
+        <div class="lab-card-actions">
+          <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-solid">Launch Simulator</a>
+          <a href="{{ site.baseurl }}/labs/survive-10m-qps/?mode=sandbox" class="btn-outline">Open Sandbox Mode</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <section class="lab-editorial-callout" aria-label="Advisory and Architecture Partnerships">
+    <div class="lab-editorial-callout-copy">
+      <span class="eyebrow">Afterdays · Architecture Reviews &amp; Technical Deep-Dives</span>
+      <h3>Building Production Foundation Models, Search, Recommender, or Agent Systems?</h3>
+      <p>Through Afterdays, I partner with engineering teams and AI infrastructure companies on architecture diagnostics, virtual team intensives, and empirical benchmark teardowns.</p>
+    </div>
+    <div class="lab-card-actions">
+      <a href="{{ site.baseurl }}/collaborate/" class="btn-solid" data-collab-track="labs_hub_collaborate">Ways to Work Together</a>
+      <a href="{{ site.baseurl }}/assets/Production_AI_Architect_Reference_Pack.pdf" target="_blank" rel="noopener" class="btn-outline" data-collab-track="labs_hub_pdf">3-Page Reference Pack (PDF)</a>
+    </div>
+  </section>
+</div>

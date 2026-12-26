@@ -44,6 +44,8 @@
             %}aria-current="page" class="is-active" {% endif %}>Experience</a>
           <a href="{{ site.baseurl }}/blog/" {% if current_path=='/blog/' or current_path=='/blog' %}aria-current="page"
             class="is-active" {% elsif page.layout=='post' %}class="is-active" {% endif %}>Blog</a>
+          <a href="{{ site.baseurl }}/labs/" {% if current_path contains '/labs/' %}aria-current="page"
+            class="is-active" {% endif %}>Labs</a>
           <a href="{{ site.baseurl }}/features/" {% if current_path=='/features/' or current_path=='/features'
             %}aria-current="page" class="is-active" {% endif %}>Features</a>
           <a href="{{ site.baseurl }}/reviews/" {% if current_path=='/reviews/' or current_path=='/reviews'
@@ -89,6 +91,8 @@
           %}aria-current="page" class="is-active" {% endif %}>Experience</a>
         <a href="{{ site.baseurl }}/blog/" {% if current_path=='/blog/' or current_path=='/blog' %}aria-current="page"
           class="is-active" {% elsif page.layout=='post' %}class="is-active" {% endif %}>Blog &amp; Articles</a>
+        <a href="{{ site.baseurl }}/labs/" {% if current_path contains '/labs/' %}aria-current="page"
+          class="is-active" {% endif %}>Interactive Labs</a>
         <a href="{{ site.baseurl }}/features/" {% if current_path=='/features/' or current_path=='/features'
           %}aria-current="page" class="is-active" {% endif %}>Media Features</a>
         <a href="{{ site.baseurl }}/reviews/" {% if current_path=='/reviews/' or current_path=='/reviews'
@@ -124,6 +128,7 @@
               <li><a href="{{ site.baseurl }}/publications/">Research &amp; Book</a></li>
               <li><a href="{{ site.baseurl }}/experience/">Experience</a></li>
               <li><a href="{{ site.baseurl }}/blog/">Blog &amp; Articles</a></li>
+              <li><a href="{{ site.baseurl }}/labs/">Interactive AI Labs</a></li>
               <li><a href="{{ site.baseurl }}/features/">Media Features</a></li>
               <li><a href="{{ site.baseurl }}/reviews/">Verified Reviews</a></li>
               <li><a href="{{ site.baseurl }}/aboutme/">About</a></li>

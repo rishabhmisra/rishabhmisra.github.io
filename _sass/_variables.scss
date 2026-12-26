@@ -25,7 +25,7 @@ $mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 
 }
 
 @mixin nav-collapse {
-  @media screen and (max-width: 860px) {
+  @media screen and (max-width: 1020px) {
     @content;
   }
 }
