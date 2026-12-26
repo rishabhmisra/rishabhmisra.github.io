@@ -155,6 +155,7 @@
       if (rawHref.toLowerCase().indexOf('mailto:') === 0) {
         window.gtag('event', 'cta_click', {
           cta_category: 'contact_email',
+          cta_slot: collabTrack || 'default',
           source_page: window.location.pathname
         });
         if (collabTrack) {
@@ -236,6 +237,7 @@
       if (category) {
         window.gtag('event', 'cta_click', {
           cta_category: category,
+          cta_slot: collabTrack || 'default',
           destination_path: cleanDest,
           source_page: window.location.pathname
         });

@@ -8,7 +8,6 @@ last_modified_at: 2026-12-12
 
 <section class="hero-split hero-page">
   <div class="hero-left">
-    <span class="eyebrow">Public Impact</span>
     <h1 class="hero-headline">Media Features &amp; Expert Commentary</h1>
     <p class="hero-subtext">Featured expert commentary, interviews, and policy citations across global media outlets and research institutions reaching hundreds of millions of readers worldwide.</p>
   </div>

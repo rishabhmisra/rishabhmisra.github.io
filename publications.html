@@ -9,9 +9,8 @@ last_modified_at: 2026-12-25
 
 <section class="hero-split hero-page">
   <div class="hero-left">
-    <span class="eyebrow">Expertise &amp; Impact</span>
     <h1 class="hero-headline">Research &amp; Services</h1>
-    <p class="hero-subtext">Peer-reviewed publications at top-tier AI/ML venues (1,300+ citations · h-index 13 · Top 1% global research impact), authored book, open-source benchmark datasets with 200K+ Kaggle downloads (1.18M+ views), and academic program committee service.</p>
+    <p class="hero-subtext">Peer-reviewed publications at top-tier AI/ML venues (1,300+ citations, h-index 13, Top 1% global research impact), authored book, open-source benchmark datasets with 200K+ Kaggle downloads (1.18M+ views), and academic program committee service.</p>
     <nav class="sub-nav" aria-label="Page sections">
       <a href="#services">Committees</a>
       <a href="#book">Book</a>
@@ -27,7 +26,7 @@ last_modified_at: 2026-12-25
 
   <div class="committee-highlight">
     <span class="ch-title">Meta Research Advisory Council</span>
-    <span class="ch-role">Invited Member · 2025 – Present</span>
+    <span class="ch-role">Invited Member (2025 - Present)</span>
   </div>
 
   <div class="committee-grid">
@@ -776,14 +775,24 @@ last_modified_at: 2026-12-25
   </div>
 </section>
 
-<aside class="creator-callout-bar pub-funnel-bar" aria-label="Production AI Engineering Articles and Advisory">
-  <div class="ccb-copy">
-    <span class="ccb-badge">From Research to Production</span>
-    <span class="ccb-text">Looking for applied production architectures beyond academic papers? Explore <b>20 engineering deep-dives</b> on LLM inference optimization &amp; generative recommenders, or partner with <b>Afterdays</b> for enterprise AI training &amp; advisory.</span>
+<aside class="post-architect-dispatch pub-dispatch" aria-labelledby="pub-dispatch-heading">
+  <div class="pad-main">
+    <div class="pad-copy">
+      <span class="pad-kicker">AI Systems at Scale (Substack)</span>
+      <h2 id="pub-dispatch-heading" class="pad-title">From Research Papers to Production AI Systems</h2>
+      <p class="pad-desc">Subscribe free on Substack for biweekly Principal ML architecture breakdowns plus the 3-page Production AI Architect Reference Pack (GPU roofline, 15ms SLM routing, and debiased evaluation) delivered automatically in your welcome email.</p>
+    </div>
+    <div class="pad-actions">
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=publications_pdf_gate" target="_blank" rel="noopener" class="btn-solid" data-collab-track="publications_pdf_gate">Get Free PDF via Substack <span aria-hidden="true">↗</span></a>
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}/archive?utm_source=website&amp;utm_medium=publications_archive" target="_blank" rel="noopener" class="btn-outline" data-collab-track="publications_archive">Browse Substack Archive <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
-  <div class="pub-funnel-actions">
-    <a href="{{ site.baseurl }}/blog/" class="ccb-link">Read Engineering Blog <span aria-hidden="true">→</span></a>
-    <a href="{{ site.baseurl }}/collaborate/" class="ccb-link ccb-link-secondary">Enterprise Training &amp; Advisory <span aria-hidden="true">→</span></a>
+  <div class="pad-b2b-strip">
+    <p>Explore <strong>{{ site.posts | size }} engineering deep-dives</strong> on LLM inference and generative recommenders, or partner via <strong>Afterdays</strong> on enterprise AI training and advisory.</p>
+    <div class="pad-b2b-actions">
+      <a href="{{ site.baseurl }}/blog/" class="pad-b2b-link is-secondary">Read {{ site.posts | size }} Articles <span aria-hidden="true">→</span></a>
+      <a href="{{ site.baseurl }}/collaborate/?ref=publications" class="pad-b2b-link" data-collab-track="publications_b2b_collab">Explore Partnerships <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </aside>
 

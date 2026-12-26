@@ -115,10 +115,10 @@ items:
       url: "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T"
       btn: "Get the Book on Amazon ↗"
     related_posts:
-      - title: "Generative Recommender Systems"
-        url: "/generative-recommender-systems/"
-      - title: "Debiased Offline Evaluation for RecSys & LLMs"
-        url: "/debiased-offline-evaluation-recsys-llm/"
+      - title: "Encode & Generate Recommenders"
+        url: "/wrong-recommender-encode-generate/"
+      - title: "Debiasing RecSys & LLM Judges"
+        url: "/offline-metric-mirage-llm-judge-evals/"
       - title: "Advanced LLM Inference Optimization"
         url: "/advanced-llm-inference-optimization/"
 

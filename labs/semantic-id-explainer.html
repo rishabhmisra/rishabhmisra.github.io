@@ -20,7 +20,6 @@ last_modified_at: 2026-12-25
   <section class="labs-intro" aria-label="Explorer Overview">
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
-        <span class="eyebrow">Lab 01 · Generative Recommender Systems · DriftSID-Bench Companion</span>
         <h1 class="hero-headline">Semantic-ID, Prefix-Trie &amp; Catalog-Drift Explorer</h1>
         <p class="labs-lead">Generative recommenders replace millions of arbitrary item IDs with short 3-token Semantic IDs quantized from content embeddings. Step through the 4-part guided tour below to see how 3-hop quantization works, why brand-new items inherit traffic on Day 0, and how mid-stream codebook updates break frozen rankers.</p>
         <div class="labs-actions-row">
@@ -37,13 +36,13 @@ last_modified_at: 2026-12-25
     <div class="lab-recorder-left">
       <span class="lab-rec-dot" aria-hidden="true"></span>
       <span class="lab-recorder-title">60-FPS Social Clip Recorder</span>
-      <span class="lab-recorder-status" id="sidRecStatus">Ready · Pure white 60-FPS MP4/WebM export</span>
+      <span class="lab-recorder-status" id="sidRecStatus">Ready - 60-FPS MP4/WebM export</span>
     </div>
     <div class="lab-recorder-controls">
       <label class="visually-hidden" for="sidRecAspect">Video aspect ratio</label>
       <select id="sidRecAspect" class="lab-select" style="inline-size: auto; min-block-size: 2.05rem; padding-block: 0.25rem;">
-        <option value="16x9" selected>16:9 Landscape (1600x900 · X / YouTube)</option>
-        <option value="4x5">4:5 Portrait (1080x1350 · LinkedIn / Mobile)</option>
+        <option value="16x9" selected>16:9 Landscape (1600x900, X / YouTube)</option>
+        <option value="4x5">4:5 Portrait (1080x1350, LinkedIn / Mobile)</option>
       </select>
       <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="sidRecGuidedBtn">Record 20s Guided Demo</button>
       <button type="button" class="lab-chip-btn" id="sidRecManualBtn">Record Free-Play</button>
@@ -58,25 +57,25 @@ last_modified_at: 2026-12-25
     </div>
     <div class="lab-tour-grid" role="group" aria-label="Guided Scenarios">
       <button type="button" class="lab-tour-btn is-active" id="tourStep1" data-step="1">
-        <span class="lab-tour-step-tag">Step 1 · Baseline @ T4</span>
+        <span class="lab-tour-step-tag">Step 1: Baseline at T4</span>
         <span class="lab-tour-title">3 Tokens Replace 5,191 IDs</span>
         <span class="lab-tour-desc">See how BERT quantizes into 3 hops [21, 13, 16] and decodes along an in-stock Prefix Trie.</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="tourStep2" data-step="2">
-        <span class="lab-tour-step-tag">Step 2 · Play T4 &rarr; T12 Churn</span>
+        <span class="lab-tour-step-tag">Step 2: T4 &rarr; T12 Churn</span>
         <span class="lab-tour-title">Watch 8 Months of New Arrivals</span>
         <span class="lab-tour-desc">Animate 2,877 new papers entering the catalog and compare collision drift across tokenizers.</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="tourStep3" data-step="3">
-        <span class="lab-tour-step-tag">Step 3 · Lifecycle Failure</span>
+        <span class="lab-tour-step-tag">Step 3: Lifecycle Failure</span>
         <span class="lab-tour-title">Trigger the T8 Refit Trap (-68%)</span>
         <span class="lab-tour-desc">Refit the codebook at T8 without retraining the ranker and watch token-ID mutation hit.</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="tourStep4" data-step="4">
-        <span class="lab-tour-step-tag">Step 4 · Cold-Start Test</span>
+        <span class="lab-tour-step-tag">Step 4: Cold-Start Test</span>
         <span class="lab-tour-title">Synthesize a Day-0 Cold Item</span>
         <span class="lab-tour-desc">Type any brand-new paper title and watch it inherit a live coarse prefix with 0 clicks.</span>
       </button>
@@ -104,7 +103,7 @@ last_modified_at: 2026-12-25
     <div class="ds-stat">
       <dt class="ds-stat-label">Collision Rate @ <span id="metricWinTag">T4</span></dt>
       <dd class="ds-stat-value stat-tone-good" id="metricCollPct">22.6%</dd>
-      <dd class="ds-stat-sub" id="metricDriftDelta">0.0 pp vs. T4 · 2,314 active items</dd>
+      <dd class="ds-stat-sub" id="metricDriftDelta">0.0 pp vs. T4 (2,314 items)</dd>
     </div>
     <div class="ds-stat">
       <dt class="ds-stat-label">Residual Coupling |cos|</dt>
@@ -114,7 +113,7 @@ last_modified_at: 2026-12-25
     <div class="ds-stat">
       <dt class="ds-stat-label">Downstream NDCG@10</dt>
       <dd class="ds-stat-value stat-tone-good" id="metricLifecycleImpact">Stable (1.00x)</dd>
-      <dd class="ds-stat-sub" id="metricLatencySub">Trie Beam p99: 4.7 ms · 0% fake IDs</dd>
+      <dd class="ds-stat-sub" id="metricLatencySub">Trie Beam p99: 4.7 ms, 0% fake IDs</dd>
     </div>
   </dl>
 
@@ -173,9 +172,9 @@ last_modified_at: 2026-12-25
       <div class="lab-field">
         <label class="lab-label" for="sidDomainSelect"><span>Benchmark domain</span></label>
         <select id="sidDomainSelect" class="lab-select">
-          <option value="knowledge" selected>Knowledge · OpenAlex AI (K=24)</option>
-          <option value="fashion">Fashion · ModCloth / RTR (K=24)</option>
-          <option value="media">Media · IMDb Synopses (K=16)</option>
+          <option value="knowledge" selected>Knowledge: OpenAlex AI (K=24)</option>
+          <option value="fashion">Fashion: ModCloth / RTR (K=24)</option>
+          <option value="media">Media: IMDb Synopses (K=16)</option>
         </select>
       </div>
 
@@ -241,17 +240,14 @@ last_modified_at: 2026-12-25
   </div>
   <div class="lab-takeaways-grid">
     <article class="lab-takeaway-card">
-      <span class="lab-takeaway-num">01 · Cold-start prefix sharing</span>
       <h3>Why Day-0 Arrivals Inherit Traffic</h3>
       <p>Atomic item IDs initialize unseen arrivals with zero gradients. Quantizing content features into <code>[c1, c2, c3]</code> maps a Day-0 arrival onto a calibrated coarse <code>[c1, c2]</code> prefix immediately, while Prefix-Trie masking guarantees zero out-of-stock hallucinations.</p>
     </article>
     <article class="lab-takeaway-card">
-      <span class="lab-takeaway-num">02 · Lifecycle governance</span>
       <h3>The T8 Token-ID Mutation Trap</h3>
       <p>Click Step 3 in the guided tour above. Refitting codebooks mid-stream reduces collisions slightly, yet mutates existing items' token tuples - dropping frozen ranker NDCG@10 by 34% to 68% without a joint warm-start refresh.</p>
     </article>
     <article class="lab-takeaway-card">
-      <span class="lab-takeaway-num">03 · Residual decoupling</span>
       <h3>Scale-Aware Orthogonality (SRQ-VAE)</h3>
       <p>Vanilla RQ-VAE exhibits inter-level residual collinearity (|cos| = 0.08 to 0.18), wasting fine-level codebook capacity. Orthogonal projection drives coupling down to 0.0125 and sustains the lowest cumulative collision curve through T12.</p>
     </article>
@@ -259,8 +255,7 @@ last_modified_at: 2026-12-25
 
   <section class="lab-editorial-callout" aria-label="Next Interactive Lab">
     <div class="lab-editorial-callout-copy">
-      <span class="eyebrow">Next Simulation · LLM &amp; GPU Serving Physics</span>
-      <h3>Stress-Test Production H100 Serving in Lab 02: Survive 10M QPS</h3>
+      <h3>Next Lab: Survive 10M QPS on an 8x H100 Cluster</h3>
       <p>Toggle 15ms SLM complexity routers, 256-token chunked prefill, Batch-64 W4A16-to-FP8 crossovers, and speculative acceptance thresholds live across five traffic waves.</p>
     </div>
     <div class="lab-card-actions">
@@ -274,7 +269,6 @@ last_modified_at: 2026-12-25
   <div class="lab-dialog-inner">
     <div class="lab-dialog-head">
       <div>
-        <span class="eyebrow">Deep Link, Figure PNG &amp; 60-FPS Video</span>
         <h2 id="sidShareTitle">Share or Export Current State</h2>
       </div>
       <button type="button" class="lab-chip-btn" id="sidCloseDialogBtn">Close</button>

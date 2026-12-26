@@ -13,7 +13,6 @@ layout: default
 
 <section class="hero-split hero-page dataset-hero">
   <div class="hero-left">
-    <span class="eyebrow">{{ ds.eyebrow }}</span>
     <h1 class="hero-headline">{{ ds.headline }}</h1>
     <p class="hero-subtext">{{ ds.subtext }}</p>
     <div class="cta-row">
@@ -157,8 +156,7 @@ layout: default
 
 <section class="dataset-funnel-panel" aria-labelledby="funnelHeading">
   <div class="dataset-funnel-head">
-    <span class="eyebrow">Created by Rishabh Misra</span>
-    <h2 id="funnelHeading">Go Beyond the Benchmark: Courses, Book &amp; Production AI</h2>
+    <h2 id="funnelHeading">Go Beyond the Benchmark: Courses, Book &amp; Systems Dispatch</h2>
     <p>Move from static benchmark experimentation to curating proprietary datasets and serving low-latency LLMs &amp; recommender systems in production.</p>
   </div>
 
@@ -167,7 +165,7 @@ layout: default
       <span class="df-kicker">{{ ds.course_cta.kicker }}</span>
       <h3>{{ ds.course_cta.title }}</h3>
       <p>{{ ds.course_cta.desc }}</p>
-      <a href="{% if ds.course_cta.url contains 'http' %}{{ ds.course_cta.url }}{% else %}{{ site.baseurl }}{{ ds.course_cta.url }}{% endif %}" {% if ds.course_cta.url contains 'http' %}target="_blank" rel="noopener"{% endif %} class="btn-solid">{{ ds.course_cta.btn }}</a>
+      <a href="{% if ds.course_cta.url contains 'http' %}{{ ds.course_cta.url }}{% else %}{{ site.baseurl }}{{ ds.course_cta.url }}{% endif %}" {% if ds.course_cta.url contains 'http' %}target="_blank" rel="noopener"{% endif %} class="btn-outline">{{ ds.course_cta.btn }}</a>
     </article>
 
     <article class="dataset-funnel-card">
@@ -176,9 +174,16 @@ layout: default
       <p>{{ ds.book_cta.desc }}</p>
       <a href="{% if ds.book_cta.url contains 'http' %}{{ ds.book_cta.url }}{% else %}{{ site.baseurl }}{{ ds.book_cta.url }}{% endif %}" {% if ds.book_cta.url contains 'http' %}target="_blank" rel="noopener"{% endif %} class="btn-outline">{{ ds.book_cta.btn }}</a>
     </article>
+
+    <article class="dataset-funnel-card">
+      <span class="df-kicker">AI Systems at Scale (Substack)</span>
+      <h3>3-Page Production AI Architect Reference Pack</h3>
+      <p>Get biweekly Principal ML architecture breakdowns plus first-principles cheat sheets on GPU roofline physics, 15ms SLM routing, and debiased evaluation in your free welcome email.</p>
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=dataset_pdf_gate&amp;utm_campaign={{ ds.slug }}" target="_blank" rel="noopener" class="btn-solid" data-collab-track="dataset_pdf_gate">Get Free PDF via Substack ↗</a>
+    </article>
   </div>
 
-  <div class="topic-directory-card is-embedded">
+  <div class="topic-directory-card">
     {% if ds.related_posts.size > 0 %}
     <div class="tdc-row">
       <span class="tdc-label">Related Deep-Dives</span>
@@ -189,13 +194,6 @@ layout: default
       </ul>
     </div>
     {% endif %}
-    <div class="tdc-row tdc-b2b-row">
-      <span class="tdc-label">Systems Dispatch</span>
-      <div class="tdc-b2b-content">
-        <p><strong>Subscribe to AI Systems at Scale:</strong> Get biweekly Principal ML architecture breakdowns on Substack plus the 3-page <strong>Production AI Architect Reference Pack (PDF)</strong> delivered automatically in your free welcome email.</p>
-        <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=dataset_pdf_gate&amp;utm_campaign={{ ds.slug }}" target="_blank" rel="noopener" class="tdc-action-link" data-collab-track="dataset_pdf_gate">Get Free PDF on Substack ↗</a>
-      </div>
-    </div>
     <div class="tdc-row tdc-b2b-row">
       <span class="tdc-label">Enterprise &amp; DevRel</span>
       <div class="tdc-b2b-content">

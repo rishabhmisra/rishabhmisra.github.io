@@ -11,9 +11,8 @@ permalink: /foreword-by-julian-mcauley.html
 <div class="foreword-showcase">
 <img src="{{ site.baseurl }}/images/book/sculpting-data-cover.jpg" alt="Sculpting Data for ML book cover" width="517" height="800" fetchpriority="high" decoding="async" class="fs-cover">
 <div class="fs-meta">
-<span class="fs-kicker">Book Foreword</span>
 <strong class="fs-book"><cite>Sculpting Data for ML: The first act of Machine Learning</cite></strong>
-<p class="fs-author">Foreword by <b>Prof. Julian McAuley</b> · University of California San Diego</p>
+<p class="fs-author">Foreword by <b>Prof. Julian McAuley</b>, University of California San Diego</p>
 </div>
 </div>
 
@@ -32,4 +31,4 @@ I was thrilled to hear Jigyasa and Rishabh were working on this book: both have 
 
 ---
 
-*Explore more from **Sculpting Data for ML**: [Book overview & chapters](/publications/#book) · [Foreword by Laurence Moroney (Google)](/foreword-by-laurence-moroney.html) · [Foreword by Dr. Mengting Wan (Microsoft)](/foreword-by-mengting-wan.html) · [Open benchmark datasets](/publications/#datasets).*
+*Explore more from **Sculpting Data for ML**: [Book overview & chapters](/publications/#book), [Foreword by Laurence Moroney (Google)](/foreword-by-laurence-moroney.html), [Foreword by Dr. Mengting Wan (Microsoft)](/foreword-by-mengting-wan.html), and [Open benchmark datasets](/publications/#datasets).*

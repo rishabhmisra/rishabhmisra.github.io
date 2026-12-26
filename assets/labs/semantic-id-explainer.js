@@ -249,7 +249,7 @@
       dom.narrativeTitle.textContent = 'Joint T8 codebook + warm-start ranker refresh (' + dom.metricLifecycleImpact.textContent + ')';
       dom.narrativeText.textContent = 'Pairing the T8 codebook refit with a warm-start sequence-model refresh aligns the ranker with updated token tuples and recovers full downstream ranking accuracy.';
     } else {
-      dom.narrativeTitle.textContent = DOMAIN_LABELS[state.domain] + ' · ' + TOKENIZER_META[state.tokenizer].fullLabel + ' @ T' + state.window;
+      dom.narrativeTitle.textContent = DOMAIN_LABELS[state.domain] + ' - ' + TOKENIZER_META[state.tokenizer].fullLabel + ' @ T' + state.window;
       dom.narrativeText.textContent = 'Inspecting "' + activeItem.title.slice(0, 54) + '" -> ' + formatSid(activeSid) + (mutated ? ' (mutated from T4 ' + formatSid(frozenSid) + ').' : '. Click any dot in (a) or drag (c) to scrub time.');
     }
   }
@@ -366,7 +366,7 @@
       idx: -1,
       id: 'DAY0-SYNTH',
       title: query,
-      category: bestItem.category + ' · Day-0 Arrival',
+      category: bestItem.category + ' (Day-0 Arrival)',
       snippet: 'Synthesized Day-0 cold arrival quantized directly into coarse prefix [' +
         pad2(bestItem.sids[state.tokenizer + '_frozenT4'][0]) + ', ' +
         pad2(bestItem.sids[state.tokenizer + '_frozenT4'][1]) + '] from content features alone (0 prior interactions).',
@@ -461,7 +461,7 @@
     dom.metricCollPct.className = 'ds-stat-value ' + (winEntry.coll < 35 ? 'stat-tone-good' : (winEntry.coll < 60 ? 'stat-tone-warn' : 'stat-tone-bad'));
     var deltaSinceT4 = winEntry.coll - frozenTraj.t4_coll;
     var sign = deltaSinceT4 >= 0 ? '+' : '';
-    dom.metricDriftDelta.textContent = sign + deltaSinceT4.toFixed(1) + ' pp vs. T4 · ' + winEntry.items.toLocaleString() + ' active items';
+    dom.metricDriftDelta.textContent = sign + deltaSinceT4.toFixed(1) + ' pp vs. T4 (' + winEntry.items.toLocaleString() + ' items)';
 
     if (state.tokenizer === 'hybrid_sid') {
       dom.metricCosOrth.textContent = 'L3 Graph';
@@ -470,7 +470,7 @@
     } else {
       dom.metricCosOrth.textContent = traj.cos_orth.toFixed(4);
       dom.metricCosOrth.className = 'ds-stat-value ' + (traj.cos_orth < 0.03 ? 'stat-tone-good' : 'stat-tone-warn');
-      dom.metricOrthSub.textContent = TOKENIZER_META[state.tokenizer].orthNote + ' · OOD ' + traj.ood_mse_ratio.toFixed(2) + 'x';
+      dom.metricOrthSub.textContent = TOKENIZER_META[state.tokenizer].orthNote + ' (OOD ' + traj.ood_mse_ratio.toFixed(2) + 'x)';
     }
 
     var lcFamily = state.tokenizer === 'hybrid_sid' ? 'Hybrid-CollabSID' : 'SIGER-SRQ';
@@ -495,8 +495,8 @@
     var p99Trie = state.domain === 'knowledge' ? '4.7 ms' : (state.domain === 'media' ? '4.7 ms' : '7.0 ms');
     var p99Mtp = state.domain === 'knowledge' ? '4.0 ms' : (state.domain === 'media' ? '3.0 ms' : '3.1 ms');
     dom.metricLatencySub.textContent = state.decodeMode === 'trie'
-      ? ('Trie Beam p99: ' + p99Trie + ' · 0% fake IDs')
-      : ('1-Pass MTP-Rank p99: ' + p99Mtp + ' · Parallel L1-L3');
+      ? ('Trie Beam p99: ' + p99Trie + ', 0% fake IDs')
+      : ('1-Pass MTP-Rank p99: ' + p99Mtp + ', parallel L1-L3');
 
     var stockState = isItemInStock(activeItem, w)
       ? 'Active in catalog (T' + activeItem.first_w + '..T' + activeItem.last_w + ')'
@@ -504,7 +504,7 @@
         ? 'Not yet published at T' + w + ' (arrives at T' + activeItem.first_w + ', masked by Trie)'
         : 'Retired out-of-stock (exited at T' + activeItem.last_w + ', masked by Trie)');
 
-    dom.inspectorItemMeta.textContent = DOMAIN_LABELS[state.domain] + ' · ' + activeItem.id + ' · ' + stockState;
+    dom.inspectorItemMeta.textContent = DOMAIN_LABELS[state.domain] + ' / ' + activeItem.id + ' - ' + stockState;
     dom.inspectorItemTitle.textContent = activeItem.title;
     dom.inspectorItemSnippet.textContent = activeItem.snippet;
 
@@ -522,13 +522,13 @@
     if (siblings.length > 0) {
       var sibNames = siblings.slice(0, 2).map(function (it) {
         return it.title.length > 34 ? it.title.slice(0, 32) + '...' : it.title;
-      }).join(' · ');
+      }).join(', ');
       dom.inspectorCollisionBox.textContent = 'Leaf collision (' + (siblings.length + 1) + ' sampled items share ' + formatSid(activeSid) + '): ' + sibNames;
       dom.inspectorCollisionBox.style.borderColor = '#FDE68A';
       dom.inspectorCollisionBox.style.backgroundColor = '#FFFBEB';
       dom.inspectorCollisionBox.style.color = '#92400E';
     } else {
-      dom.inspectorCollisionBox.textContent = 'Unique sampled leaf ' + formatSid(activeSid) + ' · Coarse prefix [' + pad2(activeSid[0]) + ', ' + pad2(activeSid[1]) + '] routes semantic neighbors.';
+      dom.inspectorCollisionBox.textContent = 'Unique sampled leaf ' + formatSid(activeSid) + '. Coarse prefix [' + pad2(activeSid[0]) + ', ' + pad2(activeSid[1]) + '] routes semantic neighbors.';
       dom.inspectorCollisionBox.style.borderColor = '#A7F3D0';
       dom.inspectorCollisionBox.style.backgroundColor = '#ECFDF5';
       dom.inspectorCollisionBox.style.color = '#065F46';

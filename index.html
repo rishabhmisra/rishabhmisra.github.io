@@ -8,7 +8,6 @@ Amazon), Founder of Afterdays, author & researcher."
 <!-- SECTION A: Split Editorial Hero -->
 <section class="hero-split" aria-label="Introduction">
   <div class="hero-left">
-    <span class="eyebrow">Foundation Models · Advisory · Education · Research</span>
     <h1 class="hero-headline">Architecting AI at Scale</h1>
     <p class="hero-subtext">Principal ML Architect at <b>Atlassian</b> (ex-Twitter, Attentive, Amazon) and Founder of
       <b>Afterdays</b> - my AI consulting, corporate training, technical education, and keynote speaking practice
@@ -31,20 +30,27 @@ Amazon), Founder of Afterdays, author & researcher."
       <figcaption class="hero-portrait-caption">
         <dl class="portrait-credentials">
           <div class="pc-row">
-            <dt class="is-lead"><span class="status-dot" aria-hidden="true"></span>Lead</dt>
-            <dd><b>Atlassian</b> · ex-Twitter, Amazon, Attentive</dd>
+            <dt class="is-lead">Lead</dt>
+            <dd><b>Atlassian</b> (ex-Twitter, Attentive, Amazon)</dd>
           </div>
           <div class="pc-row">
             <dt>Founder</dt>
-            <dd><b>Afterdays</b> · AI Consulting &amp; Education</dd>
+            <dd><b>Afterdays</b> (AI Advisory &amp; Education)</dd>
           </div>
           <div class="pc-row">
             <dt>Partners</dt>
-            <dd><b>AI Aspire</b> (Andrew Ng) · Udacity · LinkedIn</dd>
+            <dd><b>AI Aspire</b> (Andrew Ng), Udacity, LinkedIn</dd>
           </div>
           <div class="pc-row">
             <dt>Author</dt>
-            <dd><b>Sculpting Data for ML</b> · 1,300+ Citations</dd>
+            <dd><b>Sculpting Data for ML</b> (1,300+ citations)</dd>
+          </div>
+          <div class="pc-row">
+            <dt>Dispatch</dt>
+            <dd><a
+                href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=home_portrait"
+                target="_blank" rel="noopener" data-collab-track="home_portrait_substack">AI Systems at Scale ↗</a>
+              (Substack)</dd>
           </div>
         </dl>
       </figcaption>
@@ -88,7 +94,7 @@ Amazon), Founder of Afterdays, author & researcher."
     <span class="stat-category">Content &amp; Audience (1Y)</span>
     <div class="stat-item">
       <span class="stat-number">193K+</span>
-      <span class="stat-label">Impressions · 70.5K+ Reached</span>
+      <span class="stat-label">Impressions (70.5K+ Reached)</span>
     </div>
     <div class="stat-item">
       <span class="stat-number">9.1K+</span>
@@ -149,7 +155,7 @@ Amazon), Founder of Afterdays, author & researcher."
         alt="Afterdays and AI Aspire by Andrew Ng partnership" width="800" height="500" loading="lazy" decoding="async"
         class="li-thumb">
       <div class="li-body">
-        <span class="li-meta">Strategic Partnership · Enterprise AI</span>
+        <span class="li-meta">Enterprise AI Partnership</span>
         <div class="li-title">Afterdays × AI Aspire (by Andrew Ng)</div>
         <p class="li-desc">Closely partnering between Afterdays and Andrew Ng's AI education organization to help
           enterprises build practical applied ML and AI engineering skills - including delivering a 2-week corporate AI
@@ -272,84 +278,101 @@ Amazon), Founder of Afterdays, author & researcher."
   </div>
 </section>
 
-<!-- SECTION D3: Featured Technical Deep-Dives (SEO & Internal Funnel) -->
+<!-- SECTION D3: Latest Technical Deep-Dives (SEO & Internal Funnel) -->
 <section aria-labelledby="featured-articles-heading">
   <div class="section-heading-row">
-    <h2 id="featured-articles-heading" class="section-kicker">Featured Technical Deep-Dives</h2>
+    <h2 id="featured-articles-heading" class="section-kicker">Latest Technical Deep-Dives</h2>
     <a href="{{ site.baseurl }}/blog/" class="archive-toggle-btn">View All {{ site.posts | size }} Articles →</a>
   </div>
 
   <div class="related-posts-grid">
     <article class="related-post-card">
-      <img src="{{ site.baseurl }}/images/work/udacity-llm-inference.jpg"
-        alt="Advanced LLM Inference Optimization Techniques" width="800" height="450" loading="lazy" decoding="async"
-        class="rpc-thumb">
+      <img src="{{ site.baseurl }}/images/blog/enterprise-production-gaps.jpg"
+        alt="From Notebook Demo to Enterprise Production: Four Systems Gaps" width="800" height="450" loading="lazy"
+        decoding="async" class="rpc-thumb">
       <header class="rpc-header">
         <div class="rpc-meta">
-          <span>LLM Systems</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>Production Guide</span>
+          <span>Enterprise AI</span>
+          <span>Dec 2026</span>
         </div>
-        <h3 class="rpc-title"><a href="{{ site.baseurl }}/advanced-llm-inference-optimization/"
-            class="card-link">Advanced LLM Inference Optimization Techniques</a></h3>
+        <h3 class="rpc-title"><a href="{{ site.baseurl }}/notebook-demo-to-enterprise-production/"
+            class="card-link">From Notebook Demo to Enterprise Production: Four Systems Gaps</a></h3>
       </header>
-      <p class="rpc-excerpt">How tensor/pipeline parallelism, Grouped-Query Attention, continuous batching, and
-        specialized serving engines overcome the GPU Memory Wall at enterprise scale.</p>
+      <p class="rpc-excerpt">Field notes from training engineering teams at Morgan Stanley in NYC and advising 50+
+        organizations on the four systems gaps that stall GenAI launches.</p>
       <footer class="rpc-footer">
-        <span class="rpc-cta" aria-hidden="true">Read deep-dive <span class="arrow-glyph">→</span></span>
+        <span class="rpc-cta" aria-hidden="true">Read article <span class="arrow-glyph">→</span></span>
       </footer>
     </article>
 
     <article class="related-post-card">
-      <img src="{{ site.baseurl }}/images/blog/paged-attention.svg"
-        alt="You Don't Need More H100s: Understanding PagedAttention" width="800" height="450" loading="lazy"
+      <img src="{{ site.baseurl }}/images/blog/offline-metric-mirage.png"
+        alt="The Offline Metric Mirage: Debiasing Recommenders and LLM Judges" width="800" height="450" loading="lazy"
         decoding="async" class="rpc-thumb">
       <header class="rpc-header">
         <div class="rpc-meta">
-          <span>vLLM &amp; KV Cache</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>GPU Architecture</span>
+          <span>LLM Evaluation</span>
+          <span>Nov 2026</span>
         </div>
-        <h3 class="rpc-title"><a href="{{ site.baseurl }}/pagedattention-vllm/" class="card-link">You Don't Need More
-            H100s: Understanding PagedAttention</a></h3>
+        <h3 class="rpc-title"><a href="{{ site.baseurl }}/offline-metric-mirage-llm-judge-evals/" class="card-link">The
+            Offline Metric Mirage: Debiasing Recommenders and LLM Judges</a></h3>
       </header>
-      <p class="rpc-excerpt">Why naive KV-cache allocation wastes up to 80% of HBM, and how OS-inspired virtual memory
-        paging unlocks 2-4x higher LLM serving throughput.</p>
+      <p class="rpc-excerpt">Why 95% offline Hit@10 crashes user retention and raw 1-5 star LLM judges flip 31.4% of the
+        time, plus the exact debiasing guardrails that hold up in production.</p>
       <footer class="rpc-footer">
-        <span class="rpc-cta" aria-hidden="true">Read deep-dive <span class="arrow-glyph">→</span></span>
+        <span class="rpc-cta" aria-hidden="true">Read article <span class="arrow-glyph">→</span></span>
       </footer>
     </article>
 
     <article class="related-post-card">
-      <img src="{{ site.baseurl }}/images/blog/llm-ers-pattern.svg"
-        alt="The LLM-ERS Pattern: Where LLMs Actually Belong in RecSys" width="800" height="450" loading="lazy"
+      <img src="{{ site.baseurl }}/images/blog/slm-agent-complexity-router.png"
+        alt="When NOT to Use an Agent: The 15ms SLM Complexity Router" width="800" height="450" loading="lazy"
         decoding="async" class="rpc-thumb">
       <header class="rpc-header">
         <div class="rpc-meta">
-          <span>Generative RecSys</span>
-          <span class="meta-sep" aria-hidden="true">·</span>
-          <span>10M+ QPS Patterns</span>
+          <span>Agentic Systems</span>
+          <span>Sep 2026</span>
         </div>
-        <h3 class="rpc-title"><a href="{{ site.baseurl }}/llm-ers-pattern/" class="card-link">The LLM-ERS Pattern: Where
-            LLMs Actually Belong in RecSys</a></h3>
+        <h3 class="rpc-title"><a href="{{ site.baseurl }}/when-not-to-use-an-agent-complexity-router/"
+            class="card-link">When NOT to Use an Agent: The 15ms SLM Complexity Router</a></h3>
       </header>
-      <p class="rpc-excerpt">Why synchronous LLM ranking breaks latency budgets in production, and how offline semantic
-        enrichment paired with fast two-tower retrieval scales cleanly.</p>
+      <p class="rpc-excerpt">Why multi-step agent loops decay as 0.90^5 in production, how a distilled 1B-3B gatekeeper
+        cuts routing cost by over 90%, and how asymmetric thresholds prevent under-routing.</p>
       <footer class="rpc-footer">
-        <span class="rpc-cta" aria-hidden="true">Read deep-dive <span class="arrow-glyph">→</span></span>
+        <span class="rpc-cta" aria-hidden="true">Read article <span class="arrow-glyph">→</span></span>
       </footer>
     </article>
   </div>
+
+  <aside class="post-architect-dispatch home-dispatch" aria-labelledby="home-dispatch-heading">
+    <div class="pad-main">
+      <div class="pad-copy">
+        <span class="pad-kicker">AI Systems at Scale (Substack)</span>
+        <h3 id="home-dispatch-heading" class="pad-title">Get the 3-Page Production AI Architect Reference Pack</h3>
+        <p class="pad-desc">First-principles cheat sheets on GPU roofline &amp; Batch-64 quantization physics, 15ms SLM
+          agent routing, and debiased LLM/RecSys evaluation - delivered automatically in your free Substack welcome
+          email.</p>
+      </div>
+      <div class="pad-actions">
+        <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=home_pdf_gate"
+          target="_blank" rel="noopener" class="btn-solid" data-collab-track="home_pdf_gate">Get Free PDF via Substack
+          <span aria-hidden="true">↗</span></a>
+        <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}/archive?utm_source=website&amp;utm_medium=home_archive"
+          target="_blank" rel="noopener" class="btn-outline" data-collab-track="home_archive">Browse Substack Archive
+          <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </aside>
 
   <div class="topic-directory-card">
     <div class="tdc-row">
       <span class="tdc-label">More Deep-Dives</span>
       <ul class="tdc-pills" role="list">
-        <li><a href="{{ site.baseurl }}/notebook-demo-to-enterprise-production/">Enterprise AI Production Gaps</a></li>
-        <li><a href="{{ site.baseurl }}/when-not-to-use-an-agent-complexity-router/">15ms SLM Agent Router</a></li>
-        <li><a href="{{ site.baseurl }}/offline-metric-mirage-llm-judge-evals/">Debiasing LLM Judges</a></li>
         <li><a href="{{ site.baseurl }}/128k-context-windows-memory-routing/">3-Layer Memory Routing</a></li>
         <li><a href="{{ site.baseurl }}/multimodal-vision-tax-chunked-prefill/">Chunked Prefill &amp; Vision Tax</a></li>
+        <li><a href="{{ site.baseurl }}/advanced-llm-inference-optimization/">LLM Inference Optimization</a></li>
+        <li><a href="{{ site.baseurl }}/pagedattention-vllm/">PagedAttention (vLLM)</a></li>
+        <li><a href="{{ site.baseurl }}/llm-ers-pattern/">LLM-ERS RecSys Pattern</a></li>
         <li><a href="{{ site.baseurl }}/speculative-decoding-acceptance-rate/">Speculative Decoding Math</a></li>
         <li><a href="{{ site.baseurl }}/quantization-tradeoffs-unpacking-tax/">4-Bit Quantization Unpacking Tax</a></li>
         <li><a href="{{ site.baseurl }}/wrong-recommender-encode-generate/">Encode &amp; Generate RecSys</a></li>
@@ -358,22 +381,13 @@ Amazon), Founder of Afterdays, author & researcher."
     <div class="tdc-row">
       <span class="tdc-label">Open Benchmarks</span>
       <ul class="tdc-pills" role="list">
+        <li><a href="{{ site.baseurl }}/datasets/driftsid-bench/">DriftSID-Bench</a></li>
         <li><a href="{{ site.baseurl }}/datasets/news-category-dataset/">News Category</a></li>
         <li><a href="{{ site.baseurl }}/datasets/sarcasm-headlines-dataset/">Sarcasm Headlines</a></li>
         <li><a href="{{ site.baseurl }}/datasets/imdb-spoiler-dataset/">IMDb Spoiler</a></li>
         <li><a href="{{ site.baseurl }}/datasets/clothing-fit-dataset/">Clothing Fit</a></li>
         <li><a href="{{ site.baseurl }}/datasets/politifact-fact-check-dataset/">PolitiFact Fact-Check</a></li>
       </ul>
-    </div>
-    <div class="tdc-row tdc-b2b-row">
-      <span class="tdc-label">Systems Dispatch</span>
-      <div class="tdc-b2b-content">
-        <p><strong>AI Systems at Scale (Substack):</strong> Biweekly Principal ML architecture breakdowns plus the free
-          3-page <strong>Production AI Architect Reference Pack (PDF)</strong> delivered automatically in your welcome email.</p>
-        <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=home_pdf_gate"
-          target="_blank" rel="noopener" class="tdc-action-link" data-collab-track="home_pdf_gate">Get Free PDF on Substack
-          ↗</a>
-      </div>
     </div>
   </div>
 </section>
@@ -414,7 +428,7 @@ Amazon), Founder of Afterdays, author & researcher."
   </div>
 
   <div class="social-proof-bar">
-    <span class="proof-stats">54+ Five-Star Reviews · 5.0/5.0 Average Rating across MentorCruise &amp; MeetAPro</span>
+    <span class="proof-stats">54+ five-star reviews (5.0 average across MentorCruise and MeetAPro)</span>
     <a href="{{ site.baseurl }}/reviews/" class="see-all-reviews">See all 54+ reviews →</a>
   </div>
 </section>

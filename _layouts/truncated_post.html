@@ -52,7 +52,6 @@ layout: default
     {% endif %}
     <div class="bc-meta">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-      <span class="meta-sep" aria-hidden="true">·</span>
       <span>{{ post_minutes }} min read</span>
     </div>
     <h2 class="bc-title">{{ post.title | strip_html }}</h2>
@@ -71,7 +70,7 @@ layout: default
 <aside class="post-architect-dispatch" aria-labelledby="blog-dispatch-heading">
   <div class="pad-main">
     <div class="pad-copy">
-      <span class="pad-kicker">AI Systems at Scale · Biweekly Dispatch &amp; Reference Pack</span>
+      <span class="pad-kicker">AI Systems at Scale (Substack)</span>
       <h2 id="blog-dispatch-heading" class="pad-title">Get the 3-Page Production AI Architect Reference Pack</h2>
       <p class="pad-desc">First-principles cheat sheets on GPU roofline &amp; Batch-64 quantization physics, 15ms SLM agent routing, and debiased LLM/RecSys evaluation - sent automatically in your free Substack welcome email.</p>
     </div>

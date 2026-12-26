@@ -8,7 +8,6 @@ last_modified_at: 2026-12-16
 
 <section class="hero-split hero-page">
   <div class="hero-left">
-    <span class="eyebrow">Verified Outcomes</span>
     <h1 class="hero-headline">What Mentees &amp; Clients Say</h1>
     <p class="hero-subtext">A collection of verified reviews and testimonials from mentorship and advisory sessions. With a 5.0/5.0 average rating across platforms, I strive to provide structured, actionable, high-impact guidance.</p>
   </div>
@@ -18,7 +17,7 @@ last_modified_at: 2026-12-16
   <div class="rating-main">
     <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
     <span class="rating-score">{{ site.data.reviews.summary.rating }}</span>
-    <span class="rating-text">{{ site.data.reviews.summary.verified_total_display }} Verified Reviews · Top 6% Mentor Globally (MentorCruise 2026)</span>
+    <span class="rating-text">{{ site.data.reviews.summary.verified_total_display }} verified reviews (Top 6% Mentor Globally on MentorCruise 2026)</span>
   </div>
   <div class="rating-actions">
     <a href="https://mentorcruise.com/mentor/rishabhmisra/" target="_blank" rel="noopener">MentorCruise ↗</a>
@@ -28,15 +27,7 @@ last_modified_at: 2026-12-16
 </div>
 
 <section class="reviews-synthesis-card" aria-labelledby="synthesisHeading">
-  <div class="synthesis-header">
-    <span class="synthesis-badge">
-      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
-      </svg>
-      AI Review Synthesis
-    </span>
-  </div>
-  <h2 id="synthesisHeading" class="synthesis-heading">What Mentees &amp; Clients Highlight</h2>
+  <h2 id="synthesisHeading" class="synthesis-heading">Summary across 54+ verified reviews</h2>
   <p class="synthesis-body">
     Across 54+ verified 5.0/5.0 sessions, engineers and researchers consistently highlight <strong>structured, agenda-driven guidance</strong> paired with production depth across <strong>LLMs, RAG, recommender systems, and large-scale ML system design</strong>. Reviewers credit targeted mock interviews, resume repositioning, and deployment mentorship with helping them land <strong>FAANG MLE and LLM unicorn startup offers</strong> (including Mistral AI), pivot from traditional software engineering or academia into applied AI, and <strong>publish peer-reviewed research</strong>. Clients repeatedly call out candid gap diagnosis, custom non-generic roadmaps, and fast async unblocking between sessions.
   </p>
@@ -54,22 +45,16 @@ last_modified_at: 2026-12-16
 
 <section class="reviews-topics-section" aria-labelledby="topicsHeading">
   <div class="topics-header-row">
-    <h2 id="topicsHeading" class="topics-heading">Read reviews that mention</h2>
+    <h2 id="topicsHeading" class="topics-heading">Filter reviews by topic</h2>
   </div>
 
   <div class="topic-chips-group" role="group" aria-labelledby="topicsHeading">
     <button type="button" class="topic-chip active" aria-pressed="true" data-topic="all" data-label="All Reviews" data-summary="">
-      <svg class="topic-chip-check" aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="4 10.5 8 14.5 16 6.5"/>
-      </svg>
       <span>All Reviews</span>
       <span class="topic-chip-count" data-topic-count="all">{{ site.data.reviews.items | size }}</span>
     </button>
     {% for topic in site.data.reviews.topics %}
     <button type="button" class="topic-chip" aria-pressed="false" data-topic="{{ topic.slug }}" data-label="{{ topic.label | escape }}" data-summary="{{ topic.summary | escape }}">
-      <svg class="topic-chip-check" aria-hidden="true" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="4 10.5 8 14.5 16 6.5"/>
-      </svg>
       <span>{{ topic.label }}</span>
       <span class="topic-chip-count" data-topic-count="{{ topic.slug }}">0</span>
     </button>
@@ -149,8 +134,7 @@ last_modified_at: 2026-12-16
 
 <section class="reviews-cta-panel" aria-labelledby="reviewsCtaHeading">
   <div class="reviews-cta-head">
-    <span class="eyebrow">Work With Rishabh</span>
-    <h2 id="reviewsCtaHeading">Choose the Right Format for Your Goal</h2>
+    <h2 id="reviewsCtaHeading">Work With Rishabh</h2>
   </div>
   <div class="reviews-cta-grid">
     <div class="reviews-cta-track">

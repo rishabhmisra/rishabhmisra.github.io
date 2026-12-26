@@ -11,9 +11,8 @@ permalink: /foreword-by-mengting-wan.html
 <div class="foreword-showcase">
 <img src="{{ site.baseurl }}/images/book/sculpting-data-cover.jpg" alt="Sculpting Data for ML book cover" width="517" height="800" fetchpriority="high" decoding="async" class="fs-cover">
 <div class="fs-meta">
-<span class="fs-kicker">Book Foreword</span>
 <strong class="fs-book"><cite>Sculpting Data for ML: The first act of Machine Learning</cite></strong>
-<p class="fs-author">Foreword by <b>Dr. Mengting Wan</b> · Senior Applied Scientist, Microsoft</p>
+<p class="fs-author">Foreword by <b>Dr. Mengting Wan</b>, Senior Applied Scientist, Microsoft</p>
 </div>
 </div>
 
@@ -26,4 +25,4 @@ The book introduces critical data collection, extraction, preparation, and proce
 
 ---
 
-*Explore more from **Sculpting Data for ML**: [Book overview & chapters](/publications/#book) · [Foreword by Prof. Julian McAuley (UC San Diego)](/foreword-by-julian-mcauley.html) · [Foreword by Laurence Moroney (Google)](/foreword-by-laurence-moroney.html) · [Open benchmark datasets](/publications/#datasets).*
+*Explore more from **Sculpting Data for ML**: [Book overview & chapters](/publications/#book), [Foreword by Prof. Julian McAuley (UC San Diego)](/foreword-by-julian-mcauley.html), [Foreword by Laurence Moroney (Google)](/foreword-by-laurence-moroney.html), and [Open benchmark datasets](/publications/#datasets).*

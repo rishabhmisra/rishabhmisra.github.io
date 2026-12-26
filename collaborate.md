@@ -9,7 +9,6 @@ last_modified_at: 2026-12-23
 <section class="collab-page-intro" aria-label="Collaboration Overview">
   <div class="collab-intro-header">
     <div class="collab-intro-copy">
-      <span class="eyebrow">Afterdays · Collaboration &amp; Partnerships</span>
       <h1 class="hero-headline">Ways to Work Together</h1>
       <p class="collab-intro-text">Through <b>Afterdays</b>, my AI consulting, technical education, and developer GTM practice, I partner across four tracks grounded in over a decade of 0→1 ML architecture at <b>Atlassian</b>, <b>Attentive</b>, <b>Twitter</b>, and <b>Amazon</b>. Select a track below to view scope, proof, and direct booking.</p>
     </div>
@@ -18,7 +17,7 @@ last_modified_at: 2026-12-23
   <div class="collab-track-tabs" role="tablist" aria-label="Collaboration tracks">
     <button type="button" role="tab" id="tab-advisory" class="collab-tab-card" aria-selected="true" tabindex="0" data-track="advisory">
       <span class="ctc-top">
-        <span class="ctc-num">01 · Enterprise</span>
+        <span class="ctc-num">Enterprise</span>
         <span class="ctc-badge">50+ Orgs</span>
       </span>
       <span class="ctc-title">Advisory &amp; AI Training</span>
@@ -27,7 +26,7 @@ last_modified_at: 2026-12-23
 
     <button type="button" role="tab" id="tab-media-kit" class="collab-tab-card" aria-selected="false" tabindex="-1" data-track="media-kit">
       <span class="ctc-top">
-        <span class="ctc-num">02 · Creator &amp; GTM</span>
+        <span class="ctc-num">Creator &amp; GTM</span>
         <span class="ctc-badge">193K+ Reach</span>
       </span>
       <span class="ctc-title">AI GTM &amp; Media Kit</span>
@@ -36,7 +35,7 @@ last_modified_at: 2026-12-23
 
     <button type="button" role="tab" id="tab-speaking" class="collab-tab-card" aria-selected="false" tabindex="-1" data-track="speaking">
       <span class="ctc-top">
-        <span class="ctc-num">03 · Speaking</span>
+        <span class="ctc-num">Speaking</span>
         <span class="ctc-badge">20+ Stages</span>
       </span>
       <span class="ctc-title">Keynotes &amp; Talks</span>
@@ -45,7 +44,7 @@ last_modified_at: 2026-12-23
 
     <button type="button" role="tab" id="tab-mentorship" class="collab-tab-card" aria-selected="false" tabindex="-1" data-track="mentorship">
       <span class="ctc-top">
-        <span class="ctc-num">04 · 1:1 Guidance</span>
+        <span class="ctc-num">1:1 Guidance</span>
         <span class="ctc-badge">5.0★ (54+)</span>
       </span>
       <span class="ctc-title">Mentorship &amp; Consults</span>
@@ -62,7 +61,6 @@ last_modified_at: 2026-12-23
     <section id="advisory" class="collab-section" aria-labelledby="advisory-heading">
       <div class="cs-header">
         <div class="cs-head-copy">
-          <span class="cs-kicker">01 · Enterprise Strategy &amp; Enablement</span>
           <h2 id="advisory-heading">Enterprise Advisory &amp; Corporate AI Training</h2>
           <p class="cs-lead">Helping enterprise engineering teams and funded startups move beyond experimentation to architect, evaluate, and scale production Foundation Models, Generative RecSys, LLM inference, and Agentic AI systems.</p>
         </div>
@@ -156,7 +154,6 @@ last_modified_at: 2026-12-23
       <span id="gtm" class="anchor-alias" aria-hidden="true"></span>
       <div class="cs-header">
         <div class="cs-head-copy">
-          <span class="cs-kicker">02 · Creator Media Kit &amp; Developer Marketing</span>
           <h2 id="media-kit-heading">AI Go-To-Market &amp; Creator Partnerships</h2>
           <p class="cs-lead">As a Principal ML Architect building Foundation Models at billion-user scale, I partner selectively with B2B AI infrastructure, LLM/Agentic AI, and DevTools GTM teams across LinkedIn, X, Substack, and GitHub to produce first-principles technical teardowns that Staff+ engineers and VPs trust.</p>
         </div>
@@ -188,7 +185,7 @@ last_modified_at: 2026-12-23
       <div class="cs-two-col">
         <div class="cs-panel">
           <div class="cs-panel-head">
-            <span class="cs-subkicker">Verified LinkedIn Analytics (1Y · 9,100+ Followers)</span>
+            <span class="cs-subkicker">Verified LinkedIn Analytics (1Y, 9,100+ Followers)</span>
             <h3 class="cs-panel-title">High-Intent Engineering &amp; Buyer Audience</h3>
           </div>
 
@@ -244,7 +241,7 @@ last_modified_at: 2026-12-23
 
         <div class="cs-panel">
           <div class="cs-panel-head">
-            <span class="cs-subkicker">Fixed-Fee Partnerships · No Affiliate-Only Swaps</span>
+            <span class="cs-subkicker">Fixed-fee partnerships (no affiliate-only swaps)</span>
             <h3 class="cs-panel-title">Deliverable Formats &amp; Brand Fit</h3>
           </div>
 
@@ -369,7 +366,6 @@ last_modified_at: 2026-12-23
     <section id="speaking" class="collab-section" aria-labelledby="speaking-heading">
       <div class="cs-header">
         <div class="cs-head-copy">
-          <span class="cs-kicker">03 · International Keynotes &amp; Summits</span>
           <h2 id="speaking-heading">Keynotes, Panels &amp; Technical Workshops</h2>
           <p class="cs-lead">Invited keynote speaker, fireside host, and workshop instructor across 20+ international conferences in 10+ countries - distilling production lessons from billion-user recommendation, search, and foundation model architectures.</p>
         </div>
@@ -462,7 +458,6 @@ last_modified_at: 2026-12-23
     <section id="mentorship" class="collab-section" aria-labelledby="mentorship-heading">
       <div class="cs-header">
         <div class="cs-head-copy">
-          <span class="cs-kicker">04 · 1:1 Executive &amp; Engineering Guidance</span>
           <h2 id="mentorship-heading">Mentorship, Mock Interviews &amp; 1:1 Consults</h2>
           <p class="cs-lead">Certified Top 6% Global Mentor with a 5.0/5.0 rating across 54+ verified reviews - providing structured guidance for engineers targeting Senior+/Staff roles and tech leads unblocking production AI architecture. Itemized receipts available for employer L&amp;D reimbursement.</p>
         </div>

@@ -11,9 +11,8 @@ permalink: /foreword-by-laurence-moroney.html
 <div class="foreword-showcase">
 <img src="{{ site.baseurl }}/images/book/sculpting-data-cover.jpg" alt="Sculpting Data for ML book cover" width="517" height="800" fetchpriority="high" decoding="async" class="fs-cover">
 <div class="fs-meta">
-<span class="fs-kicker">Book Foreword</span>
 <strong class="fs-book"><cite>Sculpting Data for ML: The first act of Machine Learning</cite></strong>
-<p class="fs-author">Foreword by <b>Laurence Moroney</b> · Lead Artificial Intelligence Advocate, Google</p>
+<p class="fs-author">Foreword by <b>Laurence Moroney</b>, Lead Artificial Intelligence Advocate, Google</p>
 </div>
 </div>
 
@@ -34,4 +33,4 @@ I am really excited by this field, and delighted that a book like this one exist
 
 ---
 
-*Explore more from **Sculpting Data for ML**: [Book overview & chapters](/publications/#book) · [Foreword by Prof. Julian McAuley (UC San Diego)](/foreword-by-julian-mcauley.html) · [Foreword by Dr. Mengting Wan (Microsoft)](/foreword-by-mengting-wan.html) · [Open benchmark datasets](/publications/#datasets).*
+*Explore more from **Sculpting Data for ML**: [Book overview & chapters](/publications/#book), [Foreword by Prof. Julian McAuley (UC San Diego)](/foreword-by-julian-mcauley.html), [Foreword by Dr. Mengting Wan (Microsoft)](/foreword-by-mengting-wan.html), and [Open benchmark datasets](/publications/#datasets).*

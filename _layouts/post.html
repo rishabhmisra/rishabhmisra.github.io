@@ -4,6 +4,8 @@ layout: default
 
 {% assign word_count = content | strip_html | number_of_words %}
 {% assign read_minutes = word_count | divided_by: 200 | plus: 1 %}
+{% assign ref_slug = page.url | remove_first: '/' | remove: '/' %}
+{% capture post_full_url %}{{ site.url }}{{ page.url }}{% endcapture %}
 
 <article class="post-article">
   <div class="post-back-row">
@@ -13,13 +15,11 @@ layout: default
   <header class="post-header">
     <div class="post-meta-bar">
       <span>By <a href="{{ site.baseurl }}/aboutme/" rel="author" class="post-byline-author">{{ site.name }}</a></span>
-      <span class="meta-sep" aria-hidden="true">·</span>
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      {% if page.last_modified_at %}<span class="meta-sep" aria-hidden="true">·</span>
-      <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date:
-          "%b %Y" }}</time></span>{% endif %}
-      <span class="meta-sep" aria-hidden="true">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
       <span>{{ read_minutes }} min read</span>
+      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=post_byline&amp;utm_campaign={{ ref_slug }}"
+        target="_blank" rel="noopener" class="post-meta-dispatch" data-collab-track="post_byline_substack">AI Systems at Scale ↗</a>
+      <button type="button" class="post-meta-copy-btn post-share-copy" data-copy-url="{{ post_full_url | escape }}">Copy link</button>
     </div>
     <h1 class="post-title">{{ page.title | strip_html }}</h1>
     {% if page.summary %}
@@ -51,33 +51,16 @@ layout: default
   {% else %}
   {% assign current_cluster = 'foundations' %}
   {% endif %}
-  {% assign ref_slug = page.url | remove_first: '/' | remove: '/' %}
-
-  {% capture post_full_url %}{{ site.url }}{{ page.url }}{% endcapture %}
-  {% capture post_li_share_url %}{{ post_full_url }}?utm_source=linkedin&utm_medium=social_share{% endcapture %}
-  {% capture post_x_share_url %}{{ post_full_url }}?utm_source=x&utm_medium=social_share{% endcapture %}
-  {% assign post_clean_title = page.title | strip_html | strip %}
-  <div class="post-share-bar">
-    <span class="psb-label">Share this deep-dive:</span>
-    <div class="psb-actions">
-      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ post_li_share_url | url_encode }}" target="_blank"
-        rel="noopener" class="psb-btn" data-share-network="linkedin">Share on LinkedIn <span
-          aria-hidden="true">↗</span></a>
-      <a href="https://x.com/intent/tweet?text={{ post_clean_title | url_encode }}&amp;url={{ post_x_share_url | url_encode }}&amp;via=rishabh_misra_"
-        target="_blank" rel="noopener" class="psb-btn" data-share-network="x">Post on X <span
-          aria-hidden="true">↗</span></a>
-      <button type="button" class="psb-btn post-share-copy" data-copy-url="{{ post_full_url | escape }}">Copy
-        Link</button>
-    </div>
-  </div>
-
   <aside class="post-architect-dispatch" aria-labelledby="post-dispatch-heading">
     <div class="pad-main">
       <div class="pad-copy">
-        <span class="pad-kicker">AI Systems at Scale · Biweekly Dispatch &amp; Reference Pack</span>
+        <span class="pad-kicker">AI Systems at Scale (Substack)</span>
         <h2 id="post-dispatch-heading" class="pad-title">Get the 3-Page Production AI Architect Reference Pack</h2>
-        <p class="pad-desc">First-principles cheat sheets on GPU roofline &amp; Batch-64 quantization physics, 15ms SLM
-          agent routing, and debiased LLM/RecSys evaluation - sent automatically in your free Substack welcome email.</p>
+        {% if current_cluster == 'foundations' %}
+        <p class="pad-desc">Going from ML fundamentals to billion-user production systems? Subscribe free on Substack for biweekly Principal ML architecture breakdowns plus first-principles cheat sheets on GPU roofline physics, 15ms SLM routing, and debiased evaluation.</p>
+        {% else %}
+        <p class="pad-desc">First-principles cheat sheets on GPU roofline &amp; Batch-64 quantization physics, 15ms SLM agent routing, and debiased LLM/RecSys evaluation - sent automatically in your free Substack welcome email.</p>
+        {% endif %}
       </div>
       <div class="pad-actions">
         <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=post_pdf_gate&amp;utm_campaign={{ ref_slug }}"
@@ -161,7 +144,6 @@ layout: default
       <header class="rpc-header">
         <div class="rpc-meta">
           <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%b %-d, %Y" }}</time>
-          <span class="meta-sep" aria-hidden="true">·</span>
           <span>{{ rel_minutes }} min read</span>
         </div>
         <h3 class="rpc-title"><a href="{{ site.baseurl }}{{ rel.url }}" class="card-link">{{ rel.title | strip_html
@@ -198,7 +180,6 @@ layout: default
       <header class="rpc-header">
         <div class="rpc-meta">
           <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%b %-d, %Y" }}</time>
-          <span class="meta-sep" aria-hidden="true">·</span>
           <span>{{ rel_minutes }} min read</span>
         </div>
         <h3 class="rpc-title"><a href="{{ site.baseurl }}{{ rel.url }}" class="card-link">{{ rel.title | strip_html
@@ -256,6 +237,7 @@ layout: default
     <div class="tdc-row">
       <span class="tdc-label">Open Benchmarks</span>
       <ul class="tdc-pills" role="list">
+        <li><a href="{{ site.baseurl }}/datasets/driftsid-bench/">DriftSID-Bench</a></li>
         <li><a href="{{ site.baseurl }}/datasets/news-category-dataset/">News Category</a></li>
         <li><a href="{{ site.baseurl }}/datasets/sarcasm-headlines-dataset/">Sarcasm Headlines</a></li>
         <li><a href="{{ site.baseurl }}/datasets/imdb-spoiler-dataset/">IMDb Spoiler</a></li>

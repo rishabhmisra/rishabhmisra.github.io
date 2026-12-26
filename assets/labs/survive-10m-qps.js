@@ -45,7 +45,7 @@
     mcpStormSec: 0,
     sandboxHighEntropy: false,
     waveIndex: 1,
-    waveName: 'Waiting to start · Click Start 90-Second Simulation',
+    waveName: 'Waiting to start - click Start 90-Second Simulation',
     activeAlert: '',
     waveBreachTicks: [0, 0, 0, 0, 0],
     waveTotalTicks: [0, 0, 0, 0, 0],
@@ -170,8 +170,8 @@
     sim.mcpStormSec = 0;
     sim.waveIndex = 1;
     sim.waveName = sim.mode === 'sandbox'
-      ? 'Sandbox mode active · Adjust traffic or click Switches 1-5'
-      : (sim.running ? 'Wave 1 of 5 · Unrouted 70B Cost Bleed' : 'Waiting to start · Click Start 90-Second Simulation');
+      ? 'Sandbox mode active - adjust traffic or click Switches 1-5'
+      : (sim.running ? 'Wave 1 of 5: Unrouted 70B Cost Bleed' : 'Waiting to start - click Start 90-Second Simulation');
     sim.activeAlert = '';
     sim.waveBreachTicks = [0, 0, 0, 0, 0];
     sim.waveTotalTicks = [0, 0, 0, 0, 0];
@@ -192,15 +192,15 @@
 
     dom.defBtn1.className = 'lab-def-card' + (d.router ? ' is-on' : (t.marginTrap ? ' is-trap' : ''));
     dom.defBtn1.setAttribute('aria-pressed', String(d.router));
-    dom.defState1.textContent = d.router ? 'ON · -85%' : (t.marginTrap ? 'TRAP · Click' : 'OFF · Click');
+    dom.defState1.textContent = d.router ? 'ON (-85%)' : (t.marginTrap ? 'TRAP' : 'OFF');
 
     dom.defBtn2.className = 'lab-def-card' + (d.paged ? ' is-on' : (t.holTrap ? ' is-trap' : ''));
     dom.defBtn2.setAttribute('aria-pressed', String(d.paged));
-    dom.defState2.textContent = d.paged ? 'ON · 256-tok' : (t.holTrap ? 'STALL · Click' : 'OFF · Click');
+    dom.defState2.textContent = d.paged ? 'ON (256-tok)' : (t.holTrap ? 'STALL' : 'OFF');
 
     if (!d.fp8 && t.fp8Trap) {
       dom.defBtn3.className = 'lab-def-card is-trap';
-      dom.defState3.textContent = 'TRAP · Flip FP8';
+      dom.defState3.textContent = 'Flip FP8';
     } else {
       dom.defBtn3.className = 'lab-def-card is-on';
       dom.defState3.textContent = d.fp8 ? 'Native FP8' : 'W4A16 INT4';
@@ -209,16 +209,16 @@
 
     if (d.eagle && t.eagleTrap) {
       dom.defBtn4.className = 'lab-def-card is-trap';
-      dom.defState4.textContent = 'TRAP · Turn OFF';
+      dom.defState4.textContent = 'Turn OFF';
     } else {
       dom.defBtn4.className = 'lab-def-card' + (d.eagle ? ' is-on' : '');
-      dom.defState4.textContent = d.eagle ? 'ON · 2.4x' : 'OFF · Click';
+      dom.defState4.textContent = d.eagle ? 'ON (2.4x)' : 'OFF';
     }
     dom.defBtn4.setAttribute('aria-pressed', String(d.eagle));
 
     dom.defBtn5.className = 'lab-def-card' + (d.mcp ? ' is-on' : (t.mcpTrap ? ' is-trap' : ''));
     dom.defBtn5.setAttribute('aria-pressed', String(d.mcp));
-    dom.defState5.textContent = d.mcp ? 'ON · Guarded' : (t.mcpTrap ? '504 · Click' : 'OFF · Click');
+    dom.defState5.textContent = d.mcp ? 'ON (Guarded)' : (t.mcpTrap ? '504 Storm' : 'OFF');
   }
 
   function stepPhysics(dt) {
@@ -228,7 +228,7 @@
 
     if (sim.mode === 'challenge') {
       if (!sim.running && !sim.finished) {
-        sim.waveName = 'Waiting to start · Click Start 90-Second Simulation';
+        sim.waveName = 'Waiting to start - click Start 90-Second Simulation';
         syncDefenseButtons();
         return;
       }
@@ -237,30 +237,30 @@
 
       if (t < 18) {
         sim.waveIndex = 1;
-        sim.waveName = 'Wave 1 of 5 · Unrouted 70B Cost Bleed (85% Simple Queries)';
+        sim.waveName = 'Wave 1 of 5: Unrouted 70B Cost Bleed (85% Simple Queries)';
         sim.qpsM = (0.15 + (t / 18) * 1.35) * waveJitter;
         sim.alpha = 0.78;
       } else if (t < 38) {
         sim.waveIndex = 2;
-        sim.waveName = 'Wave 2 of 5 · 2,048-Token Multimodal Image Prefill Burst';
+        sim.waveName = 'Wave 2 of 5: 2,048-Token Multimodal Image Prefill Burst';
         sim.qpsM = (1.5 + ((t - 18) / 20) * 2.2) * waveJitter;
         sim.alpha = 0.76;
         visionActive = true;
       } else if (t < 56) {
         sim.waveIndex = 3;
-        sim.waveName = 'Wave 3 of 5 · Structured Code Surge (Batch >= 64 Crossover)';
+        sim.waveName = 'Wave 3 of 5: Structured Code Surge (Batch >= 64 Crossover)';
         sim.qpsM = (3.7 + ((t - 38) / 18) * 2.7) * waveJitter;
         sim.alpha = 0.81;
         visionActive = (t % 7) < 2.4;
       } else if (t < 74) {
         sim.waveIndex = 4;
-        sim.waveName = 'Wave 4 of 5 · High-Entropy Reasoning Spike (\u03b1 Drops to 0.31)';
+        sim.waveName = 'Wave 4 of 5: High-Entropy Reasoning Spike (\u03b1 Drops to 0.31)';
         sim.qpsM = (6.4 + ((t - 56) / 18) * 2.0) * waveJitter;
         sim.alpha = 0.31;
         visionActive = true;
       } else {
         sim.waveIndex = 5;
-        sim.waveName = 'Wave 5 of 5 · 10.0M QPS Peak + Downstream MCP 504 Timeout Storm';
+        sim.waveName = 'Wave 5 of 5: 10.0M QPS Peak + Downstream MCP 504 Timeout Storm';
         sim.qpsM = Math.min(10.2, (8.4 + ((t - 74) / 16) * 1.65) * waveJitter);
         sim.alpha = 0.34;
         visionActive = true;
@@ -273,9 +273,11 @@
       visionActive = sim.visionBurstSec > 0;
       mcpFaultActive = sim.mcpStormSec > 0;
       sim.alpha = sim.sandboxHighEntropy ? 0.31 : 0.79;
-      sim.waveName = 'Sandbox · ' + (visionActive ? '2K Vision Burst · ' : '') +
-        (mcpFaultActive ? 'MCP 504 Storm · ' : '') +
-        '\u03b1=' + sim.alpha.toFixed(2);
+      sim.waveName = 'Sandbox: ' + [
+        visionActive ? '2K Vision Burst' : null,
+        mcpFaultActive ? 'MCP 504 Storm' : null,
+        '\u03b1=' + sim.alpha.toFixed(2)
+      ].filter(Boolean).join(', ');
     }
 
     sim.peakQpsM = Math.max(sim.peakQpsM, sim.qpsM);
@@ -452,7 +454,7 @@
       }
       parts.push('W' + (i + 1) + ':' + status);
     }
-    return parts.join(' · ');
+    return parts.join(' ');
   }
 
   function finishChallengeRun() {
@@ -464,7 +466,7 @@
 
   function getArchitectRank() {
     var slaPct = (sim.slaTicksGood / Math.max(1, sim.slaTicksTotal)) * 100;
-    if (sim.clusterHealth <= 0) return 'SLA Exhausted · Cluster Runway Depleted';
+    if (sim.clusterHealth <= 0) return 'SLA Exhausted (Cluster Runway Depleted)';
     if (slaPct >= 92 && sim.grossMargin >= 65) return 'Principal 10M-QPS Systems Architect';
     if (slaPct >= 78 && sim.grossMargin >= 45) return 'Staff Inference Architecture Lead';
     if (slaPct >= 55) return 'Senior Production ML Engineer';
@@ -509,7 +511,7 @@
           sim.defenses.fp8 ? 'Native-FP8' : 'W4A16-INT4',
           sim.defenses.eagle ? 'EAGLE-Draft' : null,
           sim.defenses.mcp ? 'MCP-Idempotency' : null
-        ].filter(Boolean).join(' · '))
+        ].filter(Boolean).join(', '))
       : ('Waves: ' + formatWaveAuditLine());
 
     dom.scorePre.textContent = [
@@ -526,13 +528,13 @@
     dom.metricLoad.textContent = sim.qpsM.toFixed(2) + 'M QPS';
     if (sim.mode === 'challenge') {
       if (!sim.running && !sim.finished) {
-        dom.metricClock.textContent = 'Ready · 90.0s run';
+        dom.metricClock.textContent = 'Ready (90.0s run)';
       } else {
         var rem = Math.max(0, DURATION_SEC - sim.elapsed).toFixed(1);
-        dom.metricClock.textContent = 'T-' + rem + 's · Wave ' + sim.waveIndex + ' of 5';
+        dom.metricClock.textContent = 'T-' + rem + 's (Wave ' + sim.waveIndex + ' of 5)';
       }
     } else {
-      dom.metricClock.textContent = 'Sandbox mode · Continuous';
+      dom.metricClock.textContent = 'Sandbox mode (continuous)';
     }
 
     var p99Round = Math.round(sim.p99Ms);
@@ -541,8 +543,8 @@
     var slaPct = ((sim.slaTicksGood / Math.max(1, sim.slaTicksTotal)) * 100).toFixed(1);
     dom.metricSla.textContent = 'SLA compliance: ' + slaPct + '%';
 
-    dom.metricBatch.textContent = 'Batch ' + sim.batchSize + ' · \u03b1=' + sim.alpha.toFixed(2);
-    dom.metricHbm.textContent = 'HBM3e: ' + sim.hbmPct + '% · KV waste: ' + sim.kvWastePct + '%';
+    dom.metricBatch.textContent = 'Batch ' + sim.batchSize + ', \u03b1=' + sim.alpha.toFixed(2);
+    dom.metricHbm.textContent = 'HBM3e ' + sim.hbmPct + '%, KV waste ' + sim.kvWastePct + '%';
 
     dom.metricMargin.textContent = sim.grossMargin.toFixed(1) + '%';
     dom.metricMargin.className = 'ds-stat-value ' + (sim.grossMargin >= 60 ? 'stat-tone-good' : (sim.grossMargin >= 20 ? 'stat-tone-warn' : 'stat-tone-bad'));
