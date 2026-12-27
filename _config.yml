@@ -121,6 +121,8 @@ exclude:
   - CNAME
   - Resume/
   - Resume
+  - scripts/
+  - scripts
   - PERSONA.md
   - bibliography.bib
   - missing_citations/

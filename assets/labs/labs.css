@@ -29,6 +29,7 @@
 
 .labs-intro .hero-headline {
   margin-block: 0 0.6rem;
+  text-wrap: wrap;
 }
 
 .labs-lead {
@@ -264,6 +265,25 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.35rem;
   margin-block-end: 2.25rem;
+}
+
+@container (min-width: 921px) {
+  .labs-hub-grid > .lab-card:nth-child(odd of .lab-card:not([hidden])):nth-last-child(1 of .lab-card:not([hidden])) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .labs-hub-grid > .lab-card:nth-child(odd of .lab-card:not([hidden])):nth-last-child(1 of .lab-card:not([hidden])) > .lab-card-bar {
+    grid-column: 1 / -1;
+  }
+
+  .labs-hub-grid > .lab-card:nth-child(odd of .lab-card:not([hidden])):nth-last-child(1 of .lab-card:not([hidden])) > .lab-card-diagram {
+    display: flex;
+    align-items: center;
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--border-hairline);
+  }
 }
 
 @container (max-width: 920px) {
@@ -921,7 +941,7 @@
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-subtle);
   color: var(--ink-primary);
-  max-inline-size: 25rem;
+  flex: 1 1 20rem;
 }
 
 /* ==========================================================================

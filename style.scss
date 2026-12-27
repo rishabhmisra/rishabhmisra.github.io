@@ -824,7 +824,12 @@
         margin-block-end: 1.35rem;
       }
 
+      .hero-headline {
+        text-wrap: wrap;
+      }
+
       .hero-subtext {
+        max-inline-size: none;
         margin-block-end: 0;
         text-wrap: wrap;
 
@@ -2074,7 +2079,7 @@
 
     .brief-ratings-note {
       margin: 0.85rem auto 0;
-      max-inline-size: 62ch;
+      max-inline-size: none;
       font-size: var(--text-xs);
       color: var(--ink-tertiary);
       line-height: 1.55;
@@ -2371,7 +2376,7 @@
     }
 
     .hero-subtext {
-      max-inline-size: 68ch;
+      max-inline-size: none;
       margin-block-end: 1.45rem;
     }
 
@@ -3015,6 +3020,10 @@
         > .dataset-other-pill:nth-child(5) {
           grid-column: span 1;
         }
+
+        > .dataset-other-pill:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
       }
 
       @include mobile {
@@ -3385,6 +3394,10 @@
   .collab-page-intro {
     padding-block: clamp(1.85rem, 3.5vw, 2.75rem) 1.25rem;
 
+    .hero-headline {
+      text-wrap: wrap;
+    }
+
     .collab-intro-text {
       margin: 0.6rem 0 0;
       max-inline-size: none;
@@ -3588,7 +3601,7 @@
       font-size: 0.9rem;
       line-height: 1.6;
       color: var(--ink-secondary);
-      max-inline-size: 68ch;
+      max-inline-size: none;
     }
 
     .cs-head-actions {

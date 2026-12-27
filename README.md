@@ -2,7 +2,7 @@
 
 **Live Website:** [https://rishabhmisra.github.io/](https://rishabhmisra.github.io/?utm_source=github&utm_medium=repo_readme)
 
-Principal ML Architect at **Atlassian** (Search & Intelligence, Rovo AI; ex-**Twitter**, **Attentive**, **Amazon**), Founder of **Afterdays** (Enterprise AI Training, Strategic Advisory & B2B AI Go-To-Market Creator Practice partnering with **AI Aspire by Andrew Ng**, **Udacity**, and **LinkedIn Learning**, and advising **50+ organizations**), co-author of ***Sculpting Data for ML***, and Top 1% cited researcher (**1,300+ citations** · **200,000+ Kaggle dataset downloads** · **1.18M+ dataset views**).
+Principal ML Architect at **Atlassian** (Search & Intelligence, Rovo AI; ex-**Twitter**, **Attentive**, **Amazon**), Founder of **Afterdays** (Enterprise AI Training, Strategic Advisory & B2B AI Go-To-Market Creator Practice partnering with **AI Aspire by Andrew Ng**, **Udacity**, and **LinkedIn Learning**, and advising **50+ organizations**), co-author of ***Sculpting Data for ML***, and Top 1% cited researcher (**1,300+ citations** · **204,000+ Kaggle dataset downloads** · **1.19M+ dataset views**).
 
 ---
 
@@ -12,7 +12,8 @@ Principal ML Architect at **Atlassian** (Search & Intelligence, Rovo AI; ex-**Tw
 - **Enterprise AI Training, Advisory & Keynotes:** [rishabhmisra.github.io/collaborate](https://rishabhmisra.github.io/collaborate/?utm_source=github&utm_medium=repo_readme)
 - **B2B AI Go-To-Market (GTM) & Creator Media Kit:** [rishabhmisra.github.io/collaborate/#media-kit](https://rishabhmisra.github.io/collaborate/?utm_source=github&utm_medium=repo_readme#media-kit)
 - **Research Papers, Authored Book & Datasets:** [rishabhmisra.github.io/publications](https://rishabhmisra.github.io/publications/?utm_source=github&utm_medium=repo_readme)
-- **Engineering Blog (20 Technical Deep-Dives):** [rishabhmisra.github.io/blog](https://rishabhmisra.github.io/blog/?utm_source=github&utm_medium=repo_readme)
+- **Engineering Blog (25 Technical Deep-Dives):** [rishabhmisra.github.io/blog](https://rishabhmisra.github.io/blog/?utm_source=github&utm_medium=repo_readme)
+- **Interactive AI Architecture Labs (5 Browser Simulators):** [rishabhmisra.github.io/labs](https://rishabhmisra.github.io/labs/?utm_source=github&utm_medium=repo_readme)
 - **54+ Verified 5.0/5.0 Reviews:** [rishabhmisra.github.io/reviews](https://rishabhmisra.github.io/reviews/?utm_source=github&utm_medium=repo_readme)
 - **Structured AI Agent Endpoints:** [llms.txt](https://rishabhmisra.github.io/llms.txt) · [llms-full.txt](https://rishabhmisra.github.io/llms-full.txt) · [agent-context.json](https://rishabhmisra.github.io/agent-context.json)
 
@@ -37,9 +38,10 @@ Principal ML Architect at **Atlassian** (Search & Intelligence, Rovo AI; ex-**Tw
 
 ---
 
-## Open-Source Benchmark Datasets (200K+ Downloads on Kaggle)
+## Open-Source Benchmark Datasets (204K+ Downloads · 1.19M+ Views)
 
-- **News Category Dataset** (~210K HuffPost headlines across 42 categories, 110K+ downloads): [Docs & BibTeX](https://rishabhmisra.github.io/publications/?utm_source=github&utm_medium=repo_readme#datasets) · [Kaggle](https://www.kaggle.com/rmisra/news-category-dataset)
-- **News Headlines Dataset for Sarcasm Detection** (featured in DeepLearning.AI's Coursera NLP specialization, 70K+ downloads): [Docs & BibTeX](https://rishabhmisra.github.io/publications/?utm_source=github&utm_medium=repo_readme#datasets) · [Kaggle](https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection)
+- **DriftSID-Bench** (396K longitudinal interactions across 3 domains & 12 windows for Semantic-ID codebook drift & cold-start generative RecSys): [Benchmark Hub](https://rishabhmisra.github.io/datasets/driftsid-bench/?utm_source=github&utm_medium=repo_readme) · [Hugging Face](https://huggingface.co/datasets/rishabhmisra/driftsid-bench) · [Kaggle](https://www.kaggle.com/datasets/rmisra/driftsid-bench)
+- **News Category Dataset** (~210K HuffPost headlines across 42 categories, 112K+ downloads): [Dataset Hub](https://rishabhmisra.github.io/datasets/news-category-dataset/?utm_source=github&utm_medium=repo_readme) · [Kaggle](https://www.kaggle.com/rmisra/news-category-dataset)
+- **News Headlines Dataset for Sarcasm Detection** (featured in DeepLearning.AI's Coursera NLP specialization, 65K+ downloads): [Dataset Hub](https://rishabhmisra.github.io/datasets/sarcasm-headlines-dataset/?utm_source=github&utm_medium=repo_readme) · [Kaggle](https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection)
 - **Clothing Fit Dataset for Size Recommendation** (ModCloth & RentTheRunWay, RecSys '18): [Docs & BibTeX](https://rishabhmisra.github.io/publications/?utm_source=github&utm_medium=repo_readme#datasets) · [Kaggle](https://www.kaggle.com/rmisra/clothing-fit-dataset-for-size-recommendation)
 - **IMDb Spoiler Dataset** (570K+ annotated entertainment reviews, ACL '19): [Docs & BibTeX](https://rishabhmisra.github.io/publications/?utm_source=github&utm_medium=repo_readme#datasets) · [Kaggle](https://www.kaggle.com/rmisra/imdb-spoiler-dataset)

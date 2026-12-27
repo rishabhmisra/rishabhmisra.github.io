@@ -111,5 +111,5 @@ In this case, the SVM would get stuck in finding the optimal position of the dec
 2 - We can transform our data space into a higher dimension (say from 2d to 3d, but higher dimensions are also possible) in the hope that the points would be linearly separable in that space. We'll use the "kernel trick" in this case, which would be computationally inexpensive because of the dependence of objective function on the dot product of the input vectors.
 
 ## Concluding Remarks
-We'll learn about these two methods in the next post. If you have any questions or suggestions, please let me know in the comments. Thanks for reading.
+We derive both of these extensions step by step in Part 2 on [soft-margin SVM slack variables and the kernel trick](/Introduction-to-Support-Vector-Machines-Soft-Margin-and-Kernel-Trick/). You can also review the [hinge-loss maximum-margin definition in the ML Glossary](/Machine-Learning-Glossary/#HL) or benchmark linear margin baselines against neural transformers on the [Sarcasm Headlines binary classification dataset](/datasets/sarcasm-headlines-dataset/). If you have any questions or suggestions, please let me know in the comments. Thanks for reading.
 

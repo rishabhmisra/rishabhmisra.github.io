@@ -93,5 +93,5 @@ Once your batch-size regime tells you *which* precision format fits your hardwar
 
 Quantize for your **operational batch size and target silicon**, never for checkpoint file size on disk. Before committing weeks to 4-bit compression, profile your serving engine at your true peak concurrency (not a synthetic Batch-1 laptop benchmark):
 
-*   If peak traffic sits in the **Batch 8-32** band and GPU count is your main cost driver, deploy **AWQ `W4A16` with fused Marlin kernels**.
-*   If you run **Hopper/Blackwell clusters above Batch 64**, move straight to **native `FP8` weights and calibrated `FP8` KV cache** to avoid paying the SRAM unpacking tax on every compute-bound iteration.
+*   If peak traffic sits in the **Batch 8-32** band and GPU count is your main cost driver, deploy **AWQ `W4A16` with fused Marlin kernels** paired with [PagedAttention virtualized KV blocks](/pagedattention-vllm/).
+*   If you run **Hopper/Blackwell clusters above Batch 64**, move straight to **native `FP8` weights and calibrated `FP8` KV cache** (explore the live Batch-64 crossover in the [GPU roofline and gross-margin simulator](/labs/gpu-roofline-margin-calculator/) and our [multi-GPU inference optimization guide](/advanced-llm-inference-optimization/)) to avoid paying the SRAM unpacking tax on every compute-bound iteration.

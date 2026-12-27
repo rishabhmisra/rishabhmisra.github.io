@@ -38,6 +38,7 @@ layout: default
     {{ content }}
   </div>
 
+  {% assign post_graph = site.data.seo_link_graph.posts[page.url] %}
   {% assign current_slug = page.url | downcase %}
   {% if current_slug contains 'llm-inference' or current_slug contains 'kv-cache' or current_slug contains
   'pagedattention' or current_slug contains 'quantization' or current_slug contains 'speculative' or current_slug
@@ -72,6 +73,11 @@ layout: default
       </div>
     </div>
     <div class="pad-b2b-strip">
+      {% if post_graph and post_graph.b2b_prompt != "" %}
+      <p><strong>{{ post_graph.b2b_prompt }}</strong> Partner via <strong>Afterdays</strong> on fractional advisory, virtual team intensives, or reproducible benchmarks.</p>
+      <a href="{{ site.baseurl }}{{ post_graph.b2b_url }}" class="pad-b2b-link"
+        data-collab-track="blog_b2b_collab">{{ post_graph.b2b_anchor }} <span aria-hidden="true">→</span></a>
+      {% else %}
       {% if current_cluster == 'inference' %}
       <p><strong>Optimizing production LLM latency, GPU margins, or DevRel benchmarks?</strong> Partner via
         <strong>Afterdays</strong> on virtual team intensives, architecture advisory, or technical teardowns.</p>
@@ -83,7 +89,8 @@ layout: default
         via <strong>Afterdays</strong> on architecture advisory, team intensives, or technical GTM.</p>
       {% endif %}
       <a href="{{ site.baseurl }}/collaborate/?ref={{ ref_slug }}" class="pad-b2b-link"
-        data-collab-track="blog_b2b_collab">Explore Partnerships <span aria-hidden="true">→</span></a>
+        data-collab-track="blog_b2b_collab">Enterprise AI Advisory &amp; Technical GTM <span aria-hidden="true">→</span></a>
+      {% endif %}
     </div>
   </aside>
 
@@ -96,11 +103,11 @@ layout: default
         Afterdays (AI advisory, corporate AI training &amp; technical education partnering with AI Aspire by Andrew Ng),
         and co-author of <em>Sculpting Data for ML</em>.</p>
       <div class="post-author-links">
-        <a href="{{ site.baseurl }}/collaborate/#media-kit" data-collab-track="author_media_kit">AI GTM &amp; Media Kit
+        <a href="{{ site.baseurl }}/collaborate/#media-kit" data-collab-track="author_media_kit">B2B AI GTM &amp; Media Kit
           →</a>
-        <a href="{{ site.baseurl }}/collaborate/#advisory" data-collab-track="author_advisory">Advisory &amp; Team
+        <a href="{{ site.baseurl }}/collaborate/#advisory" data-collab-track="author_advisory">Enterprise AI Advisory &amp; Team
           Workshops →</a>
-        <a href="{{ site.baseurl }}/publications/">Research &amp; Book →</a>
+        <a href="{{ site.baseurl }}/experience/">Atlassian, Twitter &amp; Amazon Track Record →</a>
       </div>
     </div>
   </footer>
@@ -113,7 +120,34 @@ layout: default
   </div>
 
   <div class="related-posts-grid">
-    {% if current_cluster == 'foundations' %}
+    {% if post_graph and post_graph.related_posts.size > 0 %}
+    {% for rp_item in post_graph.related_posts %}
+    {% assign rel = site.posts | where: "url", rp_item.url | first %}
+    {% if rel %}
+    {% assign rel_words = rel.content | strip_html | number_of_words %}
+    {% assign rel_minutes = rel_words | divided_by: 200 | plus: 1 %}
+    <article class="related-post-card">
+      {% if rel.image %}
+      <img src="{{ site.baseurl }}{{ rel.image }}" alt="{{ rel.title | strip_html | escape }}" width="800" height="450"
+        loading="lazy" decoding="async" class="rpc-thumb">
+      {% endif %}
+      <header class="rpc-header">
+        <div class="rpc-meta">
+          <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%b %-d, %Y" }}</time>
+          <span>{{ rel_minutes }} min read</span>
+        </div>
+        <h3 class="rpc-title"><a href="{{ site.baseurl }}{{ rel.url }}" class="card-link">{{ rel.title | strip_html
+            }}</a></h3>
+      </header>
+      <p class="rpc-excerpt">{% if rel.summary %}{{ rel.summary }}{% else %}{{ rel.excerpt | strip_html | truncate: 150
+        }}{% endif %}</p>
+      <footer class="rpc-footer">
+        <span class="rpc-cta" aria-hidden="true">Read article <span class="arrow-glyph">→</span></span>
+      </footer>
+    </article>
+    {% endif %}
+    {% endfor %}
+    {% elsif current_cluster == 'foundations' %}
     {% assign target_clusters = "inference,recsys,foundations" | split: "," %}
     {% for tc in target_clusters %}
     {% assign found_tc = false %}
@@ -234,6 +268,24 @@ layout: default
   </div>
 
   <div class="topic-directory-card">
+    {% if post_graph and post_graph.tier2_pills.size > 0 %}
+    <div class="tdc-row">
+      <span class="tdc-label">Labs &amp; Benchmarks</span>
+      <ul class="tdc-pills" role="list">
+        {% for p2 in post_graph.tier2_pills %}
+        <li><a href="{{ site.baseurl }}{{ p2.url }}">{{ p2.anchor }} →</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="tdc-row">
+      <span class="tdc-label">Advisory &amp; Proof</span>
+      <ul class="tdc-pills" role="list">
+        {% for p1 in post_graph.tier1_pills %}
+        <li><a href="{{ site.baseurl }}{{ p1.url }}" data-collab-track="post_tier1_pill">{{ p1.anchor }} →</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% else %}
     <div class="tdc-row">
       <span class="tdc-label">Interactive Labs</span>
       <ul class="tdc-pills" role="list">
@@ -255,6 +307,7 @@ layout: default
         <li><a href="{{ site.baseurl }}/datasets/politifact-fact-check-dataset/">PolitiFact Fact-Check</a></li>
       </ul>
     </div>
+    {% endif %}
   </div>
 </aside>
 

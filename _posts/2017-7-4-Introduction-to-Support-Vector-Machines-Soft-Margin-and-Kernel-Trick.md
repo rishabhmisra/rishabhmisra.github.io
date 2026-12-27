@@ -9,7 +9,7 @@ last_modified_at: 2026-12-16
 image: "/images/blog/svm-kernel-trick.jpg"
 ---
 
-This is the second part of the post on SVM where I'll discuss Soft Margin Formulation and Kernel trick as ways to tackle linear inseparability problem. [First part](https://rishabhmisra.github.io/Introduction-to-Support-Vector-Machines-Motivation-and-Basics/) of the post discusses the motivation and basics of SVM. In the previous part, we left off with the case where the data points did not seem to be linearly separable.
+This is the second part of the series on Support Vector Machines covering Soft Margin Formulation and the Kernel Trick for linearly inseparable data. Part 1 covers the [hard-margin Support Vector Machine derivation and Lagrangian dual](/Introduction-to-Support-Vector-Machines-Motivation-and-Basics/). In the first part, we left off with the case where the data points did not seem to be linearly separable.
 
 <center>
 <img src="/images/svm/non_separability.PNG" width="500" height ="400"/>
@@ -124,5 +124,5 @@ But, how's the transformation inexpensive, you ask? Let us further simplify the 
 Hence, as we see, the kernel function is nothing but a simple transformation of the dot product of input vectors, making this technique computationally inexpensive. We usually choose the appropriate kernel function for our application based on our domain knowledge and by cross-validating.
 
 ## Concluding Remarks
-With this, we reached the end of this post. Hopefully, the details I provided here helped you in some way in understanding SVM more clearly. In case you have any questions or suggestions, please let me know in comments. Cheers!
+With this, we reached the end of this post. In modern deep learning and retrieval stacks, kernel inner-product geometry reappears directly inside normalized dense-embedding similarity and [permission-aware HNSW vector search](/labs/acl-rag-hnsw-explorer/), while margin trade-offs remain a staple of [Senior and Staff ML interview loops](/common-pitfalls-in-ml-interviews/). You can also test linear vs. neural margin classifiers on the [Sarcasm Headlines NLP benchmark](/datasets/sarcasm-headlines-dataset/). In case you have any questions or suggestions, please let me know in comments. Cheers!
 

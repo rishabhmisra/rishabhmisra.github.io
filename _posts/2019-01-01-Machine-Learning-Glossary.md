@@ -115,7 +115,7 @@ The goal of this post is to briefly explain popular (and unpopular) concepts in 
 * **Evolutionary Algorithms**<a name="evolutionary-algorithms"></a>: Evolutionary Algorithms (EAs) are a subset of evolutionary computation, inspired by natural selection and genetics. They are used to solve optimization problems by iteratively improving a set of candidate solutions. Key components include selection, mutation, crossover, and reproduction. Common types of EAs include Genetic Algorithms, Genetic Programming, and Evolutionary Strategies. EAs are particularly useful for solving complex problems where traditional optimization methods are not effective.
   * Useful links: [Introduction to Evolutionary Algorithms](https://www.geeksforgeeks.org/genetic-algorithms)
 * **Expectation-Maximization (EM) Algorithm**<a name="expectation-maximization"></a>: The Expectation-Maximization (EM) algorithm is an iterative method used for finding maximum likelihood estimates of parameters in statistical models, especially when the data involves latent variables. It consists of two steps: the Expectation step (E-step), which estimates the missing data given the current parameters, and the Maximization step (M-step), which maximizes the likelihood function based on the estimated data. EM is commonly used in clustering (e.g., Gaussian Mixture Models) and missing data imputation.
-  * Useful links: [Introductory blog post by me](https://rishabhmisra.github.io/Maximum-Likelihood-Estimates-Motivation-For-EM-Algorithm/) \| [Advanced blog post by me](https://rishabhmisra.github.io/Inference-Using-EM-Algorithm/)
+  * Useful links: [Maximum Likelihood motivation for the EM algorithm](/Maximum-Likelihood-Estimates-Motivation-For-EM-Algorithm/) \| [Variational inference and ELBO derivation in EM](/Inference-Using-EM-Algorithm/)
 
 [Back to Top](#top)
 
@@ -139,7 +139,7 @@ The goal of this post is to briefly explain popular (and unpopular) concepts in 
 * **Fisher’s Linear Discriminant**<a name="fishers-linear-discriminant"></a>: Fisher’s Linear Discriminant is a linear classification technique used to find a linear combination of features that best separates two or more classes of objects. It maximizes the ratio of the variance between the classes to the variance within the classes, providing a projection that enhances class separability. Fisher’s Linear Discriminant is widely used in pattern recognition and machine learning for its simplicity and effectiveness.
   * Useful links: [Fisher’s Linear Discriminant Explained](https://www.analyticsvidhya.com/blog/2017/09/understaing-fishers-linear-discriminant/)
 * **Fine-Tuning**<a name="fine-tuning"></a>: Fine-tuning is a transfer learning technique where a pre-trained model is further trained on a new, typically smaller, dataset. This process involves adjusting the weights of the pre-trained model slightly to better fit the new data while leveraging the knowledge the model has already learned. Fine-tuning is commonly used in natural language processing (NLP) and computer vision tasks to adapt pre-trained models to specific applications.
-  * Useful links: [Fine-Tuning in Deep Learning](https://towardsdatascience.com/transfer-learning-and-fine-tuning-in-deep-learning-a-tutorial-2b06c1b8de87)
+  * Useful links: [Fine-Tuning in Deep Learning](https://towardsdatascience.com/transfer-learning-and-fine-tuning-in-deep-learning-a-tutorial-2b06c1b8de87) \| [Why golden evaluation harnesses must precede LoRA fine-tuning](/notebook-demo-to-enterprise-production/)
   
 [Back to Top](#top)
 
@@ -207,7 +207,7 @@ The goal of this post is to briefly explain popular (and unpopular) concepts in 
 ## O<a name="O"></a>
 * **Ordinal Classification**<a name="OC"></a>: Same as [Ordinal Regression](#OR). 
 * **Ordinal Regression**<a name="OR"></a>: Ordinal Regression is used for predicting ordinal outcomes, i.e. whose value exists on an arbitrary scale where only the relative ordering between different values is significant, based on various predictor variables. That is why, it is considered as an intermediate problem between [regression](#Regression) and [classification](#Classification). Usually ordinal regression problem is reduced to multiple binary classification problems with the help of threshold parameters such that classifier's score falling within certain threshold correspond to one of the ordinal outcomes.
-  * Useful links: [Ordinal Regression Wiki](https://en.wikipedia.org/wiki/Ordinal_regression) \| [Book Chapter](http://www.norusis.com/pdf/ASPC_v13.pdf) \| [Post on applying Ordinal Regression to predict clothing fit](https://rishabhmisra.github.io/Would-This-Clothing-Product-Fit-Me/)
+  * Useful links: [Ordinal Regression Wiki](https://en.wikipedia.org/wiki/Ordinal_regression) \| [Ordinal metric learning for e-commerce clothing fit](/Would-This-Clothing-Product-Fit-Me/) \| [ModCloth & RentTheRunway Clothing Fit Dataset](/datasets/clothing-fit-dataset/)
 
 [Back to Top](#top)
 
@@ -256,7 +256,7 @@ The goal of this post is to briefly explain popular (and unpopular) concepts in 
   * Useful links: [Coursera Video Explanation](https://www.coursera.org/lecture/machine-learning/supervised-learning-1VkCb) \| [Supervised Learning Wiki](https://en.wikipedia.org/wiki/Supervised_learning)
 * **Support Vector Machine**<a name="SVM"></a>: Support Vector Machine (SVM), in simplest terms, is a classification algorithm which aims to find a decision boundary that separates two classes such that the closest data points from either class are as far as possible. Having a good margin between the two classes contributes to robustness and generalizability of SVM.
   * Also see: [Hinge Loss](#HL)
-  * Useful links: [Blog post by Me](https://rishabhmisra.github.io/Introduction-to-Support-Vector-Machines-Motivation-and-Basics/) \| [Video Lecture by Patrick Winston](https://www.youtube.com/watch?v=_PwhiWxHK8o)
+  * Useful links: [Hard-margin Support Vector Machine derivation](/Introduction-to-Support-Vector-Machines-Motivation-and-Basics/) \| [Soft-margin SVM and the kernel trick](/Introduction-to-Support-Vector-Machines-Soft-Margin-and-Kernel-Trick/) \| [Video Lecture by Patrick Winston](https://www.youtube.com/watch?v=_PwhiWxHK8o)
   
 [Back to Top](#top)
 
