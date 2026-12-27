@@ -9,6 +9,7 @@ image: "/images/blog/speculative-decoding.svg"
 show_hero: true
 executable_figure: true
 last_modified_at: 2026-12-26
+keywords: ["speculative decoding acceptance rate", "EAGLE and Medusa draft heads", "Multi-Token Prediction MTP", "lossless LLM decode acceleration", "speculative decoding batch size cutoff"]
 ---
 
 A team recently put an off-the-shelf 7B draft model in front of their 70B LLM to enable **Speculative Decoding**. VRAM consumption jumped by 16 GB, engineering complexity doubled, and end-to-end throughput *dropped* by 11% (`0.89x`).

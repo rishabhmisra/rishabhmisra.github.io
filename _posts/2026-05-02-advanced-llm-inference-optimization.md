@@ -8,6 +8,7 @@ summary: "How Tensor Parallelism vs. Pipeline Parallelism micro-batches, Grouped
 image: "/images/work/udacity-llm-inference.jpg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["Tensor Parallelism vs Pipeline Parallelism", "vLLM vs TensorRT-LLM vs Triton", "NVLink multi-GPU LLM serving", "Udacity LLM inference optimization", "production GPU cluster sizing"]
 ---
 
 Open-weight foundation models such as Llama-3 and Qwen have inverted the engineering bottleneck of enterprise AI. Fine-tuning a strong 70B checkpoint now takes days and a few thousand dollars; serving that same checkpoint at sub-second P99 latency across thousands of concurrent users can burn tens of thousands of dollars per month in underutilized silicon.

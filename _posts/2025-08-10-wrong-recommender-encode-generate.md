@@ -8,6 +8,7 @@ summary: "Classic Retrieve-and-Rank pipelines erase sequence order and choke on 
 image: "/images/blog/encode-vs-generate.svg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["generative recommender systems", "RQ-VAE Semantic IDs", "constrained prefix-trie beam search", "retrieve-and-rank vs generative RecSys", "Work-Activity Foundation Model"]
 ---
 
 Most recommender systems plateau not because engineers picked the wrong learning rate or loss function, but because of two quiet assumptions baked into the retrieval architecture: they treat user history like an unordered grocery list, and they treat catalog items as isolated, atomic IDs. When we scaled timeline ranking at Twitter to 10M+ QPS, that first limitation surfaced repeatedly. Hyperparameter tuning squeezed out tiny decimal gains while fundamental sequential intent remained invisible to the retriever.

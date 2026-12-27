@@ -80,6 +80,61 @@
     gtag('js', new Date());
     gtag('config', measurementId, configOpts);
 
+    // Separate AI Answer Engine Technical Citations vs. Commercial Product Recommendations (OpenAI 20001763)
+    var detectAiEngine = function (rawSource, rawRefUrl) {
+      var s = (rawSource || '').toLowerCase();
+      var h = '';
+      if (rawRefUrl) {
+        try { h = new URL(rawRefUrl).hostname.toLowerCase().replace(/^www\./, ''); } catch (_) {}
+      }
+      var token = s + ' ' + h;
+      if (/chatgpt\.com|chat\.openai\.com|openai\.com|\bchatgpt\b/.test(token)) return 'chatgpt';
+      if (/perplexity\.ai|\bperplexity\b/.test(token)) return 'perplexity';
+      if (/claude\.ai|anthropic\.com|\bclaude\b/.test(token)) return 'claude';
+      if (/gemini\.google\.com|\bgemini\b/.test(token)) return 'gemini';
+      if (/copilot\.microsoft\.com|\bcopilot\b/.test(token)) return 'copilot';
+      if (/grok\.com|\bgrok\b/.test(token)) return 'grok';
+      if (/you\.com/.test(token)) return 'you';
+      if (/phind\.com|\bphind\b/.test(token)) return 'phind';
+      return '';
+    };
+
+    var isCommercialTier1Path = function (pathname) {
+      var norm = (pathname || '/').replace(/\/+$/, '') || '/';
+      return (
+        norm === '/' ||
+        norm === '/collaborate' ||
+        norm === '/reviews' ||
+        norm === '/experience' ||
+        norm === '/aboutme'
+      );
+    };
+
+    var activeAiEngine = '';
+    var activeAiIntent = '';
+    if (!is404) {
+      try {
+        var qParams = new URLSearchParams(window.location.search);
+        var detectedNow = detectAiEngine(qParams.get('utm_source'), savedReferrer || document.referrer);
+        if (detectedNow) {
+          activeAiEngine = detectedNow;
+          activeAiIntent = isCommercialTier1Path(window.location.pathname)
+            ? 'commercial_recommendation'
+            : 'technical_citation';
+          window.sessionStorage.setItem('rm_ai_source', activeAiEngine);
+          window.sessionStorage.setItem('rm_ai_entry_intent', activeAiIntent);
+          gtag('event', 'ai_search_entry', {
+            ai_engine: activeAiEngine,
+            intent_type: activeAiIntent,
+            landing_path: window.location.pathname
+          });
+        } else {
+          activeAiEngine = window.sessionStorage.getItem('rm_ai_source') || '';
+          activeAiIntent = window.sessionStorage.getItem('rm_ai_entry_intent') || '';
+        }
+      } catch (_) {}
+    }
+
     // Log exact broken URL on unrecovered 404s without polluting the main Pages report
     if (is404) {
       var refHost = '(direct)';
@@ -156,13 +211,17 @@
         window.gtag('event', 'cta_click', {
           cta_category: 'contact_email',
           cta_slot: collabTrack || 'default',
-          source_page: window.location.pathname
+          source_page: window.location.pathname,
+          ai_referrer: activeAiEngine || 'none',
+          ai_entry_intent: activeAiIntent || 'none'
         });
         if (collabTrack) {
           window.gtag('event', 'collab_cta_click', {
             track: collabTrack,
             destination_path: 'mailto',
-            source_page: window.location.pathname
+            source_page: window.location.pathname,
+            ai_referrer: activeAiEngine || 'none',
+            ai_entry_intent: activeAiIntent || 'none'
           });
         }
         return;
@@ -190,7 +249,9 @@
         window.gtag('event', 'collab_cta_click', {
           track: collabTrack,
           destination_path: cleanDest,
-          source_page: window.location.pathname
+          source_page: window.location.pathname,
+          ai_referrer: activeAiEngine || 'none',
+          ai_entry_intent: activeAiIntent || 'none'
         });
       }
 
@@ -239,7 +300,9 @@
           cta_category: category,
           cta_slot: collabTrack || 'default',
           destination_path: cleanDest,
-          source_page: window.location.pathname
+          source_page: window.location.pathname,
+          ai_referrer: activeAiEngine || 'none',
+          ai_entry_intent: activeAiIntent || 'none'
         });
       }
     });

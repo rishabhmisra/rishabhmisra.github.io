@@ -8,6 +8,7 @@ summary: "A first-principles technical primer contrasting discriminative P(Y|X) 
 image: "/images/blog/generative-ai-foundations.svg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["discriminative vs generative models", "Transformer vs diffusion mechanics", "enterprise Generative AI architecture", "self-supervised foundation models", "production GenAI trade-offs"]
 ---
 
 Watching a model draft clean SQL, summarize a 40-page architecture document, or synthesize a studio-grade product image from a short prompt can look indistinguishable from magic from the outside. Beneath the product demos, however, Generative Artificial Intelligence (GenAI) rests on a small set of well-understood probabilistic objectives, neural architectures, and large-scale self-supervised training regimes.

@@ -7,6 +7,7 @@ mathjax: true
 summary: "Step-by-step derivation of the Expectation-Maximization (EM) algorithm, ELBO lower-bound optimization, KL divergence, and Variational Inference."
 last_modified_at: 2026-12-16
 image: "/images/blog/em-lower-bound.jpg"
+keywords: ["Expectation-Maximization derivation", "ELBO evidence lower bound", "KL divergence variational inference", "Jensen inequality EM", "latent codebook learning"]
 ---
 
 In the companion article on [Maximum Likelihood motivation for the EM algorithm](/Maximum-Likelihood-Estimates-Motivation-For-EM-Algorithm/), we learned about scenarios where the Expectation-Maximization (EM) algorithm proves useful and outlined how it infers model parameters in the presence of latent variables. If you haven't already, I would encourage you to read that first so that you have the necessary context. In this post, we dive deeper into the algorithm: first proving how EM optimizes the Evidence Lower Bound (ELBO) on log-likelihood at every step, and then showing how MCMC and Variational Inference approximate intractable E-steps. **Note**: This post is mathematical.

@@ -8,6 +8,7 @@ summary: "Why multi-step agent loops decay as 0.90^5 in production, how a distil
 image: "/images/blog/slm-agent-complexity-router.png"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["when not to use an AI agent", "15ms SLM intent and complexity router", "deterministic workflows vs autonomous agents", "multi-step agent reliability decay", "post-trained open-weight LLM routing"]
 ---
 
 The costliest architectural anti-pattern in enterprise AI today is invoking an autonomous, multi-step 70B+ agent loop to handle requests that a 50-millisecond deterministic API call or single-pass search pipeline already solves reliably. Speaking on this theme across Europe (at Driving AI in Copenhagen and AGNTCon in Amsterdam) and leading post-trained query routing across Rovo and Search at Atlassian reinforced one systems principle: **autonomy is a latency and reliability tax that every query must earn**.

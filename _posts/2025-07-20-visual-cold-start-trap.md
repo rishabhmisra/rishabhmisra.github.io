@@ -8,6 +8,7 @@ summary: "Why 80% of fresh catalog inventory flatlines in 72 hours under ID-heav
 image: "/images/blog/visual-cold-start.svg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["item cold-start recommender systems", "multimodal catalog embeddings", "ID-dominated ranking cold-start trap", "Day-0 product discovery", "visual and semantic item representations"]
 ---
 
 Your recommendation system does not dislike new products; it simply cannot see them. I first encountered this failure mode during graduate research at UC San Diego on clothing fit datasets (where ModCloth lagged behind RentTheRunway because a far higher share of its catalog had near-zero click history), and later watched it repeat at commercial scale across Amazon and 8,000+ retail brands at Attentive. Fresh, high-margin inventory hits the catalog and flatlines within 72 hours.

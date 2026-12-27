@@ -8,6 +8,7 @@ summary: "Derive the H100's 295 FLOPs/Byte roofline ridge point and apply four c
 image: "/images/blog/gpu-roofline.svg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["GPU roofline model LLM inference", "H100 295 FLOPs per byte ridge point", "arithmetic intensity prefill vs decode", "Nsight Systems PyTorch profiler", "LLM inference cost and gross margin"]
 ---
 
 Roughly 90% of engineers building with AI today work exclusively at the application wrapper layer - wiring API prompts, tool frameworks, and retrieval scripts. Fewer than 10% possess the systems depth required to keep a 70B foundation model or generative recommender fast and economically viable at 10,000 QPS.

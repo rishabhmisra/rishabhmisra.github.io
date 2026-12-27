@@ -16,6 +16,7 @@ layout: default
     <div class="post-meta-bar">
       <span>By <a href="{{ site.baseurl }}/aboutme/" rel="author" class="post-byline-author">{{ site.name }}</a></span>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+      {% assign pub_ymd = page.date | date_to_xmlschema | slice: 0, 10 %}{% if page.last_modified_at %}{% assign mod_iso = page.last_modified_at | date_to_xmlschema %}{% assign mod_ymd = mod_iso | slice: 0, 10 %}{% if mod_ymd > pub_ymd %}<span>Updated <time datetime="{{ mod_iso }}">{{ mod_iso | date: "%b %-d, %Y" }}</time></span>{% endif %}{% endif %}
       <span>{{ read_minutes }} min read</span>
       <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=post_byline&amp;utm_campaign={{ ref_slug }}"
         target="_blank" rel="noopener" class="post-meta-dispatch" data-collab-track="post_byline_substack">AI Systems at Scale ↗</a>

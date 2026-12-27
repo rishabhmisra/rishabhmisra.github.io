@@ -8,6 +8,7 @@ summary: "Field notes from training engineering teams at Morgan Stanley in NYC a
 image: "/images/blog/enterprise-production-gaps.jpg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["prototype to enterprise AI production", "ACL-filtered RBAC enterprise RAG", "multi-tenant KV cache isolation", "golden evaluation release gates", "corporate AI engineering training"]
 ---
 
 Building a convincing Generative AI (GenAI) prototype in a Jupyter notebook takes an afternoon. Turning that prototype into a resilient platform that an enterprise security team, SRE organization, and real customers trust in production takes months of unglamorous systems engineering.

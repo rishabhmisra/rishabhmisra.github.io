@@ -8,6 +8,7 @@ summary: "Why 95% offline Hit@10 crashes user retention and raw 1-5 star LLM jud
 image: "/images/blog/offline-metric-mirage.png"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["LLM-as-a-judge position and verbosity bias", "offline NDCG vs online A/B testing", "IPS SNIPS counterfactual evaluation", "swap-and-tie pairwise judge calibration", "Rogan-Gladen prevalence debiasing"]
 ---
 
 **95% offline Hit@10, followed by a 15% drop in 30-day user retention.** We called it the *Accuracy Trap*, and it nearly derailed the personalization stack of an e-commerce company I advised. After a shopper clicked one navy crew-neck t-shirt, the newly trained deep ranker filled their entire top-6 slate with six nearly identical navy t-shirts. Offline `NDCG@10` and `Hit@10` surged upward while real shoppers got bored within two sessions and churned.

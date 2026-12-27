@@ -3980,6 +3980,148 @@
       }
     }
 
+    .collab-scope-wrap {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+    }
+
+    .collab-scope-table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.835rem;
+      --col-2: "Team & Buyer Fit";
+      --col-3: "Stack & Systems";
+      --col-4: "Format & Booking";
+
+      thead th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        text-align: start;
+        padding: 0.7rem 1.05rem;
+        background-color: #FAF9F6;
+        border-block-end: 1px solid var(--border-hairline);
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+
+        &.col-track {
+          inline-size: 21%;
+        }
+
+        &.col-fit {
+          inline-size: 26%;
+        }
+
+        &.col-stack {
+          inline-size: 28%;
+        }
+
+        &.col-format {
+          inline-size: 25%;
+        }
+      }
+
+      tbody tr:not(:last-child) th,
+      tbody tr:not(:last-child) td {
+        border-block-end: 1px solid var(--border-hairline);
+      }
+
+      tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        background-color: #FFFFFF;
+        text-align: start;
+        vertical-align: top;
+        padding: 0.85rem 1.05rem;
+        font-weight: 700;
+        line-height: 1.45;
+        color: var(--ink-primary);
+      }
+
+      tbody td {
+        vertical-align: top;
+        padding: 0.85rem 1.05rem;
+        color: var(--ink-secondary);
+        line-height: 1.55;
+      }
+
+      .cst-action-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.22rem;
+        margin-block-start: 0.2rem;
+        font-weight: 600;
+        color: var(--brand-accent);
+        text-decoration: none;
+        white-space: nowrap;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      @container (width < 640px) {
+        &,
+        thead,
+        tbody,
+        tr,
+        th,
+        td {
+          display: block;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody tr {
+          padding: 0.9rem 1rem;
+        }
+
+        tbody tr:not(:last-child) {
+          border-block-end: 1px solid var(--border-subtle);
+        }
+
+        tbody tr:not(:last-child) th,
+        tbody tr:not(:last-child) td {
+          border-block-end: 0;
+        }
+
+        tbody th {
+          position: static;
+          padding: 0 0 0.35rem;
+          font-size: 0.9rem;
+        }
+
+        tbody td {
+          position: static;
+          padding: 0.26rem 0;
+        }
+
+        tbody td:nth-child(2)::before {
+          content: var(--col-2) ": ";
+          font-weight: 600;
+          color: var(--ink-primary);
+        }
+
+        tbody td:nth-child(3)::before {
+          content: var(--col-3) ": ";
+          font-weight: 600;
+          color: var(--ink-primary);
+        }
+
+        tbody td:nth-child(4)::before {
+          content: var(--col-4) ": ";
+          font-weight: 600;
+          color: var(--ink-primary);
+        }
+      }
+    }
+
     .cs-three-col {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -4992,9 +5134,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 1.05rem;
+    gap: 0.35rem 0.78rem;
     font-family: var(--font-sans);
-    font-size: 0.84rem;
+    font-size: 0.815rem;
     font-variant-numeric: tabular-nums;
     color: var(--ink-tertiary);
     margin-block-end: 0.85rem;

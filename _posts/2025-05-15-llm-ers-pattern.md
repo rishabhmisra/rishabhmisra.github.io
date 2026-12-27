@@ -8,6 +8,7 @@ summary: "Why running 70B LLMs on the synchronous ranking path breaks 150ms late
 image: "/images/blog/llm-ers-pattern.svg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["LLM-ERS recommender pattern", "hybrid LLM and Two-Tower ranking", "sub-100ms recommendation latency", "asynchronous LLM semantic enrichment", "industrial retrieve-and-rank architecture"]
 ---
 
 Over the past year, I have reviewed more than 50 architectural proposals for generative recommender systems across e-commerce, enterprise search, and consumer feeds. Despite wide differences in catalog size and domain, one recurring mistake shows up on whiteboards everywhere: teams try to place a 70B-parameter Large Language Model (LLM) directly on the synchronous online ranking path. In production, that architecture fails under traffic almost every time.

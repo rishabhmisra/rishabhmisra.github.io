@@ -8,6 +8,7 @@ summary: "Five recurring failure modes observed across 500+ ML interview loops a
 image: "/images/blog/ml-interviews.svg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["Staff ML system design interview", "FAANG machine learning interview pitfalls", "offline to online metric alignment", "Principal ML interview coaching", "recommender and LLM interview rubric"]
 ---
 
 Strong machine learning engineers fail senior and staff interview loops far more often from misreading the evaluation rubric than from lacking raw intelligence. Over the past decade, sitting on both sides of more than 500 ML interviews at Amazon, Twitter, Attentive, and Atlassian, I have watched capable candidates stall on the exact same five blind spots.

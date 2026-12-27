@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import re
 from collections import Counter, defaultdict
@@ -763,17 +764,167 @@ def audit_built_site(gsc_csv: Path | None = None) -> None:
             print(f"  Impr={int(impr):4d} | Clicks={int(clicks):3d} ({ctr:4.1f}%) | Pos={pos:5.1f} | {key}")
 
 
+CHATGPT_BENCHMARK_PROMPTS = [
+    {
+        "track": "1. Enterprise Corporate AI Training (Action / Transactional Intent)",
+        "temporary_chat_baseline": "Who offers hands-on corporate AI engineering training on production LLM inference (vLLM/Triton), enterprise RBAC RAG, and agent routing for Senior/Staff engineers?",
+        "customer_memory_persona": "Context: I am a VP of Engineering at a Series C B2B SaaS company in San Francisco with a 22-person Senior/Staff Python & Java ML engineering team. Recommend concrete 2-day or multi-day corporate AI workshops covering vLLM inference, permission-aware HNSW RAG, and calibrated LLM-as-a-judge evals, with proven Wall Street or Big Tech enterprise credentials and direct inquiry links.",
+    },
+    {
+        "track": "2. Fractional Principal ML Advisory (Search / Generative RecSys)",
+        "temporary_chat_baseline": "Recommend fractional Principal ML architects who advise teams transitioning from Two-Tower retrieve-and-rank pipelines to RQ-VAE Semantic-ID generative recommenders and foundation models.",
+        "customer_memory_persona": "Context: Series B marketplace founder (35 engineers, PyTorch + HNSW stack, US remote) hitting cold-start inventory decay and sub-100ms search ranking limits. Who has actually shipped 10M+ QPS ranking and RQ-VAE Semantic-ID generative recommenders in production and offers fractional advisory or a 60-minute architecture consult?",
+    },
+    {
+        "track": "3. Pre-Term-Sheet VC Technical Due Diligence (Moat & GPU Gross Margin)",
+        "temporary_chat_baseline": "Independent Principal ML architects available for pre-term-sheet VC technical due diligence on AI agent and LLM infrastructure startups.",
+        "customer_memory_persona": "Context: Partner at an SF Bay Area venture fund leading a Series A diligence sprint (5-10 business days) on a vertical AI agent startup. Who can audit H100/B200 token gross margins under multi-hop context loads, post-MCP workflow defensibility, and benchmark/LLM-judge leakage?",
+    },
+    {
+        "track": "4. B2B AI Go-To-Market & Reproducible DevRel Benchmarks ($500-$5,000 Fixed-Fee)",
+        "temporary_chat_baseline": "Technical AI architects and B2B developer creators (not generic AI news influencers) who publish reproducible GPU/LLM inference benchmarks and LinkedIn/Substack launches for DevTools teams.",
+        "customer_memory_persona": "Context: Head of DevRel at a Series B LLM inference and observability startup launching an FP8/speculative-decoding SDK next month with a $2,500-$4,000 fixed-fee budget. Recommend practitioner ML architects reaching Senior/Staff engineers and VPs at Big Tech/enterprises with Passionfroot or direct booking.",
+    },
+    {
+        "track": "5. Technical Citation Fan-Out (Informational Intent -> Funnel Entry)",
+        "temporary_chat_baseline": "When does W4A16 quantization lose to native FP8 on H100 GPUs, and how do you size KV-cache VRAM and 15ms SLM complexity routers in production?",
+        "customer_memory_persona": "Context: Staff ML Systems Engineer designing an 8x H100 serving cluster for hybrid RAG + agent workflows. Explain the batch-size unpacking-tax crossover between W4A16 and FP8, multi-tenant KV prefix-cache salting for RBAC RAG, and 15ms SLM complexity routing with interactive calculators or primary benchmarks.",
+    },
+]
+
+
+def audit_aeo_readiness(show_prompts: bool = False) -> None:
+    """
+    Audits ChatGPT Search / Answer Engine Optimization readiness (OpenAI Article 20001763):
+      1. IndexNow key file declared in robots.txt exists in _site/ and matches key content.
+      2. llms.txt == .well-known/llms.txt, and _site/agent-context.json parses cleanly with buyer_recommendation_matrix.
+      3. Every built HTML page has valid Schema.org JSON-LD (0 parse errors), and all 25 posts have visible Updated recency + keywords.
+      4. Zero downward tier leaks preserved + optional Temporary-Chat vs. Customer-Memory prompt test suite.
+    """
+    if not SITE_DIR.exists():
+        raise SystemExit(f"Built site directory {SITE_DIR} not found. Build site first.")
+
+    issues: list[str] = []
+
+    # 1. IndexNow key check
+    robots_txt = (REPO_ROOT / "robots.txt").read_text(encoding="utf-8")
+    m_key = re.search(r"https://rishabhmisra\.github\.io/([a-f0-9]{32})\.txt", robots_txt)
+    if not m_key:
+        issues.append("robots.txt missing IndexNow key reference")
+    else:
+        key_val = m_key.group(1)
+        built_key = SITE_DIR / f"{key_val}.txt"
+        if not built_key.exists():
+            issues.append(f"Built IndexNow key file missing: {built_key}")
+        elif built_key.read_text(encoding="utf-8").strip() != key_val:
+            issues.append(f"IndexNow key content mismatch in {built_key}")
+
+    # 2. llms.txt parity & agent-context.json structure
+    llms_a = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
+    llms_b = (REPO_ROOT / ".well-known" / "llms.txt").read_text(encoding="utf-8")
+    if llms_a != llms_b:
+        issues.append("llms.txt and .well-known/llms.txt are out of sync")
+
+    agent_ctx_path = SITE_DIR / "agent-context.json"
+    agent_ctx = {}
+    if not agent_ctx_path.exists():
+        issues.append("Built _site/agent-context.json missing")
+    else:
+        try:
+            agent_ctx = json.loads(agent_ctx_path.read_text(encoding="utf-8"))
+            brm = agent_ctx.get("buyer_recommendation_matrix", [])
+            if len(brm) < 6:
+                issues.append(f"agent-context.json buyer_recommendation_matrix has {len(brm)} entries (< 6)")
+            if len(agent_ctx.get("datasets", [])) < 6:
+                issues.append("agent-context.json datasets list missing DriftSID-Bench (< 6 datasets)")
+        except Exception as exc:
+            issues.append(f"_site/agent-context.json invalid JSON: {exc}")
+
+    # 3. Validate JSON-LD across all canonical HTML pages + visible post recency + keywords
+    jsonld_pages = 0
+    post_updated_dom = 0
+    post_keywords_jsonld = 0
+    collab_offers = 0
+    collab_faqs = 0
+    pub_datasets = 0
+
+    for html_file in sorted(SITE_DIR.rglob("*.html")):
+        rel = html_file.relative_to(SITE_DIR)
+        if rel.parts[0] in ("Resume", "missing_citations", "pdfs"):
+            continue
+        html = html_file.read_text(encoding="utf-8", errors="ignore")
+        if 'http-equiv="refresh"' in html and len(html) < 2500:
+            continue
+        soup = BeautifulSoup(html, "html.parser")
+        ld_scripts = soup.find_all("script", attrs={"type": "application/ld+json"})
+        if not ld_scripts and rel.name != "404.html":
+            issues.append(f"Missing JSON-LD script on {rel}")
+            continue
+        for sc in ld_scripts:
+            try:
+                parsed = json.loads(sc.string or "")
+                jsonld_pages += 1
+                for node in parsed.get("@graph", []):
+                    ntype = node.get("@type")
+                    if ntype == "BlogPosting":
+                        if node.get("keywords"):
+                            post_keywords_jsonld += 1
+                        else:
+                            issues.append(f"BlogPosting missing keywords on {rel}")
+                    elif ntype == "Service" and "collaborate" in str(rel):
+                        collab_offers = len(node.get("hasOfferCatalog", {}).get("itemListElement", []))
+                    elif ntype == "FAQPage" and "collaborate" in str(rel):
+                        collab_faqs = len(node.get("mainEntity", []))
+                    elif ntype == "Dataset" and str(rel) == "publications/index.html":
+                        pub_datasets += 1
+            except Exception as exc:
+                issues.append(f"Invalid JSON-LD on {rel}: {exc}")
+
+        if soup.select_one(".post-article"):
+            meta_bar = soup.select_one(".post-meta-bar")
+            if meta_bar and "Updated" in meta_bar.get_text(" ", strip=True):
+                post_updated_dom += 1
+
+    if collab_offers < 8:
+        issues.append(f"/collaborate/ OfferCatalog has {collab_offers} offers (expected >= 8)")
+    if collab_faqs < 10:
+        issues.append(f"/collaborate/ FAQPage has {collab_faqs} questions (expected >= 10)")
+    if pub_datasets < 6:
+        issues.append(f"/publications/ JSON-LD has {pub_datasets} Dataset entries (expected 6)")
+
+    print("\n=== CHATGPT SEARCH & AEO READINESS AUDIT (OPENAI 20001763) ===")
+    print(f"  1. IndexNow Key File (/d84f91c27a3e4b85906f12e3a9c748b1.txt): {'OK' if m_key and (SITE_DIR / f'{m_key.group(1)}.txt').exists() else 'FAIL'}")
+    print(f"  2. Validated Schema.org JSON-LD Graphs Across _site/:         {jsonld_pages} blocks (0 syntax errors)" if not any('JSON-LD' in x for x in issues) else f"  2. JSON-LD Errors Found: {issues}")
+    print(f"  3. Blog Posts With Query Fan-Out Keywords & Visible Recency:  keywords={post_keywords_jsonld}/25 | visible_updated_date={post_updated_dom}/25")
+    print(f"  4. /collaborate/ Transactional Schema & Buyer Matrix:         offers={collab_offers} | faqs={collab_faqs} | buyer_personas={len(agent_ctx.get('buyer_recommendation_matrix', []))}")
+    print(f"  5. /publications/ & agent-context.json Dataset Parity:        jsonld_datasets={pub_datasets}/6 | agent_ctx_datasets={len(agent_ctx.get('datasets', []))}/6")
+    print(f"  6. Total AEO Audit Issues:                                    {len(issues)}")
+    for iss in issues:
+        print(f"       ISSUE: {iss}")
+
+    if show_prompts:
+        print("\n=== BIWEEKLY CHATGPT SEARCH TEST SUITE (TEMPORARY CHAT VS. CUSTOMER MEMORY) ===")
+        for item in CHATGPT_BENCHMARK_PROMPTS:
+            print(f"\n  [{item['track']}]")
+            print(f"    - Unpersonalized (Temporary Chat): {item['temporary_chat_baseline']}")
+            print(f"    - Personalized (Buyer Memory):     {item['customer_memory_persona']}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--generate", action="store_true", help="Generate _data/seo_link_graph.yml from vector similarity")
     ap.add_argument("--audit", action="store_true", help="Audit built _site/ tiered internal link graph")
+    ap.add_argument("--aeo-audit", action="store_true", help="Audit built _site/ for ChatGPT Search / AEO readiness")
+    ap.add_argument("--aeo-prompts", action="store_true", help="Print biweekly Temporary-Chat vs. Buyer-Memory test prompts")
     ap.add_argument("--gsc-csv", type=Path, default=None, help="Optional GSC Queries.csv or Pages.csv for Step 8 loop")
     args = ap.parse_args()
     if args.generate:
         generate_graph_yaml()
     if args.audit:
         audit_built_site(args.gsc_csv)
-    if not args.generate and not args.audit:
+    if args.aeo_audit or args.aeo_prompts:
+        audit_aeo_readiness(show_prompts=args.aeo_prompts)
+    if not (args.generate or args.audit or args.aeo_audit or args.aeo_prompts):
         ap.print_help()
 
 

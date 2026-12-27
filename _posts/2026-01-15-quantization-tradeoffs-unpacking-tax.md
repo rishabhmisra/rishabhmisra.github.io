@@ -9,6 +9,7 @@ image: "/images/blog/quantization-unpacking.svg"
 show_hero: true
 executable_figure: true
 last_modified_at: 2026-12-26
+keywords: ["W4A16 vs FP8 quantization latency", "INT4 dequantization unpacking tax", "batch-size quantization crossover", "AWQ GPTQ Marlin kernel", "H100 Tensor Core roofline"]
 ---
 
 Recently, I watched an experienced ML engineer spend three weeks quantizing a 70B-parameter Large Language Model (LLM) down to 4-bit precision to cut serving latency and GPU spend. The checkpoint shrank 4x on disk and passed accuracy checks, yet under live production traffic, P99 latency actually regressed.

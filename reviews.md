@@ -3,7 +3,7 @@ layout: default
 title: Reviews & Testimonials
 description: "54+ verified 5.0/5.0 testimonials and reviews from engineers, researchers, and clients mentored or advised by Rishabh Misra on MentorCruise and MeetAPro - filterable by salient topics including FAANG & LLM unicorn offers, RAG & Agentic AI, ML system design, and research papers."
 permalink: /reviews/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-27
 ---
 
 <section class="hero-split hero-page">

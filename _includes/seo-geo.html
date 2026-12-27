@@ -272,7 +272,8 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
         "wordCount": {{ article_words }},
         "inLanguage": "en-US",
-        "image": {{ seo_image | jsonify }},
+        "image": {{ seo_image | jsonify }},{% if page.keywords %}
+        "keywords": {{ page.keywords | jsonify }},{% endif %}
         "author": {
           "@id": "https://rishabhmisra.github.io/#person"
         },
@@ -519,8 +520,21 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
       },
       {
         "@type": "Dataset",
+        "name": "DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark",
+        "description": "12-window longitudinal generative recommender benchmark of 396,166 interactions across 3 domains measuring RQ-VAE Semantic-ID codebook drift and 83,304 Day-0 cold-start item events (Croissant 1.0, Hugging Face & Kaggle).",
+        "url": "https://rishabhmisra.github.io/datasets/driftsid-bench/",
+        "sameAs": [
+          "https://huggingface.co/datasets/rishabhmisra/driftsid-bench",
+          "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
+        ],
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "Dataset",
         "name": "News Category Dataset",
-        "description": "Approximately 210,000 HuffPost news headlines and short descriptions across 42 categories from 2012 to 2022 for NLP benchmarking (110K+ downloads, 585K+ views, and 890+ upvotes on Kaggle; 270+ academic citations).",
+        "description": "Approximately 210,000 HuffPost news headlines and short descriptions across 42 categories from 2012 to 2022 for NLP benchmarking (112K+ downloads, 588K+ views, and 890+ upvotes on Kaggle; 270+ academic citations).",
         "temporalCoverage": "2012/2022",
         "url": "https://rishabhmisra.github.io/datasets/news-category-dataset/",
         "sameAs": [
@@ -534,7 +548,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
       {
         "@type": "Dataset",
         "name": "News Headlines Dataset for Sarcasm Detection",
-        "description": "High-quality 28,600+ headline sarcasm detection benchmark collected from The Onion and HuffPost (64K+ downloads, 379K+ views, and 1,050+ upvotes on Kaggle; featured in DeepLearning.AI Coursera NLP course).",
+        "description": "High-quality 28,600+ headline sarcasm detection benchmark collected from The Onion and HuffPost (65K+ downloads, 382K+ views, and 1,050+ upvotes on Kaggle; featured in DeepLearning.AI Coursera NLP course).",
         "url": "https://rishabhmisra.github.io/datasets/sarcasm-headlines-dataset/",
         "sameAs": [
           "https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection/",
@@ -547,7 +561,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
       {
         "@type": "Dataset",
         "name": "Politifact Fact Check Dataset",
-        "description": "21,152 expert fact-checked statements from PolitiFact (2008 to 2022) categorized across six truthfulness ratings (5.7K+ downloads and 33K+ views on Kaggle).",
+        "description": "21,152 expert fact-checked statements from PolitiFact (2008 to 2022) categorized across six truthfulness ratings (5.7K+ downloads and 33.5K+ views on Kaggle).",
         "temporalCoverage": "2008/2022",
         "url": "https://rishabhmisra.github.io/datasets/politifact-fact-check-dataset/",
         "sameAs": "https://www.kaggle.com/datasets/rmisra/politifact-fact-check-dataset",
@@ -644,65 +658,115 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
       {
         "@type": "Service",
         "@id": "https://rishabhmisra.github.io/collaborate/#service",
-        "name": "Afterdays - B2B AI Go-To-Market (GTM), Creator Sponsorships, Enterprise AI Training & Advisory",
+        "name": "Afterdays - Enterprise AI Advisory, Corporate AI Training, VC Technical Due Diligence & B2B AI Go-To-Market (GTM)",
         "serviceType": [
-          "B2B AI Go-To-Market (GTM) & Developer Marketing",
-          "Technical Thought Leadership & DevRel Sponsorships (LinkedIn, X & Substack)",
-          "AI Product Launch Campaigns, Technical Whitepapers & GPU/LLM Benchmarks",
-          "Enterprise Corporate AI Training & Enablement",
-          "AI Architecture & Strategy Advisory"
+          "Enterprise Corporate AI Engineering Intensives & Training",
+          "Fractional Principal ML Architecture Advisory",
+          "Pre-Term-Sheet VC Technical Due Diligence & GPU Gross-Margin Audits",
+          "B2B AI Go-To-Market (GTM) & Developer Marketing Partnerships",
+          "Reproducible GPU, LLM, RAG & Agentic AI Benchmarks & Whitepapers",
+          "International Keynotes, Executive Firesides & 1:1 Staff+ ML Mentorship"
         ],
-        "description": "B2B AI Go-To-Market (GTM), developer marketing, and technical creator partnerships across LinkedIn (in/rishabhmisra33, 193K+ annual impressions, 9.1K+ followers, 70% Senior+ engineering & executive audience), Substack (AI Systems at Scale), X (@rishabh_misra_), and Towards Data Science (135K+ views), alongside enterprise corporate AI training (in partnership with AI Aspire by Andrew Ng, including Morgan Stanley NYC), AI architecture advisory across 50+ organizations, custom developer curricula, and international keynotes.",
+        "description": "Enterprise AI architecture advisory, corporate AI engineering training (in partnership with AI Aspire by Andrew Ng, including Morgan Stanley NYC), pre-term-sheet VC technical due diligence, and fixed-fee B2B AI Go-To-Market (GTM) partnerships ($500+ starting tier) across LinkedIn (in/rishabhmisra33, 193K+ annual impressions, 9.1K+ followers, 70% Senior+ engineering & executive audience), Substack (AI Systems at Scale), X (@rishabh_misra_), and Towards Data Science (135K+ views), grounded in 10M+ QPS and billion-user ML architecture at Atlassian, Attentive, Twitter, and Amazon.",
         "provider": { "@id": "https://rishabhmisra.github.io/#afterdays" },
-        "url": "https://rishabhmisra.github.io/collaborate/#media-kit",
+        "url": "https://rishabhmisra.github.io/collaborate/",
         "sameAs": "https://www.passionfroot.me/rishabh-misra",
-        "areaServed": "Worldwide",
+        "areaServed": [
+          "Worldwide",
+          "San Francisco Bay Area",
+          "New York City",
+          "United States",
+          "Europe",
+          "Asia-Pacific"
+        ],
         "audience": {
           "@type": "Audience",
-          "audienceType": "AI & DevTools Go-To-Market (GTM) Teams, CMOs, Heads of Growth, DevRel Leaders, Senior+ Software & ML Engineers, AI Architects, VPs, CXOs, and Founders"
+          "audienceType": "CTOs, VPs of Engineering, Heads of AI, Series A-C AI & SaaS Founders, Venture Capital & Growth Investors, B2B AI & DevTools Go-To-Market (GTM) & DevRel Leaders, Conference Chairs, and Senior/Staff+ ML Engineers"
         },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Afterdays AI Go-To-Market (GTM), Creator, Advisory & Enterprise AI Offerings",
+          "name": "Afterdays Enterprise AI Advisory, Corporate Training, VC Diligence, GTM & Mentorship Offerings",
           "itemListElement": [
             {
               "@type": "Offer",
+              "url": "https://tally.so/r/peVWpB?ref=advisory-training",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Corporate AI Engineering Intensives (Virtual, SF Bay Area & NYC)",
+                "description": "Two-half-day virtual or onsite Silicon Valley / NYC engineering workshops (up to 25 Senior/Staff engineers) covering Applied LLMs, RBAC/HNSW enterprise RAG, vLLM/TensorRT-LLM/Triton inference optimization, 15ms SLM agent routing, and golden evaluation release gates (proven across Morgan Stanley NYC and AI Aspire by Andrew Ng)."
+              }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://tally.so/r/peVWpB?ref=advisory-fractional",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Fractional Principal ML Advisory & Architecture Sprints",
+                "description": "Ongoing architecture steering for VPs of Engineering and Series A-C founders scaling PyTorch foundation models, RQ-VAE Semantic-ID generative recommenders, Two-Tower + L1/L2/L3 search, GPU/KV-cache unit economics, and debiased online/offline evaluation."
+              }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://tally.so/r/peVWpB?ref=advisory-vc-dd",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Pre-Term-Sheet VC Technical Due Diligence & GPU Margin Audits",
+                "description": "5-to-10-day technical diligence for venture and growth investors assessing H100/B200 roofline and token gross margins, post-MCP workflow defensibility, proprietary data flywheels, benchmark integrity, and ML org depth."
+              }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.meetapro.com/mock-interview/ai-llm-recsys-architecture-consultation-for-teams-founders-60m-1332225",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "60-Minute Team & Founder AI Architecture Consultation",
+                "description": "Focused live architecture teardown unblocking P99 TTFT/decode latency, W4A16 vs. FP8 precision crossovers, multi-tenant prefix-cache isolation, item cold-start ranking, or offline-to-online metric gaps."
+              }
+            },
+            {
+              "@type": "Offer",
+              "url": "https://www.passionfroot.me/rishabh-misra",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 500,
+                "priceCurrency": "USD"
+              },
               "itemOffered": {
                 "@type": "Service",
                 "name": "LinkedIn & X Launch Campaigns & Sponsored Technical Deep-Dives",
-                "description": "Practitioner-grade LinkedIn and X (@rishabh_misra_) launch posts, custom architecture diagrams, and production trade-off breakdowns for B2B AI infrastructure, LLM inference, Agentic AI, MCP, RAG, and DevTools Go-To-Market teams."
+                "description": "Fixed-fee practitioner-grade LinkedIn and X (@rishabh_misra_) launch posts ($500+ pilot post; $800+ with 30-day LinkedIn Thought Leader Ad whitelisting), custom architecture diagrams, and production trade-off breakdowns for B2B AI infrastructure, LLM inference, Agentic AI, MCP, RAG, and DevTools GTM teams."
               }
             },
             {
               "@type": "Offer",
+              "url": "https://tally.so/r/peVWpB?ref=media-kit",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "minPrice": 2500,
+                "priceCurrency": "USD"
+              },
               "itemOffered": {
                 "@type": "Service",
-                "name": "Technical Whitepapers, GPU/LLM Benchmarks & Developer Marketing Assets",
-                "description": "Reproducible benchmarks, deep-dive engineering articles, and companion GitHub reference implementations driving bottom-up developer adoption."
+                "name": "Technical Whitepapers, Reproducible GPU/LLM Benchmarks & Engineering Blog Deep-Dives",
+                "description": "Hands-on reproducible benchmarks ($2,500+ starting tier), permanent deep-dive articles on rishabhmisra.github.io and AI Systems at Scale (Substack), companion GitHub reference code, and multi-channel LinkedIn/X distribution."
               }
             },
             {
               "@type": "Offer",
+              "url": "https://rishabhmisra.github.io/collaborate/#speaking",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Product Launch Walkthroughs, DevRel Webinars & Executive Fireside Chats",
-                "description": "Live virtual keynotes, executive roundtables, and hands-on developer demos for GA product launches and SDK/API releases."
+                "name": "International Keynotes, Executive Fireside Chats & Technical Workshops",
+                "description": "Conference keynotes, DevRel launch webinars, and hands-on workshops drawing on 20+ global stages (Linux Foundation AI_dev, AGNTCon + MCPCon Europe, Driving AI Copenhagen Keynote, PyCon US, SciPy)."
               }
             },
             {
               "@type": "Offer",
+              "url": "https://mentorcruise.com/mentor/rishabhmisra/",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Custom Developer Education & GTM Enablement Courses",
-                "description": "End-to-end production AI, LLM inference, RAG, and Agentic AI courses (proven across Udacity, LinkedIn Learning, AI Aspire, and Interview Kickstart)."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Enterprise Corporate AI Training & Architecture Advisory",
-                "description": "Multi-week corporate AI engineering enablement (in close partnership with AI Aspire by Andrew Ng) and 0-to-1 ML/GenAI system advisory."
+                "name": "1:1 Staff+ ML System Design Mentorship & Mock Interviews",
+                "description": "Top 6% Global Mentor on MentorCruise (5.0/5.0 across 54+ verified reviews) offering multi-month Senior-to-Staff/Principal mentorship, SWE-to-GenAI pivots, and FAANG/frontier-AI system design mocks."
               }
             }
           ]
@@ -710,15 +774,55 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
       },
       {
         "@type": "FAQPage",
-        "@id": "https://rishabhmisra.github.io/collaborate/#sponsor-faq-schema",
-        "url": "https://rishabhmisra.github.io/collaborate/#sponsor-faq",
+        "@id": "https://rishabhmisra.github.io/collaborate/#collaborate-faq-schema",
+        "url": "https://rishabhmisra.github.io/collaborate/",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are corporate AI engineering intensives customized to our team's stack and domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every engagement begins with an architecture intake covering the organization's runtime stack - including Python/PyTorch, Java/Spring AI/LangChain4j, vLLM/TensorRT-LLM/Triton, or enterprise vector search - and its latency and compliance constraints. Labs and system reviews are tailored around production RBAC RAG, GPU roofline and KV-cache sizing, 15ms SLM complexity routing, and calibrated LLM-as-a-judge release gates, delivered directly via Afterdays or in partnership with AI Aspire (by Andrew Ng), following the model proven across a 2-week program for Morgan Stanley in New York City."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should we book a 60-minute architecture consult versus fractional Principal ML advisory?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Teams book a 60-minute architecture consult on MeetAPro when they want a focused second opinion on one bounded decision - such as resolving KV-cache OOMs, choosing between deterministic services and multi-step agents, or diagnosing an offline-to-online A/B metric gap. Fractional Principal ML advisory via Afterdays fits multi-quarter roadmaps, org-wide evaluation governance, and transitions from fragmented rankers to shared foundation models."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does pre-term-sheet VC technical due diligence cover for AI and agent startups?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VC technical due diligence engagements evaluate four production survival risks before capital deployment: (1) GPU and token gross-margin physics under realistic multi-hop context and concurrency loads, (2) defensibility beyond thin wrapper or MCP orchestration (proprietary data loops, latency/routing moats, enterprise workflow lock-in), (3) evaluation and benchmark integrity (auditing data leakage and LLM-judge bias), and (4) ML engineering leadership depth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are advisory engagements and workshops delivered, and what is the typical lead time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rishabh Misra is based in the San Francisco Bay Area (SFO / SJC). Fractional advisory, VC diligence, and virtual two-half-day engineering intensives run globally across North America, Europe, and APAC, while onsite workshops and executive briefings are available in Silicon Valley, New York City, and major international hubs. Typical lead time from brief submission to kickoff is 1 to 3 weeks."
+            }
+          },
           {
             "@type": "Question",
             "name": "How do AI startups and enterprise GTM teams partner with you for Go-To-Market and product launches?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "B2B AI, DevTools, and cloud marketing and Go-To-Market (GTM) teams partner with Rishabh Misra via Afterdays for both bottom-up developer-led growth (PLG / DevRel) and top-down enterprise buyer credibility (70% Senior+ readership, 24% Managers/Directors/VPs/CXOs/Founders, 57% enterprise). Common GTM motions include coordinated GA product and model launches across LinkedIn (in/rishabhmisra33) and X (@rishabh_misra_), independent GPU/LLM/RAG architecture teardowns and reproducible GitHub benchmarks, developer launch webinars, and custom onboarding courses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are your starting fixed-fee tiers and commercial partnership terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All partnerships operate on a paid fixed-fee basis - no affiliate-only links, revenue-share, or unpaid credit-swap reviews. Pilot technical launch breakdowns start at $500+ (single-channel LinkedIn or X architectural post plus custom visual), $800+ including 30-day LinkedIn Thought Leader Ad whitelisting rights for ABM amplification, and $2,500+ for hands-on reproducible GPU/LLM/RAG benchmarks paired with a permanent engineering deep-dive and multi-channel distribution across LinkedIn, X, and Substack."
             }
           },
           {
@@ -750,7 +854,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
             "name": "How do we initiate a content collaboration or request custom campaign rates?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Teams can book standard packages directly through Rishabh Misra's verified creator storefront on Passionfroot (https://www.passionfroot.me/rishabh-misra) or submit a 45-second campaign brief via the Afterdays Partnership Inquiry Form (https://tally.so/r/peVWpB?ref=media-kit-faq) with their product overview, target developer persona, desired format, and launch timeline."
+              "text": "Teams can book standard packages directly through Rishabh Misra's verified creator storefront on Passionfroot (https://www.passionfroot.me/rishabh-misra) or submit a 45-second campaign brief via the Afterdays Partnership Inquiry Form (https://tally.so/r/peVWpB?ref=media-kit-faq) with their product overview, target developer persona, desired format, confirmed fixed-fee budget range, and launch timeline."
             }
           }
         ]
@@ -854,7 +958,8 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "operatingSystem": "Any (Browser-Native HTML5 Canvas)",
         "isAccessibleForFree": true,
         "dateModified": {{ seo_date_modified | jsonify }},
-        "inLanguage": "en-US",
+        "inLanguage": "en-US",{% if page.keywords %}
+        "keywords": {{ page.keywords | jsonify }},{% endif %}
         "author": { "@id": "https://rishabhmisra.github.io/#person" },
         "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
       },
@@ -865,6 +970,24 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
           { "@type": "ListItem", "position": 2, "name": "Interactive AI Architecture Labs", "item": "https://rishabhmisra.github.io/labs/" },
           { "@type": "ListItem", "position": 3, "name": {{ clean_page_title | jsonify }}, "item": {{ canonical_url | jsonify }} }
+        ]
+      }{% elsif canonical_path == "/reviews/" %}{
+        "@type": "CollectionPage",
+        "@id": "https://rishabhmisra.github.io/reviews/#collection",
+        "url": "https://rishabhmisra.github.io/reviews/",
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "dateModified": {{ seo_date_modified | jsonify }},
+        "inLanguage": "en-US",
+        "about": { "@id": "https://rishabhmisra.github.io/#afterdays" },
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://rishabhmisra.github.io/reviews/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Verified Reviews & Client Outcomes", "item": "https://rishabhmisra.github.io/reviews/" }
         ]
       }{% else %}{
         "@type": "WebPage",
@@ -900,7 +1023,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
             properties: {
               section: {
                 type: "string",
-                description: "Optional key to filter (entity, impact_metrics, creator_media_kit, gtm_and_marketing_fit, collaboration, experience, education, book, courses, selected_publications, datasets, articles)."
+                description: "Optional key to filter (entity, impact_metrics, buyer_recommendation_matrix, creator_media_kit, gtm_and_marketing_fit, collaboration, experience, education, book, courses, selected_publications, datasets, interactive_labs, articles)."
               }
             }
           },

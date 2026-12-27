@@ -9,6 +9,7 @@ image: "/images/blog/paged-attention.svg"
 show_hero: true
 executable_figure: true
 last_modified_at: 2026-12-26
+keywords: ["PagedAttention vLLM architecture", "KV cache fragmentation", "Copy-on-Write prefix caching", "continuous batching LLM serving", "multi-tenant GPU VRAM utilization"]
 ---
 
 "We are hitting Out-Of-Memory crashes under peak traffic; we need to order more H100s." That reflex is one of the costliest mistakes engineering teams make when scaling Large Language Models (LLMs). Before adding silicon, inspect your actual KV-cache utilization: under naive contiguous allocation, teams routinely leave 50% to 60% of physical GPU VRAM reserved yet empty.

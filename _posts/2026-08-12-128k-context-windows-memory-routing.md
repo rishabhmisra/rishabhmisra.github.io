@@ -8,6 +8,7 @@ summary: "Why stuffing 100K raw tokens into every prompt DDoSes your own KV cach
 image: "/images/blog/context-memory-routing.png"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["128K long context vs RAG cost", "tiered agent memory routing", "KV prefix cache invalidation", "Time To First Token TTFT optimization", "context window token economics"]
 ---
 
 Every major long-context model release revives the same claim: *"128K and 1M context windows killed Retrieval-Augmented Generation (RAG) and memory routing."* Whenever a team planning a production rollout repeats that line, I ask for two numbers from their load tests: cluster GPU cost per thousand requests and P99 Time-To-First-Token (TTFT).

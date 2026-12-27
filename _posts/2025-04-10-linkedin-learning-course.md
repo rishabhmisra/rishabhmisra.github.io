@@ -8,6 +8,7 @@ summary: "An architectural guide to my LinkedIn Learning course on integrating L
 image: "/images/work/linkedin-llm-recsys.jpg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["LLM-powered recommendation systems", "LinkedIn Learning RecSys course", "hybrid retrieval and LLM ranking", "production personalization training", "generative recommender curriculum"]
 ---
 
 Classical recommender systems power billions of daily product, video, and document interactions using collaborative filtering, matrix factorization, and Two-Tower neural retrieval. Those architectures remain fast and reliable, yet they repeatedly hit three structural walls in production: sequence blindness, cold-start starvation, and rigid semantic understanding.

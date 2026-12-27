@@ -8,6 +8,7 @@ summary: "How compute-bound vision prefills hijack continuous batching queues, a
 image: "/images/blog/multimodal-vision-tax.png"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["chunked prefill multimodal LLM", "disaggregated prefill and decode serving", "vision encoder TTFT tail latency", "head-of-line blocking continuous batching", "P99 streaming token latency"]
 ---
 
 Earlier this year, I watched an engineering team add screenshot and PDF uploads to a fast, well-tuned Large Language Model (LLM) chat service. Request volume barely moved, yet within 48 hours P99 inter-token latency for text-only users spiked 12x. Nothing was broken in the vision encoder and the cluster still had ample free VRAM; the service had run headlong into the **Multimodal Vision Tax**.

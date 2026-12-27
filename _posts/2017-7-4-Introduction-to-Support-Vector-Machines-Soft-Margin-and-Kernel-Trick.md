@@ -7,6 +7,7 @@ mathjax: true
 summary: "Intuitive visual and mathematical guide to Soft Margin SVM, slack variables, Lagrange multipliers, and the SVM Kernel Trick formula."
 last_modified_at: 2026-12-16
 image: "/images/blog/svm-kernel-trick.jpg"
+keywords: ["Soft Margin SVM", "SVM Kernel Trick", "Lagrange multipliers KKT", "RBF kernel inner product", "slack variables hinge loss"]
 ---
 
 This is the second part of the series on Support Vector Machines covering Soft Margin Formulation and the Kernel Trick for linearly inseparable data. Part 1 covers the [hard-margin Support Vector Machine derivation and Lagrangian dual](/Introduction-to-Support-Vector-Machines-Motivation-and-Basics/). In the first part, we left off with the case where the data points did not seem to be linearly separable.

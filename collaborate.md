@@ -1,9 +1,9 @@
 ---
 layout: default
 title: Collaborate - AI Go-To-Market (GTM), Creator Media Kit, Advisory & Speaking
-description: "Partner with Rishabh Misra via Afterdays across four tracks: Enterprise AI Advisory & Training (with AI Aspire by Andrew Ng), B2B AI Go-To-Market (GTM) & Creator Partnerships (LinkedIn, X, Passionfroot), Keynotes, and 1:1 Mentorship."
+description: "Partner with Rishabh Misra (Principal ML Architect at Atlassian, SF Bay Area) via Afterdays: Enterprise AI Training (with AI Aspire by Andrew Ng), Fractional ML Advisory, VC Technical Due Diligence, Fixed-Fee B2B AI GTM & Benchmarks ($500+), Keynotes, and 1:1 Mentorship."
 permalink: /collaborate/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-27
 ---
 
 <section class="collab-page-intro" aria-label="Collaboration Overview">
@@ -141,6 +141,83 @@ last_modified_at: 2026-12-23
             </div>
           </figcaption>
         </figure>
+      </div>
+
+      <div id="advisory-scope" class="cs-subblock">
+        <div class="cs-subblock-head">
+          <h3 id="advisory-scope-heading" class="cs-panel-title">Engagement Scope, Production Stack &amp; Buyer Fit</h3>
+        </div>
+        <div tabindex="0" role="region" aria-labelledby="advisory-scope-heading" class="dataset-table-wrap collab-scope-wrap">
+          <table class="collab-scope-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-track">Engagement Track</th>
+                <th scope="col" class="col-fit">Team &amp; Buyer Fit</th>
+                <th scope="col" class="col-stack">Production Stack &amp; Systems</th>
+                <th scope="col" class="col-format">Format, Location &amp; Booking</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Corporate AI Engineering Intensives</th>
+                <td>Enterprise &amp; Series B+ engineering orgs (cohorts up to 25 Senior/Staff engineers across SaaS, FinTech, Cloud &amp; Retail)</td>
+                <td>Applied LLMs, RBAC/HNSW enterprise RAG, vLLM / TensorRT-LLM / Triton serving, SLM agent routing &amp; golden eval gates</td>
+                <td>2 half-days or custom multi-day program; Virtual worldwide, SF Bay Area, or NYC onsite. <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=advisory-training" target="_blank" rel="noopener" class="cst-action-link" data-collab-track="advisory_matrix_training" data-tally-link>Scope Team Intensive <span aria-hidden="true">↗</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">Fractional Principal ML Advisory</th>
+                <td>VPs of Engineering, Heads of AI &amp; Series A-C founders scaling 0-to-1 ML, search, recommender, or agent platforms (5-150 engineers)</td>
+                <td>PyTorch foundation models, RQ-VAE Semantic-ID generative RecSys, Two-Tower + L1/L2/L3 search &amp; GPU/KV-cache COGS</td>
+                <td>Monthly fractional retainer or multi-week architecture sprint; Remote (US, Europe, Global) &amp; SF Bay Area. <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=advisory-fractional" target="_blank" rel="noopener" class="cst-action-link" data-collab-track="advisory_matrix_fractional" data-tally-link>Request Advisory Scope <span aria-hidden="true">↗</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">VC Technical Due Diligence &amp; Margin Audits</th>
+                <td>Venture &amp; growth investors evaluating Seed-to-Series C AI infrastructure, vertical agent, search/RecSys, or DevTools deals</td>
+                <td>H100/B200 roofline &amp; token gross-margin stress tests, post-MCP workflow moats, proprietary data flywheels &amp; eval rigor</td>
+                <td>Pre-term-sheet rapid audit (5-10 business days) + partner memo; Global remote or SF Bay Area. <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=advisory-vc-dd" target="_blank" rel="noopener" class="cst-action-link" data-collab-track="advisory_matrix_vc" data-tally-link>Submit Deal Brief <span aria-hidden="true">↗</span></a></td>
+              </tr>
+              <tr>
+                <th scope="row">60-Min Team Architecture Consult</th>
+                <td>Engineering leads, Staff+ ICs &amp; early-stage founders needing immediate unblocking on one concrete production bottleneck</td>
+                <td>P99 TTFT/decode latency, W4A16 vs. FP8 precision, prefix-cache isolation, item cold-start &amp; offline-online metric gaps</td>
+                <td>Fixed-fee 60-minute live architecture teardown via video with itemized L&amp;D receipt. <a href="https://www.meetapro.com/mock-interview/ai-llm-recsys-architecture-consultation-for-teams-founders-60m-1332225" target="_blank" rel="noopener" class="cst-action-link" data-collab-track="advisory_matrix_60m">Book 60m Consult <span aria-hidden="true">↗</span></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="advisory-faq" class="cs-subblock">
+        <h3 id="advisory-faq-heading" class="cs-panel-title cs-faq-heading">Enterprise Advisory, Corporate AI Training &amp; VC Diligence FAQ</h3>
+        <div class="cs-accordion" aria-labelledby="advisory-faq-heading">
+          <details class="cs-faq-item">
+            <summary>How are corporate AI engineering intensives customized to our team's stack and domain?</summary>
+            <div class="cs-faq-body">
+              <p>Every engagement begins with an architecture intake covering your runtime stack - whether <b>Python / PyTorch</b>, <b>Java / Spring AI / LangChain4j</b>, <b>vLLM / TensorRT-LLM / Triton</b>, or enterprise vector search - and your latency/compliance constraints. Labs and system reviews are tailored around production RBAC RAG, GPU roofline &amp; KV-cache sizing, 15ms SLM complexity routing, and calibrated LLM-as-a-judge release gates, delivered directly via <b>Afterdays</b> or in partnership with <b>AI Aspire</b> (by Andrew Ng), following the model proven across a 2-week program for <b>Morgan Stanley</b> in NYC.</p>
+            </div>
+          </details>
+
+          <details class="cs-faq-item">
+            <summary>When should we book a 60-minute architecture consult versus fractional Principal ML advisory?</summary>
+            <div class="cs-faq-body">
+              <p>Book a <a href="https://www.meetapro.com/mock-interview/ai-llm-recsys-architecture-consultation-for-teams-founders-60m-1332225" target="_blank" rel="noopener" data-collab-track="advisory_faq_60m"><b>60-minute architecture consult</b></a> when you want a focused second opinion on one bounded decision - such as resolving KV-cache OOMs, choosing between deterministic services and multi-step agents, or diagnosing an offline-to-online A/B metric gap. Choose <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=advisory-faq" target="_blank" rel="noopener" data-collab-track="advisory_faq_tally" data-tally-link><b>fractional Principal ML advisory</b></a> when scaling a multi-quarter roadmap, standing up org-wide evaluation harnesses, or transitioning from fragmented rankers to shared foundation models.</p>
+            </div>
+          </details>
+
+          <details class="cs-faq-item">
+            <summary>What does pre-term-sheet VC technical due diligence cover for AI and agent startups?</summary>
+            <div class="cs-faq-body">
+              <p>VC diligence engagements evaluate four production survival risks before capital deployment: (1) <b>GPU &amp; token gross-margin physics</b> under realistic multi-hop context and concurrency loads, (2) <b>defensibility beyond thin wrapper/MCP orchestration</b> (proprietary data loops, latency/routing moats, enterprise workflow lock-in), (3) <b>evaluation &amp; benchmark integrity</b> (checking for data leakage or uncalibrated LLM-judge inflation), and (4) <b>ML engineering leadership depth</b>.</p>
+            </div>
+          </details>
+
+          <details class="cs-faq-item">
+            <summary>Where are advisory engagements and workshops delivered, and what is the typical lead time?</summary>
+            <div class="cs-faq-body">
+              <p>I am based in the <b>San Francisco Bay Area (SFO / SJC)</b>. Fractional advisory, VC diligence, and virtual two-half-day engineering intensives run globally across North America, Europe, and APAC, while onsite workshops and executive briefings are available in Silicon Valley, New York City, and major international hubs. Typical lead time from brief submission to kickoff is 1 to 3 weeks.</p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </div>
@@ -320,38 +397,45 @@ last_modified_at: 2026-12-23
       <div id="sponsor-faq" class="cs-subblock">
         <h3 id="sponsor-faq-heading" class="cs-panel-title cs-faq-heading">AI Go-To-Market (GTM) &amp; Creator Partnership FAQ</h3>
         <div class="cs-accordion" aria-labelledby="sponsor-faq-heading">
-          <details class="cs-faq-item" name="sponsor-faq">
+          <details class="cs-faq-item">
             <summary>How do AI startups and enterprise GTM teams partner with you for Go-To-Market and product launches?</summary>
             <div class="cs-faq-body">
               <p>B2B AI, DevTools, and cloud marketing/GTM teams partner with me via <b>Afterdays</b> for both <b>bottom-up developer-led growth (PLG / DevRel)</b> and <b>top-down enterprise buyer credibility</b> (<b>70% Senior+ &amp; leadership readership</b>, <b>24% Managers/Directors/VPs/CXOs/Founders</b>, <b>57% enterprise</b>). Common GTM motions include coordinated <b>GA product &amp; model launches</b> across LinkedIn (<code>in/rishabhmisra33</code>) and X (<code>@rishabh_misra_</code>), independent <b>GPU/LLM/RAG architecture teardowns &amp; reproducible GitHub benchmarks</b>, developer launch webinars, and custom onboarding courses.</p>
             </div>
           </details>
 
-          <details class="cs-faq-item" name="sponsor-faq">
+          <details class="cs-faq-item">
+            <summary>What are your starting fixed-fee tiers and commercial partnership terms?</summary>
+            <div class="cs-faq-body">
+              <p>All partnerships operate on a <b>paid fixed-fee basis</b> - no affiliate-only links, revenue-share, or unpaid credit-swap reviews. Pilot technical launch breakdowns start at <b>$500+</b> (single-channel LinkedIn or X architectural post + custom visual), <b>$800+</b> including 30-day LinkedIn Thought Leader Ad whitelisting rights for ABM amplification, and <b>$2,500+</b> for hands-on reproducible GPU/LLM/RAG benchmarks paired with a permanent engineering deep-dive and multi-channel distribution across LinkedIn, X, and Substack.</p>
+            </div>
+          </details>
+
+          <details class="cs-faq-item">
             <summary>What types of AI, DevTools, and technology brands do you partner with?</summary>
             <div class="cs-faq-body">
               <p>I partner selectively with technical products that solve real problems for production engineering teams - including <b>LLM inference engines &amp; GPU cloud providers</b>, <b>Agentic AI &amp; workflow orchestration frameworks</b>, <b>vector databases &amp; enterprise RAG infrastructure</b>, <b>LLM evaluation, observability &amp; guardrail platforms</b>, <b>recommender/search infrastructure</b>, and <b>developer productivity tools</b>, alongside leading <b>EdTech and publishing platforms</b>.</p>
             </div>
           </details>
 
-          <details class="cs-faq-item" name="sponsor-faq">
+          <details class="cs-faq-item">
             <summary>Who is in your LinkedIn and technical readership audience?</summary>
             <div class="cs-faq-body">
               <p>My audience is concentrated among senior technical practitioners and engineering buyers: across <b>9,100+ LinkedIn followers</b> (<b>193,200+ annual organic impressions</b>, <b>70,500+ unique members reached</b>), <b>70% hold Senior+, Staff, Manager, Director, VP, CXO, Partner, or Founder roles</b> (46% Senior IC + 24% Leadership), and <b>57% work at enterprises with 1,000-10,000+ employees</b> (40% at 10,000+) - led by readers at <b>Amazon, Meta, Google, Microsoft, AWS, Apple, LinkedIn, NVIDIA, JPMorganChase, and Oracle</b> in the <b>SF Bay Area (23%)</b>, Bengaluru, Seattle, NYC, London, Singapore, and Boston. Long-form articles have earned <b>135,000+ views on Towards Data Science</b> and <b>85,000+ website visits</b>.</p>
             </div>
           </details>
 
-          <details class="cs-faq-item" name="sponsor-faq">
+          <details class="cs-faq-item">
             <summary>What content formats and deliverables can brands sponsor or co-create?</summary>
             <div class="cs-faq-body">
               <p>Through <b>Afterdays</b>, teams can book single placements or multi-touch campaigns spanning: (1) <b>Sponsored LinkedIn Technical Deep-Dives</b> with custom architecture diagrams, (2) <b>Technical Whitepapers, Benchmarks &amp; Long-Form Engineering Blog Posts</b> with reproducible Python/GitHub code, (3) <b>Live Webinars, Fireside Chats &amp; Product Launch Demos</b>, and (4) <b>Custom Developer Courses &amp; Technical Enablement Modules</b>.</p>
             </div>
           </details>
 
-          <details class="cs-faq-item" name="sponsor-faq">
+          <details class="cs-faq-item">
             <summary>How do we initiate a content collaboration or request custom campaign rates?</summary>
             <div class="cs-faq-body">
-              <p>You can book standard packages directly through my verified creator storefront on <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener" data-collab-track="gtm_faq_passionfroot"><b>Passionfroot</b></a> or submit a 45-second campaign brief via the <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=media-kit-faq" target="_blank" rel="noopener" data-collab-track="gtm_faq_tally" data-tally-link><b>Afterdays Partnership Inquiry Form</b></a> with your product overview, target developer persona, desired format, and launch timeline. Every sponsored piece is hands-on tested, clearly disclosed, and written in my authentic first-principles engineering voice.</p>
+              <p>You can book standard packages directly through my verified creator storefront on <a href="https://www.passionfroot.me/rishabh-misra" target="_blank" rel="noopener" data-collab-track="gtm_faq_passionfroot"><b>Passionfroot</b></a> or submit a 45-second campaign brief via the <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=media-kit-faq" target="_blank" rel="noopener" data-collab-track="gtm_faq_tally" data-tally-link><b>Afterdays Partnership Inquiry Form</b></a> with your product overview, target developer persona, desired format, confirmed fixed-fee budget range, and launch timeline. Every sponsored piece is hands-on tested, clearly disclosed, and written in my authentic first-principles engineering voice.</p>
             </div>
           </details>
         </div>
@@ -535,6 +619,8 @@ last_modified_at: 2026-12-23
 
   var hashToTrack = {
     '#advisory': 'advisory',
+    '#advisory-scope': 'advisory',
+    '#advisory-faq': 'advisory',
     '#media-kit': 'media-kit',
     '#gtm': 'media-kit',
     '#creator': 'media-kit',
@@ -595,8 +681,8 @@ last_modified_at: 2026-12-23
     var mapped = hashToTrack[rawHash];
     if (mapped) {
       setActiveTrack(mapped, { animate: !isInitial, updateHash: false });
-      if (rawHash === '#sponsor-faq') {
-        var faqEl = document.getElementById('sponsor-faq');
+      if (rawHash === '#sponsor-faq' || rawHash === '#advisory-faq' || rawHash === '#advisory-scope') {
+        var faqEl = document.getElementById(rawHash.slice(1));
         if (faqEl) {
           requestAnimationFrame(function () {
             faqEl.scrollIntoView({ behavior: isInitial ? 'auto' : 'smooth', block: 'start' });
@@ -670,15 +756,33 @@ last_modified_at: 2026-12-23
     } catch (_) {}
   });
 
-  // Preserve inbound ?ref= attribution across Tally CTA links
+  // Preserve inbound ?ref= and AI Answer Engine attribution (chatgpt.com, perplexity, claude, gemini) across Tally CTA links
   var params = new URLSearchParams(window.location.search);
-  var inboundRef = params.get('ref');
-  if (inboundRef) {
+  var inboundRef = params.get('ref') || '';
+  var aiSource = '';
+  var utmSrc = (params.get('utm_source') || '').toLowerCase();
+  if (/chatgpt|openai|perplexity|claude|anthropic|gemini|copilot|you\.com|phind/.test(utmSrc)) {
+    aiSource = utmSrc.replace(/^www\./, '');
+  }
+  if (!aiSource) {
+    try { aiSource = window.sessionStorage.getItem('rm_ai_source') || ''; } catch (_) {}
+  }
+  if (!aiSource && document.referrer) {
+    try {
+      var rHost = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+      if (/chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|you\.com|phind\.com/.test(rHost)) {
+        aiSource = rHost;
+      }
+    } catch (_) {}
+  }
+  if (inboundRef || aiSource) {
     var tallyLinks = document.querySelectorAll('a[data-tally-link]');
     for (var j = 0; j < tallyLinks.length; j++) {
       try {
         var tUrl = new URL(tallyLinks[j].href);
-        tUrl.searchParams.set('ref', inboundRef);
+        var baseRef = inboundRef || tUrl.searchParams.get('ref') || 'collaborate';
+        var mergedRef = aiSource && baseRef.indexOf('src_') === -1 ? (baseRef + '__src_' + aiSource) : baseRef;
+        tUrl.searchParams.set('ref', mergedRef);
         tallyLinks[j].href = tUrl.toString();
       } catch (_) {}
     }

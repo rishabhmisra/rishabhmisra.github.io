@@ -9,6 +9,7 @@ image: "/images/blog/kv-cache-budget.svg"
 show_hero: true
 executable_figure: true
 last_modified_at: 2026-12-26
+keywords: ["LLM KV cache memory formula", "Grouped-Query Attention GQA vs MHA", "Multi-Head Latent Attention MLA", "70B LLM VRAM sizing calculator", "H100 HBM memory bandwidth bottleneck"]
 ---
 
 Nearly every team scaling a Large Language Model (LLM) hits the same wall: a Retrieval-Augmented Generation (RAG) assistant runs smoothly on short demo prompts, then crashes the entire GPU cluster with an Out-Of-Memory (OOM) error the moment concurrent users paste 10-page documents. The culprit is rarely the static model weights. The memory tax eating your inference budget under load is the **Key-Value (KV) cache**.

@@ -8,6 +8,7 @@ summary: "Clear, practical definitions of core Machine Learning, Deep Learning, 
 last_modified_at: 2026-12-16
 image: "/images/blog/ml-glossary.svg"
 show_hero: true
+keywords: ["machine learning glossary", "ML interview definitions", "bias variance tradeoff", "ROC AUC precision recall", "deep learning terminology"]
 ---
 
 The goal of this post is to briefly explain popular (and unpopular) concepts in Machine Learning, the idea for which stemmed from my travails for finding good quality explanations of various Machine Learning concepts on the web. Unlike similar posts on the web, here you'll also find links to good quality resources and to related concepts for more holistic understanding. Hopefully, this post would be helpful to the people who are just starting in Machine Learning as well as to the people who need a quick refresher on some concepts. 

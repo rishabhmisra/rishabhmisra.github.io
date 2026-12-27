@@ -8,6 +8,7 @@ summary: "How engineering teams pair Two-Tower ranking with offline generative c
 image: "/images/features/attentive-genai.jpg"
 show_hero: true
 last_modified_at: 2026-12-23
+keywords: ["generative AI personalized advertising", "Two-Tower ad ranking", "brand-safe GenAI guardrails", "conversational commerce personalization", "offline creative synthesis latency"]
 ---
 
 Most digital marketing pipelines still operate on coarse audience segmentation: grouping shoppers into broad demographic buckets and firing the same pre-written cart-abandonment message to every user inside the bucket. Treating two 28-year-old shoppers in New York identically ignores wide differences in price sensitivity, brand affinity, purchase cadence, and visual taste - driving ad fatigue and steadily eroding click-through rates.
