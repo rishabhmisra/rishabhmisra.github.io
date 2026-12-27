@@ -447,8 +447,17 @@
     var tag = 'Batch ' + state.batch + ': ' + Math.round(pt.attainedTflops) + ' TFLOP/s';
     ctx.font = '11px Arial, Helvetica, sans-serif';
     var tw = ctx.measureText(tag).width + 14;
-    var bx = ox + 10 + tw > padL + pw ? ox - tw - 10 : ox + 10;
-    var by = Math.max(padT + 16, Math.min(padT + ph - 30, oy - 11));
+    var labelSafeRight = padL + pw - 134;
+    var bx;
+    if (ox + 10 + tw <= labelSafeRight) {
+      bx = ox + 10;
+    } else if (ox - tw - 10 >= padL + 6) {
+      bx = ox - tw - 10;
+    } else {
+      bx = Math.max(padL + 6, Math.min(padL + pw - tw - 6, ox - tw / 2));
+    }
+    var minSafeY = bx + tw > labelSafeRight ? Math.max(padT + 16, yForT(w4Point.effPeakTflops) + 22) : padT + 16;
+    var by = Math.max(minSafeY, Math.min(padT + ph - 30, oy + (bx + tw > labelSafeRight ? 10 : -11)));
     ctx.fillStyle = '#FFF7ED';
     ctx.strokeStyle = '#111111';
     ctx.lineWidth = 1.2;

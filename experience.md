@@ -343,7 +343,7 @@ last_modified_at: 2026-12-23
 <aside class="creator-callout-bar pub-funnel-bar" aria-label="Advisory and Substack Dispatch">
   <div class="ccb-copy">
     <span class="ccb-badge">Advisory, Training &amp; Writing</span>
-    <span class="ccb-text">Partner via <b>Afterdays</b> for fractional AI architecture advisory, corporate team intensives, or keynotes - or follow biweekly systems notes on <b>AI Systems at Scale</b> (includes the free 3-page Architect Reference Pack).</span>
+    <span class="ccb-text">Partner via <b>Afterdays</b> for fractional AI architecture advisory, corporate team intensives, or keynotes - or follow systems deep-dives on <b>AI Systems at Scale</b> (includes the free 3-page Architect Reference Pack).</span>
   </div>
   <div class="pub-funnel-actions">
     <a href="{{ site.baseurl }}/collaborate/?ref=experience" class="ccb-link" data-collab-track="experience_b2b_collab">Work Together via Afterdays <span aria-hidden="true">→</span></a>
