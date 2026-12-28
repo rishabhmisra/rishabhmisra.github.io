@@ -2,6 +2,7 @@
 layout: post
 type: blog
 title: "Quantization Tradeoffs in LLMs: The Unpacking Tax"
+description: "How model quantization affects LLM inference latency and GPU cost: why 4-bit W4A16 wins at low batch, loses to native FP8 above Batch 64 due to SRAM unpacking tax, plus interactive H100 lab."
 comments: true
 mathjax: false
 summary: "Quantizing a 70B LLM to 4-bit does not guarantee lower latency. Learn how SRAM dequantization ('Unpacking Tax') and batch size dictate whether W4A16 or native FP8 wins."

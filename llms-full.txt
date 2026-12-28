@@ -107,7 +107,7 @@ permalink: /llms-full.txt
 
 ### Authored Book
 1. **Sculpting Data for ML: The First Act of Machine Learning** (Jan 2021)
-   - Authors: Rishabh Misra, Jigyasa Grover | ISBN: `979-8585463570` | Citations: 105+ | Link: https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T
+   - Authors: Rishabh Misra, Jigyasa Grover | ISBN: `979-8585463570` | Citations: 105+ | Book Hub: https://rishabhmisra.github.io/sculpting-data-for-ml/ | Sample PDF: https://rishabhmisra.github.io/Sculpting_Data_for_ML.pdf | Amazon: https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T
    - Forewords / Endorsements: Prof. Julian McAuley (UC San Diego), Laurence Moroney (AI Lead at Google), Dr. Mengting Wan (Microsoft Research).
    - Curriculum Adoption: Referenced in DeepLearning.AI's *Natural Language Processing in TensorFlow* on Coursera, Google's TensorFlow Developer Certificate preparation materials, and NSF-funded *StoryQ*.
 

@@ -48,6 +48,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
   content="{% if page.noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
 
 <link rel="canonical" href="{{ canonical_url }}">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="{{ site.url }}/sitemap.xml">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name | escape }} - RSS Feed"
   href="{{ site.url }}/feed.xml">
 <link rel="alternate" type="text/plain" title="LLMs Summary Index (llms.txt)" href="{{ site.url }}/llms.txt">
@@ -92,6 +93,19 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
 <meta name="twitter:description" content="{{ seo_description | escape }}">
 <meta name="twitter:image" content="{{ seo_image }}">
 <meta name="twitter:image:alt" content="{{ seo_title | escape }}">
+{% if canonical_path == "/sculpting-data-for-ml/" %}
+<meta name="citation_title" content="Sculpting Data for ML: The First Act of Machine Learning">
+<meta name="citation_author" content="Misra, Rishabh">
+<meta name="citation_author" content="Grover, Jigyasa">
+<meta name="citation_publication_date" content="2021/01">
+<meta name="citation_isbn" content="979-8585463570">
+<meta name="citation_pdf_url" content="https://rishabhmisra.github.io/Sculpting_Data_for_ML.pdf">
+<meta name="citation_public_url" content="https://rishabhmisra.github.io/sculpting-data-for-ml/">{% elsif canonical_path == "/datasets/driftsid-bench/" %}
+<meta name="citation_title" content="DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation">
+<meta name="citation_author" content="Misra, Rishabh">
+<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_pdf_url" content="https://rishabhmisra.github.io/DriftSID_Bench.pdf">
+<meta name="citation_public_url" content="https://rishabhmisra.github.io/datasets/driftsid-bench/">{% endif %}
 
 <script type="application/ld+json">
   {
@@ -106,6 +120,26 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "url": "https://rishabhmisra.github.io/",
         "image": "https://rishabhmisra.github.io/images/Headshot.jpg",
         "email": "mailto:rishabhmisra33@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "San Francisco Bay Area, CA",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "San Francisco Bay Area",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          }
+        },
+        "workLocation": {
+          "@type": "Place",
+          "name": "San Francisco Bay Area, CA",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "San Francisco",
+            "addressRegion": "CA",
+            "addressCountry": "US"
+          }
+        },
         "jobTitle": "Principal ML Architect (Search & Intelligence, Rovo AI) & Founder, Afterdays (AI Advisory, Corporate AI Training & Technical Education)",
         "description": "Principal ML Architect at Atlassian (Search & Intelligence, Rovo AI) conceiving and scaling Atlassian's horizontal Work-Activity Foundation Model (>100x RQ-VAE Semantic-ID compression, >95% GPU utilization, >15x faster inference, 2x-3x recommendation engagement), sub-100ms NL Search & Rovo Chat personalization, and post-trained open-weight LLM agentic routing (>90% routing cost reduction, 60-80%+ unit-cost savings) across 8+ Research, Search, Rovo AI, Platform, and Product organizations. Founder of Afterdays - AI consulting, enterprise enablement, technical education, and B2B AI Go-To-Market (GTM) & developer marketing creator practice closely partnering with AI Aspire (by Andrew Ng), Udacity, LinkedIn Learning, Interview Kickstart, and Passionfroot, and advising 50+ organizations (193K+ annual LinkedIn impressions across 9.1K+ followers [70% Senior+], active on X @rishabh_misra_, 135K+ Towards Data Science views). Former Staff ML Tech Lead at Attentive, Senior ML Tech Lead at Twitter (10M+ QPS ranking), and ML Engineer at Amazon. UC San Diego MS CS alumnus, US Government recognized (EB-1) researcher, and co-author of Sculpting Data for ML (1,300+ citations, h-index 13, 204K+ Kaggle downloads, 1.19M+ dataset views).",
         "disambiguatingDescription": "Rishabh Misra (spelled M-i-s-r-a), Principal ML Architect at Atlassian, Founder of Afterdays, ex-Attentive, ex-Twitter, ex-Amazon, UC San Diego M.S. CS alumnus (advised by Prof. Julian McAuley), and author of Sculpting Data for ML. Distinct from Rishabh Mishra (@RishabhMishraOfficial, data analytics YouTuber) and Rishabh Mishra at Whatfix.",
@@ -241,7 +275,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         },
         "founder": {
           "@id": "https://rishabhmisra.github.io/#person"
-        },
+        }{% if canonical_path == "/collaborate/" or canonical_path == "/reviews/" %},
         "aggregateRating": {
           "@type": "AggregateRating",
           "ratingValue": "5.0",
@@ -249,7 +283,23 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
           "worstRating": "1",
           "ratingCount": 54,
           "reviewCount": 54
-        }
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Senior Machine Learning Engineer (FAANG & Mistral AI Offer)" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "publisher": { "@type": "Organization", "name": "MentorCruise", "url": "https://mentorcruise.com/mentor/rishabhmisra/" },
+            "reviewBody": "Rishabh's deep understanding of large-scale ML system design, LLM inference trade-offs, and practical evaluation helped me land Staff/Senior ML offers including a frontier LLM lab."
+          },
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "AI Engineering Lead (Production RAG & Agentic Systems)" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "publisher": { "@type": "Organization", "name": "MeetAPro", "url": "https://www.meetapro.com/provider/rishabh-misra-32292" },
+            "reviewBody": "Clear, first-principles architectural guidance on latency, retrieval quality, and evaluation guardrails that immediately unblocked our production roadmap."
+          }
+        ]{% endif %}
       },
       {
         "@type": "WebSite",
@@ -272,7 +322,16 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
         "wordCount": {{ article_words }},
         "inLanguage": "en-US",
-        "image": {{ seo_image | jsonify }},{% if page.keywords %}
+        "image": {
+          "@type": "ImageObject",
+          "url": {{ seo_image | jsonify }},
+          "contentUrl": {{ seo_image | jsonify }},
+          "caption": {{ seo_description | jsonify }},
+          "creator": { "@id": "https://rishabhmisra.github.io/#person" },
+          "creditText": "Rishabh Misra (rishabhmisra.github.io)",
+          "copyrightNotice": "Copyright Rishabh Misra",
+          "acquireLicensePage": "https://rishabhmisra.github.io/collaborate/"
+        },{% if page.keywords %}
         "keywords": {{ page.keywords | jsonify }},{% endif %}
         "author": {
           "@id": "https://rishabhmisra.github.io/#person"
@@ -332,11 +391,12 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
       },
       {
         "@type": "Book",
-        "@id": "https://rishabhmisra.github.io/#book-sculpting-data",
+        "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#book",
         "name": "Sculpting Data for ML: The First Act of Machine Learning",
         "isbn": "979-8585463570",
         "datePublished": "2021-01",
-        "url": "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
+        "url": "https://rishabhmisra.github.io/sculpting-data-for-ml/",
+        "sameAs": "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
         "author": [
           { "@id": "https://rishabhmisra.github.io/#person" },
           { "@type": "Person", "name": "Jigyasa Grover", "url": "https://jigyasa-grover.github.io/" }
@@ -366,26 +426,6 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "provider": { "@type": "Organization", "name": "LinkedIn Learning", "url": "https://www.linkedin.com/learning/" },
         "instructor": { "@id": "https://rishabhmisra.github.io/#person" }
       }{% if canonical_path == "/" %},
-      {
-        "@type": "VideoObject",
-        "name": "AI Showdown: Open Source Tools for LLM Face-Offs",
-        "description": "Conference talk by Rishabh Misra and Jigyasa Grover at Linux Foundation AI_dev: Open Source GenAI & ML Summit Europe in Amsterdam evaluating open-source LLM evaluation, benchmarking, and red-teaming frameworks.",
-        "thumbnailUrl": "https://rishabhmisra.github.io/images/talks/aidev-europe-2025.jpg",
-        "uploadDate": "2025-09-02T00:00:00Z",
-        "contentUrl": "https://www.youtube.com/watch?v=0pm5LDV3k-M",
-        "embedUrl": "https://www.youtube.com/embed/0pm5LDV3k-M",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" }
-      },
-      {
-        "@type": "VideoObject",
-        "name": "Guarding the LLM Galaxy: Security, Privacy, and Guardrails in the AI Era",
-        "description": "Conference talk by Rishabh Misra and Jigyasa Grover at Linux Foundation Open Source Summit North America in Denver covering production LLM guardrails, privacy-preserving ML, and enterprise AI safety.",
-        "thumbnailUrl": "https://rishabhmisra.github.io/images/talks/oss-summit-2025.jpg",
-        "uploadDate": "2025-07-01T00:00:00Z",
-        "contentUrl": "https://www.youtube.com/watch?v=q__B79sB5cw",
-        "embedUrl": "https://www.youtube.com/embed/q__B79sB5cw",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" }
-      },
       {
         "@type": "Event",
         "name": "When NOT To Use an Agent: Choosing Between Workflows, Services, and Agent Systems (AGNTCon + MCPCon Europe 2026)",
@@ -462,7 +502,16 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "dateModified": {{ seo_date_modified | jsonify }},
         "inLanguage": "en-US",
         "about": { "@id": "https://rishabhmisra.github.io/#person" },
-        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" },
+        "hasPart": [
+          { "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#book" },
+          { "@id": "https://rishabhmisra.github.io/datasets/driftsid-bench/#dataset" },
+          { "@id": "https://rishabhmisra.github.io/datasets/news-category-dataset/#dataset" },
+          { "@id": "https://rishabhmisra.github.io/datasets/sarcasm-headlines-dataset/#dataset" },
+          { "@id": "https://rishabhmisra.github.io/datasets/politifact-fact-check-dataset/#dataset" },
+          { "@id": "https://rishabhmisra.github.io/datasets/clothing-fit-dataset/#dataset" },
+          { "@id": "https://rishabhmisra.github.io/datasets/imdb-spoiler-dataset/#dataset" }
+        ]
       },
       {
         "@type": "BreadcrumbList",
@@ -517,82 +566,51 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
           { "@type": "Person", "name": "Mengting Wan" },
           { "@type": "Person", "name": "Julian McAuley" }
         ]
+      }{% elsif canonical_path == "/sculpting-data-for-ml/" %}{
+        "@type": "WebPage",
+        "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#webpage",
+        "url": "https://rishabhmisra.github.io/sculpting-data-for-ml/",
+        "name": {{ seo_title | jsonify }},
+        "description": {{ seo_description | jsonify }},
+        "dateModified": {{ seo_date_modified | jsonify }},
+        "inLanguage": "en-US",
+        "mainEntity": { "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#book" },
+        "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
       },
       {
-        "@type": "Dataset",
-        "name": "DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark",
-        "description": "12-window longitudinal generative recommender benchmark of 396,166 interactions across 3 domains measuring RQ-VAE Semantic-ID codebook drift and 83,304 Day-0 cold-start item events (Croissant 1.0, Hugging Face & Kaggle).",
-        "url": "https://rishabhmisra.github.io/datasets/driftsid-bench/",
+        "@type": "Book",
+        "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#book",
+        "name": "Sculpting Data for ML: The First Act of Machine Learning",
+        "isbn": "979-8585463570",
+        "bookFormat": "https://schema.org/Paperback",
+        "datePublished": "2021-01",
+        "inLanguage": "en-US",
+        "url": "https://rishabhmisra.github.io/sculpting-data-for-ml/",
         "sameAs": [
-          "https://huggingface.co/datasets/rishabhmisra/driftsid-bench",
-          "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
+          "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
+          "https://www.goodreads.com/book/show/56885233-sculpting-data-for-ml"
         ],
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
-        "isAccessibleForFree": true
-      },
-      {
-        "@type": "Dataset",
-        "name": "News Category Dataset",
-        "description": "Approximately 210,000 HuffPost news headlines and short descriptions across 42 categories from 2012 to 2022 for NLP benchmarking (112K+ downloads, 588K+ views, and 890+ upvotes on Kaggle; 270+ academic citations).",
-        "temporalCoverage": "2012/2022",
-        "url": "https://rishabhmisra.github.io/datasets/news-category-dataset/",
-        "sameAs": [
-          "https://www.kaggle.com/rmisra/news-category-dataset/",
-          "https://arxiv.org/abs/2209.11429"
+        "image": "https://rishabhmisra.github.io/images/book/sculpting-data-cover.jpg",
+        "description": "Practical guide to dataset curation, web data extraction, cleaning, feature engineering, and data-centric Machine Learning in Python - endorsed by Prof. Julian McAuley (UC San Diego), Laurence Moroney (Google AI Lead), and Dr. Mengting Wan (Microsoft), and adopted across Cornell Tech, DeepLearning.AI, Google TensorFlow Certificate prep, and NSF-funded StoryQ.",
+        "author": [
+          { "@id": "https://rishabhmisra.github.io/#person" },
+          { "@type": "Person", "name": "Jigyasa Grover", "url": "https://jigyasa-grover.github.io/" }
         ],
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
-        "isAccessibleForFree": true
+        "encoding": {
+          "@type": "MediaObject",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://rishabhmisra.github.io/Sculpting_Data_for_ML.pdf",
+          "name": "Sculpting Data for ML - Chapter Sample (PDF)"
+        }
       },
       {
-        "@type": "Dataset",
-        "name": "News Headlines Dataset for Sarcasm Detection",
-        "description": "High-quality 28,600+ headline sarcasm detection benchmark collected from The Onion and HuffPost (65K+ downloads, 382K+ views, and 1,050+ upvotes on Kaggle; featured in DeepLearning.AI Coursera NLP course).",
-        "url": "https://rishabhmisra.github.io/datasets/sarcasm-headlines-dataset/",
-        "sameAs": [
-          "https://www.kaggle.com/rmisra/news-headlines-dataset-for-sarcasm-detection/",
-          "https://doi.org/10.1016/j.aiopen.2023.01.001"
-        ],
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
-        "isAccessibleForFree": true
-      },
-      {
-        "@type": "Dataset",
-        "name": "Politifact Fact Check Dataset",
-        "description": "21,152 expert fact-checked statements from PolitiFact (2008 to 2022) categorized across six truthfulness ratings (5.7K+ downloads and 33.5K+ views on Kaggle).",
-        "temporalCoverage": "2008/2022",
-        "url": "https://rishabhmisra.github.io/datasets/politifact-fact-check-dataset/",
-        "sameAs": "https://www.kaggle.com/datasets/rmisra/politifact-fact-check-dataset",
-        "identifier": "doi:10.13140/RG.2.2.29923.22566",
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
-        "isAccessibleForFree": true
-      },
-      {
-        "@type": "Dataset",
-        "name": "Clothing Fit Dataset for Size Recommendation",
-        "description": "Public product size recommendation and fit feedback benchmark collected from ModCloth and RentTheRunway (14.8K+ downloads and 143K+ views on Kaggle).",
-        "url": "https://rishabhmisra.github.io/datasets/clothing-fit-dataset/",
-        "sameAs": "https://www.kaggle.com/rmisra/clothing-fit-dataset-for-size-recommendation/",
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
-        "isAccessibleForFree": true
-      },
-      {
-        "@type": "Dataset",
-        "name": "IMDB Spoiler Dataset",
-        "description": "Large-scale entertainment review corpus of 573,913 IMDb reviews annotated for plot spoilers (6K+ downloads and 46K+ views on Kaggle).",
-        "url": "https://rishabhmisra.github.io/datasets/imdb-spoiler-dataset/",
-        "sameAs": [
-          "https://www.kaggle.com/rmisra/imdb-spoiler-dataset",
-          "https://arxiv.org/abs/2212.06034"
-        ],
-        "identifier": "arXiv:2212.06034",
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "creator": { "@id": "https://rishabhmisra.github.io/#person" },
-        "isAccessibleForFree": true
+        "@type": "BreadcrumbList",
+        "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Research & Book", "item": "https://rishabhmisra.github.io/publications/#book" },
+          { "@type": "ListItem", "position": 3, "name": "Sculpting Data for ML", "item": "https://rishabhmisra.github.io/sculpting-data-for-ml/" }
+        ]
       }{% elsif page.layout == "dataset" %}{% assign ds_schema = site.data.datasets.items | where: "slug", page.dataset_slug | first %}{
         "@type": "WebPage",
         "@id": {{ canonical_url | append: "#webpage" | jsonify }},
@@ -896,16 +914,17 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "description": {{ seo_description | jsonify }},
         "dateModified": {{ seo_date_modified | jsonify }},
         "inLanguage": "en-US",
-        "about": { "@id": "https://rishabhmisra.github.io/#book-sculpting-data" },
+        "about": { "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#book" },
         "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }
       },
       {
         "@type": "Book",
-        "@id": "https://rishabhmisra.github.io/#book-sculpting-data",
+        "@id": "https://rishabhmisra.github.io/sculpting-data-for-ml/#book",
         "name": "Sculpting Data for ML: The First Act of Machine Learning",
         "isbn": "979-8585463570",
         "datePublished": "2021-01",
-        "url": "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
+        "url": "https://rishabhmisra.github.io/sculpting-data-for-ml/",
+        "sameAs": "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
         "author": [
           { "@id": "https://rishabhmisra.github.io/#person" },
           { "@type": "Person", "name": "Jigyasa Grover", "url": "https://jigyasa-grover.github.io/" }
@@ -916,7 +935,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "@id": {{ canonical_url | append: "#breadcrumb" | jsonify }},
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://rishabhmisra.github.io/" },
-          { "@type": "ListItem", "position": 2, "name": "Research & Book", "item": "https://rishabhmisra.github.io/publications/#book" },
+          { "@type": "ListItem", "position": 2, "name": "Sculpting Data for ML", "item": "https://rishabhmisra.github.io/sculpting-data-for-ml/" },
           { "@type": "ListItem", "position": 3, "name": {{ clean_page_title | jsonify }}, "item": {{ canonical_url | jsonify }} }
         ]
       }{% elsif canonical_path == "/labs/" %}{
@@ -958,7 +977,15 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "operatingSystem": "Any (Browser-Native HTML5 Canvas)",
         "isAccessibleForFree": true,
         "dateModified": {{ seo_date_modified | jsonify }},
-        "inLanguage": "en-US",{% if page.keywords %}
+        "inLanguage": "en-US",
+        "image": {
+          "@type": "ImageObject",
+          "url": {{ seo_image | jsonify }},
+          "contentUrl": {{ seo_image | jsonify }},
+          "caption": {{ seo_description | jsonify }},
+          "creator": { "@id": "https://rishabhmisra.github.io/#person" },
+          "creditText": "Rishabh Misra (rishabhmisra.github.io)"
+        },{% if page.keywords %}
         "keywords": {{ page.keywords | jsonify }},{% endif %}
         "author": { "@id": "https://rishabhmisra.github.io/#person" },
         "isPartOf": { "@id": "https://rishabhmisra.github.io/#website" }

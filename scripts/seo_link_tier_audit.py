@@ -70,6 +70,7 @@ TIER_2_URLS = {
     "/datasets/clothing-fit-dataset/",
     "/datasets/politifact-fact-check-dataset/",
     "/publications/",
+    "/sculpting-data-for-ml/",
     "/features/",
     "/foreword-by-julian-mcauley.html",
     "/foreword-by-laurence-moroney.html",
@@ -846,7 +847,10 @@ def audit_aeo_readiness(show_prompts: bool = False) -> None:
     post_keywords_jsonld = 0
     collab_offers = 0
     collab_faqs = 0
-    pub_datasets = 0
+    canonical_datasets = 0
+    review_snippet_pages: set[str] = set()
+    video_object_pages: set[str] = set()
+    book_hub_scholar_ok = False
 
     for html_file in sorted(SITE_DIR.rglob("*.html")):
         rel = html_file.relative_to(SITE_DIR)
@@ -856,6 +860,12 @@ def audit_aeo_readiness(show_prompts: bool = False) -> None:
         if 'http-equiv="refresh"' in html and len(html) < 2500:
             continue
         soup = BeautifulSoup(html, "html.parser")
+        if str(rel) == "sculpting-data-for-ml/index.html":
+            cit_pdf = soup.find("meta", attrs={"name": "citation_pdf_url"})
+            if cit_pdf and cit_pdf.get("content") == "https://rishabhmisra.github.io/Sculpting_Data_for_ML.pdf":
+                book_hub_scholar_ok = True
+            else:
+                issues.append("/sculpting-data-for-ml/ missing Highwire Press citation_pdf_url meta tag")
         ld_scripts = soup.find_all("script", attrs={"type": "application/ld+json"})
         if not ld_scripts and rel.name != "404.html":
             issues.append(f"Missing JSON-LD script on {rel}")
@@ -866,6 +876,10 @@ def audit_aeo_readiness(show_prompts: bool = False) -> None:
                 jsonld_pages += 1
                 for node in parsed.get("@graph", []):
                     ntype = node.get("@type")
+                    if "aggregateRating" in node or ntype == "Review":
+                        review_snippet_pages.add(str(rel))
+                    if ntype == "VideoObject":
+                        video_object_pages.add(str(rel))
                     if ntype == "BlogPosting":
                         if node.get("keywords"):
                             post_keywords_jsonld += 1
@@ -875,8 +889,10 @@ def audit_aeo_readiness(show_prompts: bool = False) -> None:
                         collab_offers = len(node.get("hasOfferCatalog", {}).get("itemListElement", []))
                     elif ntype == "FAQPage" and "collaborate" in str(rel):
                         collab_faqs = len(node.get("mainEntity", []))
-                    elif ntype == "Dataset" and str(rel) == "publications/index.html":
-                        pub_datasets += 1
+                    elif ntype == "Dataset":
+                        canonical_datasets += 1
+                        if not str(rel).startswith("datasets/"):
+                            issues.append(f"Duplicate non-canonical Dataset schema found on {rel}")
             except Exception as exc:
                 issues.append(f"Invalid JSON-LD on {rel}: {exc}")
 
@@ -885,20 +901,29 @@ def audit_aeo_readiness(show_prompts: bool = False) -> None:
             if meta_bar and "Updated" in meta_bar.get_text(" ", strip=True):
                 post_updated_dom += 1
 
+    allowed_review_pages = {"collaborate/index.html", "reviews/index.html"}
+    leaked_review_pages = review_snippet_pages - allowed_review_pages
+    if leaked_review_pages:
+        issues.append(f"Review/AggregateRating leaked onto informational pages: {sorted(leaked_review_pages)}")
+    if video_object_pages:
+        issues.append(f"Orphaned VideoObject schema found without watch page: {sorted(video_object_pages)}")
     if collab_offers < 8:
         issues.append(f"/collaborate/ OfferCatalog has {collab_offers} offers (expected >= 8)")
     if collab_faqs < 10:
         issues.append(f"/collaborate/ FAQPage has {collab_faqs} questions (expected >= 10)")
-    if pub_datasets < 6:
-        issues.append(f"/publications/ JSON-LD has {pub_datasets} Dataset entries (expected 6)")
+    if canonical_datasets != 6:
+        issues.append(f"Expected exactly 6 deduplicated Dataset schemas on /datasets/*, found {canonical_datasets}")
+    if not book_hub_scholar_ok:
+        issues.append("Book hub /sculpting-data-for-ml/ Scholar citation_pdf_url check failed")
 
-    print("\n=== CHATGPT SEARCH & AEO READINESS AUDIT (OPENAI 20001763) ===")
+    print("\n=== CHATGPT SEARCH, GSC ENHANCEMENTS & AEO READINESS AUDIT ===")
     print(f"  1. IndexNow Key File (/d84f91c27a3e4b85906f12e3a9c748b1.txt): {'OK' if m_key and (SITE_DIR / f'{m_key.group(1)}.txt').exists() else 'FAIL'}")
     print(f"  2. Validated Schema.org JSON-LD Graphs Across _site/:         {jsonld_pages} blocks (0 syntax errors)" if not any('JSON-LD' in x for x in issues) else f"  2. JSON-LD Errors Found: {issues}")
-    print(f"  3. Blog Posts With Query Fan-Out Keywords & Visible Recency:  keywords={post_keywords_jsonld}/25 | visible_updated_date={post_updated_dom}/25")
-    print(f"  4. /collaborate/ Transactional Schema & Buyer Matrix:         offers={collab_offers} | faqs={collab_faqs} | buyer_personas={len(agent_ctx.get('buyer_recommendation_matrix', []))}")
-    print(f"  5. /publications/ & agent-context.json Dataset Parity:        jsonld_datasets={pub_datasets}/6 | agent_ctx_datasets={len(agent_ctx.get('datasets', []))}/6")
-    print(f"  6. Total AEO Audit Issues:                                    {len(issues)}")
+    print(f"  3. Review-Snippet & Video Scoping (No Informational Leaks):   review_pages={sorted(review_snippet_pages)} | video_pages={len(video_object_pages)}")
+    print(f"  4. Deduplicated Dataset & Book Hub Scholar Pairing:           canonical_datasets={canonical_datasets}/6 | book_hub_scholar={'OK' if book_hub_scholar_ok else 'FAIL'}")
+    print(f"  5. Blog Posts With Query Fan-Out Keywords & Visible Recency:  keywords={post_keywords_jsonld}/25 | visible_updated_date={post_updated_dom}/25")
+    print(f"  6. /collaborate/ Transactional Schema & Buyer Matrix:         offers={collab_offers} | faqs={collab_faqs} | buyer_personas={len(agent_ctx.get('buyer_recommendation_matrix', []))}")
+    print(f"  7. Total GSC/AEO Audit Issues:                                {len(issues)}")
     for iss in issues:
         print(f"       ISSUE: {iss}")
 

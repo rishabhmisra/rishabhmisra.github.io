@@ -1,0 +1,128 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>{{ site.url }}/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>{{ site.url }}/images/Headshot.jpg</image:loc>
+      <image:title>Rishabh Misra - Principal ML Architect at Atlassian and Founder of Afterdays</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{ site.url }}/collaborate/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>{{ site.url }}/images/work/afterdays-ai-aspire.jpg</image:loc>
+      <image:title>Afterdays Enterprise AI Advisory and AI Aspire Partnership by Rishabh Misra</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{ site.url }}/aboutme/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>{{ site.url }}/images/Headshot.jpg</image:loc>
+      <image:title>Rishabh Misra - Principal ML Architect, AI Researcher and Author</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{ site.url }}/experience/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/reviews/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/publications/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/sculpting-data-for-ml/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <image:image>
+      <image:loc>{{ site.url }}/images/book/sculpting-data-cover.jpg</image:loc>
+      <image:title>Sculpting Data for ML: The First Act of Machine Learning by Rishabh Misra and Jigyasa Grover</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>{{ site.url }}/features/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/blog/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/labs/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/labs/semantic-id-explainer/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/labs/survive-10m-qps/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/labs/gpu-roofline-margin-calculator/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/labs/llm-judge-bias-auditor/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/labs/acl-rag-hnsw-explorer/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/datasets/driftsid-bench/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/datasets/news-category-dataset/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/datasets/sarcasm-headlines-dataset/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/datasets/politifact-fact-check-dataset/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/datasets/clothing-fit-dataset/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/datasets/imdb-spoiler-dataset/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/foreword-by-julian-mcauley.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/foreword-by-laurence-moroney.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>{{ site.url }}/foreword-by-mengting-wan.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+{% for post in site.posts %}{% assign post_mod = post.last_modified_at | default: post.date | date_to_xmlschema | slice: 0, 10 %}  <url>
+    <loc>{{ site.url }}{{ post.url }}</loc>
+    <lastmod>{{ post_mod }}</lastmod>{% if post.image %}{% assign p_ext = post.image | slice: -4, 4 | downcase %}{% if p_ext == ".svg" %}{% assign p_img = post.image | replace: "/images/blog/", "/images/blog/og/" | replace: ".svg", ".png" %}{% else %}{% assign p_img = post.image %}{% endif %}
+    <image:image>
+      <image:loc>{{ site.url }}{{ p_img }}</image:loc>
+      <image:title>{{ post.title | strip_html | strip | escape }}</image:title>
+    </image:image>{% endif %}
+  </url>
+{% endfor %}</urlset>

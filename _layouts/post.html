@@ -29,8 +29,9 @@ layout: default
   </header>
 
   {% if page.image and page.show_hero %}
+  {% capture hero_alt %}{{ page.image_alt | default: page.summary | default: page.title | strip_html | strip_newlines | strip | truncate: 155 }}{% endcapture %}
   <figure class="post-hero-figure">
-    <img src="{{ site.baseurl }}{{ page.image }}" alt="{{ page.title | strip_html | escape }}" width="800" height="450"
+    <img src="{{ site.baseurl }}{{ page.image }}" alt="{{ hero_alt | escape }}" width="800" height="450"
       fetchpriority="high" decoding="async">
   </figure>
   {% endif %}

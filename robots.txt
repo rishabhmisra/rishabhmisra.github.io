@@ -36,6 +36,8 @@ Allow: /agent-context.json
 Allow: /feed.xml
 Allow: /sitemap.xml
 Disallow: /404.html
+Disallow: /Rishabh_Misra_Resume*.pdf
+Disallow: /assets/pdfs/
 
 # 2. AI Search Engines, GTM Outreach Agents & Live Grounding Fetchers (GEO)
 User-agent: Claude-SearchBot
@@ -114,6 +116,8 @@ Allow: /agent-context.json
 Allow: /feed.xml
 Allow: /sitemap.xml
 Disallow: /404.html
+Disallow: /Rishabh_Misra_Resume*.pdf
+Disallow: /assets/pdfs/
 
 Sitemap: https://rishabhmisra.github.io/sitemap.xml
 

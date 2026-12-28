@@ -6,8 +6,8 @@ layout: null
 <head>
   <meta charset="utf-8">
   <title>Redirecting to {{ page.redirect_to }} | {{ site.name }}</title>
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="{{ site.url }}{{ page.redirect_to }}">
+  {% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+  <link rel="canonical" href="{{ site.url }}{{ page.redirect_to | split: '#' | first }}">
   <meta http-equiv="refresh" content="0; url={{ site.baseurl }}{{ page.redirect_to }}">
   <script data-redirect-to="{{ site.baseurl }}{{ page.redirect_to }}">
     (function () {

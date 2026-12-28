@@ -81,6 +81,7 @@ permalink: /agent-context.json
     "about": "https://rishabhmisra.github.io/aboutme/",
     "experience": "https://rishabhmisra.github.io/experience/",
     "publications_and_datasets": "https://rishabhmisra.github.io/publications/",
+    "sculpting_data_for_ml_book_hub": "https://rishabhmisra.github.io/sculpting-data-for-ml/",
     "blog": "https://rishabhmisra.github.io/blog/",
     "interactive_labs": "https://rishabhmisra.github.io/labs/",
     "media_features": "https://rishabhmisra.github.io/features/",
@@ -174,6 +175,8 @@ permalink: /agent-context.json
     ],
     "year": 2021,
     "isbn": "979-8585463570",
+    "hub_url": "https://rishabhmisra.github.io/sculpting-data-for-ml/",
+    "sample_pdf_url": "https://rishabhmisra.github.io/Sculpting_Data_for_ML.pdf",
     "url": "https://www.amazon.com/Sculpting-Data-ML-Machine-Learning-ebook/dp/B08RN47C5T",
     "adopted_by": [
       "Cornell University / Cornell Tech Machine Learning course reading list (Prof. Angelique Taylor, Ph.D.)",

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Collaborate - AI Go-To-Market (GTM), Creator Media Kit, Advisory & Speaking
+title: AI Advisory, Corporate Training, Benchmarks & Speaking
 description: "Partner with Rishabh Misra (Principal ML Architect at Atlassian, SF Bay Area) via Afterdays: Enterprise AI Training (with AI Aspire by Andrew Ng), Fractional ML Advisory, VC Technical Due Diligence, Fixed-Fee B2B AI GTM & Benchmarks ($500+), Keynotes, and 1:1 Mentorship."
 permalink: /collaborate/
 last_modified_at: 2026-12-27

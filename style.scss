@@ -2798,12 +2798,20 @@
         white-space: normal;
       }
 
-      tbody td[data-col="Type"]::before {
-        content: "Type: ";
+      tbody td[data-col="Type"]::before,
+      tbody td[data-col="Focus"]::before {
         font-family: var(--font-mono);
         font-size: 0.7rem;
         font-weight: 600;
         color: var(--ink-tertiary);
+      }
+
+      tbody td[data-col="Type"]::before {
+        content: "Type: ";
+      }
+
+      tbody td[data-col="Focus"]::before {
+        content: "Focus: ";
       }
     }
   }
@@ -2928,66 +2936,66 @@
         color: var(--ink-secondary);
       }
     }
+  }
 
-    .dataset-funnel-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 1.15rem;
-      row-gap: 0;
-      margin-block-end: 1.15rem;
+  .dataset-funnel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.15rem;
+    row-gap: 0;
+    margin-block-end: 1.15rem;
 
-      @include tablet {
-        grid-template-columns: 1fr;
-        row-gap: 1rem;
-      }
+    @include tablet {
+      grid-template-columns: 1fr;
+      row-gap: 1rem;
+    }
+  }
+
+  .dataset-funnel-card {
+    grid-row: span 4;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: subgrid;
+    padding: 1.3rem 1.35rem;
+    min-inline-size: 0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+
+    @include tablet {
+      grid-row: auto;
+      display: flex;
+      flex-direction: column;
     }
 
-    .dataset-funnel-card {
-      grid-row: span 4;
-      display: grid;
-      grid-template-rows: auto auto 1fr auto;
-      grid-template-rows: subgrid;
-      padding: 1.3rem 1.35rem;
-      min-inline-size: 0;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-xs);
+    .df-kicker {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+      margin-block-end: 0.3rem;
+    }
 
-      @include tablet {
-        grid-row: auto;
-        display: flex;
-        flex-direction: column;
-      }
+    h3 {
+      font-size: 1.02rem;
+      line-height: 1.3;
+      margin: 0 0 0.45rem;
+    }
 
-      .df-kicker {
-        font-family: var(--font-sans);
-        font-size: 0.76rem;
-        font-weight: 600;
-        color: var(--brand-accent);
-        margin-block-end: 0.3rem;
-      }
+    p {
+      font-size: 0.835rem;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+      flex: 1;
+      margin: 0 0 1.1rem;
+    }
 
-      h3 {
-        font-size: 1.02rem;
-        line-height: 1.3;
-        margin: 0 0 0.45rem;
-      }
-
-      p {
-        font-size: 0.835rem;
-        color: var(--ink-secondary);
-        line-height: 1.58;
-        flex: 1;
-        margin: 0 0 1.1rem;
-      }
-
-      a {
-        justify-self: start;
-        align-self: start;
-        padding: 0.58rem 1.05rem;
-        font-size: 0.825rem;
-      }
+    a {
+      justify-self: start;
+      align-self: start;
+      padding: 0.58rem 1.05rem;
+      font-size: 0.825rem;
     }
   }
 
@@ -3007,8 +3015,8 @@
         grid-column: span 2;
       }
 
-      > .dataset-other-pill:nth-child(4),
-      > .dataset-other-pill:nth-child(5) {
+      > .dataset-other-pill:nth-child(4):nth-last-child(2),
+      > .dataset-other-pill:nth-child(5):last-child {
         grid-column: span 3;
       }
 
@@ -3016,8 +3024,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
 
         > .dataset-other-pill,
-        > .dataset-other-pill:nth-child(4),
-        > .dataset-other-pill:nth-child(5) {
+        > .dataset-other-pill:nth-child(4):nth-last-child(2),
+        > .dataset-other-pill:nth-child(5):last-child {
           grid-column: span 1;
         }
 
@@ -3030,8 +3038,8 @@
         grid-template-columns: 1fr;
 
         > .dataset-other-pill,
-        > .dataset-other-pill:nth-child(4),
-        > .dataset-other-pill:nth-child(5) {
+        > .dataset-other-pill:nth-child(4):nth-last-child(2),
+        > .dataset-other-pill:nth-child(5):last-child {
           grid-column: span 1;
         }
       }

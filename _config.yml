@@ -76,7 +76,6 @@ repository: rishabhmisra/rishabhmisra.github.io
 
 # Use the following plug-ins
 plugins:
-  - jekyll-sitemap
   - jekyll-feed
   - jekyll-jupyter-notebook
   - jekyll-seo-tag

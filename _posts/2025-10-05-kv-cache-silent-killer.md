@@ -2,14 +2,15 @@
 layout: post
 type: blog
 title: "KV Cache: The Silent Killer of Your Inference Budget"
+description: "Exact LLM KV-cache byte formula & 8K-to-128K context window size table (8B/70B MHA vs. GQA vs. O(1) sliding-window & MLA), PagedAttention fragmentation & interactive VRAM calculator."
 comments: true
 mathjax: true
 summary: "Derive the exact KV-cache memory equation on a 70B LLM, see why Grouped-Query Attention cuts VRAM 8x, and understand how contiguous allocation turns H100s into Swiss cheese."
 image: "/images/blog/kv-cache-budget.svg"
 show_hero: true
 executable_figure: true
-last_modified_at: 2026-12-26
-keywords: ["LLM KV cache memory formula", "Grouped-Query Attention GQA vs MHA", "Multi-Head Latent Attention MLA", "70B LLM VRAM sizing calculator", "H100 HBM memory bandwidth bottleneck"]
+last_modified_at: 2026-12-27
+keywords: ["LLM KV cache memory formula", "128k context window in bytes", "O(1) sliding window KV cache", "Grouped-Query Attention GQA vs MHA", "Multi-Head Latent Attention MLA", "70B LLM VRAM sizing calculator"]
 ---
 
 Nearly every team scaling a Large Language Model (LLM) hits the same wall: a Retrieval-Augmented Generation (RAG) assistant runs smoothly on short demo prompts, then crashes the entire GPU cluster with an Out-Of-Memory (OOM) error the moment concurrent users paste 10-page documents. The culprit is rarely the static model weights. The memory tax eating your inference budget under load is the **Key-Value (KV) cache**.
@@ -34,6 +35,62 @@ Here $L$ is the number of layers, $H_{\mathrm{kv}}$ is the number of Key-Value a
 *   **Grouped-Query Attention (GQA, $H_{\mathrm{kv}} = 8$):** Sharing 8 KV heads across 64 Query heads (as in Llama-3-70B) cuts the cache footprint $8\times$ to **328 KB / token**, or **2.68 GB** per 8,192-token request. Even with GQA, however, 32 concurrent 8K-token sessions require **85.8 GB** of dynamic KV state on top of 140 GB of static weights - instantly saturating a 2x80 GB node and forcing a 4-GPU topology unless you optimize both allocation and precision.
 
 {% include executable-figure.html type="kv-cache-math" %}
+
+### Quick Reference: 8K to 128K Context Window KV-Cache Size in Bytes & GB
+
+When sizing long-context RAG or agent sessions (such as calculating a **128K context window in bytes**), multiplying per-token KV state across $131,072$ tokens reveals why naive full-attention caching hits HBM walls long before model weights do - and why architectures requiring bounded **$\mathcal{O}(1)$ KV-cache memory** pair global layers with fixed sliding-window attention (capping cached state at window $W$, e.g., $W = 4{,}096$ tokens regardless of total prompt length) or low-rank **Multi-Head Latent Attention (MLA)**:
+
+<div tabindex="0" role="region" aria-labelledby="kv-byte-ref-caption" class="table-wrapper">
+  <table>
+    <caption id="kv-byte-ref-caption" class="visually-hidden">Per-request KV-cache size in bytes and gigabytes from 8K to 128K context windows across MHA, GQA, FP8, and O(1) sliding window architectures</caption>
+    <thead>
+      <tr>
+        <th scope="col">Model &amp; KV precision</th>
+        <th scope="col">Bytes / token</th>
+        <th scope="col">8K context</th>
+        <th scope="col">32K context</th>
+        <th scope="col">128K context (131,072 tok)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">70B MHA (FP16, 64 KV heads)</th>
+        <td>2,621,440 B (2.62 MB)</td>
+        <td>21.47 GB</td>
+        <td>85.90 GB</td>
+        <td>343.60 GB (3.44e11 B)</td>
+      </tr>
+      <tr>
+        <th scope="row">70B GQA (FP16, 8 KV heads)</th>
+        <td>327,680 B (327.7 KB)</td>
+        <td>2.68 GB</td>
+        <td>10.74 GB</td>
+        <td>42.95 GB (4.29e10 B)</td>
+      </tr>
+      <tr>
+        <th scope="row">70B GQA (FP8 KV cache)</th>
+        <td>163,840 B (163.8 KB)</td>
+        <td>1.34 GB</td>
+        <td>5.37 GB</td>
+        <td>21.47 GB (2.15e10 B)</td>
+      </tr>
+      <tr>
+        <th scope="row">8B GQA (FP16, 32 layers, 8 KV heads)</th>
+        <td>131,072 B (131.1 KB)</td>
+        <td>1.07 GB</td>
+        <td>4.29 GB</td>
+        <td>17.18 GB (1.72e10 B)</td>
+      </tr>
+      <tr>
+        <th scope="row">70B Sliding-Window O(1) cap (W = 4,096, GQA FP16)</th>
+        <td>327,680 B up to W</td>
+        <td>1.34 GB (capped)</td>
+        <td>1.34 GB (O(1) capped)</td>
+        <td>1.34 GB (O(1) capped)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ## Why Contiguous Allocation Wastes Over Half Your VRAM
 
