@@ -33,6 +33,8 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "url": "https://rishabhmisra.github.io/datasets/driftsid-bench/",
   "sameAs": [
+    "https://arxiv.org/abs/2612.42339",
+    "https://doi.org/10.48550/arXiv.2612.42339",
     "https://huggingface.co/datasets/rishabhmisra/driftsid-bench",
     "https://github.com/rishabhmisra/DriftSID-Bench",
     "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
@@ -54,7 +56,7 @@
     "Sequential Recommendation",
     "Croissant"
   ],
-  "citeAs": "@article{misra2026driftsidbench,\n  title={DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation},\n  author={Misra, Rishabh},\n  year={2026},\n  url={https://rishabhmisra.github.io/datasets/driftsid-bench/}\n}",
+  "citeAs": "@article{misra2026driftsidbench,\n  title={DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation},\n  author={Misra, Rishabh},\n  journal={arXiv preprint arXiv:2612.42339},\n  year={2026},\n  eprint={2612.42339},\n  archivePrefix={arXiv},\n  primaryClass={cs.IR},\n  doi={10.48550/arXiv.2612.42339},\n  url={https://arxiv.org/abs/2612.42339}\n}",
   "rai:dataCollection": "Compiled from permissively licensed public datasets: RentTheRunway (CC BY 4.0, Misra et al. RecSys 2018), IMDb Movie Reviews & Metadata (CC BY 4.0 academic release, Misra 2019; downstream users should respect IMDb non-commercial research terms where applicable), and OpenAlex Artificial Intelligence Works 2019-2026 (CC0-1.0).",
   "rai:dataPreprocessingProtocol": "Timestamp-atomic 12-window chronological partitioning (max(ts in T_k) < min(ts in T_{k+1})). Fashion launch-day text excludes biometric user body types and derives strictly from intrinsic catalog attributes and held-out non-benchmark users at <= launch timestamp (0% active target-review leakage). Knowledge citations enforce strict temporal causality (cited_pub_date < citing_pub_date).",
   "rai:dataUseCases": "Evaluating Semantic-ID tokenizers (RQ-KMeans, RQ-VAE, SRQ-VAE/SIGER, Hybrid Collab-SID), continuous dense semantic retrieval (Dense-SASRec), and generative sequential recommenders under multi-year catalog drift.",

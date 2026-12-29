@@ -1,8 +1,12 @@
 {% assign clean_page_title = page.title | default: "" | strip_html | strip %}
 {% if clean_page_title != "" %}
-{% capture seo_title %}{{ clean_page_title }} | {{ site.name }}{% endcapture %}
+{% if clean_page_title contains site.name %}
+{% assign seo_title = clean_page_title %}
 {% else %}
-{% capture seo_title %}{{ site.name }} - Principal ML Architect, AI Educator & Strategic Advisor{% endcapture %}
+{% capture seo_title %}{{ clean_page_title }} | {{ site.name }}{% endcapture %}
+{% endif %}
+{% else %}
+{% capture seo_title %}{{ site.name }} - Principal ML Architect, AI Educator & Advisor{% endcapture %}
 {% endif %}
 {% assign default_geo_desc = "Rishabh Misra is a Principal ML Architect at Atlassian (Search & Intelligence, Rovo AI:
 Work-Activity Foundation Models, Generative RecSys & Agentic Routing; ex-Twitter, Attentive, Amazon), Founder of
@@ -131,7 +135,9 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
 <meta name="citation_public_url" content="https://rishabhmisra.github.io/sculpting-data-for-ml/">{% elsif canonical_path == "/datasets/driftsid-bench/" %}
 <meta name="citation_title" content="DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation">
 <meta name="citation_author" content="Misra, Rishabh">
-<meta name="citation_publication_date" content="2026/12">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_arxiv_id" content="2612.42339">
+<meta name="citation_doi" content="10.48550/arXiv.2612.42339">
 <meta name="citation_pdf_url" content="https://rishabhmisra.github.io/DriftSID_Bench.pdf">
 <meta name="citation_public_url" content="https://rishabhmisra.github.io/datasets/driftsid-bench/">{% endif %}
 
@@ -146,7 +152,21 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "givenName": "Rishabh",
         "familyName": "Misra",
         "url": "https://rishabhmisra.github.io/",
-        "image": "https://rishabhmisra.github.io/images/Headshot.jpg",
+        "image": {
+          "@type": "ImageObject",
+          "@id": "https://rishabhmisra.github.io/#headshot",
+          "url": "https://rishabhmisra.github.io/images/Headshot.jpg",
+          "contentUrl": "https://rishabhmisra.github.io/images/Headshot.jpg",
+          "width": 1180,
+          "height": 1080,
+          "caption": "Rishabh Misra - Principal ML Architect at Atlassian, Founder of Afterdays, and Co-Author of Sculpting Data for ML",
+          "representativeOfPage": {% if canonical_path == "/" or canonical_path == "/aboutme/" %}true{% else %}false{% endif %},
+          "creator": { "@id": "https://rishabhmisra.github.io/#person" },
+          "creditText": "Rishabh Misra (rishabhmisra.github.io)",
+          "copyrightNotice": "Copyright Rishabh Misra",
+          "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "acquireLicensePage": "https://rishabhmisra.github.io/collaborate/#media-kit"
+        },
         "email": "mailto:rishabhmisra33@gmail.com",
         "homeLocation": {
           "@type": "Place",
@@ -169,7 +189,7 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
           }
         },
         "jobTitle": "Principal ML Architect (Search & Intelligence, Rovo AI) & Founder, Afterdays (AI Advisory, Corporate AI Training & Technical Education)",
-        "description": "Principal ML Architect at Atlassian (Search & Intelligence, Rovo AI) conceiving and scaling Atlassian's horizontal Work-Activity Foundation Model (>100x RQ-VAE Semantic-ID compression, >95% GPU utilization, >15x faster inference, 2x-3x recommendation engagement), sub-100ms NL Search & Rovo Chat personalization, and post-trained open-weight LLM agentic routing (>90% routing cost reduction, 60-80%+ unit-cost savings) across 8+ Research, Search, Rovo AI, Platform, and Product organizations. Founder of Afterdays - AI consulting, enterprise enablement, technical education, and B2B AI Go-To-Market (GTM) & developer marketing creator practice closely partnering with AI Aspire (by Andrew Ng), Udacity, LinkedIn Learning, Interview Kickstart, and Passionfroot, and advising 50+ organizations (193K+ annual LinkedIn impressions across 9.1K+ followers [70% Senior+], active on X @rishabh_misra_, 135K+ Towards Data Science views). Former Staff ML Tech Lead at Attentive, Senior ML Tech Lead at Twitter (10M+ QPS ranking), and ML Engineer at Amazon. UC San Diego MS CS alumnus, US Government recognized (EB-1) researcher, and co-author of Sculpting Data for ML (1,300+ citations, h-index 13, 204K+ Kaggle downloads, 1.19M+ dataset views).",
+        "description": "Principal ML Architect at Atlassian (Search & Intelligence, Rovo AI) conceiving and scaling Atlassian's horizontal Work-Activity Foundation Model (>100x RQ-VAE Semantic-ID compression, >95% GPU utilization, >15x faster inference, 2x-3x recommendation engagement), sub-100ms NL Search & Rovo Chat personalization, and post-trained open-weight LLM agentic routing (>90% routing cost reduction, 60-80%+ unit-cost savings) across 8+ Research, Search, Rovo AI, Platform, and Product organizations. Founder of Afterdays - AI consulting, enterprise enablement, technical education, and B2B AI Go-To-Market (GTM) & developer marketing creator practice closely partnering with AI Aspire (by Andrew Ng), Udacity, LinkedIn Learning, Interview Kickstart, and Passionfroot, advising 50+ organizations, and publishing Sculpting Intelligence by Afterdays on Substack (193K+ annual LinkedIn impressions across 9.1K+ followers [70% Senior+], active on X @rishabh_misra_, 135K+ Towards Data Science views). Former Staff ML Tech Lead at Attentive, Senior ML Tech Lead at Twitter (10M+ QPS ranking), and ML Engineer at Amazon. UC San Diego MS CS alumnus, US Government recognized (EB-1) researcher, co-author of Sculpting Data for ML (1,300+ citations, h-index 13, 204K+ Kaggle downloads, 1.19M+ dataset views), and featured in TechCrunch, NBC, Gizmodo, and Yahoo Finance.",
         "disambiguatingDescription": "Rishabh Misra (spelled M-i-s-r-a), Principal ML Architect at Atlassian, Founder of Afterdays, ex-Attentive, ex-Twitter, ex-Amazon, UC San Diego M.S. CS alumnus (advised by Prof. Julian McAuley), and author of Sculpting Data for ML. Distinct from Rishabh Mishra (@RishabhMishraOfficial, data analytics YouTuber) and Rishabh Mishra at Whatfix.",
         "worksFor": [
           {
@@ -358,7 +378,8 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
           "creator": { "@id": "https://rishabhmisra.github.io/#person" },
           "creditText": "Rishabh Misra (rishabhmisra.github.io)",
           "copyrightNotice": "Copyright Rishabh Misra",
-          "acquireLicensePage": "https://rishabhmisra.github.io/collaborate/"
+          "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "acquireLicensePage": "https://rishabhmisra.github.io/collaborate/#media-kit"
         },{% if page.keywords %}
         "keywords": {{ page.keywords | jsonify }},{% endif %}
         "author": {
@@ -406,6 +427,9 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "description": {{ seo_description | jsonify }},
         "dateModified": {{ seo_date_modified | jsonify }},
         "inLanguage": "en-US",
+        "primaryImageOfPage": {
+          "@id": "https://rishabhmisra.github.io/#headshot"
+        },
         "mainEntity": {
           "@id": "https://rishabhmisra.github.io/#person"
         },
@@ -551,6 +575,17 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
       },
       {
         "@type": "ScholarlyArticle",
+        "headline": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation",
+        "datePublished": "2026-12-25",
+        "identifier": "arXiv:2612.42339",
+        "url": "https://arxiv.org/abs/2612.42339",
+        "sameAs": "https://doi.org/10.48550/arXiv.2612.42339",
+        "author": [
+          { "@id": "https://rishabhmisra.github.io/#person" }
+        ]
+      },
+      {
+        "@type": "ScholarlyArticle",
         "headline": "Sarcasm Detection using News Headlines Dataset",
         "datePublished": "2023-02",
         "isPartOf": { "@type": "Periodical", "name": "AI Open" },
@@ -665,7 +700,8 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
         "name": {{ ds_schema.name | jsonify }},
         "description": {{ ds_schema.subtext | jsonify }},
         "url": {{ canonical_url | jsonify }},
-        "sameAs": [
+        "sameAs": [{% if ds_schema.primary_cta_url and ds_schema.primary_cta_url != ds_schema.kaggle_url %}
+          {{ ds_schema.primary_cta_url | jsonify }},{% endif %}
           {{ ds_schema.kaggle_url | jsonify }},
           {{ ds_schema.paper_url | jsonify }}
         ],
@@ -1012,7 +1048,10 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
           "contentUrl": {{ seo_image | jsonify }},
           "caption": {{ seo_description | jsonify }},
           "creator": { "@id": "https://rishabhmisra.github.io/#person" },
-          "creditText": "Rishabh Misra (rishabhmisra.github.io)"
+          "creditText": "Rishabh Misra (rishabhmisra.github.io)",
+          "copyrightNotice": "Copyright Rishabh Misra",
+          "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+          "acquireLicensePage": "https://rishabhmisra.github.io/collaborate/#media-kit"
         },{% if page.keywords %}
         "keywords": {{ page.keywords | jsonify }},{% endif %}
         "author": { "@id": "https://rishabhmisra.github.io/#person" },

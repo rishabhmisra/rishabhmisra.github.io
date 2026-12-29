@@ -4,7 +4,7 @@ dataset_slug: driftsid-bench
 title: "DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark"
 description: "Open-source 3-domain, 12-window causal benchmark (400K interactions, 23K users, 12.3K items, 57% catalog churn) for Semantic-ID codebook drift and cold-start generative recommendation."
 permalink: /datasets/driftsid-bench/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-29
 ---
 
 <div class="dataset-adoptions-card" style="margin-block-end: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem 1.5rem;">

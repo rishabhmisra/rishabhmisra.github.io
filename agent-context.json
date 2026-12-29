@@ -4,7 +4,7 @@ permalink: /agent-context.json
 ---
 {
   "schema_version": "1.5",
-  "last_updated": "2026-12-27",
+  "last_updated": "2026-12-29",
   "generated_by": "Jekyll static build for rishabhmisra.github.io",
   "canonical_url": "https://rishabhmisra.github.io/agent-context.json",
   "llms_txt": "https://rishabhmisra.github.io/llms.txt",
@@ -228,6 +228,13 @@ permalink: /agent-context.json
   ],
   "selected_publications": [
     {
+      "title": "DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation",
+      "venue": "arXiv:2612.42339",
+      "year": 2026,
+      "doi": "10.48550/arXiv.2612.42339",
+      "url": "https://arxiv.org/abs/2612.42339"
+    },
+    {
       "title": "Keeping it Low-Key: Modern-Day Approaches to Privacy-Preserving Machine Learning",
       "venue": "Springer Nature - Data Protection in a Post-Pandemic Society",
       "year": 2023,
@@ -277,10 +284,12 @@ permalink: /agent-context.json
   "datasets": [
     {
       "name": "DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark",
-      "description": "396,166 longitudinal interactions across 3 domains and 12 windows measuring RQ-VAE Semantic-ID codebook drift (57.3% post-cutoff catalog churn) and 83,304 Day-0 cold-start item events (Croissant 1.0)",
+      "description": "396,166 longitudinal interactions across 3 domains and 12 windows measuring RQ-VAE Semantic-ID codebook drift (57.3% post-cutoff catalog churn) and 83,304 Day-0 cold-start item events (Croissant 1.0, arXiv:2612.42339)",
       "url": "https://rishabhmisra.github.io/datasets/driftsid-bench/",
       "huggingface_url": "https://huggingface.co/datasets/rishabhmisra/driftsid-bench",
-      "kaggle_url": "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
+      "kaggle_url": "https://www.kaggle.com/datasets/rmisra/driftsid-bench",
+      "citation_url": "https://arxiv.org/abs/2612.42339",
+      "doi": "10.48550/arXiv.2612.42339"
     },
     {
       "name": "News Category Dataset",

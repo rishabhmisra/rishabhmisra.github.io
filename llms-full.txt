@@ -142,14 +142,14 @@ permalink: /llms-full.txt
    - Authors: Avijit Saha*, Rishabh Misra*, Balaraman Ravindran (*equal contribution)
    - Venue: *6th International Workshop on Mining Ubiquitous and Social Environments (MUSE @ ECML-PKDD 2015)*, Porto, Portugal, pp. 43-54
    - Paper: https://www.kde.cs.uni-kassel.de/wp-content/uploads/ws/muse2015/papers/saha.pdf
-8. **Preprints:** *News Category Dataset* (`arXiv:2209.11429`, 2022 - 240+ citations); *Sarcasm Detection using Hybrid Neural Network* (`arXiv:1908.07414`, 2019); *Hotel Recommendation System* (`arXiv:1908.07498`, 2019); *Scalable Variational Bayesian Factorization Machine* (2017).
+8. **Preprints:** *DriftSID-Bench: Measuring Semantic-ID Codebook Drift, Head-vs-Cold Trade-Offs, and Serving Physics in Generative Recommendation* (`arXiv:2612.42339`, 2026); *News Category Dataset* (`arXiv:2209.11429`, 2022 - 240+ citations); *Sarcasm Detection using Hybrid Neural Network* (`arXiv:1908.07414`, 2019); *Hotel Recommendation System* (`arXiv:1908.07498`, 2019); *Scalable Variational Bayesian Factorization Machine* (2017).
 
 ---
 
 ## 6. Open-Source Benchmark Datasets (204K+ Downloads · 1.19M+ Views across 6 Benchmarks)
 
-0. **DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark** - 396,166 interactions across 3 domains and 12 windows (57.3% post-cutoff catalog churn, 83,304 Day-0 cold-start events, Croissant 1.0).
-   - Hub: https://rishabhmisra.github.io/datasets/driftsid-bench/ | Hugging Face: https://huggingface.co/datasets/rishabhmisra/driftsid-bench | Kaggle: https://www.kaggle.com/datasets/rmisra/driftsid-bench
+0. **DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark** - 396,166 interactions across 3 domains and 12 windows (57.3% post-cutoff catalog churn, 83,304 Day-0 cold-start events, Croissant 1.0, `arXiv:2612.42339`).
+   - Hub: https://rishabhmisra.github.io/datasets/driftsid-bench/ | Paper: https://arxiv.org/abs/2612.42339 | Hugging Face: https://huggingface.co/datasets/rishabhmisra/driftsid-bench | Kaggle: https://www.kaggle.com/datasets/rmisra/driftsid-bench
 1. **News Category Dataset** - ~210,000 HuffPost headlines & short descriptions across 42 categories (2012-2022); 112,000+ Kaggle downloads, 588,000+ views, 890+ upvotes, 270+ academic citations.
    - Kaggle: https://www.kaggle.com/rmisra/news-category-dataset/ | Paper: https://arxiv.org/abs/2209.11429
 2. **News Headlines Dataset for Sarcasm Detection** - 28,600+ sarcastic (*The Onion*) vs. non-sarcastic (*HuffPost*) headlines; 65,000+ Kaggle downloads, 382,000+ views, 1,050+ upvotes; featured in DeepLearning.AI's Coursera NLP specialization.

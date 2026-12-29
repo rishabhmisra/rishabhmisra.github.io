@@ -29,13 +29,13 @@ items:
     extra_cta_url: "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
     extra_cta_label: "Kaggle Dataset ↗"
     kaggle_url: "https://www.kaggle.com/datasets/rmisra/driftsid-bench"
-    paper_url: "/DriftSID_Bench.pdf"
-    paper_label: "Specification Paper (PDF) ↗"
+    paper_url: "https://arxiv.org/abs/2612.42339"
+    paper_label: "arXiv Paper (2612.42339) ↗"
     pdf_url: "/images/datasets/driftsid-bench/croissant.json"
     pdf_label: "Croissant 1.0 JSON-LD ↗"
     mirror_url: "https://github.com/rishabhmisra/DriftSID-Bench"
     mirror_label: "GitHub Code & Harness ↗"
-    identifier: "github:rishabhmisra/DriftSID-Bench"
+    identifier: "arXiv:2612.42339"
     keywords:
       - "generative recommendation benchmark"
       - "semantic ID codebook drift"
@@ -99,8 +99,13 @@ items:
           Codebook Drift, Head-vs-Cold Trade-Offs,
           and Serving Physics in Generative Recommendation},
         author={Misra, Rishabh},
+        journal={arXiv preprint arXiv:2612.42339},
         year={2026},
-        url={https://rishabhmisra.github.io/datasets/driftsid-bench/}
+        eprint={2612.42339},
+        archivePrefix={arXiv},
+        primaryClass={cs.IR},
+        doi={10.48550/arXiv.2612.42339},
+        url={https://arxiv.org/abs/2612.42339}
       }
     course_cta:
       kicker: "Hands-On Generative RecSys Course"
