@@ -329,7 +329,7 @@ last_modified_at: 2026-12-27
             </li>
             <li>
               <strong>Engineering Blog Deep-Dives &amp; Reproducible GitHub Benchmarks</strong>
-              <span>Permanent technical articles on <code>rishabhmisra.github.io</code> and <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}" target="_blank" rel="noopener" data-collab-track="gtm_substack"><em>AI Systems at Scale</em></a> paired with reproducible GPU/LLM/RAG repositories.</span>
+              <span>Permanent technical articles on <code>rishabhmisra.github.io</code> and <a href="{{ site.substack_url | default: 'https://byafterdays.substack.com' }}" target="_blank" rel="noopener" data-collab-track="gtm_substack"><em>Sculpting Intelligence by Afterdays</em></a> paired with reproducible GPU/LLM/RAG repositories.</span>
             </li>
             <li>
               <strong>60-90s Technical Walkthroughs &amp; Virtual Launch Firesides</strong>

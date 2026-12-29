@@ -885,7 +885,7 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('AI Systems at Scale · 8x H100 Serving Simulator', pad, 32);
+    c.fillText('Sculpting Intelligence by Afterdays · 8x H100 Serving Simulator', pad, 32);
 
     var slaPct = ((sim.slaTicksGood / Math.max(1, sim.slaTicksTotal)) * 100).toFixed(1) + '%';
     c.fillStyle = '#64748B';
@@ -1066,7 +1066,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · AI Systems at Scale', LW - pad, LH - 18);
+    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 18);
     c.restore();
   }
 

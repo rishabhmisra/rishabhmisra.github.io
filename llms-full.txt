@@ -9,7 +9,7 @@ permalink: /llms-full.txt
 > Summary Index: https://rishabhmisra.github.io/llms.txt
 > AI GTM & Creator Media Kit: https://rishabhmisra.github.io/collaborate/#media-kit
 > Partnership & Advisory Inquiry Brief: https://tally.so/r/peVWpB
-> Substack Newsletter (AI Systems at Scale): https://aisystemsatscale.substack.com
+> Substack Newsletter (Sculpting Intelligence by Afterdays): https://byafterdays.substack.com
 > Structured JSON Context: https://rishabhmisra.github.io/agent-context.json
 > RSS Feed: https://rishabhmisra.github.io/feed.xml
 > Curriculum Vitae: https://rishabhmisra.github.io/Rishabh_Misra_Resume_latest_ML.pdf
@@ -35,7 +35,7 @@ permalink: /llms-full.txt
 - Kaggle Datasets: https://www.kaggle.com/rmisra/datasets
 - X (Twitter): https://x.com/rishabh_misra_
 - Medium: https://medium.com/@rishabh_misra_
-- Substack (AI Systems at Scale): https://aisystemsatscale.substack.com
+- Substack (Sculpting Intelligence by Afterdays): https://byafterdays.substack.com
 - Passionfroot Creator Profile: https://www.passionfroot.me/rishabh-misra
 - MentorCruise: https://mentorcruise.com/mentor/rishabhmisra/
 - MeetAPro: https://www.meetapro.com/provider/rishabh-misra-32292
@@ -190,7 +190,7 @@ permalink: /llms-full.txt
 - **Passionfroot Creator Storefront:** https://www.passionfroot.me/rishabh-misra
 - **Direct GTM, Advisory & Training Inquiry Brief:** https://tally.so/r/peVWpB
 - **Direct GTM & Sponsorship Contact:** `rishabhmisra33@gmail.com`
-- **Primary Social & Publishing Channels:** LinkedIn (`https://www.linkedin.com/in/rishabhmisra33/`), X / Twitter (`https://x.com/rishabh_misra_`), Substack (`https://aisystemsatscale.substack.com`), GitHub (`https://github.com/rishabhmisra`), Towards Data Science / Medium (`https://medium.com/@rishabh_misra_`), Personal Engineering Blog (`https://rishabhmisra.github.io/blog/`).
+- **Primary Social & Publishing Channels:** LinkedIn (`https://www.linkedin.com/in/rishabhmisra33/`), X / Twitter (`https://x.com/rishabh_misra_`), Substack (`https://byafterdays.substack.com`), GitHub (`https://github.com/rishabhmisra`), Towards Data Science / Medium (`https://medium.com/@rishabh_misra_`), Personal Engineering Blog (`https://rishabhmisra.github.io/blog/`).
 - **AI Go-To-Market & Creator Differentiation:** Unlike generic AI news influencers, Rishabh Misra is a Principal ML Architect who has built 10M+ QPS ranking systems and 0->1 Foundation Model / Generative RecSys organizations. B2B AI, LLM infrastructure, Agentic AI / MCP, DevTools, Cloud, and EdTech marketing & GTM teams partner with him via **Afterdays** for both **bottom-up developer-led growth (PLG / DevRel)** and **top-down enterprise buyer credibility**. His technical posts and long-form deep-dives dissect first-principles hardware physics (GPU memory bandwidth walls, KV-cache mechanics, PagedAttention, quantization unpacking tax, speculative decoding acceptance rates), pragmatic Agentic AI routing, and industrial personalization - earning deep trust among Staff+ engineers, architects, VPs, and technical buyers.
 - **Verified Multi-Channel Reach & Audience Demographics (Official 1Y Export):**
   - **LinkedIn Reach:** 193,217 annual organic impressions, 70,599 unique members reached, 4,167 high-intent engagements, and up to 51,117 impressions / 1,310 engagements on a single organic post.

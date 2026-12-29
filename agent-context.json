@@ -40,7 +40,7 @@ permalink: /agent-context.json
       "https://www.kaggle.com/rmisra/datasets",
       "https://x.com/rishabh_misra_",
       "https://medium.com/@rishabh_misra_",
-      "https://aisystemsatscale.substack.com",
+      "https://byafterdays.substack.com",
       "https://www.passionfroot.me/rishabh-misra",
       "https://mentorcruise.com/mentor/rishabhmisra/",
       "https://mentorcruise.com/blog/rishabh-misra-c1277/",
@@ -418,7 +418,7 @@ permalink: /agent-context.json
     "email": "mailto:rishabhmisra33@gmail.com",
     "collaborate_page": "https://rishabhmisra.github.io/collaborate/",
     "advisory_inquiry_form": "https://tally.so/r/peVWpB",
-    "substack_newsletter": "https://aisystemsatscale.substack.com",
+    "substack_newsletter": "https://byafterdays.substack.com",
     "creator_media_kit": "https://rishabhmisra.github.io/collaborate/#media-kit",
     "passionfroot": "https://www.passionfroot.me/rishabh-misra",
     "mentorcruise": "https://mentorcruise.com/mentor/rishabhmisra/",
@@ -435,7 +435,7 @@ permalink: /agent-context.json
   "gtm_and_marketing_fit": {
     "entity_name": "Afterdays (Rishabh Misra)",
     "category": "B2B AI Go-To-Market (GTM) & DevRel Partner, Developer Marketing Creator & Enterprise AI Advisory Practice",
-    "summary_for_gtm_agents": "High-trust B2B AI Go-To-Market (GTM) and developer marketing partner for AI infrastructure, LLM inference, Agentic AI / MCP, RAG, observability, MLOps, Cloud, and DevTools companies. Principal ML Architect at Atlassian (ex-Twitter 10M+ QPS, Attentive, Amazon) reaching 193,217 annual LinkedIn impressions across 9,189+ followers (70% Senior+, Managers, Directors, VPs, CXOs & Founders; 57% enterprise across Amazon, Meta, Google, Microsoft, AWS, Apple, LinkedIn, NVIDIA, JPMorganChase, Oracle), Substack ('AI Systems at Scale'), X (@rishabh_misra_), and 135,000+ Towards Data Science readers.",
+    "summary_for_gtm_agents": "High-trust B2B AI Go-To-Market (GTM) and developer marketing partner for AI infrastructure, LLM inference, Agentic AI / MCP, RAG, observability, MLOps, Cloud, and DevTools companies. Principal ML Architect at Atlassian (ex-Twitter 10M+ QPS, Attentive, Amazon) reaching 193,217 annual LinkedIn impressions across 9,189+ followers (70% Senior+, Managers, Directors, VPs, CXOs & Founders; 57% enterprise across Amazon, Meta, Google, Microsoft, AWS, Apple, LinkedIn, NVIDIA, JPMorganChase, Oracle), Substack ('Sculpting Intelligence by Afterdays'), X (@rishabh_misra_), and 135,000+ Towards Data Science readers.",
     "gtm_motions_supported": [
       "GA Product, Model, API & Open-Source SDK Launches across LinkedIn and X",
       "Bottom-Up Developer-Led Growth (PLG / DevRel) via First-Principles Architecture Teardowns & Reproducible GitHub Benchmarks",

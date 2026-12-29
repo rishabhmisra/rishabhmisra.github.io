@@ -1019,7 +1019,7 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('AI Systems at Scale · Silicon Roofline & Post-MCP Unit Economics', pad, 31);
+    c.fillText('Sculpting Intelligence by Afterdays · Silicon Roofline & Post-MCP Unit Economics', pad, 31);
 
     c.fillStyle = '#475569';
     c.font = '13px Arial, Helvetica, sans-serif';
@@ -1090,7 +1090,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · AI Systems at Scale', LW - pad, LH - 16);
+    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 16);
     c.restore();
   }
 

@@ -18,8 +18,8 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
       {% assign pub_ymd = page.date | date_to_xmlschema | slice: 0, 10 %}{% if page.last_modified_at %}{% assign mod_iso = page.last_modified_at | date_to_xmlschema %}{% assign mod_ymd = mod_iso | slice: 0, 10 %}{% if mod_ymd > pub_ymd %}<span>Updated <time datetime="{{ mod_iso }}">{{ mod_iso | date: "%b %-d, %Y" }}</time></span>{% endif %}{% endif %}
       <span>{{ read_minutes }} min read</span>
-      <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=post_byline&amp;utm_campaign={{ ref_slug }}"
-        target="_blank" rel="noopener" class="post-meta-dispatch" data-collab-track="post_byline_substack">AI Systems at Scale ↗</a>
+      <a href="{{ site.substack_url | default: 'https://byafterdays.substack.com' }}?utm_source=website&amp;utm_medium=post_byline&amp;utm_campaign={{ ref_slug }}"
+        target="_blank" rel="noopener" class="post-meta-dispatch" data-collab-track="post_byline_substack">Sculpting Intelligence by Afterdays ↗</a>
       <button type="button" class="post-meta-copy-btn post-share-copy" data-copy-url="{{ post_full_url | escape }}">Copy link</button>
     </div>
     <h1 class="post-title">{{ page.title | strip_html }}</h1>
@@ -57,7 +57,7 @@ layout: default
   <aside class="post-architect-dispatch" aria-labelledby="post-dispatch-heading">
     <div class="pad-main">
       <div class="pad-copy">
-        <span class="pad-kicker">AI Systems at Scale (Substack)</span>
+        <span class="pad-kicker">Sculpting Intelligence by Afterdays (Substack)</span>
         <h2 id="post-dispatch-heading" class="pad-title">Get the 3-Page Production AI Architect Reference Pack</h2>
         {% if current_cluster == 'foundations' %}
         <p class="pad-desc">Going from ML fundamentals to billion-user production systems? Subscribe free on Substack for Principal ML architecture breakdowns plus first-principles cheat sheets on GPU roofline physics, 15ms SLM routing, and debiased evaluation.</p>
@@ -66,10 +66,10 @@ layout: default
         {% endif %}
       </div>
       <div class="pad-actions">
-        <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}?utm_source=website&amp;utm_medium=post_pdf_gate&amp;utm_campaign={{ ref_slug }}"
+        <a href="{{ site.substack_url | default: 'https://byafterdays.substack.com' }}?utm_source=website&amp;utm_medium=post_pdf_gate&amp;utm_campaign={{ ref_slug }}"
           target="_blank" rel="noopener" class="btn-solid" data-collab-track="substack_pdf_gate">Get Free PDF via Substack
           <span aria-hidden="true">↗</span></a>
-        <a href="{{ site.substack_url | default: 'https://aisystemsatscale.substack.com' }}/archive?utm_source=website&amp;utm_medium=post_archive&amp;utm_campaign={{ ref_slug }}"
+        <a href="{{ site.substack_url | default: 'https://byafterdays.substack.com' }}/archive?utm_source=website&amp;utm_medium=post_archive&amp;utm_campaign={{ ref_slug }}"
           target="_blank" rel="noopener" class="btn-outline" data-collab-track="substack_archive">Browse Substack Archive
           <span aria-hidden="true">↗</span></a>
       </div>

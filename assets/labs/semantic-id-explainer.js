@@ -1473,7 +1473,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · AI Systems at Scale', LW - pad, LH - 18);
+    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 18);
     c.restore();
   }
 
