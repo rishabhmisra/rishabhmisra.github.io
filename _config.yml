@@ -123,6 +123,7 @@ exclude:
   - scripts/
   - scripts
   - PERSONA.md
+  - DESIGN.md
   - bibliography.bib
   - missing_citations/
   - missing_citations

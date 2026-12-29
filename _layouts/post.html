@@ -37,6 +37,15 @@ layout: default
   {% endif %}
 
   <div class="entry post-prose">
+    <details class="post-outline" id="postOutline" hidden>
+      <summary class="post-outline-summary">
+        <span class="post-outline-title">On this page</span>
+        <span class="post-outline-count" id="postOutlineCount"></span>
+      </summary>
+      <nav aria-label="Article sections">
+        <ol class="post-outline-list" id="postOutlineList"></ol>
+      </nav>
+    </details>
     {{ content }}
   </div>
 
@@ -317,16 +326,162 @@ layout: default
   {% include disqus.html %}
 </div>
 <script fetchpriority="low">
-  document.addEventListener('click', function (e) {
-    var btn = e.target && e.target.closest ? e.target.closest('.post-share-copy') : null;
-    if (!btn || !navigator.clipboard) return;
-    var url = btn.getAttribute('data-copy-url') || window.location.href;
-    navigator.clipboard.writeText(url).then(function () {
-      var prev = btn.textContent;
-      btn.textContent = 'Copied ✓';
-      setTimeout(function () { btn.textContent = prev; }, 1800);
+  (function () {
+    // 1. Share URL copy button in article byline
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.post-share-copy') : null;
+      if (!btn || !navigator.clipboard) return;
+      var url = btn.getAttribute('data-copy-url') || window.location.href;
+      navigator.clipboard.writeText(url).then(function () {
+        var prev = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(function () { btn.textContent = prev; }, 1800);
+      });
     });
-  });
+
+    var prose = document.querySelector('.post-prose');
+    if (!prose) return;
+
+    // 2. Auto-build compact collapsible "On this page" outline for articles with >= 4 h2 sections
+    var outline = document.getElementById('postOutline');
+    var outlineList = document.getElementById('postOutlineList');
+    var outlineCount = document.getElementById('postOutlineCount');
+    var headings = prose.querySelectorAll('h2');
+    if (outline && outlineList && headings.length >= 4) {
+      var usedIds = new Set();
+      headings.forEach(function (h, idx) {
+        var label = (h.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!label) return;
+        if (!h.id) {
+          var base = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('section-' + (idx + 1));
+          var slug = base;
+          var n = 2;
+          while (usedIds.has(slug) || document.getElementById(slug)) {
+            slug = base + '-' + (n++);
+          }
+          h.id = slug;
+        }
+        usedIds.add(h.id);
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = label;
+        li.appendChild(a);
+        outlineList.appendChild(li);
+      });
+      if (outlineList.children.length >= 4) {
+        if (outlineCount) outlineCount.textContent = outlineList.children.length + ' sections';
+        outline.hidden = false;
+      }
+    }
+
+    // 3. Accessible code-block Copy buttons (Modern Web Guidance Invoker Commands + Clipboard + VoiceOver live region)
+    var codeContainers = prose.querySelectorAll('div.highlight, figure.highlight, :scope > pre:not(.highlight)');
+    var copyIconSvg = '<svg viewBox="0 0 20 20" aria-hidden="true" class="icon-copy"><rect x="7" y="7" width="9" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 13H4.4A1.4 1.4 0 0 1 3 11.6V4.4A1.4 1.4 0 0 1 4.4 3h6.2A1.4 1.4 0 0 1 12 4.4V5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+      + '<svg viewBox="0 0 20 20" aria-hidden="true" class="icon-check"><path d="M4.5 10.5l3.6 3.6L15.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    codeContainers.forEach(function (rawBox, idx) {
+      var box = rawBox;
+      if (box.tagName === 'PRE') {
+        var outer = document.createElement('div');
+        outer.className = 'highlight';
+        box.parentNode.insertBefore(outer, box);
+        outer.appendChild(box);
+        box = outer;
+      }
+      var targetEl = box.querySelector('code') || box.querySelector('pre') || box;
+      if (!targetEl || !(targetEl.textContent || '').trim()) return;
+      var snippetId = targetEl.id || ('code-snippet-' + (idx + 1));
+      targetEl.id = snippetId;
+
+      box.classList.add('code-copyable');
+      var wrap = document.createElement('span');
+      wrap.className = 'code-copy-wrap';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy-btn';
+      btn.setAttribute('command', '--copy');
+      btn.setAttribute('commandfor', snippetId);
+      btn.setAttribute('aria-label', 'Copy code snippet ' + (idx + 1));
+      btn.innerHTML = copyIconSvg;
+
+      var tip = document.createElement('span');
+      tip.className = 'code-copy-tip';
+      tip.setAttribute('role', 'status');
+
+      wrap.appendChild(btn);
+      wrap.appendChild(tip);
+      box.insertBefore(wrap, box.firstChild);
+    });
+
+    var timers = new WeakMap();
+    var lastAnnouncement = '';
+
+    function legacyCopy(text) {
+      var prevFocus = document.activeElement;
+      var field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.appendChild(field);
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+        if (prevFocus && prevFocus.focus) prevFocus.focus({ preventScroll: true });
+      }
+    }
+
+    function reportCopy(button, ok) {
+      var tip = button.nextElementSibling;
+      if (!tip) return;
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      var msg = ok ? 'Copied' : 'Copy failed';
+      if (msg === lastAnnouncement) msg += '\u00A0';
+      lastAnnouncement = msg;
+      tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(function () { tip.textContent = msg; });
+      timers.set(button, setTimeout(function () {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        tip.textContent = '';
+      }, 2000));
+    }
+
+    async function performCopy(button, target) {
+      var text = (target.innerText || target.textContent || '').replace(/\n+$/, '');
+      if (!text) return;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('No clipboard');
+        await navigator.clipboard.writeText(text);
+        reportCopy(button, true);
+      } catch (_) {
+        reportCopy(button, legacyCopy(text));
+      }
+    }
+
+    if ('CommandEvent' in window) {
+      document.addEventListener('command', function (ev) {
+        if (ev.command === '--copy' && ev.source && ev.target) {
+          performCopy(ev.source, ev.target);
+        }
+      }, true);
+    } else {
+      document.addEventListener('click', function (ev) {
+        if (ev.defaultPrevented) return;
+        var btn = ev.target && ev.target.closest ? ev.target.closest('button[command="--copy"]') : null;
+        if (!btn) return;
+        var target = document.getElementById(btn.getAttribute('commandfor'));
+        if (target) performCopy(btn, target);
+      });
+    }
+  })();
 </script>
 {% if page.executable_figure %}<script src="{{ site.baseurl }}/assets/labs/inline-executable-figures.js" defer></script>{% endif %}
 {% include mathjax.html %}

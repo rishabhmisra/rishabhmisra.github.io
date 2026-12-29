@@ -27,7 +27,35 @@ and Top 1% cited researcher (1,300+ citations, 204K+ Kaggle downloads)." %}
 {% assign canonical_path = page.url | replace: "index.html", "" %}
 {% capture canonical_url %}{{ site.url }}{{ canonical_path }}{% endcapture %}
 {% assign seo_image_is_og_card = false %}
-{% if page.image %}
+{% assign route_og_rel = page.og_image | default: "" %}
+{% if route_og_rel == "" %}
+{% case canonical_path %}
+{% when "/collaborate/" %}{% assign route_og_rel = "/images/og/collaborate.png" %}
+{% when "/sculpting-data-for-ml/" %}{% assign route_og_rel = "/images/og/sculpting-data-for-ml.png" %}
+{% when "/publications/" %}{% assign route_og_rel = "/images/og/publications.png" %}
+{% when "/reviews/" %}{% assign route_og_rel = "/images/og/reviews.png" %}
+{% when "/experience/" %}{% assign route_og_rel = "/images/og/experience.png" %}
+{% when "/aboutme/" %}{% assign route_og_rel = "/images/og/aboutme.png" %}
+{% when "/features/" %}{% assign route_og_rel = "/images/og/features.png" %}
+{% when "/blog/" %}{% assign route_og_rel = "/images/og/blog.png" %}
+{% when "/labs/" %}{% assign route_og_rel = "/images/og/labs-hub.png" %}
+{% when "/labs/survive-10m-qps/" %}{% assign route_og_rel = "/images/og/lab-survive-10m-qps.png" %}
+{% when "/labs/gpu-roofline-margin-calculator/" %}{% assign route_og_rel = "/images/og/lab-gpu-roofline-margin.png" %}
+{% when "/labs/semantic-id-explainer/" %}{% assign route_og_rel = "/images/og/lab-semantic-id-drift.png" %}
+{% when "/labs/acl-rag-hnsw-explorer/" %}{% assign route_og_rel = "/images/og/lab-acl-rag-hnsw.png" %}
+{% when "/labs/llm-judge-bias-auditor/" %}{% assign route_og_rel = "/images/og/lab-llm-judge-bias.png" %}
+{% when "/datasets/driftsid-bench/" %}{% assign route_og_rel = "/images/og/dataset-driftsid-bench.png" %}
+{% when "/datasets/news-category-dataset/" %}{% assign route_og_rel = "/images/og/dataset-news-category.png" %}
+{% when "/datasets/sarcasm-headlines-dataset/" %}{% assign route_og_rel = "/images/og/dataset-sarcasm-headlines.png" %}
+{% when "/datasets/imdb-spoiler-dataset/" %}{% assign route_og_rel = "/images/og/dataset-imdb-spoiler.png" %}
+{% when "/datasets/clothing-fit-dataset/" %}{% assign route_og_rel = "/images/og/dataset-clothing-fit.png" %}
+{% when "/datasets/politifact-fact-check-dataset/" %}{% assign route_og_rel = "/images/og/dataset-politifact.png" %}
+{% endcase %}
+{% endif %}
+{% if route_og_rel != "" %}
+{% capture seo_image %}{{ site.url }}{{ route_og_rel }}{% endcapture %}
+{% assign seo_image_is_og_card = true %}
+{% elsif page.image %}
 {% assign page_img_ext = page.image | slice: -4, 4 | downcase %}
 {% if page_img_ext == ".svg" %}
 {% assign og_rel_image = page.image | replace: "/images/blog/", "/images/blog/og/" | replace: ".svg", ".png" %}

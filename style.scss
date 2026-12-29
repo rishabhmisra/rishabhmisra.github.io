@@ -77,6 +77,12 @@
       navigation: auto;
     }
 
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.14s;
+      animation-timing-function: var(--ease-out-quart);
+    }
+
     html {
       scroll-behavior: smooth;
     }
@@ -214,6 +220,41 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-block-end: 1px solid var(--border-hairline);
+
+    @media (prefers-reduced-motion: no-preference) {
+      view-transition-name: site-masthead;
+    }
+  }
+
+  .reading-progress-bar {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes grow-reading-progress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .reading-progress-bar {
+        display: block;
+        position: absolute;
+        inset-inline: 0;
+        inset-block-end: -1px;
+        block-size: 2px;
+        background-color: var(--brand-accent);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        pointer-events: none;
+        animation: grow-reading-progress auto linear;
+        animation-timeline: scroll(root block);
+      }
+    }
   }
 
   .masthead {
@@ -1144,30 +1185,134 @@
       flex: 1 1 20rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem 1.55rem;
+      gap: 0.65rem 1.65rem;
       align-items: safe center;
 
       @include mobile {
-        gap: 0.42rem 1.05rem;
+        gap: 0.5rem 1.1rem;
       }
 
       a,
       span.partner-name {
         font-family: var(--font-display);
         font-size: 1.02rem;
-        font-weight: 500;
+        font-weight: 600;
         color: var(--ink-secondary);
         letter-spacing: 0.02em;
         text-decoration: none;
-        transition: color 0.16s ease;
+        transition: color 0.16s ease, opacity 0.16s ease;
 
         @include mobile {
-          font-size: 0.9rem;
+          font-size: 0.88rem;
+        }
+      }
+
+      a.press-mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.34rem;
+        color: var(--ink-secondary);
+        opacity: 0.84;
+        line-height: 1;
+
+        .pm-icon {
+          block-size: 0.92rem;
+          inline-size: auto;
+          flex-shrink: 0;
+
+          @include mobile {
+            block-size: 0.82rem;
+          }
+        }
+
+        &.pm-tc {
+          font-family: var(--font-sans);
+          font-weight: 700;
+          font-size: 0.95rem;
+          letter-spacing: -0.025em;
+        }
+
+        &.pm-gizmodo {
+          font-family: var(--font-sans);
+          font-weight: 700;
+          font-size: 0.86rem;
+          letter-spacing: 0.14em;
+        }
+
+        &.pm-nbc {
+          font-family: var(--font-sans);
+          font-weight: 700;
+          font-size: 0.92rem;
+          letter-spacing: 0.04em;
+        }
+
+        &.pm-sun {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: 0.92rem;
+          letter-spacing: 0.04em;
+          padding: 0.14rem 0.36rem;
+          border: 1.25px solid currentColor;
+          border-radius: 2px;
+        }
+
+        &.pm-yahoo {
+          font-family: var(--font-sans);
+          font-size: 0.95rem;
+          font-weight: 500;
+          letter-spacing: -0.015em;
+
+          em {
+            font-weight: 700;
+            font-style: italic;
+            letter-spacing: -0.03em;
+          }
+        }
+
+        &.pm-toi {
+          font-family: Georgia, "Times New Roman", Times, serif;
+          font-weight: 700;
+          font-size: 0.84rem;
+          letter-spacing: 0.045em;
+        }
+
+        &.pm-lifewire {
+          font-family: var(--font-sans);
+          font-weight: 700;
+          font-size: 0.86rem;
+          letter-spacing: 0.09em;
+        }
+
+        &.pm-reworked {
+          font-family: var(--font-display);
+          font-weight: 600;
+          font-size: 0.95rem;
+          letter-spacing: 0.07em;
+        }
+
+        @include mobile {
+          &.pm-tc,
+          &.pm-yahoo,
+          &.pm-reworked {
+            font-size: 0.84rem;
+          }
+
+          &.pm-nbc,
+          &.pm-sun {
+            font-size: 0.8rem;
+          }
+
+          &.pm-gizmodo,
+          &.pm-toi,
+          &.pm-lifewire {
+            font-size: 0.75rem;
+          }
         }
       }
 
       a:hover {
         color: var(--brand-accent);
+        opacity: 1;
       }
     }
   }
@@ -5218,6 +5363,139 @@
     font-size: 1.0625rem;
     line-height: 1.75;
     color: var(--ink-primary);
+
+    .post-outline {
+      margin-block: 0 1.85rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xs);
+
+      &::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+
+      &:not([open])::details-content {
+        block-size: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        &::details-content {
+          transition:
+            block-size 0.22s var(--ease-out-quart),
+            content-visibility 0.22s allow-discrete,
+            display 0.22s allow-discrete;
+        }
+      }
+
+      .post-outline-summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.72rem 1.05rem;
+        font-family: var(--font-sans);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--ink-primary);
+        cursor: pointer;
+        user-select: none;
+
+        &::-webkit-details-marker {
+          display: none;
+        }
+
+        &::before {
+          content: "";
+          inline-size: 0.95em;
+          block-size: 0.95em;
+          flex-shrink: 0;
+          background-color: var(--ink-tertiary);
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+          -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+          rotate: -90deg;
+
+          @media (prefers-reduced-motion: no-preference) {
+            transition: rotate 0.18s var(--ease-out-quart), background-color 0.16s ease;
+          }
+        }
+
+        &:hover {
+          color: var(--brand-accent);
+
+          &::before {
+            background-color: var(--brand-accent);
+          }
+        }
+      }
+
+      &[open] > .post-outline-summary {
+        border-block-end: 1px solid var(--border-hairline);
+
+        &::before {
+          rotate: 0deg;
+          background-color: var(--brand-accent);
+        }
+      }
+
+      .post-outline-count {
+        margin-inline-start: auto;
+        font-size: 0.76rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-tertiary);
+      }
+
+      .post-outline-list {
+        list-style: none;
+        counter-reset: toc-sec;
+        margin: 0;
+        padding: 0.75rem 1.05rem 0.85rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.42rem 1.25rem;
+
+        @include mobile {
+          grid-template-columns: 1fr;
+        }
+
+        li {
+          counter-increment: toc-sec;
+          margin: 0;
+          min-inline-size: 0;
+        }
+
+        a {
+          display: flex;
+          align-items: baseline;
+          gap: 0.45rem;
+          font-size: 0.835rem;
+          font-weight: 500;
+          line-height: 1.42;
+          color: var(--ink-secondary);
+          text-decoration: none;
+
+          &::before {
+            content: counter(toc-sec) ".";
+            font-variant-numeric: tabular-nums;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--ink-tertiary);
+            flex-shrink: 0;
+          }
+
+          &:hover {
+            color: var(--brand-accent);
+
+            &::before {
+              color: var(--brand-accent);
+            }
+          }
+        }
+      }
+    }
 
     p {
       color: #1E293B;

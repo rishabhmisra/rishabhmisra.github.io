@@ -18,8 +18,18 @@ pre {
 }
 
 div.highlight,
-figure.highlight,
-pre.highlight {
+figure.highlight {
+  margin-block: 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: #0F172A;
+  color: #E2E8F0;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: var(--shadow-sm);
+  overflow: clip;
+}
+
+pre.highlight,
+.post-prose > pre:not(.highlight) {
   margin-block: 1.5rem;
   border-radius: var(--radius-md);
   background-color: #0F172A;
@@ -29,9 +39,135 @@ pre.highlight {
   overflow-x: auto;
 }
 
+.post-prose > pre:not(.highlight) {
+  padding: 1.15rem 1.35rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+
+  code {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    border: 0;
+    font-size: inherit;
+  }
+}
+
+.code-copyable {
+  position: relative;
+}
+
+.code-copy-wrap {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.65rem 0;
+}
+
+@media (hover: hover) {
+  .code-copy-wrap {
+    position: absolute;
+    inset-block-start: 0.55rem;
+    inset-inline-end: 0.6rem;
+    z-index: 2;
+    padding: 0;
+    flex-direction: row-reverse;
+  }
+
+  .code-copyable .code-copy-btn {
+    opacity: 0;
+    transition:
+      opacity 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .code-copyable:hover .code-copy-btn,
+  .code-copyable:focus-within .code-copy-btn,
+  .code-copyable .code-copy-btn:focus-visible,
+  .code-copyable .code-copy-btn[data-copied],
+  .code-copyable .code-copy-btn[data-failed] {
+    opacity: 1;
+  }
+}
+
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.85rem;
+  min-block-size: 1.85rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(226, 232, 240, 0.22);
+  background-color: rgba(15, 23, 42, 0.92);
+  color: #CBD5E1;
+  cursor: pointer;
+
+  svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .icon-check {
+    display: none;
+  }
+
+  &:hover {
+    color: #FFFFFF;
+    border-color: rgba(253, 186, 116, 0.55);
+    background-color: #1E293B;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #FDBA74;
+    outline-offset: 2px;
+  }
+
+  &[data-copied] {
+    color: #86EFAC;
+    border-color: rgba(134, 239, 172, 0.45);
+
+    .icon-copy {
+      display: none;
+    }
+
+    .icon-check {
+      display: block;
+    }
+  }
+
+  &[data-failed] {
+    color: #FCA5A5;
+    border-color: rgba(252, 165, 165, 0.5);
+  }
+}
+
+.code-copy-tip {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.28rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background-color: rgba(15, 23, 42, 0.94);
+  color: #E2E8F0;
+  border: 1px solid rgba(226, 232, 240, 0.2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+
+  &:not(:empty) {
+    opacity: 1;
+  }
+}
+
 .highlight pre {
   margin: 0;
-  padding: 1.15rem 1.35rem;
+  padding: 1.15rem 2.75rem 1.15rem 1.35rem;
   overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.65;
