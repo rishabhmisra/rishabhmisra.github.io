@@ -5,7 +5,7 @@ title: "The Multimodal Vision Tax: Why One Image Upload Stalls 500 Text Streams"
 comments: true
 mathjax: false
 summary: "How compute-bound vision prefills hijack continuous batching queues, and how chunked prefill plus disaggregated serving keep P99 streaming flat."
-image: "/images/blog/multimodal-vision-tax.png"
+image: "/images/blog/multimodal-vision-tax.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["chunked prefill multimodal LLM", "disaggregated prefill and decode serving", "vision encoder TTFT tail latency", "head-of-line blocking continuous batching", "P99 streaming token latency"]

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 320" width="740" height="320" font-family="Arial, Helvetica, sans-serif">
+  <rect width="740" height="320" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="370" y="28" font-size="15" fill="#111111" text-anchor="middle"><tspan font-weight="600">Mitigating severe "Fit" class imbalance via prototype re-sampling and LMNN</tspan></text>
+
+  <rect x="24" y="56" width="206" height="232" fill="#F6F5F3" stroke="#111111" stroke-width="1.5" />
+  <text x="127" y="84" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">1. Raw latent space</tspan></text>
+  <text x="127" y="104" font-size="12" fill="#52525B" text-anchor="middle">Dominated by "Fit" majority</text>
+  <line x1="63.0" y1="152.0" x2="73.0" y2="152.0" stroke="#C2410C" stroke-width="2.5" /><line x1="68.0" y1="147.0" x2="68.0" y2="157.0" stroke="#C2410C" stroke-width="2.5" /><line x1="77.0" y1="212.0" x2="87.0" y2="212.0" stroke="#C2410C" stroke-width="2.5" /><line x1="82.0" y1="207.0" x2="82.0" y2="217.0" stroke="#C2410C" stroke-width="2.5" /><line x1="159.0" y1="178.0" x2="169.0" y2="178.0" stroke="#C2410C" stroke-width="2.5" /><line x1="164.0" y1="173.0" x2="164.0" y2="183.0" stroke="#C2410C" stroke-width="2.5" />
+  <polygon points="182.0,139.8 183.6,143.7 187.9,144.1 184.7,146.9 185.6,151.0 182.0,148.8 178.4,151.0 179.3,146.9 176.1,144.1 180.4,143.7" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="176.0,219.8 177.6,223.7 181.9,224.1 178.7,226.9 179.6,231.0 176.0,228.8 172.4,231.0 173.3,226.9 170.1,224.1 174.4,223.7" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="96.0,169.8 97.6,173.7 101.9,174.1 98.7,176.9 99.6,181.0 96.0,178.8 92.4,181.0 93.3,176.9 90.1,174.1 94.4,173.7" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+  <circle cx="104" cy="142" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="128" cy="158" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="148" cy="146" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="116" cy="192" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="138" cy="186" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="152" cy="208" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="122" cy="224" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="88" cy="236" r="4.5" fill="none" stroke="#111111" stroke-width="1.6" />
+  <text x="127" y="268" font-size="12" fill="#9A3412" text-anchor="middle">Noisy Euclidean neighbors</text>
+
+  <line x1="230" y1="172" x2="262" y2="172" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <rect x="264" y="56" width="206" height="232" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="367" y="84" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">2. Prototype sampling</tspan></text>
+  <text x="367" y="104" font-size="12" fill="#52525B" text-anchor="middle">Prunes outliers &amp; balances classes</text>
+  <line x1="298.8" y1="154.0" x2="309.2" y2="154.0" stroke="#C2410C" stroke-width="2.5" /><line x1="304.0" y1="148.8" x2="304.0" y2="159.2" stroke="#C2410C" stroke-width="2.5" /><line x1="310.8" y1="188.0" x2="321.2" y2="188.0" stroke="#C2410C" stroke-width="2.5" /><line x1="316.0" y1="182.8" x2="316.0" y2="193.2" stroke="#C2410C" stroke-width="2.5" /><line x1="296.8" y1="220.0" x2="307.2" y2="220.0" stroke="#C2410C" stroke-width="2.5" /><line x1="302.0" y1="214.8" x2="302.0" y2="225.2" stroke="#C2410C" stroke-width="2.5" />
+  <circle cx="367" cy="154" r="5" fill="none" stroke="#111111" stroke-width="1.7" />
+  <circle cx="358" cy="188" r="5" fill="none" stroke="#111111" stroke-width="1.7" />
+  <circle cx="376" cy="218" r="5" fill="none" stroke="#111111" stroke-width="1.7" />
+  <polygon points="428.0,147.5 429.7,151.6 434.2,152.0 430.8,154.9 431.8,159.3 428.0,156.9 424.2,159.3 425.2,154.9 421.8,152.0 426.3,151.6" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="418.0,181.5 419.7,185.6 424.2,186.0 420.8,188.9 421.8,193.3 418.0,190.9 414.2,193.3 415.2,188.9 411.8,186.0 416.3,185.6" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="432.0,213.5 433.7,217.6 438.2,218.0 434.8,220.9 435.8,225.3 432.0,222.9 428.2,225.3 429.2,220.9 425.8,218.0 430.3,217.6" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+  <text x="367" y="268" font-size="12" fill="#27272A" text-anchor="middle">Clean target neighbors</text>
+
+  <line x1="470" y1="172" x2="502" y2="172" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <rect x="504" y="56" width="212" height="232" fill="#EEF4FA" stroke="#111111" stroke-width="1.5" />
+  <text x="610" y="84" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">3. LMNN metric space</tspan></text>
+  <text x="610" y="104" font-size="12" fill="#52525B" text-anchor="middle">Mahalanobis margin projection</text>
+
+  <circle cx="550" cy="182" r="28" fill="#FFFFFF" stroke="#dc8969" stroke-width="1.6" stroke-dasharray="4,3" />
+  <text x="550" y="226" font-size="12" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">Small</tspan></text>
+  <line x1="539.5" y1="176.0" x2="548.5" y2="176.0" stroke="#C2410C" stroke-width="2.5" /><line x1="544.0" y1="171.5" x2="544.0" y2="180.5" stroke="#C2410C" stroke-width="2.5" /><line x1="551.5" y1="188.0" x2="560.5" y2="188.0" stroke="#C2410C" stroke-width="2.5" /><line x1="556.0" y1="183.5" x2="556.0" y2="192.5" stroke="#C2410C" stroke-width="2.5" />
+
+  <circle cx="610" cy="182" r="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-dasharray="4,3" />
+  <text x="610" y="226" font-size="12" fill="#111111" text-anchor="middle"><tspan font-weight="600">Fit</tspan></text>
+  <circle cx="604" cy="176" r="4" fill="none" stroke="#111111" stroke-width="1.6" />
+  <circle cx="616" cy="188" r="4" fill="none" stroke="#111111" stroke-width="1.6" />
+
+  <circle cx="670" cy="182" r="28" fill="#FFFFFF" stroke="#1b76d2" stroke-width="1.6" stroke-dasharray="4,3" />
+  <text x="670" y="226" font-size="12" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Large</tspan></text>
+  <polygon points="664.0,170.5 665.5,174.0 669.2,174.3 666.4,176.8 667.2,180.4 664.0,178.5 660.8,180.4 661.6,176.8 658.8,174.3 662.5,174.0" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="676.0,182.5 677.5,186.0 681.2,186.3 678.4,188.8 679.2,192.4 676.0,190.5 672.8,192.4 673.6,188.8 670.8,186.3 674.5,186.0" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+
+  <text x="610" y="268" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">k-NN classification</tspan></text>
+</svg>

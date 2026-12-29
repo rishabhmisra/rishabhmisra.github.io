@@ -5,7 +5,7 @@ title: "128K Context Windows Didn't Kill Memory Routing"
 comments: true
 mathjax: false
 summary: "Why stuffing 100K raw tokens into every prompt DDoSes your own KV cache, and how a 3-layer ~700-token memory stack cuts TTFT 30x."
-image: "/images/blog/context-memory-routing.png"
+image: "/images/blog/context-memory-routing.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["128K long context vs RAG cost", "tiered agent memory routing", "KV prefix cache invalidation", "Time To First Token TTFT optimization", "context window token economics"]

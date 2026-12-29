@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 275" width="720" height="275" font-family="Arial, Helvetica, sans-serif">
+  <rect width="720" height="275" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="360" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">M-step: maximizing L(q, θ) with fixed q forces ln p(V | θ_new) up even further</tspan></text>
+
+  <rect x="36" y="48" width="648" height="206" fill="#EEF4FA" />
+
+  <line x1="92" y1="78" x2="628" y2="78" stroke="#111111" stroke-width="2.4" />
+  <text x="624" y="70" font-size="13" fill="#111111" text-anchor="end"><tspan font-weight="600">Updated log-likelihood ln p(V | θ_new)</tspan></text>
+
+  <line x1="92" y1="122" x2="442" y2="122" stroke="#1b76d2" stroke-width="2.4" />
+  <text x="318" y="144" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Maximized bound L(q, θ_new)</tspan></text>
+
+  <line x1="92" y1="164" x2="628" y2="164" stroke="#52525B" stroke-width="1.6" stroke-dasharray="6,4" />
+  <text x="624" y="182" font-size="12" fill="#52525B" text-anchor="end">Previous level: L(q, θ_old) = ln p(V | θ_old)</text>
+
+  <line x1="92" y1="232" x2="628" y2="232" stroke="#111111" stroke-width="2.2" />
+
+  <line x1="156" y1="164" x2="156" y2="125" stroke="#1b76d2" stroke-width="2" marker-end="url(#arrBlue)" />
+  <text x="166" y="148" font-size="12.5" fill="#1b76d2"><tspan font-weight="600">ΔL &gt; 0</tspan></text>
+
+  <line x1="256" y1="120" x2="256" y2="81" stroke="#C2410C" stroke-width="1.8" marker-start="url(#arrTerra)" marker-end="url(#arrTerra)" />
+  <text x="268" y="105" font-size="12.5" fill="#9A3412"><tspan font-weight="600">KL(q || p_new) &gt; 0</tspan> (since q fixed at θ_old)</text>
+
+  <line x1="122" y1="230" x2="122" y2="125" stroke="#1b76d2" stroke-width="1.6" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)" />
+  <text x="132" y="210" font-size="12.5" fill="#1b76d2">L(q, θ_new)</text>
+
+  <line x1="484" y1="164" x2="484" y2="82" stroke="#111111" stroke-width="2" marker-end="url(#arr)" />
+  <text x="496" y="128" font-size="12.5" fill="#111111"><tspan font-weight="600">Δ ln p = ΔL + KL ≥ ΔL</tspan></text>
+</svg>

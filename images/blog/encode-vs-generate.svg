@@ -1,31 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#EAE7E0" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect width="800" height="450" fill="#F6F5F1"/>
-  <rect width="800" height="450" fill="url(#g)" opacity="0.75"/>
-  <rect x="36" y="28" width="168" height="28" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
-  <text x="120" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#C2410C" text-anchor="middle" letter-spacing="0.06em">RECSYS ARCHITECTURE</text>
-  <text x="764" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">Encode vs. Generate</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
   
-  <rect x="56" y="114" width="322" height="256" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-  <rect x="80" y="138" width="112" height="26" rx="13" fill="#EFF6FF"/><text x="136" y="155" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">ENCODE PATH</text>
-  <text x="80" y="194" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#0F172A">Dense Embeddings + ANN</text>
-  <text x="80" y="224" font-family="system-ui, sans-serif" font-size="13" fill="#475569">• 10M+ item catalog @ &lt; 15ms p99</text>
-  <text x="80" y="252" font-family="system-ui, sans-serif" font-size="13" fill="#475569">• Offline semantic item indexing</text>
-  <text x="80" y="280" font-family="system-ui, sans-serif" font-size="13" fill="#475569">• Sub-cent cost per 1K requests</text>
-  <rect x="80" y="308" width="274" height="36" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
-  <text x="217" y="331" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#0F766E" text-anchor="middle">✓ Retrieval &amp; High-QPS Ranking</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
 
-  <rect x="422" y="114" width="322" height="256" rx="14" fill="#0F172A"/>
-  <rect x="446" y="138" width="128" height="26" rx="13" fill="rgba(249,115,22,0.2)"/><text x="510" y="155" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FB923C" text-anchor="middle">GENERATE PATH</text>
-  <text x="446" y="194" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#F8FAFC">Autoregressive LLM</text>
-  <text x="446" y="224" font-family="system-ui, sans-serif" font-size="13" fill="#CBD5E1">• Cross-item reasoning &amp; explanations</text>
-  <text x="446" y="252" font-family="system-ui, sans-serif" font-size="13" fill="#CBD5E1">• Conversational intent synthesis</text>
-  <text x="446" y="280" font-family="system-ui, sans-serif" font-size="13" fill="#CBD5E1">• Top-K slate reranking (K ≤ 30)</text>
-  <rect x="446" y="308" width="274" height="36" rx="8" fill="#1E293B" stroke="#F97316"/>
-  <text x="583" y="331" font-family="ui-monospace, monospace" font-size="12" font-weight="600" fill="#FDBA74" text-anchor="middle">✓ Reranking &amp; Rationale Layer</text>
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Choosing the right recommender paradigm: Encode vs. Generate</tspan></text>
 
+  <rect x="24" y="56" width="356" height="330" fill="#F6F5F3" />
+  <text x="42" y="84" font-size="15" fill="#111111"><tspan font-weight="600">(a) Encode path (Two-Tower + ANN)</tspan></text>
+  <text x="42" y="106" font-size="12.5" fill="#52525B">Embeds users &amp; items independently into R^d</text>
+
+  <rect x="42" y="124" width="142" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="113" y="147" font-size="13" fill="#111111" text-anchor="middle">User tower u_x</text>
+  <text x="113" y="165" font-size="11.5" fill="#52525B" text-anchor="middle">Live request</text>
+
+  <rect x="218" y="124" width="144" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="290" y="147" font-size="13" fill="#111111" text-anchor="middle">Item index v_i</text>
+  <text x="290" y="165" font-size="11.5" fill="#52525B" text-anchor="middle">Offline pre-computed</text>
+
+  <path d="M 113 176 L 113 204 L 188 204" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
+  <path d="M 290 176 L 290 204 L 216 204" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
+
+  <rect x="58" y="214" width="288" height="56" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="202" y="239" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">MIPS / HNSW ANN (&lt;15 ms p99)</tspan></text>
+  <text x="202" y="259" font-size="12" fill="#27272A" text-anchor="middle">10M-100M catalog @ sub-cent / 1K calls</text>
+
+  <text x="42" y="306" font-size="13" fill="#111111"><tspan font-weight="600">Best fit:</tspan> First-stage retrieval at 100K+ QPS.</text>
+  <text x="42" y="330" font-size="12.5" fill="#52525B">Limit: late dot-product misses fine cross-item</text>
+  <text x="42" y="350" font-size="12.5" fill="#52525B">interactions and whole-slate diversity logic.</text>
+
+  <rect x="400" y="56" width="376" height="330" fill="#EEF4FA" />
+  <text x="418" y="84" font-size="15" fill="#111111"><tspan font-weight="600">(b) Generate path (RQ-VAE Semantic IDs)</tspan></text>
+  <text x="418" y="106" font-size="12.5" fill="#52525B">Autoregressive decoding over hierarchical item codes</text>
+
+  <rect x="418" y="124" width="340" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="588" y="147" font-size="13" fill="#111111" text-anchor="middle">RQ-VAE tokenizer (&gt;100x vocab compression)</text>
+  <text x="588" y="165" font-size="12" fill="#1b76d2" text-anchor="middle" font-family="Menlo, monospace">Item_8491 -&gt; [c1: 12, c2: 47, c3: 05]</text>
+
+  <line x1="588" y1="176" x2="588" y2="210" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+
+  <rect x="418" y="214" width="340" height="56" fill="#18181B" stroke="#111111" stroke-width="1.5" />
+  <text x="588" y="239" font-size="13.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Causal Transformer + prefix-trie beam</tspan></text>
+  <text x="588" y="259" font-size="12" fill="#E4E4E7" text-anchor="middle">Zero invalid IDs; shares prefixes on Day-0 cold items</text>
+
+  <text x="418" y="306" font-size="13" fill="#111111"><tspan font-weight="600">Best fit:</tspan> Sequential intent, cold-start &amp; K ≤ 30</text>
+  <text x="418" y="330" font-size="12.5" fill="#27272A">conversational slates where row-tiled CUDA</text>
+  <text x="418" y="350" font-size="12.5" fill="#27272A">beam search clears 30-50 ms GPU latency budgets.</text>
+
+  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">Never prompt a raw LLM over text item titles at high QPS; combine dense retrieval or discrete Semantic-ID tries.</text>
 </svg>

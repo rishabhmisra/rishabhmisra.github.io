@@ -1,32 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect width="800" height="450" fill="#0F172A"/>
-  <rect width="800" height="450" fill="url(#g)" opacity="0.75"/>
-  <rect x="36" y="28" width="168" height="28" rx="14" fill="rgba(249,115,22,0.16)" stroke="rgba(251,146,60,0.3)" stroke-width="1"/>
-  <text x="120" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#FB923C" text-anchor="middle" letter-spacing="0.06em">KV CACHE</text>
-  <text x="764" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#94A3B8" text-anchor="end">Memory Scaling vs Context</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
   
-  <rect x="66" y="112" width="300" height="252" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
-  <text x="216" y="148" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#F8FAFC" text-anchor="middle">70B Model @ 32K Context</text>
-  <rect x="96" y="176" width="240" height="42" rx="7" fill="#0F172A" stroke="#475569"/>
-  <text x="216" y="202" font-family="ui-monospace, monospace" font-size="12" fill="#CBD5E1" text-anchor="middle">2 × L × n_kv × d_h × seq × B</text>
-  <rect x="96" y="236" width="108" height="96" rx="8" fill="#0F172A" stroke="#38BDF8"/>
-  <text x="150" y="274" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#38BDF8" text-anchor="middle">140 GB</text>
-  <text x="150" y="300" font-family="system-ui, sans-serif" font-size="11.5" fill="#94A3B8" text-anchor="middle">Static Weights</text>
-  <rect x="220" y="236" width="116" height="96" rx="8" fill="#431407" stroke="#F97316"/>
-  <text x="278" y="274" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#FB923C" text-anchor="middle">160 GB+</text>
-  <text x="278" y="300" font-family="system-ui, sans-serif" font-size="11.5" fill="#FDBA74" text-anchor="middle">Dynamic KV Cache</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
 
-  <line x1="428" y1="352" x2="736" y2="352" stroke="#475569" stroke-width="2"/>
-  <line x1="428" y1="352" x2="428" y2="122" stroke="#475569" stroke-width="2"/>
-  <path d="M 438 338 L 722 138" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
-  <path d="M 438 342 L 722 292" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
-  <text x="665" y="132" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#FCA5A5" text-anchor="middle">MHA (1× KV)</text>
-  <text x="665" y="280" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#6EE7B7" text-anchor="middle">GQA-8 (8× Smaller)</text>
-  <text x="582" y="384" font-family="system-ui, sans-serif" font-size="12.5" fill="#94A3B8" text-anchor="middle">Batch × Sequence Length ──▶</text>
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">KV-cache memory math: dynamic state overtakes static 70B model weights</tspan></text>
 
+  <rect x="24" y="56" width="352" height="330" fill="#F6F5F3" />
+  <text x="200" y="84" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) 70B FP16 @ 32K context (Batch 2)</tspan></text>
+  <rect x="42" y="104" width="316" height="42" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="200" y="130" font-size="12.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">KV = 2 * L * n_kv * d_h * seq * B * 2B</text>
+
+  <rect x="52" y="168" width="132" height="164" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="118" y="236" font-size="22" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">140 GB</tspan></text>
+  <text x="118" y="264" font-size="13" fill="#E4E4E7" text-anchor="middle">Static FP16</text>
+  <text x="118" y="284" font-size="13" fill="#E4E4E7" text-anchor="middle">70B weights</text>
+
+  <rect x="214" y="154" width="132" height="178" fill="#dc8969" stroke="#111111" stroke-width="1.4" />
+  <text x="280" y="230" font-size="22" fill="#111111" text-anchor="middle"><tspan font-weight="600">160 GB</tspan></text>
+  <text x="280" y="258" font-size="13" fill="#111111" text-anchor="middle">Dynamic MHA</text>
+  <text x="280" y="278" font-size="13" fill="#111111" text-anchor="middle">KV cache (64h)</text>
+
+  <text x="200" y="362" font-size="12.5" fill="#27272A" text-anchor="middle">MHA burns 2.5 MB/token; GQA-8 drops to 0.31 MB/tok</text>
+
+  <text x="594" y="80" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Dynamic KV footprint vs. B * seq</tspan></text>
+  <line x1="448" y1="118" x2="764" y2="118" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="448" y1="194" x2="764" y2="194" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="448" y1="270" x2="764" y2="270" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="448" y1="98" x2="448" y2="348" stroke="#111111" stroke-width="1.6" />
+  <line x1="448" y1="348" x2="770" y2="348" stroke="#111111" stroke-width="1.6" />
+
+  <text x="438" y="123" font-size="12.5" fill="#111111" text-anchor="end">240G</text>
+  <text x="438" y="199" font-size="12.5" fill="#111111" text-anchor="end">160G</text>
+  <text x="438" y="275" font-size="12.5" fill="#111111" text-anchor="end">80G</text>
+  <text x="438" y="348" font-size="12.5" fill="#111111" text-anchor="end">0</text>
+
+  <text x="458" y="370" font-size="12.5" fill="#111111" text-anchor="middle">4K</text>
+  <text x="556" y="370" font-size="12.5" fill="#111111" text-anchor="middle">32K</text>
+  <text x="654" y="370" font-size="12.5" fill="#111111" text-anchor="middle">64K</text>
+  <text x="752" y="370" font-size="12.5" fill="#111111" text-anchor="middle">96K</text>
+
+  <polyline points="458,338 556,268 654,194 752,118" fill="none" stroke="#dc8969" stroke-width="2.8" />
+  <polyline points="458,346 556,338 654,328 752,319" fill="none" stroke="#1b76d2" stroke-width="2.8" />
+
+  <text x="730" y="112" font-size="13" fill="#9A3412" text-anchor="end"><tspan font-weight="600">Standard MHA (1x KV)</tspan></text>
+  <text x="754" y="308" font-size="13" fill="#1b76d2" text-anchor="end"><tspan font-weight="600">GQA-8 + FP8 KV (16x smaller)</tspan></text>
+
+  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">KV cache scales linearly with concurrent tokens and stalls decode bandwidth long before compute saturates.</text>
 </svg>

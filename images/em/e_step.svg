@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" font-family="Arial, Helvetica, sans-serif">
+  <rect width="720" height="260" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="360" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">E-step: setting q(Z) = p(Z | V, θ_old) drives KL(q || p) to zero at fixed θ_old</tspan></text>
+
+  <rect x="28" y="48" width="314" height="190" fill="#F6F5F3" />
+  <text x="185" y="74" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Before E-step (arbitrary q)</tspan></text>
+  <line x1="64" y1="96" x2="306" y2="96" stroke="#111111" stroke-width="2.2" />
+  <line x1="64" y1="152" x2="210" y2="152" stroke="#1b76d2" stroke-width="2.2" stroke-dasharray="6,4" />
+  <line x1="64" y1="214" x2="306" y2="214" stroke="#111111" stroke-width="2.2" />
+
+  <line x1="118" y1="212" x2="118" y2="155" stroke="#1b76d2" stroke-width="1.6" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)" />
+  <text x="110" y="188" font-size="12.5" fill="#1b76d2" text-anchor="end">L(q, θ_old)</text>
+
+  <line x1="168" y1="150" x2="168" y2="99" stroke="#C2410C" stroke-width="1.6" marker-start="url(#arrTerra)" marker-end="url(#arrTerra)" />
+  <text x="178" y="129" font-size="12.5" fill="#9A3412">KL(q || p) &gt; 0</text>
+
+  <line x1="274" y1="212" x2="274" y2="99" stroke="#111111" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <text x="266" y="188" font-size="12.5" fill="#111111" text-anchor="end">ln p(V | θ_old)</text>
+
+  <line x1="348" y1="143" x2="374" y2="143" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <rect x="380" y="48" width="312" height="190" fill="#EEF4FA" />
+  <text x="536" y="74" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">After E-step: q(Z) = p(Z | V, θ_old)</tspan></text>
+  <line x1="416" y1="96" x2="658" y2="96" stroke="#1b76d2" stroke-width="2.6" />
+  <line x1="416" y1="152" x2="554" y2="152" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="5,4" />
+  <line x1="518" y1="152" x2="518" y2="100" stroke="#1b76d2" stroke-width="2" marker-end="url(#arrBlue)" />
+  <line x1="416" y1="214" x2="658" y2="214" stroke="#111111" stroke-width="2.2" />
+
+  <text x="536" y="88" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">KL(q || p) = 0  =&gt;  L(q, θ_old) = ln p(V | θ_old)</tspan></text>
+  <line x1="454" y1="212" x2="454" y2="100" stroke="#1b76d2" stroke-width="1.6" marker-start="url(#arrBlue)" marker-end="url(#arrBlue)" />
+  <text x="464" y="188" font-size="12.5" fill="#1b76d2">L(q, θ_old)</text>
+  <line x1="628" y1="212" x2="628" y2="100" stroke="#111111" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <text x="618" y="188" font-size="12.5" fill="#111111" text-anchor="end">ln p(V | θ_old)</text>
+</svg>

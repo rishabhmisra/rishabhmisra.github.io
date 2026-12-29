@@ -1,38 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <pattern id="g" width="32" height="32" patternUnits="userSpaceOnUse">
-      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#EAE7E0" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect width="800" height="450" fill="#F6F5F1"/>
-  <rect width="800" height="450" fill="url(#g)" opacity="0.75"/>
-  <rect x="36" y="28" width="168" height="28" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1"/>
-  <text x="120" y="46" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#C2410C" text-anchor="middle" letter-spacing="0.06em">MEMORY SYSTEMS</text>
-  <text x="764" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#64748B" text-anchor="end">PagedAttention KV Blocks</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
   
-  <rect x="42" y="116" width="234" height="244" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-  <text x="159" y="148" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Logical KV Blocks</text>
-  <rect x="58" y="168" width="202" height="38" rx="6" fill="#EFF6FF" stroke="#3B82F6"/><text x="159" y="191" font-family="ui-monospace, monospace" font-size="11.5" fill="#1D4ED8" text-anchor="middle">Block 0: "Explain KV..."</text>
-  <rect x="58" y="216" width="202" height="38" rx="6" fill="#FFF7ED" stroke="#F97316"/><text x="159" y="239" font-family="ui-monospace, monospace" font-size="11.5" fill="#C2410C" text-anchor="middle">Block 1: "cache paging"</text>
-  <rect x="58" y="264" width="202" height="38" rx="6" fill="#ECFDF5" stroke="#10B981"/><text x="159" y="287" font-family="ui-monospace, monospace" font-size="11.5" fill="#047857" text-anchor="middle">Block 2: "in vLLM..."</text>
-  <text x="159" y="334" font-family="system-ui, sans-serif" font-size="11.5" fill="#64748B" text-anchor="middle">Contiguous Virtual View</text>
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
 
-  <rect x="316" y="156" width="160" height="164" rx="12" fill="#0F172A"/>
-  <text x="396" y="186" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC" text-anchor="middle">Block Table</text>
-  <text x="396" y="218" font-family="ui-monospace, monospace" font-size="12" fill="#93C5FD" text-anchor="middle">L0  ──▶  P7</text>
-  <text x="396" y="248" font-family="ui-monospace, monospace" font-size="12" fill="#FDBA74" text-anchor="middle">L1  ──▶  P2</text>
-  <text x="396" y="278" font-family="ui-monospace, monospace" font-size="12" fill="#6EE7B7" text-anchor="middle">L2  ──▶  P11</text>
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">PagedAttention: OS-style virtual block tables cut KV fragmentation under 4%</tspan></text>
 
-  <path d="M 276 187 L 314 214" stroke="#3B82F6" stroke-width="2"/>
-  <path d="M 276 235 L 314 244" stroke="#F97316" stroke-width="2"/>
-  <path d="M 276 283 L 314 274" stroke="#10B981" stroke-width="2"/>
+  <rect x="24" y="64" width="244" height="314" fill="#F6F5F3" />
+  <text x="146" y="94" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Logical KV blocks (16 tok)</tspan></text>
+  <text x="146" y="114" font-size="12.5" fill="#52525B" text-anchor="middle">Contiguous virtual sequence view</text>
 
-  <rect x="514" y="116" width="242" height="244" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-  <text x="635" y="148" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0F172A" text-anchor="middle">Physical GPU HBM</text>
-  <rect x="542" y="166" width="86" height="42" rx="6" fill="#FFF7ED" stroke="#F97316" stroke-width="2"/><text x="585" y="192" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#C2410C" text-anchor="middle">P2 (L1)</text>
-  <rect x="642" y="166" width="86" height="42" rx="6" fill="#F1F5F9" stroke="#CBD5E1"/><text x="685" y="192" font-family="ui-monospace, monospace" font-size="11.5" fill="#64748B" text-anchor="middle">P5 (Req B)</text>
-  <rect x="542" y="220" width="86" height="42" rx="6" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/><text x="585" y="246" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">P7 (L0)</text>
-  <rect x="642" y="220" width="86" height="42" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/><text x="685" y="246" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#047857" text-anchor="middle">P11 (L2)</text>
-  <text x="635" y="302" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#C2410C" text-anchor="middle">&lt; 4% Waste vs 60%+ Contiguous</text>
-  <text x="635" y="326" font-family="system-ui, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">Non-contiguous OS-style Paging</text>
+  <rect x="40" y="136" width="212" height="48" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="146" y="158" font-size="12.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">L0: "System prompt..."</text>
+  <text x="146" y="175" font-size="11.5" fill="#1b76d2" text-anchor="middle">Shared prefix (ref_cnt = 2)</text>
+
+  <rect x="40" y="198" width="212" height="48" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="146" y="220" font-size="12.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">L1: "Explain KV paging"</text>
+  <text x="146" y="237" font-size="11.5" fill="#52525B" text-anchor="middle">16/16 tokens filled</text>
+
+  <rect x="40" y="260" width="212" height="48" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="146" y="282" font-size="12.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">L2: "in vLLM..."</text>
+  <text x="146" y="299" font-size="11.5" fill="#52525B" text-anchor="middle">Active decode tail (5/16)</text>
+
+  <text x="146" y="348" font-size="12.5" fill="#27272A" text-anchor="middle">Zero max_seq_len pre-allocation</text>
+
+  <line x1="252" y1="160" x2="296" y2="192" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <line x1="252" y1="222" x2="296" y2="222" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <line x1="252" y1="284" x2="296" y2="252" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+
+  <rect x="298" y="138" width="184" height="172" fill="#18181B" stroke="#111111" stroke-width="1.5" />
+  <text x="390" y="168" font-size="14.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Block table</tspan></text>
+  <text x="390" y="202" font-size="13" fill="#FFFFFF" text-anchor="middle" font-family="Menlo, monospace">L0  -&gt;  Frame P7</text>
+  <text x="390" y="232" font-size="13" fill="#FFFFFF" text-anchor="middle" font-family="Menlo, monospace">L1  -&gt;  Frame P2</text>
+  <text x="390" y="262" font-size="13" fill="#FFFFFF" text-anchor="middle" font-family="Menlo, monospace">L2  -&gt;  Frame P11</text>
+  <text x="390" y="292" font-size="11.5" fill="#E4E4E7" text-anchor="middle">Copy-on-Write fork safe</text>
+
+  <line x1="482" y1="202" x2="518" y2="202" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <line x1="482" y1="242" x2="518" y2="242" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+
+  <rect x="518" y="64" width="264" height="314" fill="#EEF4FA" />
+  <text x="650" y="94" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Physical GPU HBM frames</tspan></text>
+  <text x="650" y="114" font-size="12.5" fill="#52525B" text-anchor="middle">Non-contiguous on-demand pages</text>
+
+  <rect x="532" y="136" width="114" height="48" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="589" y="165" font-size="12" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">P2 (ReqA L1)</text>
+  <rect x="654" y="136" width="114" height="48" fill="#E4E4E7" stroke="#111111" stroke-width="1.2" />
+  <text x="711" y="165" font-size="12" fill="#3F3F46" text-anchor="middle" font-family="Menlo, monospace">P5 (ReqB L1)</text>
+
+  <rect x="532" y="198" width="114" height="48" fill="#1b76d2" stroke="#111111" stroke-width="1.5" />
+  <text x="589" y="220" font-size="12" fill="#FFFFFF" text-anchor="middle" font-family="Menlo, monospace">P7 (Shared)</text>
+  <text x="589" y="236" font-size="11" fill="#E4E4E7" text-anchor="middle">ReqA &amp; ReqB</text>
+  <rect x="654" y="198" width="114" height="48" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="711" y="227" font-size="12" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">P11 (ReqA L2)</text>
+
+  <text x="650" y="294" font-size="14" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">&lt;4% KV waste</tspan> (vs. 60-80%)</text>
+  <text x="650" y="320" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">2.2x-4x</tspan> higher batch size</text>
+  <text x="650" y="346" font-size="12.5" fill="#52525B" text-anchor="middle">on identical 80 GB H100s</text>
+
+  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">Before adding GPUs, eliminate contiguous KV reservation waste; wasted HBM directly caps decode batch throughput.</text>
 </svg>

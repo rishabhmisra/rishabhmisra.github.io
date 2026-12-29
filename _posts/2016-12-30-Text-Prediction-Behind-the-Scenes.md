@@ -5,7 +5,7 @@ title: "Text Prediction - Behind the Scenes"
 comments: true
 mathjax: true
 summary: "An inside look at how mobile keyboard applications use language models and smoothing techniques to predict your next word with increasing accuracy."
-image: "/images/blog/text-prediction-markov.jpg"
+image: "/images/blog/text-prediction-markov.svg"
 last_modified_at: 2026-12-26
 keywords: ["n-gram language models", "Katz back-off smoothing", "mobile keyboard next-word prediction", "sub-100ms search typeahead", "autoregressive token decoding"]
 ---
@@ -54,9 +54,10 @@ Before delving into further details, let me define few terms which I will be us
 * [Conditional Probability Table](https://en.wikipedia.org/wiki/Conditional_probability_table) (CPT) - For a node, CPT defines the conditional probability of the node given the state of its parents.
 We can represent $L$ words bigram model in terms of BN as follows:
 
-<center>
-<img src="/images/text-prediction/bigram-model.png" width="700" height ="125"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/text-prediction/bigram-model.svg" width="720" height="165" alt="First-order Markov bigram Belief Network across L tokens" loading="lazy" decoding="async">
+  <figcaption>Figure 1. Directed Belief Network representation of a first-order Markov (bigram) language model where each token w_l depends solely on its immediate predecessor w_(l-1).</figcaption>
+</figure>
 
 CPTs of this model are: <left> $P(w_1 = w)$ and $P(w_l = w | w_{l-1} = w^{'}) \forall l \in {2, 3, ....., L}$ </left> where <left> $w$ and $w^{'}$ </left> could assume any value from vocabulary V. These CPTs are the parameters we have to tune in the next step.
 

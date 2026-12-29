@@ -6,15 +6,16 @@ comments: true
 mathjax: true
 summary: "Intuitive visual and mathematical guide to Soft Margin SVM, slack variables, Lagrange multipliers, and the SVM Kernel Trick formula."
 last_modified_at: 2026-12-16
-image: "/images/blog/svm-kernel-trick.jpg"
+image: "/images/blog/svm-kernel-trick.svg"
 keywords: ["Soft Margin SVM", "SVM Kernel Trick", "Lagrange multipliers KKT", "RBF kernel inner product", "slack variables hinge loss"]
 ---
 
 This is the second part of the series on Support Vector Machines covering Soft Margin Formulation and the Kernel Trick for linearly inseparable data. Part 1 covers the [hard-margin Support Vector Machine derivation and Lagrangian dual](/Introduction-to-Support-Vector-Machines-Motivation-and-Basics/). In the first part, we left off with the case where the data points did not seem to be linearly separable.
 
-<center>
-<img src="/images/svm/non_separability.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/non_separability.svg" width="600" height="390" alt="Linearly inseparable 2D dataset with an outlier Plus inside the Star cluster" loading="lazy" decoding="async">
+  <figcaption>Figure 1. Linearly inseparable training set motivating soft-margin slack penalties and nonlinear kernel mappings.</figcaption>
+</figure>
 
 ## Soft Margin Formulation
 Let us discuss our first solution of Soft Margin Formulation, which would allow us to make a few mistakes while keeping the margin as wide as possible.
@@ -26,9 +27,10 @@ To motivate this technique, please note the following points:
 
 2 - Sometimes, even if the training data is linearly separable, we might not want to choose a decision boundary which perfectly separates the data to avoid overfitting. For example, consider the following diagram:
 
-<center>
-<img src="/images/svm/soft_margin_motivation.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/soft_margin_motivation.svg" width="600" height="390" alt="Overfitted blue hard-margin boundary vs. wide-margin black soft-margin boundary" loading="lazy" decoding="async">
+  <figcaption>Figure 2. Hard-margin overfitting (blue dashed line chasing one outlier) vs. soft-margin generalization (solid black boundary preserving a wide margin).</figcaption>
+</figure>
 
 Here, the blue decision boundary perfectly separates all the training points. But is it really recommended to have this line as a decision boundary? Would it be able to generalize well on unseen data? If we think about it, it would not, as it is too close to the points for each class. And for all we know, the plus point close to decision boundary is an outlier or a point labeled incorrectly. Thus, in this case, we would prefer the black line as our decision boundary which makes a minimum number of mistakes while keeping the margin as wide as possible. So, this would be our goal from now on.
 
@@ -43,9 +45,10 @@ where C is the weight we give to the mistakes. If C is small, it would mean that
 
 However, all mistakes should not incur the same penalty. Data points on the wrong side of margin which are far away should incur more penalty than the ones close to the margin. Consider the following diagram. We introduce a slack variable $\xi_{i}$ for each data point $x_{i}$ which is nothing but the distance of the point from the margin if it is on the wrong side. So, larger the distance of the point from the margin, more is the penalty. It's zero for all the points which are classified correctly.
 
-<center>
-<img src="/images/svm/slack_variable.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/slack_variable.svg" width="600" height="390" alt="Soft-margin slack variables xi measuring distance past violated +1 and -1 margin planes" loading="lazy" decoding="async">
+  <figcaption>Figure 3. Slack variables xi_i quantify proportional hinge penalties for points crossing their class margin plane while remaining zero for well-separated points.</figcaption>
+</figure>
 
 Our objective now is to minimize following:
 
@@ -92,17 +95,19 @@ Here $x$ and $y$ are input vectors and $\phi$ is a transformation function. Thus
 
 Now, the trick to tackle linear separability problem in two-dimensional space is to project/transform the input vectors into higher dimensional space and hope that the data points now can be perfectly separable by a hyperplane in that space like shown in the figure below.
 
-<center>
-<img src="/images/svm/kernel_mapping.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/kernel_mapping.svg" width="620" height="390" alt="3D feature mapping phi(x) separating classes with a linear hyperplane" loading="lazy" decoding="async">
+  <figcaption>Figure 4. Lifting 2D inputs via phi(x) into a higher-dimensional space where a linear hyperplane cleanly separates both classes.</figcaption>
+</figure>
 
 These transformations are computationally expensive except for the cases where the objective function (which we care to optimize) depends on the dot product of the input vectors. This is perfect for us! The reason behind this exception is that the dot product of the transformed vectors (that is the kernel function) turns out to be a simple function of the dot product of the original vectors. In other words, a simple transformation of the dot product of input vectors could tell us the similarity between them in a higher dimensional space. Pretty great, right?!
 
 Let us take a simple example to give you a better understanding of this technique. Suppose we have the following linearly inseparable data. Clearly, soft margin formulation won't work well here as any linear decision boundary would make a lot of mistakes. Instead, let us try to apply kernel trick to map this 2-dimensional data to 3 dimensions.
 
-<center>
-<img src="/images/svm/kernel_trick.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/kernel_trick.svg" width="600" height="390" alt="Radially non-separable 2D dataset with inner Plus cluster and outer Star ring" loading="lazy" decoding="async">
+  <figcaption>Figure 5. Radially structured 2D classes where every linear decision boundary incurs high classification error.</figcaption>
+</figure>
 
 Let us take two points $P_1 = (x_{1}, y_{1})$ and $P_2 = (x_{2}, y_{2})$, and define a transformation $\phi(x,y) = (x^{2},y^{2}, \sqrt{2}xy)$. So, the kernel function (or the similarity function) between any two points can be defined as:
 
@@ -111,9 +116,10 @@ Let us take two points $P_1 = (x_{1}, y_{1})$ and $P_2 = (x_{2}, y_{2})$, and de
 
 If you observe, the right-hand side of the equation is an equation of a circle in 2-dimensional space. Thus, our notion of similarity is now changed. Instead of saying points on the same side of the line are similar, we say points which together fall inside or outside a circle are similar. In this sense, this trick lets us have a non-linear decision boundary in 2-d space.
 
-<center>
-<img src="/images/svm/circle_decision_boundary.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/circle_decision_boundary.svg" width="600" height="390" alt="Circular nonlinear 2D decision boundary induced by quadratic polynomial kernel" loading="lazy" decoding="async">
+  <figcaption>Figure 6. Quadratic kernel K(P_1, P_2) = (P_1^T P_2)^2 induces a circular boundary in 2D without materializing explicit 3D coordinates.</figcaption>
+</figure>
 
 When we project these points into 3-dimensional space, points near the origin of the circle (that is pluses) would move upward (along the z-axis) less than the points far away from the origin (the stars). So, we can easily find a hyperplane which would separate the two classes in 3-dimensional space. [This video](https://www.youtube.com/watch?v=3liCbRZPrZA) provides a good visualization of the same.
 

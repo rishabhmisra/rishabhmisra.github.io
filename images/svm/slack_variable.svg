@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" width="600" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="390" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="300" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Soft-margin slack variables ξ_i measure distance past violated ±1 margin planes</tspan></text>
+  
+  <line x1="64" y1="348" x2="556" y2="348" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="64" y1="348" x2="64" y2="42" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <text x="550" y="372" font-size="13" fill="#111111" text-anchor="end">x_1</text>
+  <text x="48" y="54" font-size="13" fill="#111111" text-anchor="end">x_2</text>
+
+  <rect x="208" y="64" width="132" height="274" fill="#EEF4FA" opacity="0.6" />
+  <line x1="208" y1="64" x2="208" y2="338" stroke="#52525B" stroke-width="1.7" stroke-dasharray="5,4" />
+  <line x1="274" y1="64" x2="274" y2="338" stroke="#111111" stroke-width="2.6" />
+  <line x1="340" y1="64" x2="340" y2="338" stroke="#52525B" stroke-width="1.7" stroke-dasharray="5,4" />
+
+  <text x="204" y="58" font-size="12" fill="#52525B" text-anchor="end">-1 margin</text>
+  <text x="274" y="58" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">0</tspan></text>
+  <text x="344" y="58" font-size="12" fill="#52525B">+1 margin</text>
+
+  <line x1="109.8" y1="224.0" x2="122.2" y2="224.0" stroke="#C2410C" stroke-width="2.5" /><line x1="116.0" y1="217.8" x2="116.0" y2="230.2" stroke="#C2410C" stroke-width="2.5" /><line x1="147.8" y1="258.0" x2="160.2" y2="258.0" stroke="#C2410C" stroke-width="2.5" /><line x1="154.0" y1="251.8" x2="154.0" y2="264.2" stroke="#C2410C" stroke-width="2.5" /><line x1="125.8" y1="302.0" x2="138.2" y2="302.0" stroke="#C2410C" stroke-width="2.5" /><line x1="132.0" y1="295.8" x2="132.0" y2="308.2" stroke="#C2410C" stroke-width="2.5" /><line x1="169.8" y1="206.0" x2="182.2" y2="206.0" stroke="#C2410C" stroke-width="2.5" /><line x1="176.0" y1="199.8" x2="176.0" y2="212.2" stroke="#C2410C" stroke-width="2.5" /><line x1="201.8" y1="198.0" x2="214.2" y2="198.0" stroke="#C2410C" stroke-width="2.5" /><line x1="208.0" y1="191.8" x2="208.0" y2="204.2" stroke="#C2410C" stroke-width="2.5" /><line x1="315.8" y1="216.0" x2="328.2" y2="216.0" stroke="#C2410C" stroke-width="2.5" /><line x1="322.0" y1="209.8" x2="322.0" y2="222.2" stroke="#C2410C" stroke-width="2.5" /><polygon points="346.0,94.5 348.0,99.3 353.1,99.7 349.2,103.0 350.4,108.1 346.0,105.4 341.6,108.1 342.8,103.0 338.9,99.7 344.0,99.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="434.0,96.5 436.0,101.3 441.1,101.7 437.2,105.0 438.4,110.1 434.0,107.4 429.6,110.1 430.8,105.0 426.9,101.7 432.0,101.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="412.0,170.5 414.0,175.3 419.1,175.7 415.2,179.0 416.4,184.1 412.0,181.4 407.6,184.1 408.8,179.0 404.9,175.7 410.0,175.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="476.0,140.5 478.0,145.3 483.1,145.7 479.2,149.0 480.4,154.1 476.0,151.4 471.6,154.1 472.8,149.0 468.9,145.7 474.0,145.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="432.0,218.5 434.0,223.3 439.1,223.7 435.2,227.0 436.4,232.1 432.0,229.4 427.6,232.1 428.8,227.0 424.9,223.7 430.0,223.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="340.0,186.5 342.0,191.3 347.1,191.7 343.2,195.0 344.4,200.1 340.0,197.4 335.6,200.1 336.8,195.0 332.9,191.7 338.0,191.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="186.0,152.5 188.0,157.3 193.1,157.7 189.2,161.0 190.4,166.1 186.0,163.4 181.6,166.1 182.8,161.0 178.9,157.7 184.0,157.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+
+  <line x1="340" y1="160" x2="196" y2="160" stroke="#1b76d2" stroke-width="1.8" marker-end="url(#arrBlue)" />
+  <rect x="230" y="126" width="76" height="26" fill="#FFFFFF" stroke="#1b76d2" stroke-width="1.2" />
+  <text x="268" y="144" font-size="13.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">ξ_(x+) &gt; 0</tspan></text>
+
+  <line x1="208" y1="216" x2="312" y2="216" stroke="#C2410C" stroke-width="1.8" marker-end="url(#arrTerra)" />
+  <rect x="224" y="226" width="76" height="26" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.2" />
+  <text x="262" y="244" font-size="13.5" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">ξ_(x-) &gt; 0</tspan></text>
+
+  <rect x="372" y="276" width="192" height="54" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="468" y="298" font-size="12.5" fill="#111111" text-anchor="middle">min 1/2 ||w||² + C Σ ξ_i</text>
+  <text x="468" y="318" font-size="12" fill="#52525B" text-anchor="middle">ξ_i = 0 for non-violating points</text>
+</svg>

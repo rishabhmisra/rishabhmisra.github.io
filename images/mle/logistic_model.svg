@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" font-family="Arial, Helvetica, sans-serif">
+  <rect width="640" height="260" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="320" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Logistic Regression graphical model: observed features X in R^d to binary target Y</tspan></text>
+
+  <circle cx="146" cy="86" r="27" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" />
+  <text x="146" y="91" font-size="14.5" fill="#111111" text-anchor="middle">x_1</text>
+
+  <circle cx="256" cy="86" r="27" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" />
+  <text x="256" y="91" font-size="14.5" fill="#111111" text-anchor="middle">x_2</text>
+
+  <line x1="312" y1="86" x2="416" y2="86" stroke="#71717A" stroke-width="1.5" stroke-dasharray="5,4" />
+
+  <circle cx="476" cy="86" r="27" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" />
+  <text x="476" y="91" font-size="14.5" fill="#111111" text-anchor="middle">x_d</text>
+
+  <circle cx="316" cy="196" r="29" fill="#18181B" stroke="#111111" stroke-width="1.6" />
+  <text x="316" y="201" font-size="15.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">y</tspan></text>
+
+  <line x1="168" y1="104" x2="291" y2="179" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="268" y1="110" x2="303" y2="169" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="454" y1="104" x2="341" y2="179" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <text x="212" y="156" font-size="13.5" fill="#111111" text-anchor="end">w_1</text>
+  <text x="276" y="148" font-size="13.5" fill="#111111" text-anchor="end">w_2</text>
+  <text x="412" y="156" font-size="13.5" fill="#111111">w_d</text>
+
+  <text x="320" y="244" font-size="13" fill="#27272A" text-anchor="middle">P(Y = 1 | X = x) = σ(w . x) = 1 / (1 + exp(-w . x))</text>
+</svg>

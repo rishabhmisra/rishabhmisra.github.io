@@ -5559,6 +5559,28 @@
       border: 1px solid var(--border-hairline);
     }
 
+    .post-inline-figure {
+      margin-block: 1.85rem;
+      margin-inline: 0;
+
+      img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        margin: 0;
+        background-color: #FFFFFF;
+        border: 1px solid var(--border-hairline);
+        border-radius: var(--radius-sm);
+      }
+
+      figcaption {
+        margin-block-start: 0.55rem;
+        font-size: 0.865rem;
+        line-height: 1.52;
+        color: var(--ink-secondary);
+      }
+    }
+
     center {
       display: block;
       text-align: center;

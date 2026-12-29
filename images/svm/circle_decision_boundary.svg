@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" width="600" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="390" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="300" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Circular 2D decision boundary induced by K(P_1, P_2) = (P_1^T P_2)²</tspan></text>
+  
+  <line x1="64" y1="348" x2="556" y2="348" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="64" y1="348" x2="64" y2="42" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <text x="550" y="372" font-size="13" fill="#111111" text-anchor="end">x_1</text>
+  <text x="48" y="54" font-size="13" fill="#111111" text-anchor="end">x_2</text>
+
+  <circle cx="290" cy="224" r="82" fill="#EEF4FA" opacity="0.45" stroke="#1b76d2" stroke-width="2.4" />
+  <line x1="255.8" y1="174.0" x2="268.2" y2="174.0" stroke="#C2410C" stroke-width="2.5" /><line x1="262.0" y1="167.8" x2="262.0" y2="180.2" stroke="#C2410C" stroke-width="2.5" /><line x1="281.8" y1="206.0" x2="294.2" y2="206.0" stroke="#C2410C" stroke-width="2.5" /><line x1="288.0" y1="199.8" x2="288.0" y2="212.2" stroke="#C2410C" stroke-width="2.5" /><line x1="329.8" y1="192.0" x2="342.2" y2="192.0" stroke="#C2410C" stroke-width="2.5" /><line x1="336.0" y1="185.8" x2="336.0" y2="198.2" stroke="#C2410C" stroke-width="2.5" /><line x1="321.8" y1="232.0" x2="334.2" y2="232.0" stroke="#C2410C" stroke-width="2.5" /><line x1="328.0" y1="225.8" x2="328.0" y2="238.2" stroke="#C2410C" stroke-width="2.5" /><line x1="257.8" y1="260.0" x2="270.2" y2="260.0" stroke="#C2410C" stroke-width="2.5" /><line x1="264.0" y1="253.8" x2="264.0" y2="266.2" stroke="#C2410C" stroke-width="2.5" /><line x1="311.8" y1="268.0" x2="324.2" y2="268.0" stroke="#C2410C" stroke-width="2.5" /><line x1="318.0" y1="261.8" x2="318.0" y2="274.2" stroke="#C2410C" stroke-width="2.5" /><line x1="225.8" y1="224.0" x2="238.2" y2="224.0" stroke="#C2410C" stroke-width="2.5" /><line x1="232.0" y1="217.8" x2="232.0" y2="230.2" stroke="#C2410C" stroke-width="2.5" /><polygon points="234.0,118.5 236.0,123.3 241.1,123.7 237.2,127.0 238.4,132.1 234.0,129.4 229.6,132.1 230.8,127.0 226.9,123.7 232.0,123.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="334.0,122.5 336.0,127.3 341.1,127.7 337.2,131.0 338.4,136.1 334.0,133.4 329.6,136.1 330.8,131.0 326.9,127.7 332.0,127.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="398.0,204.5 400.0,209.3 405.1,209.7 401.2,213.0 402.4,218.1 398.0,215.4 393.6,218.1 394.8,213.0 390.9,209.7 396.0,209.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="368.0,290.5 370.0,295.3 375.1,295.7 371.2,299.0 372.4,304.1 368.0,301.4 363.6,304.1 364.8,299.0 360.9,295.7 366.0,295.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="290.0,318.5 292.0,323.3 297.1,323.7 293.2,327.0 294.4,332.1 290.0,329.4 285.6,332.1 286.8,327.0 282.9,323.7 288.0,323.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="206.0,274.5 208.0,279.3 213.1,279.7 209.2,283.0 210.4,288.1 206.0,285.4 201.6,288.1 202.8,283.0 198.9,279.7 204.0,279.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="178.0,198.5 180.0,203.3 185.1,203.7 181.2,207.0 182.4,212.1 178.0,209.4 173.6,212.1 174.8,207.0 170.9,203.7 176.0,203.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+  <rect x="386" y="286" width="184" height="46" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="478" y="314" font-size="13" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">x_1² + x_2² = r²</tspan></text>
+</svg>

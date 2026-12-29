@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="400" y="34" font-size="17.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Four systems gaps between a notebook prototype and enterprise production</tspan></text>
+
+  <line x1="28" y1="58" x2="772" y2="58" stroke="#111111" stroke-width="1.8" />
+  <text x="40" y="83" font-size="14" fill="#111111"><tspan font-weight="600">Systems surface</tspan></text>
+  <text x="234" y="83" font-size="14" fill="#111111"><tspan font-weight="600">Fragile demo default</tspan></text>
+  <text x="492" y="83" font-size="14" fill="#111111"><tspan font-weight="600">Production enterprise invariant</tspan></text>
+  <line x1="28" y1="97" x2="772" y2="97" stroke="#111111" stroke-width="1.2" />
+
+  <text x="40" y="130" font-size="14" fill="#111111"><tspan font-weight="600">Vector permissions</tspan></text>
+  <text x="234" y="130" font-size="13.5" fill="#27272A">Post-filter global Top-20 chunks</text>
+  <text x="234" y="150" font-size="13" fill="#52525B">(returns 0 hits for restricted roles)</text>
+  <text x="492" y="130" font-size="13.5" fill="#111111">Pre-query ACL bitmask inside HNSW</text>
+  <text x="492" y="150" font-size="13" fill="#27272A">+ exact SIMD scan below <tspan font-weight="600">2%</tspan> selectivity</text>
+  <line x1="28" y1="168" x2="772" y2="168" stroke="#E4E4E7" stroke-width="1" />
+
+  <text x="40" y="201" font-size="14" fill="#111111"><tspan font-weight="600">Concurrency tail</tspan></text>
+  <text x="234" y="201" font-size="13.5" fill="#27272A">Single-user p50 benchmark (1.2 s)</text>
+  <text x="234" y="221" font-size="13" fill="#52525B">(spikes to 12 s+ p99 at 1,000 streams)</text>
+  <text x="492" y="201" font-size="13.5" fill="#111111"><tspan font-weight="600">256-512 tok</tspan> chunked prefill + Paged KV</text>
+  <text x="492" y="221" font-size="13" fill="#27272A">(&lt;4% HBM waste, flat streaming ITL)</text>
+  <line x1="28" y1="239" x2="772" y2="239" stroke="#E4E4E7" stroke-width="1" />
+
+  <text x="40" y="272" font-size="14" fill="#111111"><tspan font-weight="600">Safety boundary</tspan></text>
+  <text x="234" y="272" font-size="13.5" fill="#27272A">Polite system-prompt instructions</text>
+  <text x="234" y="292" font-size="13" fill="#52525B">(leaks PII &amp; retries writes on 504)</text>
+  <text x="492" y="272" font-size="13.5" fill="#111111">Out-of-band PII redactor, AST schema</text>
+  <text x="492" y="292" font-size="13" fill="#27272A">gate &amp; idempotent tool-write proxy</text>
+  <line x1="28" y1="310" x2="772" y2="310" stroke="#E4E4E7" stroke-width="1" />
+
+  <text x="40" y="343" font-size="14" fill="#111111"><tspan font-weight="600">Adaptation loop</tspan></text>
+  <text x="234" y="343" font-size="13.5" fill="#27272A">Immediate LoRA SFT on ad-hoc vibes</text>
+  <text x="234" y="363" font-size="13" fill="#52525B">(masks regressions across tail slices)</text>
+  <text x="492" y="343" font-size="13.5" fill="#111111"><tspan font-weight="600">500+ case</tspan> debiased binary rubric gate</text>
+  <text x="492" y="363" font-size="13" fill="#27272A">locked before touching model weights</text>
+  <line x1="28" y1="384" x2="772" y2="384" stroke="#111111" stroke-width="1.8" />
+
+  <text x="400" y="418" font-size="13.5" fill="#3F3F46" text-anchor="middle">Prompts account for 10% of production reliability; permissions, serving physics, and evals govern the remaining 90%.</text>
+</svg>

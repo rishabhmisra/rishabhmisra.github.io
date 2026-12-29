@@ -5,7 +5,7 @@ title: "Maximum Likelihood Estimates - Motivation for EM algorithm"
 comments: true
 mathjax: true
 summary: "Understand the core premise of Maximum Likelihood Estimates in Logistic Regression, and how this foundational concept motivates the powerful Expectation-Maximization (EM) algorithm."
-image: "/images/blog/mle-graphical-model.jpg"
+image: "/images/blog/mle-graphical-model.svg"
 last_modified_at: 2026-12-26
 keywords: ["Maximum Likelihood Estimation", "Expectation-Maximization motivation", "latent variable models", "logistic regression likelihood", "Gaussian mixture models"]
 ---
@@ -15,9 +15,10 @@ To solve any data science problem, first we obtain a dataset, do exploration on 
 ## Maximum Likelihood approach in Logistic Regression
 Now, let's understand the Maximum Likelihood approach in the context of Logistic Regression. Suppose, we have a dataset where we denote predictor variables with $X \in R^d$ and the target variable with $Y \in \\{0,1\\}$. The model could be depicted graphically as follows:
 
-<center>
-<img src="/images/mle/logistic_model.JPG" width="600" height ="300"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/mle/logistic_model.svg" width="640" height="260" alt="Logistic Regression directed graphical model from predictors x_1 through x_d to binary target y" loading="lazy" decoding="async">
+  <figcaption>Figure 1. Fully observed Logistic Regression graphical model mapping d-dimensional predictors X to binary outcome Y via weights w.</figcaption>
+</figure>
 
 As we know, prediction probability of target variable in logistic regression is given by a sigmoid function like following:
 <center>

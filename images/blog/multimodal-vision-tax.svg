@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">The multimodal vision tax: unchunked head-of-line stall vs. chunked prefill</tspan></text>
+
+  <rect x="24" y="54" width="752" height="156" fill="#F6F5F3" />
+  <text x="42" y="80" font-size="14.5" fill="#111111"><tspan font-weight="600">(a) Unchunked continuous batching:</tspan> 1 image upload stalls 500 text streams (12x p99 spike)</text>
+
+  <rect x="42" y="98" width="104" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="94" y="125" font-size="13" fill="#111111" text-anchor="middle">Text decode</text>
+  <text x="94" y="145" font-size="12.5" fill="#52525B" text-anchor="middle">18 ms</text>
+
+  <rect x="154" y="98" width="434" height="62" fill="#F9ECE8" stroke="#111111" stroke-width="1.5" />
+  <text x="371" y="125" font-size="14" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">High-res image prefill (2,048 ViT patch tokens)</tspan></text>
+  <text x="371" y="146" font-size="12.5" fill="#111111" text-anchor="middle">~850 ms compute-bound Tensor Core lock across all SMs</text>
+
+  <rect x="596" y="98" width="162" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,3" />
+  <text x="677" y="125" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">500 text streams</tspan></text>
+  <text x="677" y="145" font-size="12.5" fill="#9A3412" text-anchor="middle">Frozen waiting</text>
+
+  <text x="42" y="190" font-size="13" fill="#27272A">Dense ViT + LLM prefill monopolizes compute while memory-bound decodes wait ~1 second for 1 token.</text>
+
+  <rect x="24" y="230" width="752" height="164" fill="#EEF4FA" />
+  <text x="42" y="256" font-size="14.5" fill="#111111"><tspan font-weight="600">(b) Chunked prefill</tspan> (<tspan font-family="Menlo, monospace" font-size="13">max_num_batched_tokens = 1024</tspan>): flat streaming ITL (&lt;60 ms p99)</text>
+
+  <rect x="42" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="83" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C1</text>
+  <text x="83" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
+
+  <rect x="132" y="276" width="82" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="173" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
+  <text x="173" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
+
+  <rect x="222" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="263" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C2</text>
+  <text x="263" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
+
+  <rect x="312" y="276" width="82" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="353" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
+  <text x="353" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
+
+  <rect x="402" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="443" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C3</text>
+  <text x="443" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
+
+  <rect x="492" y="276" width="82" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="533" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
+  <text x="533" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
+
+  <rect x="582" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="623" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C4</text>
+  <text x="623" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
+
+  <rect x="672" y="276" width="86" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="715" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
+  <text x="715" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
+
+  <text x="42" y="370" font-size="13" fill="#27272A">Slices heavy vision prefills into 256-token tiles and piggybacks memory-bound decodes onto every step.</text>
+
+  <text x="400" y="426" font-size="13" fill="#3F3F46" text-anchor="middle">Disaggregate ViT encoding onto dedicated pools above 20% vision share so text SLAs stay decoupled.</text>
+</svg>

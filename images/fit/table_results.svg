@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 185" width="760" height="185" font-family="Arial, Helvetica, sans-serif">
+  <rect width="760" height="185" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<line x1="20" y1="24" x2="740" y2="24" stroke="#111111" stroke-width="1.8" />
+  <text x="32" y="48" font-size="13" fill="#111111"><tspan font-weight="600">Dataset</tspan></text>
+  <text x="176" y="48" font-size="13" fill="#111111" text-anchor="middle">1-LV-LR</text>
+  <text x="266" y="48" font-size="13" fill="#111111" text-anchor="middle">K-LV-LR</text>
+  <text x="356" y="48" font-size="13" fill="#111111" text-anchor="middle">K-LF-LR</text>
+  <text x="446" y="48" font-size="13" fill="#111111" text-anchor="middle">K-LV-ML</text>
+  <text x="542" y="48" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">K-LF-ML (ours)</tspan></text>
+  <text x="668" y="48" font-size="13" fill="#111111" text-anchor="middle">Lift vs. 1-LV-LR</text>
+  <line x1="20" y1="62" x2="740" y2="62" stroke="#111111" stroke-width="1.1" />
+
+  <text x="32" y="92" font-size="13.5" fill="#111111"><tspan font-weight="600">ModCloth</tspan></text>
+  <text x="176" y="92" font-size="13.5" fill="#27272A" text-anchor="middle">0.615</text>
+  <text x="266" y="92" font-size="13.5" fill="#27272A" text-anchor="middle">0.617</text>
+  <text x="356" y="92" font-size="13.5" fill="#27272A" text-anchor="middle">0.626</text>
+  <text x="446" y="92" font-size="13.5" fill="#27272A" text-anchor="middle">0.621</text>
+  <text x="542" y="92" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">0.657</tspan></text>
+  <text x="668" y="92" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">+6.8%</tspan></text>
+  <line x1="20" y1="108" x2="740" y2="108" stroke="#E4E4E7" stroke-width="1" />
+
+  <text x="32" y="136" font-size="13.5" fill="#111111"><tspan font-weight="600">RentTheRunWay</tspan></text>
+  <text x="176" y="136" font-size="13.5" fill="#27272A" text-anchor="middle">0.610</text>
+  <text x="266" y="136" font-size="13.5" fill="#27272A" text-anchor="middle">0.676</text>
+  <text x="356" y="136" font-size="13.5" fill="#27272A" text-anchor="middle">0.672</text>
+  <text x="446" y="136" font-size="13.5" fill="#27272A" text-anchor="middle">0.681</text>
+  <text x="542" y="136" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">0.719</tspan></text>
+  <text x="668" y="136" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">+17.9%</tspan></text>
+  <line x1="20" y1="154" x2="740" y2="154" stroke="#111111" stroke-width="1.8" />
+  <text x="380" y="175" font-size="12" fill="#52525B" text-anchor="middle">Average multi-class AUC across ModCloth and RentTheRunWay test splits.</text>
+</svg>

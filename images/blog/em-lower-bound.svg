@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Expectation-Maximization: iterative ELBO lower-bound ascent on ln p(V | θ)</tspan></text>
+
+  <line x1="96" y1="110" x2="736" y2="110" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="4,4" />
+  <line x1="96" y1="195" x2="736" y2="195" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="4,4" />
+  <line x1="96" y1="280" x2="736" y2="280" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="4,4" />
+  <line x1="96" y1="56" x2="96" y2="356" stroke="#111111" stroke-width="1.7" />
+  <line x1="96" y1="356" x2="744" y2="356" stroke="#111111" stroke-width="1.7" />
+
+  <text x="36" y="206" font-size="14" fill="#111111" text-anchor="middle" transform="rotate(-90 36 206)">Log-likelihood &amp; ELBO</text>
+
+  <path d="M 118 286 C 192 222, 246 210, 290 198 C 354 180, 424 76, 492 78 C 560 80, 628 196, 718 320" fill="none" stroke="#111111" stroke-width="3" />
+  <text x="744" y="92" font-size="13.5" fill="#111111" text-anchor="end"><tspan font-weight="600">ln p(V | θ) = L(q, θ) + KL(q || p)</tspan></text>
+
+  <path d="M 172 348 Q 350 38 528 348" fill="none" stroke="#1b76d2" stroke-width="2.6" />
+  <text x="428" y="334" font-size="13" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">E-step 1:</tspan> L(q_old, θ)</text>
+
+  <path d="M 244 348 Q 434 -18 624 348" fill="none" stroke="#dc8969" stroke-width="2.6" stroke-dasharray="7,4" />
+  <text x="458" y="138" font-size="13" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">E-step 2:</tspan> L(q_new, θ)</text>
+
+  <line x1="290" y1="198" x2="290" y2="356" stroke="#1b76d2" stroke-width="1.6" stroke-dasharray="4,3" />
+  <circle cx="290" cy="198" r="5" fill="#1b76d2" stroke="#111111" stroke-width="1.2" />
+  <text x="290" y="382" font-size="14" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">θ_old</tspan></text>
+
+  <line x1="350" y1="160" x2="350" y2="356" stroke="#dc8969" stroke-width="1.6" stroke-dasharray="4,3" />
+  <circle cx="350" cy="193" r="4.5" fill="#1b76d2" />
+  <circle cx="350" cy="160" r="5" fill="#dc8969" stroke="#111111" stroke-width="1.2" />
+  <text x="350" y="382" font-size="14" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">θ_new</tspan></text>
+
+  <line x1="298" y1="195" x2="341" y2="193" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
+  <text x="280" y="152" font-size="12.5" fill="#9A3412" text-anchor="end">M-step lift (KL &gt; 0)</text>
+
+  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">E-step sets q(Z) = p(Z | V, θ_old) so KL = 0; M-step maximizes ELBO to θ_new, guaranteeing monotonic ascent.</text>
+</svg>

@@ -5,7 +5,7 @@ title: "Advanced LLM Inference Optimization Techniques"
 comments: true
 mathjax: true
 summary: "How Tensor Parallelism vs. Pipeline Parallelism micro-batches, Grouped-Query Attention, and serving engines (vLLM, TensorRT-LLM, Triton) resolve the GPU Memory Wall."
-image: "/images/work/udacity-llm-inference.jpg"
+image: "/images/blog/advanced-llm-inference.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["Tensor Parallelism vs Pipeline Parallelism", "vLLM vs TensorRT-LLM vs Triton", "NVLink multi-GPU LLM serving", "Udacity LLM inference optimization", "production GPU cluster sizing"]

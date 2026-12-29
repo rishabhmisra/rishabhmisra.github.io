@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" width="600" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="390" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="300" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Maximum-margin hyperplane and parallel support-vector planes (±1)</tspan></text>
+  
+  <line x1="64" y1="348" x2="556" y2="348" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="64" y1="348" x2="64" y2="42" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <text x="550" y="372" font-size="13" fill="#111111" text-anchor="end">x_1</text>
+  <text x="48" y="54" font-size="13" fill="#111111" text-anchor="end">x_2</text>
+
+  <polygon points="110,58 242,58 458,339 326,339" fill="#EEF4FA" opacity="0.65" />
+  <line x1="110" y1="58" x2="326" y2="339" stroke="#1b76d2" stroke-width="1.6" stroke-dasharray="5,4" />
+  <line x1="176" y1="58" x2="392" y2="339" stroke="#1b76d2" stroke-width="2.6" />
+  <line x1="242" y1="58" x2="458" y2="339" stroke="#1b76d2" stroke-width="1.6" stroke-dasharray="5,4" />
+
+  <line x1="119.8" y1="232.0" x2="132.2" y2="232.0" stroke="#C2410C" stroke-width="2.5" /><line x1="126.0" y1="225.8" x2="126.0" y2="238.2" stroke="#C2410C" stroke-width="2.5" /><line x1="147.8" y1="182.0" x2="160.2" y2="182.0" stroke="#C2410C" stroke-width="2.5" /><line x1="154.0" y1="175.8" x2="154.0" y2="188.2" stroke="#C2410C" stroke-width="2.5" /><line x1="161.8" y1="256.0" x2="174.2" y2="256.0" stroke="#C2410C" stroke-width="2.5" /><line x1="168.0" y1="249.8" x2="168.0" y2="262.2" stroke="#C2410C" stroke-width="2.5" /><line x1="131.8" y1="302.0" x2="144.2" y2="302.0" stroke="#C2410C" stroke-width="2.5" /><line x1="138.0" y1="295.8" x2="138.0" y2="308.2" stroke="#C2410C" stroke-width="2.5" /><line x1="189.8" y1="314.0" x2="202.2" y2="314.0" stroke="#C2410C" stroke-width="2.5" /><line x1="196.0" y1="307.8" x2="196.0" y2="320.2" stroke="#C2410C" stroke-width="2.5" /><line x1="211.8" y1="198.0" x2="224.2" y2="198.0" stroke="#C2410C" stroke-width="2.5" /><line x1="218.0" y1="191.8" x2="218.0" y2="204.2" stroke="#C2410C" stroke-width="2.5" /><line x1="243.8" y1="240.0" x2="256.2" y2="240.0" stroke="#C2410C" stroke-width="2.5" /><line x1="250.0" y1="233.8" x2="250.0" y2="246.2" stroke="#C2410C" stroke-width="2.5" /><polygon points="350.0,190.5 352.0,195.3 357.1,195.7 353.2,199.0 354.4,204.1 350.0,201.4 345.6,204.1 346.8,199.0 342.9,195.7 348.0,195.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="392.0,106.5 394.0,111.3 399.1,111.7 395.2,115.0 396.4,120.1 392.0,117.4 387.6,120.1 388.8,115.0 384.9,111.7 390.0,111.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="434.0,180.5 436.0,185.3 441.1,185.7 437.2,189.0 438.4,194.1 434.0,191.4 429.6,194.1 430.8,189.0 426.9,185.7 432.0,185.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="466.0,134.5 468.0,139.3 473.1,139.7 469.2,143.0 470.4,148.1 466.0,145.4 461.6,148.1 462.8,143.0 458.9,139.7 464.0,139.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="502.0,148.5 504.0,153.3 509.1,153.7 505.2,157.0 506.4,162.1 502.0,159.4 497.6,162.1 498.8,157.0 494.9,153.7 500.0,153.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="474.0,220.5 476.0,225.3 481.1,225.7 477.2,229.0 478.4,234.1 474.0,231.4 469.6,234.1 470.8,229.0 466.9,225.7 472.0,225.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="382.0,232.5 384.0,237.3 389.1,237.7 385.2,241.0 386.4,246.1 382.0,243.4 377.6,246.1 378.8,241.0 374.9,237.7 380.0,237.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+  <circle cx="218" cy="198" r="11" fill="none" stroke="#111111" stroke-width="1.5" />
+  <circle cx="250" cy="240" r="11" fill="none" stroke="#111111" stroke-width="1.5" />
+  <circle cx="350" cy="198" r="11" fill="none" stroke="#111111" stroke-width="1.5" />
+
+  <line x1="242" y1="229" x2="346" y2="149" stroke="#111111" stroke-width="1.7" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="274" y="176" width="44" height="26" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+  <text x="296" y="194" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">d</tspan></text>
+
+  <text x="466" y="318" font-size="12.5" fill="#1b76d2">w . x + b = +1</text>
+  <text x="314" y="334" font-size="12.5" fill="#1b76d2" text-anchor="end">w . x + b = -1</text>
+</svg>

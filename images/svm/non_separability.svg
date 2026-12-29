@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" width="600" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="390" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="300" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Linearly inseparable dataset: outlier Plus embedded inside Star cluster</tspan></text>
+  
+  <line x1="64" y1="348" x2="556" y2="348" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="64" y1="348" x2="64" y2="42" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <text x="550" y="372" font-size="13" fill="#111111" text-anchor="end">x_1</text>
+  <text x="48" y="54" font-size="13" fill="#111111" text-anchor="end">x_2</text>
+
+  <line x1="109.8" y1="224.0" x2="122.2" y2="224.0" stroke="#C2410C" stroke-width="2.5" /><line x1="116.0" y1="217.8" x2="116.0" y2="230.2" stroke="#C2410C" stroke-width="2.5" /><line x1="147.8" y1="258.0" x2="160.2" y2="258.0" stroke="#C2410C" stroke-width="2.5" /><line x1="154.0" y1="251.8" x2="154.0" y2="264.2" stroke="#C2410C" stroke-width="2.5" /><line x1="125.8" y1="302.0" x2="138.2" y2="302.0" stroke="#C2410C" stroke-width="2.5" /><line x1="132.0" y1="295.8" x2="132.0" y2="308.2" stroke="#C2410C" stroke-width="2.5" /><line x1="185.8" y1="198.0" x2="198.2" y2="198.0" stroke="#C2410C" stroke-width="2.5" /><line x1="192.0" y1="191.8" x2="192.0" y2="204.2" stroke="#C2410C" stroke-width="2.5" /><line x1="189.8" y1="308.0" x2="202.2" y2="308.0" stroke="#C2410C" stroke-width="2.5" /><line x1="196.0" y1="301.8" x2="196.0" y2="314.2" stroke="#C2410C" stroke-width="2.5" /><line x1="235.8" y1="282.0" x2="248.2" y2="282.0" stroke="#C2410C" stroke-width="2.5" /><line x1="242.0" y1="275.8" x2="242.0" y2="288.2" stroke="#C2410C" stroke-width="2.5" /><line x1="375.8" y1="144.0" x2="388.2" y2="144.0" stroke="#C2410C" stroke-width="2.5" /><line x1="382.0" y1="137.8" x2="382.0" y2="150.2" stroke="#C2410C" stroke-width="2.5" /><polygon points="332.0,144.5 334.0,149.3 339.1,149.7 335.2,153.0 336.4,158.1 332.0,155.4 327.6,158.1 328.8,153.0 324.9,149.7 330.0,149.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="354.0,94.5 356.0,99.3 361.1,99.7 357.2,103.0 358.4,108.1 354.0,105.4 349.6,108.1 350.8,103.0 346.9,99.7 352.0,99.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="434.0,96.5 436.0,101.3 441.1,101.7 437.2,105.0 438.4,110.1 434.0,107.4 429.6,110.1 430.8,105.0 426.9,101.7 432.0,101.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="412.0,166.5 414.0,171.3 419.1,171.7 415.2,175.0 416.4,180.1 412.0,177.4 407.6,180.1 408.8,175.0 404.9,171.7 410.0,171.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="476.0,144.5 478.0,149.3 483.1,149.7 479.2,153.0 480.4,158.1 476.0,155.4 471.6,158.1 472.8,153.0 468.9,149.7 474.0,149.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="432.0,214.5 434.0,219.3 439.1,219.7 435.2,223.0 436.4,228.1 432.0,225.4 427.6,228.1 428.8,223.0 424.9,219.7 430.0,219.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="348.0,204.5 350.0,209.3 355.1,209.7 351.2,213.0 352.4,218.1 348.0,215.4 343.6,218.1 344.8,213.0 340.9,209.7 346.0,209.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+  <circle cx="382" cy="144" r="14" fill="none" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="4,3" />
+  <text x="382" y="176" font-size="12.5" fill="#9A3412" text-anchor="middle">Noisy outlier (+)</text>
+</svg>

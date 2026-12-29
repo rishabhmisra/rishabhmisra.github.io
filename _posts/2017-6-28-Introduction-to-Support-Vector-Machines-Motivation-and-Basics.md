@@ -5,7 +5,7 @@ title: "Introduction to Support Vector Machines - Motivation and Basics"
 comments: true
 mathjax: true
 summary: "A foundational introduction to Support Vector Machines (SVM), covering the geometric intuition behind finding the optimal margin classifier for linearly separable data."
-image: "/images/blog/svm-margin-basics.jpg"
+image: "/images/blog/svm-margin-basics.svg"
 last_modified_at: 2026-12-26
 keywords: ["Support Vector Machines", "maximum margin classifier", "hyperplane geometry", "quadratic programming SVM", "ML system design fundamentals"]
 ---
@@ -17,24 +17,27 @@ First, let us try to understand the motivation behind SVM in the context of a b
 
 Note: For the sake of simplicity, we'll only consider linearly separable data for now and learn about not linearly separable cases later on.
 
-<center>
-<img src="/images/svm/data_points.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/data_points.svg" width="600" height="390" alt="Linearly separable 2D dataset with Plus and Star classes" loading="lazy" decoding="async">
+  <figcaption>Figure 1. Linearly separable binary classification instances in 2D feature space: Pluses (y = -1) and Stars (y = +1).</figcaption>
+</figure>
 
 The goal of SVM, like any classification algorithm, is to find a decision boundary which splits the data into two classes. However, there could be many possible decision boundaries to achieve this purpose like shown below. Which one should we consider?
 
-<center>
-<img src="/images/svm/decision_boundaries.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/decision_boundaries.svg" width="600" height="390" alt="Three candidate linear decision boundaries: yellow, black, and centered blue maximum-margin line" loading="lazy" decoding="async">
+  <figcaption>Figure 2. Candidate separating lines: the yellow and black boundaries pass dangerously close to training points, whereas the centered blue hyperplane maximizes clearance from both classes.</figcaption>
+</figure>
 
 The yellow and the black decision boundaries do not seem to be a good choice. Why, you ask? This is simply because they might not generalize well to new data points as each of them is awfully close to one of the classes. In this sense, the blue line seems to be a good candidate as it is far away from both classes. Hence, by extending this chain of thought, we can say that an ideal decision boundary would be a line that is at a maximum distance from any data point. That is, if we think of the decision boundary as a road, we want that road to be as wide as possible. This is exactly what SVM aims to do.
 
 ## How it Works (Mathematically)
 Now that we understand what SVM aims to do, our next step is to understand how it finds this decision boundary. So, let's start from scratch with the help of the following diagram.
 
-<center>
-<img src="/images/svm/threshold_equation.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/threshold_equation.svg" width="600" height="390" alt="Projecting vectors u and v onto normal vector w perpendicular to the blue decision boundary" loading="lazy" decoding="async">
+  <figcaption>Figure 3. Geometric classification rule: projecting candidate vectors u and v along normal vector w perpendicular to the separating hyperplane.</figcaption>
+</figure>
 
 First, we will derive the equation of the decision boundary in terms of the data points. To that end, let us suppose we already have a decision boundary (blue line in above diagram) and two unknown points which we have to classify. We represent these points as vectors $ \vec{u}$ and $ \vec{v}$ in the 2-d space. We also introduce a vector $ \vec{w}$ which we assume is perpendicular to the decision boundary. Now, we project $ \vec{u}$ and $ \vec{v}$ in the direction of $ \vec{w}$ and check whether the projected vector is on the left or right side of the decision boundary based on some threshold $ c$.
 
@@ -55,15 +58,17 @@ for each point $ \vec{x}\_{i}$, where we are considering $ y_{i}$ equal to -1 fo
 
 These two rules correspond to the dotted lines in the following diagram and the decision boundary is parallel and at equal distance from both. As we can see, the points closest to the decision boundary (on either side) get to dictate its position. Now, since the decision boundary has to be at a maximum distance from the data points, we have to maximize the distance $ d$ between the dotted lines. By the way, these dotted lines are called support vectors.
 
-<center>
-<img src="/images/svm/decision_boundary_width.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/decision_boundary_width.svg" width="600" height="390" alt="Parallel dotted support-vector margin planes at +1 and -1 separated by width d" loading="lazy" decoding="async">
+  <figcaption>Figure 4. Canonical margin planes w . x + b = +1 and w . x + b = -1 anchored by the boundary support vectors (circled), defining margin width d.</figcaption>
+</figure>
 
 Now, let us denote the closest plus to the decision boundary as $\vec{x}\_{-}$ and the closest star as $\vec{x}\_{+}$. Then, $d$ is the length of the vector $\vec{x}\_{+} - \vec{x}\_{-}$ when projected along $\vec{w}$ direction (that is perpendicular to the decision boundary).
 
-<center>
-<img src="/images/svm/distance_unit_vector.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/distance_unit_vector.svg" width="600" height="390" alt="Margin width d computed by projecting difference vector x_+ minus x_- onto unit normal w / ||w||" loading="lazy" decoding="async">
+  <figcaption>Figure 5. Projecting the inter-class support-vector displacement (x_+ - x_-) onto unit normal w / ||w|| yields d = 2 / ||w||.</figcaption>
+</figure>
 
 Mathematically, $d$ could be written as:  
 <center> $ d = (\vec{x}_{+} - \vec{x}_{-})\ . \frac{\vec{w}}{\|w\|}$ </center>
@@ -102,9 +107,10 @@ Now that we have everything, we could apply optimization routine like gradient d
 ## Does it work on more General Cases?
 So, now you know all about what SVM aims at and how it goes about it. But, what about the following case where the data points are not linearly separable:
 
-<center>
-<img src="/images/svm/non_separability.PNG" width="500" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/svm/non_separability.svg" width="600" height="390" alt="Linearly inseparable 2D dataset with a noisy Plus outlier inside the Star cluster" loading="lazy" decoding="async">
+  <figcaption>Figure 6. Linearly inseparable data: a single outlier Plus inside the Star region prevents any hard-margin hyperplane from separating the classes.</figcaption>
+</figure>
 
 In this case, the SVM would get stuck in finding the optimal position of the decision boundary and we'll get a poor result at the end of our optimization. Does this mean we can't apply this technique anymore? The answer is, fortunately, no. For scenarios like these, we have two options:
 

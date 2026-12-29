@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" font-family="Arial, Helvetica, sans-serif">
+  <rect width="780" height="320" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="200" y="26" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) Per-class AUC under label imbalance</tspan></text>
+
+  <line x1="72" y1="54" x2="346" y2="54" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="72" y1="106" x2="346" y2="106" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="72" y1="158" x2="346" y2="158" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="72" y1="210" x2="346" y2="210" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="72" y1="46" x2="72" y2="262" stroke="#111111" stroke-width="1.6" />
+  <line x1="72" y1="262" x2="352" y2="262" stroke="#111111" stroke-width="1.6" />
+
+  <text x="62" y="59" font-size="12" fill="#111111" text-anchor="end">0.80</text>
+  <text x="62" y="111" font-size="12" fill="#111111" text-anchor="end">0.75</text>
+  <text x="62" y="163" font-size="12" fill="#111111" text-anchor="end">0.70</text>
+  <text x="62" y="215" font-size="12" fill="#111111" text-anchor="end">0.65</text>
+  <text x="62" y="262" font-size="12" fill="#111111" text-anchor="end">0.60</text>
+  <text x="20" y="156" font-size="13" fill="#111111" text-anchor="middle" transform="rotate(-90 20 156)">Class AUC</text>
+
+  <rect x="94" y="164" width="26" height="98" fill="#dc8969" stroke="#111111" stroke-width="1.2" />
+  <rect x="122" y="101" width="26" height="161" fill="#1b76d2" stroke="#111111" stroke-width="1.2" />
+  <text x="121" y="284" font-size="12.5" fill="#111111" text-anchor="middle">Small</text>
+
+  <rect x="184" y="253" width="26" height="9" fill="#dc8969" stroke="#111111" stroke-width="1.2" />
+  <rect x="212" y="220" width="26" height="42" fill="#1b76d2" stroke="#111111" stroke-width="1.2" />
+  <text x="211" y="284" font-size="12.5" fill="#111111" text-anchor="middle">Fit</text>
+
+  <rect x="274" y="141" width="26" height="121" fill="#dc8969" stroke="#111111" stroke-width="1.2" />
+  <rect x="302" y="92" width="26" height="170" fill="#1b76d2" stroke="#111111" stroke-width="1.2" />
+  <text x="301" y="284" font-size="12.5" fill="#111111" text-anchor="middle">Large</text>
+
+  <rect x="154" y="46" width="142" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="1.1" />
+  <rect x="162" y="55" width="13" height="10" fill="#dc8969" stroke="#111111" stroke-width="1" /><text x="181" y="64" font-size="11" fill="#111111">K-LF-LR (no LMNN)</text>
+  <rect x="162" y="72" width="13" height="10" fill="#1b76d2" stroke="#111111" stroke-width="1" /><text x="181" y="81" font-size="11" fill="#111111"><tspan font-weight="600">K-LF-ML (ours)</tspan></text>
+
+  <text x="598" y="26" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Cold-start vs. warm-item AUC</tspan></text>
+
+  <line x1="448" y1="54" x2="754" y2="54" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="448" y1="123" x2="754" y2="123" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="448" y1="192" x2="754" y2="192" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="448" y1="46" x2="448" y2="262" stroke="#111111" stroke-width="1.6" />
+  <line x1="448" y1="262" x2="760" y2="262" stroke="#111111" stroke-width="1.6" />
+
+  <text x="438" y="59" font-size="12" fill="#111111" text-anchor="end">0.75</text>
+  <text x="438" y="128" font-size="12" fill="#111111" text-anchor="end">0.67</text>
+  <text x="438" y="197" font-size="12" fill="#111111" text-anchor="end">0.58</text>
+  <text x="438" y="262" font-size="12" fill="#111111" text-anchor="end">0.50</text>
+  <text x="394" y="156" font-size="13" fill="#111111" text-anchor="middle" transform="rotate(-90 394 156)">Average AUC</text>
+
+  <rect x="466" y="229" width="18" height="33" fill="#dc8969" stroke="#111111" stroke-width="1.1" />
+  <rect x="486" y="172" width="18" height="90" fill="#1b76d2" stroke="#111111" stroke-width="1.1" />
+  <text x="485" y="284" font-size="12" fill="#111111" text-anchor="middle">≤2</text>
+
+  <rect x="524" y="227" width="18" height="35" fill="#dc8969" stroke="#111111" stroke-width="1.1" />
+  <rect x="544" y="114" width="18" height="148" fill="#1b76d2" stroke="#111111" stroke-width="1.1" />
+  <text x="543" y="284" font-size="12" fill="#111111" text-anchor="middle">≤5</text>
+
+  <rect x="582" y="212" width="18" height="50" fill="#dc8969" stroke="#111111" stroke-width="1.1" />
+  <rect x="602" y="92" width="18" height="170" fill="#1b76d2" stroke="#111111" stroke-width="1.1" />
+  <text x="601" y="284" font-size="12" fill="#111111" text-anchor="middle">≤10</text>
+
+  <rect x="648" y="152" width="18" height="110" fill="#dc8969" stroke="#111111" stroke-width="1.1" />
+  <rect x="668" y="67" width="18" height="195" fill="#1b76d2" stroke="#111111" stroke-width="1.1" />
+  <text x="667" y="284" font-size="12" fill="#111111" text-anchor="middle">≥30</text>
+
+  <rect x="706" y="150" width="18" height="112" fill="#dc8969" stroke="#111111" stroke-width="1.1" />
+  <rect x="726" y="72" width="18" height="190" fill="#1b76d2" stroke="#111111" stroke-width="1.1" />
+  <text x="725" y="284" font-size="12" fill="#111111" text-anchor="middle">≥50</text>
+
+  <text x="604" y="308" font-size="12.5" fill="#111111" text-anchor="middle">Transactions per product</text>
+
+  <rect x="458" y="60" width="136" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="1.1" />
+  <rect x="468" y="69" width="14" height="10" fill="#dc8969" stroke="#111111" stroke-width="1" /><text x="488" y="78" font-size="11.5" fill="#111111">1-LV-LR (1-D)</text>
+  <rect x="468" y="86" width="14" height="10" fill="#1b76d2" stroke="#111111" stroke-width="1" /><text x="488" y="95" font-size="11.5" fill="#111111"><tspan font-weight="600">K-LF-ML (ours)</tspan></text>
+</svg>

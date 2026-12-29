@@ -5,7 +5,7 @@ title: "From Notebook Demo to Enterprise Production: Four Systems Gaps"
 comments: true
 mathjax: false
 summary: "Field notes from training engineering teams at Morgan Stanley in NYC and advising 50+ organizations on the four systems gaps that stall GenAI launches."
-image: "/images/blog/enterprise-production-gaps.jpg"
+image: "/images/blog/enterprise-production-gaps.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["prototype to enterprise AI production", "ACL-filtered RBAC enterprise RAG", "multi-tenant KV cache isolation", "golden evaluation release gates", "corporate AI engineering training"]

@@ -5,7 +5,7 @@ title: "The Offline Metric Mirage: Debiasing Recommenders and LLM Judges"
 comments: true
 mathjax: false
 summary: "Why 95% offline Hit@10 crashes user retention and raw 1-5 star LLM judges flip 31.4% of the time - plus the exact debiasing guardrails that hold up in production."
-image: "/images/blog/offline-metric-mirage.png"
+image: "/images/blog/offline-metric-mirage.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["LLM-as-a-judge position and verbosity bias", "offline NDCG vs online A/B testing", "IPS SNIPS counterfactual evaluation", "swap-and-tie pairwise judge calibration", "Rogan-Gladen prevalence debiasing"]

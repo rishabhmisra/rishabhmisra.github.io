@@ -5,7 +5,7 @@ title: "Would this clothing product fit me?"
 comments: true
 mathjax: true
 summary: "An explanation of my RecSys paper addressing the challenge of providing accurate, personalized fit guidance in online fashion retail using advanced machine learning models."
-image: "/images/blog/fit-semantics-recsys.jpg"
+image: "/images/blog/fit-semantics-recsys.svg"
 last_modified_at: 2026-12-26
 keywords: ["e-commerce size recommendation", "ACM RecSys clothing fit", "ordinal metric space learning", "ModCloth RentTheRunway dataset", "cold-start product personalization"]
 ---
@@ -48,9 +48,10 @@ Since the dataset used in Amazon's study was proprietary, for this research we c
 ## A New Approach<a name="section-5"></a>
 We tackle the aforementioned challenges in the following ways: First, unlike previous work which focuses on recovering "true" sizes, we develop a new model to factorize the semantics of customers’ fit feedback, so that representations can capture customers’ fit preferences on various product aspects (like shoulders, waist, etc.). Second, using a heuristic we sample good representations from each class and project them to a metric space to address label imbalance issues. The overview of the framework can be understood from the following diagram:
 
-<center>
-<img src="/images/projects/recsys18_framework.jpg" width="85%" height ="500"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/fit/recsys18_framework.svg" width="780" height="440" alt="Two-stage ACM RecSys 2018 fit-semantics decomposition and LMNN metric-space framework" loading="lazy" decoding="async">
+  <figcaption>Figure 1. Two-stage K-LF-ML architecture: decomposing customer-product aspect fit semantics under monotonic size constraints (Step 1), followed by prototype sampling and LMNN metric projection (Step 2).</figcaption>
+</figure>
 
 We explain our approach in detail in following subsections.
 
@@ -58,16 +59,18 @@ We explain our approach in detail in following subsections.
 
 #### Formulation
 We quantify the fitness adopting latent factor model formulation as:
-<center>
-<img src="/images/fit/fit_score_eq.png" width="45%" height ="100"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/fit/fit_score_eq.svg" width="680" height="148" alt="Latent fit score equation combining customer and product bias terms with K-dimensional aspect compatibility" loading="lazy" decoding="async">
+  <figcaption>Figure 2. Parameterized fit score f_w(t) combining customer sensitivity bias, parent-product build bias, and K-dimensional element-wise aspect compatibility.</figcaption>
+</figure>
 
 where $\mathbf{u_{t_c}}$ and $\mathbf{v_{t_p}}$ are K-dimensional latent features, $\alpha$ is a global bias term, $\oplus$ denotes concatenation and $\odot$ denotes element-wise product. The bias term $b_{t_{\mathit{pp}}}$ captures the notion that certain parent products tend to be reported more `unfit` because of their inherent features/build, while $b_{t_c}$ captures the notion that certain customers are highly sensitive to fit while others could be more accommodating.
 
 Furthermore, to enable catalog size recommendation we enforce an order between fitness score of different size variants of a product. This is to ensure that if a product size is small (respectively large) for a customer, all smaller (larger) sizes of the corresponding parent product should also be small (large).
-<center>
-<img src="/images/fit/order_example.png" width="70%" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/fit/order_example.svg" width="720" height="230" alt="Monotonic catalog size ordering f_w(c, Small) < f_w(c, Medium) < f_w(c, Large)" loading="lazy" decoding="async">
+  <figcaption>Figure 3. Monotonic ordinal constraint across sibling catalog sizes of a parent garment (Small < Medium < Large).</figcaption>
+</figure>
 
 We enforce these constraints by requiring that for each product $p$, all its latent factors are strictly larger (smaller) than the next smaller (larger) catalog product $p^{-}$ ($p^{+}$) if a smaller (larger) size exists. This works since for a given customer ($c$) and parent product ($pp$), fitness scores vary only based on $p$'s parameters.
 
@@ -77,17 +80,19 @@ regression problem to multiple binary classification problems with the help of t
 
 Let, $b_1$ and $b_2$ are threshold parameters with $b_2 > b_1$ that split the fit score into three segments such that a fit
 score greater than $b_2$ corresponds to `small`, a score less than $b_1$ corresponds to `large`, and scores in between $b_1$ and $b_2$ correspond to `fit`. Now, for each of three segments, we can consider greater than threshold score in the positive class and less than threshold score to be in the negative class. Upon solving these three binary classification problems, we can tell which class the purchase transaction belongs to. This concept can be manifested in form of Hinge loss as:
-<center>
-<img src="/images/fit/loss_eq.png" width="45%" height ="150"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/fit/loss_eq.svg" width="720" height="196" alt="Ordinal double-hinge loss formulation with monotonic latent factor constraints" loading="lazy" decoding="async">
+  <figcaption>Figure 4. Ordinal double-hinge objective separating Small, Fit, and Large regimes across thresholds b_1 < b_2 under projected monotonicity constraints.</figcaption>
+</figure>
 
 We solve this optimization problem using Projected Gradient Descent method, which is nothing but the Stochastic Gradient Descent procedure with an additional step of enforcing constraints after each update. For monotonicity constraints between $v_{p^{-}}$, $v_{p^{+}}$, and $v_p$, this is as simple as taking the element-wise maximum and minimum.
 
 ### Handling Label Imbalance
 We propose the use of metric learning with prototyping to handle the issue of label imbalance. To that end, our prototyping technique first alters the training data distribution by re-sampling from different classes, which is shown to be effective in handling label imbalance issues. Secondly, we use Large Margin Nearest Neighbor (LMNN) metric learning technique that improves the local data neighborhood by moving transactions having same fit feedback closer and having different fit feedback farther, which is known to improve the overall k-NN classification. This approach is depicted in the following diagram for understandability.
-<center>
-<img src="/images/fit/mla_approach.png" width="55%" height ="350"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/fit/mla_approach.svg" width="740" height="320" alt="Prototype re-sampling and Large Margin Nearest Neighbor projection separating Small, Fit, and Large clusters" loading="lazy" decoding="async">
+  <figcaption>Figure 5. Re-sampling class-balanced prototypes cleans noisy Euclidean neighborhoods before learning the Mahalanobis LMNN metric projection.</figcaption>
+</figure>
 
 #### Metric Learning Technique
 The goal of metric learning is to learn a distance metric $D$ such that $D(k,l) > D(k,m)$ for any training instance $(k,l,m)$ where transactions $k$ and $l$ are in the same class and $k$ and $m$ are in different classes. In this work, we use an LMNN metric learning approach which, apart from bringing transactions of the same class closer, also aims at maintaining a margin between transactions of different classes. LMNN does this by 
@@ -116,14 +121,54 @@ These methods are designed to evaluate:
 * Effectiveness of the proposed metric learning approach in handling label imbalance issues. 
 
 ### Results
-<center>
-<img src="/images/fit/table_results.png" width="100%" height ="140"/>
-</center>
+<div tabindex="0" role="region" aria-labelledby="recsys18-auc-table-caption" class="table-wrapper">
+  <table>
+    <caption id="recsys18-auc-table-caption" class="visually-hidden">Average multi-class AUC across ModCloth and RentTheRunWay datasets</caption>
+    <thead>
+      <tr>
+        <th scope="col">Dataset</th>
+        <th scope="col">(a) 1-LV-LR</th>
+        <th scope="col">(b) K-LV-LR</th>
+        <th scope="col">(c) K-LF-LR</th>
+        <th scope="col">(d) K-LV-ML</th>
+        <th scope="col">(e) K-LF-ML (ours)</th>
+        <th scope="col">Lift (e) vs. (a)</th>
+        <th scope="col">Lift (e) vs. (b)</th>
+        <th scope="col">Lift (e) vs. (c)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">ModCloth</th>
+        <td>0.615</td>
+        <td>0.617</td>
+        <td>0.626</td>
+        <td>0.621</td>
+        <td><strong>0.657</strong></td>
+        <td><strong>+6.8%</strong></td>
+        <td>+6.5%</td>
+        <td>+4.9%</td>
+      </tr>
+      <tr>
+        <th scope="row">RentTheRunWay</th>
+        <td>0.610</td>
+        <td>0.676</td>
+        <td>0.672</td>
+        <td>0.681</td>
+        <td><strong>0.719</strong></td>
+        <td><strong>+17.9%</strong></td>
+        <td>+6.4%</td>
+        <td>+7.0%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 We find that models with $K$-dimensional latent variables outperform the method with one latent variable. Furthermore, we observe that improvements on _ModCloth_ are relatively smaller than improvements on _RentTheRunWay_. This could be due to _ModCloth_ having relatively more cold products and customers (products and customers with very few transactions) compared to _RentTheRunWay_ (see schema, sample records, and Python loader on the [Clothing Fit Dataset benchmark hub](/datasets/clothing-fit-dataset/)). Of note is that metric learning approaches do not significantly improve performance when using representations from the K-LV method. The reason for this could be that K-LV does not capture biases from data, as bias terms merely act as an extra latent dimension, and learns representations which are not easily separable in the metric space. This underscores the importance of learning good representations for metric learning. Finally, we see that K-LF-ML substantially outperforms all other methods on both datasets.
 
-<center>
-<img src="/images/fit/results_graphs.png" width="90%" height ="300"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/fit/results_graphs.svg" width="780" height="320" alt="Bar charts showing per-class AUC gains on minority Small and Large classes and cold-start to warm-item AUC scaling" loading="lazy" decoding="async">
+  <figcaption>Figure 6. Empirical breakdown: (a) LMNN metric projection lifts minority Small and Large AUC substantially over logistic regression; (b) K-LF-ML outperforms 1-LV-LR across both cold-start (<=2 transactions) and warm catalog regimes.</figcaption>
+</figure>
 Besides learning good representations, the good performance could be ascribed to the ability of the proposed metric learning approach in handling label imbalance issues as depicted in the above graph. Furthermore, we compare how our method performs in cold-start and warm-start scenarios. For cold products, we notice that **K-LF-ML** consistently performs better than **1-LV-LR**, although their performances are slightly worse overall. As we consider products with more transactions, **K-LF-ML** improves quickly. The performance of **1-LV-LR** improves significantly given sufficiently many samples.
 
 ## Future Work<a name="section-7"></a>

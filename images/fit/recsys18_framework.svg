@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" font-family="Arial, Helvetica, sans-serif">
+  <rect width="780" height="440" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="390" y="28" font-size="15.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Decomposing Fit Semantics for Product Size Recommendation (ACM RecSys'18)</tspan></text>
+
+  <rect x="20" y="48" width="446" height="370" fill="#F6F5F3" />
+  <text x="36" y="74" font-size="13.5" fill="#111111"><tspan font-weight="600">Example SKU:</tspan> Maplewood Utility Jacket (Child Size: Medium)</text>
+
+  <rect x="36" y="92" width="186" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="129" y="114" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Product factors v_p</tspan></text>
+  <text x="129" y="136" font-size="12" fill="#27272A" text-anchor="middle" font-family="Menlo, monospace">[-0.8, -0.4, +0.9, ...]</text>
+
+  <rect x="248" y="92" width="202" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="349" y="114" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Customer factors u_c</tspan></text>
+  <text x="349" y="136" font-size="12" fill="#27272A" text-anchor="middle" font-family="Menlo, monospace">[+0.7, +0.2, -0.5, ...]</text>
+
+  <path d="M 129 150 L 129 174 L 232 174" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
+  <path d="M 349 150 L 349 174 L 254 174" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
+
+  <rect x="52" y="182" width="382" height="84" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="68" y="206" font-size="13.5" fill="#111111"><tspan font-weight="600">Step 1: Ordinal latent fit-semantics space</tspan></text>
+  <text x="68" y="228" font-size="12.5" fill="#27272A">Captures aspect compatibility (u_c * v_p) + sensitivity biases</text>
+  <text x="68" y="248" font-size="12" fill="#1b76d2" font-family="Menlo, monospace">Monotonic constraint: v_(S) &lt; v_(M) &lt; v_(L)</text>
+
+  <line x1="243" y1="266" x2="243" y2="294" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <rect x="52" y="296" width="382" height="106" fill="#EEF4FA" stroke="#111111" stroke-width="1.5" />
+  <text x="243" y="320" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Step 2: Prototype re-sampling + LMNN metric space</tspan></text>
+  <circle cx="128" cy="364" r="26" fill="#FFFFFF" stroke="#dc8969" stroke-width="1.6" stroke-dasharray="4,3" />
+  <text x="128" y="369" font-size="12.5" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">Small</tspan></text>
+  <circle cx="243" cy="364" r="26" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" stroke-dasharray="4,3" />
+  <text x="243" y="369" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Fit</tspan></text>
+  <circle cx="358" cy="364" r="26" fill="#FFFFFF" stroke="#1b76d2" stroke-width="1.6" stroke-dasharray="4,3" />
+  <text x="358" y="369" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Large</tspan></text>
+
+  <rect x="484" y="48" width="276" height="114" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="500" y="74" font-size="13" fill="#111111"><tspan font-weight="600">Customer A (purchased Medium)</tspan></text>
+  <text x="500" y="96" font-size="12" fill="#27272A">"Shoulders were too tight; sleeves</text>
+  <text x="500" y="114" font-size="12" fill="#27272A">short unless cuffed..."</text>
+  <text x="500" y="142" font-size="12.5" fill="#9A3412"><tspan font-weight="600">Feedback: Small</tspan></text>
+
+  <rect x="484" y="176" width="276" height="114" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="500" y="202" font-size="13" fill="#111111"><tspan font-weight="600">Customer B (purchased Medium)</tspan></text>
+  <text x="500" y="224" font-size="12" fill="#27272A">"Cinched waist makes it shapely</text>
+  <text x="500" y="242" font-size="12" fill="#27272A">across chest and hips."</text>
+  <text x="500" y="270" font-size="12.5" fill="#111111"><tspan font-weight="600">Feedback: Fit</tspan></text>
+
+  <rect x="484" y="304" width="276" height="114" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="500" y="330" font-size="13" fill="#111111"><tspan font-weight="600">Customer C (purchased Medium)</tspan></text>
+  <text x="500" y="352" font-size="12" fill="#27272A">"Looked oversized and boxy even</text>
+  <text x="500" y="370" font-size="12" fill="#27272A">after tightening the drawstring."</text>
+  <text x="500" y="398" font-size="12.5" fill="#1b76d2"><tspan font-weight="600">Feedback: Large</tspan></text>
+</svg>

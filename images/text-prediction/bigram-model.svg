@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 165" width="720" height="165" font-family="Arial, Helvetica, sans-serif">
+  <rect width="720" height="165" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="360" y="26" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">First-order Markov (bigram) Belief Network across L tokens</tspan></text>
+
+  <circle cx="74" cy="90" r="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" />
+  <text x="74" y="95" font-size="14.5" fill="#111111" text-anchor="middle">w_1</text>
+  <line x1="102" y1="90" x2="164" y2="90" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <circle cx="194" cy="90" r="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" />
+  <text x="194" y="95" font-size="14.5" fill="#111111" text-anchor="middle">w_2</text>
+  <line x1="222" y1="90" x2="284" y2="90" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <circle cx="314" cy="90" r="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.6" />
+  <text x="314" y="95" font-size="14.5" fill="#111111" text-anchor="middle">w_3</text>
+  <line x1="342" y1="90" x2="386" y2="90" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <text x="418" y="95" font-size="18" fill="#52525B" text-anchor="middle">...</text>
+  <line x1="450" y1="90" x2="494" y2="90" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <circle cx="526" cy="90" r="30" fill="#EEF4FA" stroke="#111111" stroke-width="1.6" />
+  <text x="526" y="95" font-size="13.5" fill="#111111" text-anchor="middle">w_(L-1)</text>
+  <line x1="556" y1="90" x2="614" y2="90" stroke="#1b76d2" stroke-width="1.8" marker-end="url(#arrBlue)" />
+
+  <circle cx="646" cy="90" r="28" fill="#18181B" stroke="#111111" stroke-width="1.6" />
+  <text x="646" y="95" font-size="14.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">w_L</tspan></text>
+
+  <text x="74" y="144" font-size="12.5" fill="#52525B" text-anchor="middle">Prior P(w_1)</text>
+  <text x="420" y="144" font-size="12.5" fill="#27272A" text-anchor="middle">Position-invariant transitions: P(w_l | w_(l-1)) for l = 2, ..., L</text>
+</svg>

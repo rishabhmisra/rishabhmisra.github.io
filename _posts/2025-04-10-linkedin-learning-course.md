@@ -5,7 +5,7 @@ title: "Building LLM-Powered Recommendation Systems: Architecture and Course Com
 comments: true
 mathjax: false
 summary: "An architectural guide to my LinkedIn Learning course on integrating Large Language Models into scalable recommendation pipelines - covering sequential intent, cold-start, and LLM-ERS serving."
-image: "/images/work/linkedin-llm-recsys.jpg"
+image: "/images/blog/llm-recsys-architecture.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["LLM-powered recommendation systems", "LinkedIn Learning RecSys course", "hybrid retrieval and LLM ranking", "production personalization training", "generative recommender curriculum"]

@@ -5,7 +5,7 @@ title: "Hyper-Personalized Advertising with Generative AI: Architecture and Guar
 comments: true
 mathjax: false
 summary: "How engineering teams pair Two-Tower ranking with offline generative creative synthesis, tone adaptation, and brand-safety interlocks without blowing ad-serving latency budgets."
-image: "/images/features/attentive-genai.jpg"
+image: "/images/blog/hyper-personalized-genai-ads.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["generative AI personalized advertising", "Two-Tower ad ranking", "brand-safe GenAI guardrails", "conversational commerce personalization", "offline creative synthesis latency"]

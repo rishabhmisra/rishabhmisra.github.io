@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Production LLM-powered recommendation stack: four integration layers</tspan></text>
+
+  <rect x="24" y="58" width="360" height="150" fill="#F6F5F3" stroke="#111111" stroke-width="1.5" />
+  <text x="42" y="88" font-size="14.5" fill="#111111"><tspan font-weight="600">1. Offline semantic enrichment</tspan></text>
+  <text x="42" y="114" font-size="13" fill="#27272A">Async LLM attribute extraction, dense item</text>
+  <text x="42" y="134" font-size="13" fill="#27272A">vectors &amp; validated hard negatives</text>
+  <text x="42" y="172" font-size="12.5" fill="#1b76d2"><tspan font-weight="600">Solves Day-0 cold-start at 0 ms live latency</tspan></text>
+
+  <line x1="384" y1="133" x2="414" y2="133" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <rect x="416" y="58" width="360" height="150" fill="#EEF4FA" stroke="#111111" stroke-width="1.5" />
+  <text x="434" y="88" font-size="14.5" fill="#111111"><tspan font-weight="600">2. Hybrid conversational retrieval</tspan></text>
+  <text x="434" y="114" font-size="13" fill="#27272A">Structured query rewrite + dense HNSW</text>
+  <text x="434" y="134" font-size="13" fill="#27272A">&amp; lexical BM25 candidate fusion</text>
+  <text x="434" y="172" font-size="12.5" fill="#111111" font-family="Menlo, monospace">10M catalog -&gt; Top-200 (&lt;20 ms)</text>
+
+  <line x1="596" y1="208" x2="596" y2="236" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <rect x="416" y="238" width="360" height="150" fill="#18181B" stroke="#111111" stroke-width="1.5" />
+  <text x="434" y="268" font-size="14.5" fill="#FFFFFF"><tspan font-weight="600">3. Sequence ranking &amp; top-5 UX</tspan></text>
+  <text x="434" y="294" font-size="13" fill="#E4E4E7">Chronological intent cross-ranker +</text>
+  <text x="434" y="314" font-size="13" fill="#E4E4E7">Semantic IDs &amp; bounded top-5 rationales</text>
+  <text x="434" y="352" font-size="12.5" fill="#FFFFFF">Preserves sequential purchase grammar</text>
+
+  <line x1="416" y1="313" x2="386" y2="313" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+
+  <rect x="24" y="238" width="360" height="150" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="42" y="268" font-size="14.5" fill="#111111"><tspan font-weight="600">4. Evaluation &amp; serving guardrails</tspan></text>
+  <text x="42" y="294" font-size="13" fill="#27272A">Gate launches on NDCG@K paired with</text>
+  <text x="42" y="314" font-size="13" fill="#27272A">slate diversity (ILD), novelty &amp; p99 timeouts</text>
+  <text x="42" y="352" font-size="12.5" fill="#9A3412">Prevents echo-chamber slate collapse</text>
+
+  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">Architectural blueprint from Building LLM-Powered Recommendation Systems (LinkedIn Learning).</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Brand-safe GenAI advertising: offline creative cache + sub-50 ms ranking</tspan></text>
+
+  <rect x="24" y="56" width="752" height="152" fill="#F6F5F3" />
+  <text x="42" y="82" font-size="14" fill="#111111"><tspan font-weight="600">Asynchronous creative plane</tspan> (zero generative compute on the live ad-auction path)</text>
+
+  <rect x="42" y="98" width="222" height="90" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="153" y="124" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Persona synthesis</tspan></text>
+  <text x="153" y="146" font-size="12.5" fill="#27272A" text-anchor="middle">Locked SKU product pixels</text>
+  <text x="153" y="166" font-size="12" fill="#52525B" text-anchor="middle">+ 5-10 cohort copy tones</text>
+
+  <line x1="264" y1="143" x2="292" y2="143" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+
+  <rect x="294" y="98" width="232" height="90" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="410" y="124" font-size="13.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Deterministic compliance</tspan></text>
+  <text x="410" y="146" font-size="12.5" fill="#E4E4E7" text-anchor="middle">Verifies exact price, promo</text>
+  <text x="410" y="166" font-size="12" fill="#FFFFFF" text-anchor="middle">codes, TCPA &amp; claim rules</text>
+
+  <line x1="526" y1="143" x2="554" y2="143" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+
+  <rect x="556" y="98" width="202" height="90" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="657" y="124" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Approved asset KV</tspan></text>
+  <text x="657" y="148" font-size="12" fill="#1b76d2" text-anchor="middle" font-family="Menlo, monospace">(sku_id, persona)</text>
+  <text x="657" y="168" font-size="12" fill="#52525B" text-anchor="middle">100% pre-verified</text>
+
+  <line x1="657" y1="188" x2="657" y2="280" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)" />
+
+  <rect x="24" y="228" width="752" height="156" fill="#EEF4FA" />
+  <text x="42" y="254" font-size="14" fill="#111111"><tspan font-weight="600">Real-time impression &amp; messaging plane</tspan> (&lt;50 ms end-to-end serving SLA)</text>
+
+  <rect x="42" y="274" width="222" height="90" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="153" y="300" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Streaming user state</tspan></text>
+  <text x="153" y="322" font-size="12.5" fill="#27272A" text-anchor="middle">Live clicks, cart events,</text>
+  <text x="153" y="342" font-size="12" fill="#52525B" text-anchor="middle">discount elasticity &amp; cohort</text>
+
+  <line x1="264" y1="319" x2="292" y2="319" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+
+  <rect x="294" y="274" width="232" height="90" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="410" y="300" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Two-Tower + MMoE ranker</tspan></text>
+  <text x="410" y="322" font-size="12.5" fill="#27272A" text-anchor="middle">Selects top 1-5 SKUs from</text>
+  <text x="410" y="342" font-size="12" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">millions in &lt;25 ms</tspan></text>
+
+  <line x1="526" y1="319" x2="554" y2="319" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+
+  <rect x="556" y="282" width="202" height="82" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
+  <text x="657" y="310" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">O(1) variant match</tspan></text>
+  <text x="657" y="332" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">0 hallucinated prices</tspan></text>
+  <text x="657" y="350" font-size="12" fill="#27272A" text-anchor="middle">Statistically testable cells</text>
+
+  <text x="400" y="420" font-size="13" fill="#3F3F46" text-anchor="middle">Synchronous LLM/diffusion calls add 1.5-5 s+ latency; pre-generate and verify persona variants offline.</text>
+</svg>

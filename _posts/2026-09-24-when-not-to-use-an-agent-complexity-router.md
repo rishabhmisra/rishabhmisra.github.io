@@ -5,7 +5,7 @@ title: "When NOT to Use an Agent: The 15ms SLM Complexity Router"
 comments: true
 mathjax: true
 summary: "Why multi-step agent loops decay as 0.90^5 in production, how a distilled 1B-3B gatekeeper cuts routing cost >90%, and how asymmetric thresholds prevent under-routing failures."
-image: "/images/blog/slm-agent-complexity-router.png"
+image: "/images/blog/slm-agent-complexity-router.svg"
 show_hero: true
 last_modified_at: 2026-12-23
 keywords: ["when not to use an AI agent", "15ms SLM intent and complexity router", "deterministic workflows vs autonomous agents", "multi-step agent reliability decay", "post-trained open-weight LLM routing"]

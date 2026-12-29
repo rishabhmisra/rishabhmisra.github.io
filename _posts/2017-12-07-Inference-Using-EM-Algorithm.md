@@ -6,7 +6,7 @@ comments: true
 mathjax: true
 summary: "Step-by-step derivation of the Expectation-Maximization (EM) algorithm, ELBO lower-bound optimization, KL divergence, and Variational Inference."
 last_modified_at: 2026-12-16
-image: "/images/blog/em-lower-bound.jpg"
+image: "/images/blog/em-lower-bound.svg"
 keywords: ["Expectation-Maximization derivation", "ELBO evidence lower bound", "KL divergence variational inference", "Jensen inequality EM", "latent codebook learning"]
 ---
 
@@ -25,16 +25,18 @@ At this point, we should carefully study the form of the above equation. The fir
 
 ### E-step
 Suppose that the current value of the parameter vector is $\theta^{\text{old}}$. Keeping in mind the relation given by (A), in the E step, we try to maximize the lower bound $\mathcal{L}(q,\theta^{\text{old}})$ with respect to $q(Z)$ while holding $\theta^{\text{old}}$ fixed. The solution to this maximization problem is easily seen by noting that the value of $\text{ln} p(V | \theta^{\text{old}})$ does not depend on $q(Z)$ and so the largest value of $\mathcal{L}(q,\theta^{\text{old}})$ will occur when the Kullback-Leibler divergence vanishes, in other words when $q(Z)$ is equal to the posterior distribution $p(Z | V, \theta^{\text{old}})$. In this case, the lower bound will equal the log likelihood, as illustrated in the following figure \[1\].
-<center>
-<img src="/images/em/e_step.JPG" width="800" height ="300"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/em/e_step.svg" width="720" height="260" alt="E-step decomposition showing KL divergence vanishing when q(Z) equals posterior p(Z | V, theta_old)" loading="lazy" decoding="async">
+  <figcaption>Figure 1. E-step at fixed theta_old: setting q(Z) equal to the exact posterior p(Z | V, theta_old) drives KL(q || p) to zero so the lower bound L(q, theta_old) touches ln p(V | theta_old).</figcaption>
+</figure>
 
 ### M-step
 In the subsequent M-step, the distribution $q(Z)$ is held fixed and the lower bound $\mathcal{L}(q,\theta)$ is maximized with respect to $\theta$ to give some new value $\theta^{\text{new}}$. This will cause the lower bound $\mathcal{L}$ to increase (unless it is already at a maximum), which will necessarily cause the corresponding log-likelihood function to increase. Because the distribution $q$ is determined using the old parameter values rather than the new values and is held fixed during the M step, it will not equal the new posterior distribution $p(Z|V, \theta^{\text{new}})$, and hence there will be a nonzero KL divergence. The increase in the
 log-likelihood function is, therefore, greater than the increase in the lower bound, as shown in the following figure \[2\]. 
-<center>
-<img src="/images/em/m_step.JPG" width="800" height ="400"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/em/m_step.svg" width="720" height="275" alt="M-step maximizing lower bound L(q, theta) to theta_new with nonnegative KL divergence lift" loading="lazy" decoding="async">
+  <figcaption>Figure 2. M-step with q(Z) held fixed: maximizing L(q, theta) yields theta_new, raising ln p(V | theta_new) by Delta L plus nonnegative KL(q || p_new).</figcaption>
+</figure>
 
 If we substitute $q(Z) = p(Z|V, \theta^{\text{old}})$ into the expression of $\mathcal{L}$, we see that, after the E step, the lower bound takes the following form:
 <center>
@@ -44,9 +46,10 @@ where the constant is simply the negative entropy of the $q$ distribution and is
 
 ### Putting it all together
 I know it's a lot to digest at once. So, I'll try to summarize the discussion with the help of following figure \[3\] which would help in connecting the dots.
-<center>
-<img src="/images/em/em.JPG" width="400" height ="300"/>
-</center>
+<figure class="post-inline-figure">
+  <img src="/images/em/em.svg" width="680" height="360" alt="Iterative concave ELBO lower-bound tangent maximization on incomplete-data log-likelihood" loading="lazy" decoding="async">
+  <figcaption>Figure 3. Coordinate ascent view of EM: each E-step constructs a concave ELBO tangent at the current parameter estimate, and each M-step moves to its global maximum.</figcaption>
+</figure>
 The red curve depicts the in-complete data log likelihood, $\text{ln} p(V | \theta)$, whose value we wish to maximize. We start with some initial parameter value $\theta^{\text{old}}$, and in the first E-step we evaluate the posterior distribution over latent variables, which gives rise to a lower bound $\mathcal{L}(q,\theta^{\text{old}})$ whose value equals the log likelihood at $\theta^{\text{old}}$, as shown by the blue curve. In the M step, the bound is maximized giving the value $\theta^{\text{new}}$, which gives a larger value of log likelihood than $\theta^{\text{old}}$. The subsequent E-step then constructs a bound that is tangential at $\theta^{\text{new}}$ as shown by the green curve.
 
 ## Approximation methods for inference in EM

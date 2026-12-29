@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">SVM kernel trick: implicit high-dimensional separation via K(x, z) = (x^T z)²</tspan></text>
+
+  <rect x="24" y="58" width="332" height="324" fill="#F6F5F3" />
+  <text x="190" y="84" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) Non-separable 2D space (x_1, x_2)</tspan></text>
+  <line x1="68" y1="334" x2="324" y2="334" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <line x1="68" y1="334" x2="68" y2="104" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <circle cx="190" cy="206" r="62" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="6,4" />
+  <line x1="158.5" y1="194.0" x2="169.5" y2="194.0" stroke="#C2410C" stroke-width="2.4" /><line x1="164.0" y1="188.5" x2="164.0" y2="199.5" stroke="#C2410C" stroke-width="2.4" /><line x1="186.5" y1="174.0" x2="197.5" y2="174.0" stroke="#C2410C" stroke-width="2.4" /><line x1="192.0" y1="168.5" x2="192.0" y2="179.5" stroke="#C2410C" stroke-width="2.4" /><line x1="212.5" y1="206.0" x2="223.5" y2="206.0" stroke="#C2410C" stroke-width="2.4" /><line x1="218.0" y1="200.5" x2="218.0" y2="211.5" stroke="#C2410C" stroke-width="2.4" /><line x1="180.5" y1="224.0" x2="191.5" y2="224.0" stroke="#C2410C" stroke-width="2.4" /><line x1="186.0" y1="218.5" x2="186.0" y2="229.5" stroke="#C2410C" stroke-width="2.4" /><line x1="150.5" y1="218.0" x2="161.5" y2="218.0" stroke="#C2410C" stroke-width="2.4" /><line x1="156.0" y1="212.5" x2="156.0" y2="223.5" stroke="#C2410C" stroke-width="2.4" /><line x1="202.5" y1="234.0" x2="213.5" y2="234.0" stroke="#C2410C" stroke-width="2.4" /><line x1="208.0" y1="228.5" x2="208.0" y2="239.5" stroke="#C2410C" stroke-width="2.4" />
+  <polygon points="112.0,143.0 113.9,147.4 118.7,147.8 115.0,151.0 116.1,155.7 112.0,153.2 107.9,155.7 109.0,151.0 105.3,147.8 110.1,147.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="194.0,111.0 195.9,115.4 200.7,115.8 197.0,119.0 198.1,123.7 194.0,121.2 189.9,123.7 191.0,119.0 187.3,115.8 192.1,115.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="274.0,147.0 275.9,151.4 280.7,151.8 277.0,155.0 278.1,159.7 274.0,157.2 269.9,159.7 271.0,155.0 267.3,151.8 272.1,151.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="288.0,215.0 289.9,219.4 294.7,219.8 291.0,223.0 292.1,227.7 288.0,225.2 283.9,227.7 285.0,223.0 281.3,219.8 286.1,219.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="254.0,279.0 255.9,283.4 260.7,283.8 257.0,287.0 258.1,291.7 254.0,289.2 249.9,291.7 251.0,287.0 247.3,283.8 252.1,283.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="168.0,287.0 169.9,291.4 174.7,291.8 171.0,295.0 172.1,299.7 168.0,297.2 163.9,299.7 165.0,295.0 161.3,291.8 166.1,291.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="104.0,239.0 105.9,243.4 110.7,243.8 107.0,247.0 108.1,251.7 104.0,249.2 99.9,251.7 101.0,247.0 97.3,243.8 102.1,243.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" />
+  <text x="190" y="364" font-size="12.5" fill="#27272A" text-anchor="middle">Nonlinear circle: x_1² + x_2² = r²</text>
+
+  <line x1="360" y1="216" x2="416" y2="216" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <text x="388" y="198" font-size="12.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">φ(x)</text>
+
+  <rect x="422" y="58" width="354" height="324" fill="#EEF4FA" />
+  <text x="599" y="84" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Lifted 3D space (x_1², x_2², √2 x_1 x_2)</tspan></text>
+
+  <line x1="472" y1="312" x2="736" y2="312" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <line x1="472" y1="312" x2="472" y2="104" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <line x1="472" y1="312" x2="438" y2="348" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <text x="458" y="114" font-size="13" fill="#111111">z</text>
+
+  <polygon points="462,238 696,178 746,204 512,264" fill="#1b76d2" opacity="0.24" stroke="#1b76d2" stroke-width="1.8" />
+  <line x1="528.5" y1="274.0" x2="539.5" y2="274.0" stroke="#C2410C" stroke-width="2.4" /><line x1="534.0" y1="268.5" x2="534.0" y2="279.5" stroke="#C2410C" stroke-width="2.4" /><line x1="562.5" y1="286.0" x2="573.5" y2="286.0" stroke="#C2410C" stroke-width="2.4" /><line x1="568.0" y1="280.5" x2="568.0" y2="291.5" stroke="#C2410C" stroke-width="2.4" /><line x1="598.5" y1="268.0" x2="609.5" y2="268.0" stroke="#C2410C" stroke-width="2.4" /><line x1="604.0" y1="262.5" x2="604.0" y2="273.5" stroke="#C2410C" stroke-width="2.4" /><line x1="630.5" y1="282.0" x2="641.5" y2="282.0" stroke="#C2410C" stroke-width="2.4" /><line x1="636.0" y1="276.5" x2="636.0" y2="287.5" stroke="#C2410C" stroke-width="2.4" /><line x1="580.5" y1="298.0" x2="591.5" y2="298.0" stroke="#C2410C" stroke-width="2.4" /><line x1="586.0" y1="292.5" x2="586.0" y2="303.5" stroke="#C2410C" stroke-width="2.4" />
+  <polygon points="498.0,141.0 499.9,145.4 504.7,145.8 501.0,149.0 502.1,153.7 498.0,151.2 493.9,153.7 495.0,149.0 491.3,145.8 496.1,145.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="548.0,119.0 549.9,123.4 554.7,123.8 551.0,127.0 552.1,131.7 548.0,129.2 543.9,131.7 545.0,127.0 541.3,123.8 546.1,123.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="618.0,127.0 619.9,131.4 624.7,131.8 621.0,135.0 622.1,139.7 618.0,137.2 613.9,139.7 615.0,135.0 611.3,131.8 616.1,131.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="674.0,145.0 675.9,149.4 680.7,149.8 677.0,153.0 678.1,157.7 674.0,155.2 669.9,157.7 671.0,153.0 667.3,149.8 672.1,149.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="704.0,121.0 705.9,125.4 710.7,125.8 707.0,129.0 708.1,133.7 704.0,131.2 699.9,133.7 701.0,129.0 697.3,125.8 702.1,125.4" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" />
+  <text x="599" y="364" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Linear hyperplane separates classes without O(d²) φ(x)</tspan></text>
+
+  <text x="400" y="420" font-size="13" fill="#3F3F46" text-anchor="middle">Dual SVM optimization depends only on inner products K(x_i, x_j), computing high-dimensional margins in O(d) time.</text>
+</svg>

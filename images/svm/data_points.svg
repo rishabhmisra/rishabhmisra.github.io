@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" width="600" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="390" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="300" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Linearly separable binary classification data: Pluses (y = -1) vs. Stars (y = +1)</tspan></text>
+  
+  <line x1="64" y1="348" x2="556" y2="348" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="64" y1="348" x2="64" y2="42" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <text x="550" y="372" font-size="13" fill="#111111" text-anchor="end">x_1</text>
+  <text x="48" y="54" font-size="13" fill="#111111" text-anchor="end">x_2</text>
+
+  <line x1="119.8" y1="232.0" x2="132.2" y2="232.0" stroke="#C2410C" stroke-width="2.5" /><line x1="126.0" y1="225.8" x2="126.0" y2="238.2" stroke="#C2410C" stroke-width="2.5" /><line x1="147.8" y1="182.0" x2="160.2" y2="182.0" stroke="#C2410C" stroke-width="2.5" /><line x1="154.0" y1="175.8" x2="154.0" y2="188.2" stroke="#C2410C" stroke-width="2.5" /><line x1="161.8" y1="256.0" x2="174.2" y2="256.0" stroke="#C2410C" stroke-width="2.5" /><line x1="168.0" y1="249.8" x2="168.0" y2="262.2" stroke="#C2410C" stroke-width="2.5" /><line x1="131.8" y1="302.0" x2="144.2" y2="302.0" stroke="#C2410C" stroke-width="2.5" /><line x1="138.0" y1="295.8" x2="138.0" y2="308.2" stroke="#C2410C" stroke-width="2.5" /><line x1="189.8" y1="314.0" x2="202.2" y2="314.0" stroke="#C2410C" stroke-width="2.5" /><line x1="196.0" y1="307.8" x2="196.0" y2="320.2" stroke="#C2410C" stroke-width="2.5" /><line x1="211.8" y1="224.0" x2="224.2" y2="224.0" stroke="#C2410C" stroke-width="2.5" /><line x1="218.0" y1="217.8" x2="218.0" y2="230.2" stroke="#C2410C" stroke-width="2.5" /><line x1="235.8" y1="278.0" x2="248.2" y2="278.0" stroke="#C2410C" stroke-width="2.5" /><line x1="242.0" y1="271.8" x2="242.0" y2="284.2" stroke="#C2410C" stroke-width="2.5" /><polygon points="332.0,160.5 334.0,165.3 339.1,165.7 335.2,169.0 336.4,174.1 332.0,171.4 327.6,174.1 328.8,169.0 324.9,165.7 330.0,165.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="378.0,100.5 380.0,105.3 385.1,105.7 381.2,109.0 382.4,114.1 378.0,111.4 373.6,114.1 374.8,109.0 370.9,105.7 376.0,105.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="412.0,180.5 414.0,185.3 419.1,185.7 415.2,189.0 416.4,194.1 412.0,191.4 407.6,194.1 408.8,189.0 404.9,185.7 410.0,185.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="456.0,134.5 458.0,139.3 463.1,139.7 459.2,143.0 460.4,148.1 456.0,145.4 451.6,148.1 452.8,143.0 448.9,139.7 454.0,139.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="492.0,144.5 494.0,149.3 499.1,149.7 495.2,153.0 496.4,158.1 492.0,155.4 487.6,158.1 488.8,153.0 484.9,149.7 490.0,149.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="464.0,216.5 466.0,221.3 471.1,221.7 467.2,225.0 468.4,230.1 464.0,227.4 459.6,230.1 460.8,225.0 456.9,221.7 462.0,221.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><polygon points="356.0,224.5 358.0,229.3 363.1,229.7 359.2,233.0 360.4,238.1 356.0,235.4 351.6,238.1 352.8,233.0 348.9,229.7 354.0,229.3" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" />
+  <rect x="394" y="276" width="152" height="56" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <line x1="408.8" y1="294.0" x2="419.2" y2="294.0" stroke="#C2410C" stroke-width="2.5" /><line x1="414.0" y1="288.8" x2="414.0" y2="299.2" stroke="#C2410C" stroke-width="2.5" /><text x="430" y="298" font-size="12.5" fill="#111111">Plus class (-1)</text>
+  <polygon points="414.0,309.8 415.6,313.7 419.9,314.1 416.7,316.9 417.6,321.0 414.0,318.8 410.4,321.0 411.3,316.9 408.1,314.1 412.4,313.7" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.6" /><text x="430" y="320" font-size="12.5" fill="#111111">Star class (+1)</text>
+</svg>

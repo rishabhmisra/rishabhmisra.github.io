@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 390" width="600" height="390" font-family="Arial, Helvetica, sans-serif">
+  <rect width="600" height="390" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="300" y="26" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Projecting test vectors u and v onto normal vector w perpendicular to boundary</tspan></text>
+  
+  <line x1="64" y1="348" x2="556" y2="348" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <line x1="64" y1="348" x2="64" y2="42" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
+  <text x="550" y="372" font-size="13" fill="#111111" text-anchor="end">x_1</text>
+  <text x="48" y="54" font-size="13" fill="#111111" text-anchor="end">x_2</text>
+
+  <line x1="176" y1="58" x2="392" y2="338" stroke="#1b76d2" stroke-width="2.6" />
+  <text x="398" y="334" font-size="13" fill="#1b76d2"><tspan font-weight="600">w . x + b = 0</tspan></text>
+
+  <line x1="64" y1="348" x2="178" y2="260" stroke="#111111" stroke-width="2" marker-end="url(#arr)" />
+  <text x="150" y="298" font-size="14" fill="#111111"><tspan font-weight="600">w</tspan> (⊥ boundary)</text>
+
+  <line x1="64" y1="348" x2="162" y2="168" stroke="#C2410C" stroke-width="1.8" marker-end="url(#arrTerra)" />
+  <circle cx="166" cy="161" r="6" fill="#FFFFFF" stroke="#C2410C" stroke-width="2.2" />
+  <text x="116" y="226" font-size="14" fill="#9A3412"><tspan font-weight="600">u</tspan> (w.u &lt; c)</text>
+
+  <line x1="64" y1="348" x2="386" y2="104" stroke="#1b76d2" stroke-width="1.8" marker-end="url(#arrBlue)" />
+  <circle cx="392" cy="99" r="6" fill="#FFFFFF" stroke="#1b76d2" stroke-width="2.2" />
+  <text x="336" y="122" font-size="14" fill="#1b76d2" text-anchor="end"><tspan font-weight="600">v</tspan> (w.v ≥ c)</text>
+</svg>

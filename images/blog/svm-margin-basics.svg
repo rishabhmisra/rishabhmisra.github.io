@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
+    </marker>
+    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
+    </marker>
+  </defs>
+
+<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Support Vector Machine geometry: maximizing margin width d = 2 / ||w||</tspan></text>
+
+  <line x1="88" y1="362" x2="716" y2="362" stroke="#111111" stroke-width="1.7" marker-end="url(#arr)" />
+  <line x1="88" y1="362" x2="88" y2="62" stroke="#111111" stroke-width="1.7" marker-end="url(#arr)" />
+  <text x="708" y="384" font-size="13" fill="#111111" text-anchor="end">x_1</text>
+  <text x="70" y="74" font-size="13" fill="#111111" text-anchor="end">x_2</text>
+
+  <polygon points="142,74 310,74 558,350 390,350" fill="#EEF4FA" opacity="0.65" />
+  <line x1="142" y1="74" x2="390" y2="350" stroke="#52525B" stroke-width="1.6" stroke-dasharray="6,4" />
+  <line x1="226" y1="74" x2="474" y2="350" stroke="#1b76d2" stroke-width="2.6" />
+  <line x1="310" y1="74" x2="558" y2="350" stroke="#52525B" stroke-width="1.6" stroke-dasharray="6,4" />
+
+  <line x1="154.0" y1="248.0" x2="166.0" y2="248.0" stroke="#C2410C" stroke-width="2.4" /><line x1="160.0" y1="242.0" x2="160.0" y2="254.0" stroke="#C2410C" stroke-width="2.4" /><line x1="190.0" y1="292.0" x2="202.0" y2="292.0" stroke="#C2410C" stroke-width="2.4" /><line x1="196.0" y1="286.0" x2="196.0" y2="298.0" stroke="#C2410C" stroke-width="2.4" /><line x1="216.0" y1="224.0" x2="228.0" y2="224.0" stroke="#C2410C" stroke-width="2.4" /><line x1="222.0" y1="218.0" x2="222.0" y2="230.0" stroke="#C2410C" stroke-width="2.4" /><line x1="248.0" y1="314.0" x2="260.0" y2="314.0" stroke="#C2410C" stroke-width="2.4" /><line x1="254.0" y1="308.0" x2="254.0" y2="320.0" stroke="#C2410C" stroke-width="2.4" /><line x1="282.0" y1="258.0" x2="294.0" y2="258.0" stroke="#C2410C" stroke-width="2.4" /><line x1="288.0" y1="252.0" x2="288.0" y2="264.0" stroke="#C2410C" stroke-width="2.4" /><line x1="172.0" y1="188.0" x2="184.0" y2="188.0" stroke="#C2410C" stroke-width="2.4" /><line x1="178.0" y1="182.0" x2="178.0" y2="194.0" stroke="#C2410C" stroke-width="2.4" />
+  <polygon points="424.0,170.5 426.0,175.2 431.1,175.7 427.2,179.1 428.4,184.1 424.0,181.4 419.6,184.1 420.8,179.1 416.9,175.7 422.0,175.2" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="476.0,110.5 478.0,115.2 483.1,115.7 479.2,119.1 480.4,124.1 476.0,121.4 471.6,124.1 472.8,119.1 468.9,115.7 474.0,115.2" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="518.0,190.5 520.0,195.2 525.1,195.7 521.2,199.1 522.4,204.1 518.0,201.4 513.6,204.1 514.8,199.1 510.9,195.7 516.0,195.2" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="562.0,140.5 564.0,145.2 569.1,145.7 565.2,149.1 566.4,154.1 562.0,151.4 557.6,154.1 558.8,149.1 554.9,145.7 560.0,145.2" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="596.0,220.5 598.0,225.2 603.1,225.7 599.2,229.1 600.4,234.1 596.0,231.4 591.6,234.1 592.8,229.1 588.9,225.7 594.0,225.2" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" /><polygon points="456.0,234.5 458.0,239.2 463.1,239.7 459.2,243.1 460.4,248.1 456.0,245.4 451.6,248.1 452.8,243.1 448.9,239.7 454.0,239.2" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.5" />
+
+  <circle cx="288" cy="236" r="12" fill="none" stroke="#111111" stroke-width="1.6" />
+  <line x1="282.0" y1="236.0" x2="294.0" y2="236.0" stroke="#C2410C" stroke-width="2.4" /><line x1="288.0" y1="230.0" x2="288.0" y2="242.0" stroke="#C2410C" stroke-width="2.4" />
+  <circle cx="424" cy="178" r="12" fill="none" stroke="#111111" stroke-width="1.6" />
+
+  <line x1="311" y1="262" x2="436" y2="150" stroke="#111111" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)" />
+  <rect x="326" y="190" width="96" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+  <text x="374" y="209" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">d = 2 / ||w||</tspan></text>
+
+  <rect x="524" y="264" width="212" height="82" fill="#F6F5F3" stroke="#111111" stroke-width="1.3" />
+  <text x="538" y="288" font-size="12.5" fill="#1b76d2"><tspan font-weight="600">w . x + b = 0</tspan> (hyperplane)</text>
+  <text x="538" y="310" font-size="12.5" fill="#27272A">y_i (w . x_i + b) ≥ 1</text>
+  <text x="538" y="332" font-size="12" fill="#52525B">Circled: active support vectors</text>
+
+  <text x="400" y="420" font-size="13" fill="#3F3F46" text-anchor="middle">Only boundary support vectors (λ_i &gt; 0) determine w; interior points carry zero dual weight.</text>
+</svg>
