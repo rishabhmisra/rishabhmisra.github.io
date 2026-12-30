@@ -102,4 +102,4 @@ Machine- and human-readable design system specification (`styles.refero.design` 
 - **DO** run `local-website-preview` (`http://localhost:4000/`) and visually inspect both desktop (`1280x800`) and mobile (`390x844`) in Chrome before committing any UI, template, or SCSS change.
 - **DO** use standard ASCII hyphens (`-` for ranges, ` - ` for clause breaks) across all HTML, Markdown, SVG labels, and JSON-LD.
 - **DON'T** emit Unicode em-dashes (`U+2014`), en-dashes (`U+2013`), HTML m-dash/n-dash entities, sparkle icons, decorative emojis, gradients, pulsing dots, or `ALL-CAPS` eyebrow clutter.
-- **DON'T** move or delete Google Scholar-indexed root PDFs (`Sculpting_Data_for_ML.pdf`, `DriftSID_Bench.pdf`), and keep `AggregateRating` JSON-LD scoped strictly to `/collaborate/` and `/reviews/`.
+- **DON'T** move or delete Google Scholar-indexed root PDFs (`Sculpting_Data_for_ML.pdf`), and keep `AggregateRating` JSON-LD scoped strictly to `/collaborate/` and `/reviews/`.

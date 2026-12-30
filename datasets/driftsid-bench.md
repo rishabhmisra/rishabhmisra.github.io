@@ -4,16 +4,8 @@ dataset_slug: driftsid-bench
 title: "DriftSID-Bench: Longitudinal Semantic-ID & Generative Recommendation Benchmark"
 description: "Open-source 3-domain, 12-window causal benchmark (400K interactions, 23K users, 12.3K items, 57% catalog churn) for Semantic-ID codebook drift and cold-start generative recommendation."
 permalink: /datasets/driftsid-bench/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-25
 ---
-
-<div class="dataset-adoptions-card" style="margin-block-end: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem 1.5rem;">
-  <div style="flex: 1 1 30rem; min-inline-size: 0;">
-    <span class="dataset-card-kicker" style="margin-block-end: 0.25rem;">Interactive 3D &amp; Prefix-Trie Companion</span>
-    <p style="margin: 0; font-size: 0.875rem; line-height: 1.58; color: var(--ink-secondary);">Orbit the 3D embedding manifold, synthesize Day-0 cold arrivals, scrub T4 &rarr; T12 catalog churn, and inspect T8 token-ID mutation directly in your browser.</p>
-  </div>
-  <a href="{{ site.baseurl }}/labs/semantic-id-explainer/" class="btn-solid" style="white-space: nowrap;">Open Interactive Explorer</a>
-</div>
 
 <div class="section-heading-row dataset-spec-heading">
   <h2 id="empiricalHeading" class="section-kicker">Reference Empirical Benchmarks (3-Seed Mean &plusmn; Std, Apple M2 Pro MPS)</h2>
@@ -29,7 +21,7 @@ last_modified_at: 2026-12-29
   </div>
   <figure class="dataset-figure-panel">
     <img src="{{ site.baseurl }}/images/datasets/driftsid-bench/fig1_codebook_drift.svg" alt="Cumulative Semantic-ID codebook collision drift from T4 to T12 across Fashion, Media, and Knowledge domains" width="1520" height="435" loading="lazy" decoding="async">
-    <figcaption>Scale-aware orthogonal quantization (<code>SRQ-VAE / SIGER</code>) maintains the lowest cumulative collision trajectory across all three domains and remains close to a periodic <code>T8</code> refit, whereas static collaborative Level-3 codes (<code>Hybrid Collab-SID</code>) require periodic refitting to avoid cold-item clustering.</figcaption>
+    <figcaption>Scale-aware orthogonal quantization (<code>SRQ-VAE / SIGER</code>) maintains the lowest cumulative collision trajectory across all three domains and remains close to a periodic <code>T8</code> refit, whereas static collaborative Level-3 codes (<code>Hybrid-CollabSID</code>) require periodic refitting to avoid cold-item clustering.</figcaption>
   </figure>
   <div tabindex="0" role="region" aria-label="Tokenizer drift metrics across Fashion, Media, and Knowledge" class="dataset-table-wrap">
     <table class="dataset-empirical-table">
@@ -50,15 +42,15 @@ last_modified_at: 2026-12-29
         <tr><th scope="row"><code>fashion</code> (K=24)</th><td>RQ-KMeans</td><td>68.47%</td><td>82.99%</td><td><strong>+14.52</strong></td><td>83.25%</td><td>0.1332</td><td><strong>1.02x</strong></td></tr>
         <tr><th scope="row"></th><td>RQ-VAE (λ=1)</td><td>51.69%</td><td>69.41%</td><td>+17.72</td><td>70.63%</td><td>0.1809</td><td>1.10x</td></tr>
         <tr><th scope="row"></th><td>SRQ-VAE (SIGER)</td><td>49.04%</td><td><strong>66.02%</strong></td><td>+16.98</td><td>66.99%</td><td><strong>0.0940</strong></td><td>1.14x</td></tr>
-        <tr class="domain-group-end"><th scope="row"></th><td>Hybrid Collab-SID</td><td><strong>30.90%</strong></td><td>67.64%</td><td>+36.74</td><td><strong>58.38%</strong></td><td>N/A</td><td>N/A</td></tr>
+        <tr class="domain-group-end"><th scope="row"></th><td>Hybrid-CollabSID</td><td><strong>30.90%</strong></td><td>67.64%</td><td>+36.74</td><td><strong>58.38%</strong></td><td>N/A</td><td>N/A</td></tr>
         <tr><th scope="row"><code>media</code> (K=16)</th><td>RQ-KMeans</td><td>23.38%</td><td>32.17%</td><td>+8.79</td><td>27.52%</td><td>0.0721</td><td><strong>1.19x</strong></td></tr>
         <tr><th scope="row"></th><td>RQ-VAE (λ=1)</td><td>18.38%</td><td>25.99%</td><td><strong>+7.61</strong></td><td>24.01%</td><td>0.0834</td><td>1.29x</td></tr>
         <tr><th scope="row"></th><td>SRQ-VAE (SIGER)</td><td><strong>14.49%</strong></td><td><strong>22.10%</strong></td><td><strong>+7.61</strong></td><td><strong>21.72%</strong></td><td><strong>0.0125</strong></td><td>1.32x</td></tr>
-        <tr class="domain-group-end"><th scope="row"></th><td>Hybrid Collab-SID</td><td>18.68%</td><td>33.38%</td><td>+14.70</td><td>27.90%</td><td>N/A</td><td>N/A</td></tr>
+        <tr class="domain-group-end"><th scope="row"></th><td>Hybrid-CollabSID</td><td>18.68%</td><td>33.38%</td><td>+14.70</td><td>27.90%</td><td>N/A</td><td>N/A</td></tr>
         <tr><th scope="row"><code>knowledge</code> (K=24)</th><td>RQ-KMeans</td><td>34.01%</td><td>52.03%</td><td>+18.02</td><td>51.84%</td><td>0.0888</td><td><strong>1.23x</strong></td></tr>
         <tr><th scope="row"></th><td>RQ-VAE (λ=1)</td><td>26.40%</td><td>41.03%</td><td><strong>+14.63</strong></td><td>38.55%</td><td>0.0847</td><td>1.34x</td></tr>
         <tr><th scope="row"></th><td>SRQ-VAE (SIGER)</td><td><strong>22.64%</strong></td><td><strong>38.64%</strong></td><td>+16.00</td><td><strong>36.14%</strong></td><td><strong>0.0127</strong></td><td>1.39x</td></tr>
-        <tr class="domain-group-end"><th scope="row"></th><td>Hybrid Collab-SID</td><td>44.43%</td><td>63.59%</td><td>+19.16</td><td>58.31%</td><td>N/A</td><td>N/A</td></tr>
+        <tr class="domain-group-end"><th scope="row"></th><td>Hybrid-CollabSID</td><td>44.43%</td><td>63.59%</td><td>+19.16</td><td>58.31%</td><td>N/A</td><td>N/A</td></tr>
       </tbody>
     </table>
   </div>
