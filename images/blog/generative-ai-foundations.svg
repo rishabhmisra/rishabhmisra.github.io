@@ -1,50 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Discriminative decision boundaries vs. generative data-distribution modeling</tspan></text>
-
-  <rect x="24" y="56" width="356" height="330" fill="#F6F5F3" />
-  <text x="202" y="84" font-size="15" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) Discriminative: learns P(y | x)</tspan></text>
-  <rect x="52" y="104" width="300" height="206" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <line x1="82" y1="270" x2="322" y2="122" stroke="#111111" stroke-width="2.2" stroke-dasharray="6,4" />
-  <circle cx="112" cy="162" r="7" fill="#1b76d2" /><circle cx="148" cy="144" r="7" fill="#1b76d2" />
-  <circle cx="102" cy="204" r="7" fill="#1b76d2" /><circle cx="154" cy="184" r="7" fill="#1b76d2" />
-  <circle cx="246" cy="226" r="7" fill="#dc8969" /><circle cx="282" cy="206" r="7" fill="#dc8969" />
-  <circle cx="232" cy="258" r="7" fill="#dc8969" /><circle cx="276" cy="248" r="7" fill="#dc8969" />
-  <text x="202" y="296" font-size="12" fill="#52525B" text-anchor="middle">Separating boundary only (cannot sample x)</text>
-
-  <text x="202" y="340" font-size="13" fill="#111111" text-anchor="middle">Classifies spam, CTR, fraud, or margins</text>
-  <text x="202" y="362" font-size="12.5" fill="#52525B" text-anchor="middle">at sub-10 ms latency with compact features.</text>
-
-  <rect x="400" y="56" width="376" height="330" fill="#EEF4FA" />
-  <text x="588" y="84" font-size="15" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Generative: learns P(x) = Π P(x_t | x_&lt;t)</tspan></text>
-  <rect x="426" y="104" width="324" height="206" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-
-  <ellipse cx="508" cy="184" rx="64" ry="44" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.4" />
-  <ellipse cx="508" cy="184" rx="36" ry="24" fill="#1b76d2" opacity="0.22" stroke="#1b76d2" stroke-width="1.4" />
-  <circle cx="508" cy="184" r="4" fill="#1b76d2" />
-  <text x="508" y="246" font-size="12" fill="#111111" text-anchor="middle">Latent density p(x, z)</text>
-
-  <line x1="576" y1="184" x2="608" y2="184" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
-  <rect x="612" y="148" width="126" height="72" fill="#18181B" stroke="#111111" stroke-width="1.2" />
-  <text x="675" y="176" font-size="12" fill="#FFFFFF" text-anchor="middle">Sample new</text>
-  <text x="675" y="196" font-size="11" fill="#E4E4E7" text-anchor="middle" font-family="Menlo, monospace">x_t ~ P(.|x_&lt;t)</text>
-  <text x="588" y="294" font-size="12" fill="#52525B" text-anchor="middle">Self-supervised pretraining -&gt; SFT -&gt; alignment</text>
-
-  <text x="588" y="340" font-size="13" fill="#111111" text-anchor="middle">Synthesizes code, text, images &amp; Semantic IDs</text>
-  <text x="588" y="362" font-size="12.5" fill="#27272A" text-anchor="middle">by modeling full joint / sequential structure.</text>
-
-  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">Production AI pairs both: discriminative routers and rankers gate where generative foundation models run.</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Discriminative boundaries vs. generative autoregressive physics</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">Serial Decode Floor: T(N, B, S) = N * max((P*b + B*S*k) / beta_HBM, 2*B*P / Phi_TC)</text>
+  <rect x="24" y="62" width="360" height="250" fill="#F6F5F3" />
+  <text x="204" y="86" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) Discriminative: learns P(Y | X)</tspan></text>
+  <rect x="48" y="102" width="312" height="146" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <line x1="76" y1="220" x2="328" y2="118" stroke="#111111" stroke-width="2.1" stroke-dasharray="6,4" />
+  <circle cx="108" cy="146" r="6.5" fill="#1b76d2" /><circle cx="144" cy="132" r="6.5" fill="#1b76d2" />
+  <circle cx="98" cy="180" r="6.5" fill="#1b76d2" /><circle cx="152" cy="164" r="6.5" fill="#1b76d2" />
+  <circle cx="246" cy="188" r="6.5" fill="#dc8969" /><circle cx="284" cy="172" r="6.5" fill="#dc8969" />
+  <circle cx="232" cy="214" r="6.5" fill="#dc8969" /><circle cx="276" cy="206" r="6.5" fill="#dc8969" />
+  <text x="204" y="236" font-size="12" fill="#52525B" text-anchor="middle">Single forward pass over compact features</text>
+  <text x="204" y="274" font-size="13" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">&lt;8 ms P99 ($0.02 / 1M requests)</tspan></text>
+  <text x="204" y="295" font-size="12.5" fill="#27272A" text-anchor="middle">Spam, fraud, CTR/CVR &amp; routing gates</text>
+  <rect x="404" y="62" width="372" height="250" fill="#EEF4FA" />
+  <text x="590" y="86" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Generative: P(X) = Prod_{t=1..T} P(x_t | x_&lt;t)</tspan></text>
+  <rect x="426" y="102" width="328" height="146" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <ellipse cx="498" cy="164" rx="54" ry="35" fill="#EEF4FA" stroke="#1b76d2" stroke-width="1.4" />
+  <ellipse cx="498" cy="164" rx="28" ry="18" fill="#1b76d2" opacity="0.22" stroke="#1b76d2" stroke-width="1.4" />
+  <circle cx="498" cy="164" r="3.8" fill="#1b76d2" />
+  <text x="498" y="217" font-size="12" fill="#111111" text-anchor="middle">Latent density p(x, z)</text>
+  <line x1="556" y1="164" x2="584" y2="164" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="588" y="128" width="152" height="72" fill="#18181B" stroke="#111111" stroke-width="1.2" />
+  <text x="664" y="156" font-size="12" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Autoregressive step</tspan></text>
+  <text x="664" y="178" font-size="12" fill="#E4E4E7" text-anchor="middle">x_t ~ P(x_t | x_&lt;t)</text>
+  <text x="590" y="236" font-size="12" fill="#52525B" text-anchor="middle">Pretraining, SFT &amp; preference alignment</text>
+  <text x="590" y="274" font-size="13" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">400-1,200 ms ($2.50+ / 1M requests)</tspan></text>
+  <text x="590" y="295" font-size="12.5" fill="#27272A" text-anchor="middle">Open-ended synthesis, code &amp; reasoning</text>
+  <rect x="24" y="324" width="752" height="92" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="346" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers - When NOT to deploy generative models on the hot path:</tspan></text>
+  <text x="38" y="367" font-size="12" fill="#111111" text-anchor="start">1. Closed-label &lt;15 ms SLA: GBDT / Two-Tower (&gt;100x cheaper)</text>
+  <text x="408" y="367" font-size="12" fill="#111111" text-anchor="start">2. Daily doc updates: ACL hybrid RAG (never weight fine-tuning)</text>
+  <text x="38" y="387" font-size="12" fill="#111111" text-anchor="start">3. &gt;50% deterministic APIs: 15 ms 1B-3B SLM (&gt;90% token cut)</text>
+  <text x="408" y="387" font-size="12" fill="#111111" text-anchor="start">4. Exact SKU pixels: masked background inpainting (&lt;2% reject)</text>
+  <text x="400" y="437" font-size="12.5" fill="#3F3F46" text-anchor="middle">Production systems compose both: sub-15 ms discriminative routers and rankers gate where generative models run.</text>
 </svg>

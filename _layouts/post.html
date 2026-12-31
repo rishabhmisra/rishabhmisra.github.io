@@ -259,7 +259,6 @@ layout: default
         <header class="rpc-header">
           <div class="rpc-meta">
             <time datetime="{{ rel.date | date_to_xmlschema }}">{{ rel.date | date: "%b %-d, %Y" }}</time>
-            <span class="meta-sep" aria-hidden="true">·</span>
             <span>{{ rel_minutes }} min read</span>
           </div>
           <h3 class="rpc-title"><a href="{{ site.baseurl }}{{ rel.url }}" class="card-link">{{ rel.title | strip_html
@@ -341,6 +340,23 @@ layout: default
 
     var prose = document.querySelector('.post-prose');
     if (!prose) return;
+
+    // 1b. Accessible responsive wrapper for Markdown tables (Modern Web Guidance responsive-table)
+    prose.querySelectorAll('table').forEach(function (tbl, idx) {
+      if (tbl.parentElement && tbl.parentElement.classList.contains('table-wrapper')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrapper';
+      wrap.setAttribute('tabindex', '0');
+      wrap.setAttribute('role', 'region');
+      var prevHeading = tbl.previousElementSibling;
+      while (prevHeading && !/^H[2-4]$/.test(prevHeading.tagName)) {
+        prevHeading = prevHeading.previousElementSibling;
+      }
+      var label = prevHeading ? (prevHeading.textContent || '').trim() : ('Technical decision matrix ' + (idx + 1));
+      wrap.setAttribute('aria-label', label);
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    });
 
     // 2. Auto-build compact collapsible "On this page" outline for articles with >= 4 h2 sections
     var outline = document.getElementById('postOutline');
@@ -484,4 +500,3 @@ layout: default
   })();
 </script>
 {% if page.executable_figure %}<script src="{{ site.baseurl }}/assets/labs/inline-executable-figures.js" defer></script>{% endif %}
-{% include mathjax.html %}

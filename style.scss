@@ -5364,6 +5364,15 @@
     line-height: 1.75;
     color: var(--ink-primary);
 
+    mjx-container[display="true"] {
+      display: block !important;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 0.25rem;
+      scrollbar-width: thin;
+    }
+
     .post-outline {
       margin-block: 0 1.85rem;
       background-color: var(--bg-surface);

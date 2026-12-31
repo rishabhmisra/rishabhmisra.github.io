@@ -3,13 +3,14 @@ layout: default
 title: "Survive 10M QPS: GPU & Agent Serving Simulator"
 description: "Interactive 90-second simulation and sandbox modeling H100 HBM3e bandwidth, 15ms SLM complexity routers, 256-token chunked prefill, Batch-64 quantization crossovers, speculative decoding thresholds, and MCP retry storms."
 permalink: /labs/survive-10m-qps/
-last_modified_at: 2026-12-25
+mathjax: true
+last_modified_at: 2026-12-31
 keywords: ["10M QPS LLM and GPU serving simulator", "chunked prefill P99 latency", "MCP tool retry storm circuit breaker", "EAGLE speculative decoding simulator", "high-throughput ML system design lab"]
 ---
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
 
-<div class="labs-page" id="qpsLabRoot">
+<div class="labs-page tex2jax_ignore" id="qpsLabRoot">
   <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
     <a href="{{ site.baseurl }}/">Home</a>
     <span aria-hidden="true">/</span>
@@ -22,7 +23,7 @@ keywords: ["10M QPS LLM and GPU serving simulator", "chunked prefill P99 latency
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">Survive 10M QPS: GPU &amp; Agent Serving Simulator</h1>
-        <p class="labs-lead">Defend an 8x H100 80GB SXM5 serving cluster across five global live-event traffic shocks scaling from 150K to 10.0M QPS - from Eras Tour seat-map screenshot uploads to high-entropy Severance finale debates and World Cup ticket-booking retry storms. Toggle optimizations ON and OFF as traffic shifts, and watch out for regimes where W4A16 INT4 or speculative draft heads turn into latency traps.</p>
+        <p class="labs-lead">Operate a Tier-2 8x H100 80GB SXM5 serving pod inside a 3-tier 10.0M-QPS production funnel (98.5% Tier-0 edge/cache/SQL + 85% Tier-1 15 ms 3B SLM fast-path &rarr; 250 GPU pods at ~90 QPS/pod steady-state, surging past 360 QPS/pod under multimodal bursts and MCP 504 retries). Toggle optimizations ON and OFF as workload regimes shift, and disable W4A16 INT4 or speculative draft heads once Batch &ge; 64 turns them into compute traps.</p>
         <div class="labs-actions-row">
           <button type="button" class="btn-solid" id="qpsStartBtn">Start 90-Second Simulation</button>
           <button type="button" class="btn-outline" id="qpsModeToggleBtn">Explore Sandbox (No Timer)</button>
@@ -116,7 +117,7 @@ keywords: ["10M QPS LLM and GPU serving simulator", "chunked prefill P99 latency
           <span class="lab-switch-pill"><span class="lab-switch-dot"></span><span id="defState4">OFF</span></span>
         </span>
         <span class="lab-def-title">EAGLE Draft Head</span>
-        <span class="lab-def-copy">2.4x speedup when &alpha; &gt; 0.45, but turn OFF if &alpha; drops below 0.45.</span>
+        <span class="lab-def-copy">2.4x speedup when &alpha; &gt; 0.45 &amp; Batch &lt; 64; turn OFF past Batch 64 or &alpha; &lt; 0.45.</span>
       </button>
 
       <button type="button" class="lab-def-card" id="defBtn5" aria-pressed="false">
@@ -170,11 +171,11 @@ keywords: ["10M QPS LLM and GPU serving simulator", "chunked prefill P99 latency
       <!-- Zero-Knowledge Start Briefing Overlay (Disappears as soon as Run or Sandbox starts!) -->
       <div class="lab-start-overlay" id="qpsStartOverlay">
         <div class="lab-start-card">
-          <h3>Keep P99 Latency Under 350 ms Across 5 Live-Event Traffic Waves</h3>
+          <h3>Keep P99 Latency Under 350 ms Across 5 Production Traffic Waves</h3>
           <ol class="lab-start-steps">
-            <li>Click <strong>Start 90-Second Simulation</strong> below to ride five cultural traffic spikes (Eras Tour presale uploads &rarr; Super Bowl live threads &rarr; Severance finale debates &rarr; 10M-QPS World Cup shootout).</li>
+            <li>Click <strong>Start 90-Second Simulation</strong> below to ride five enterprise shocks (morning workspace lookups &rarr; 2,048-tok architecture PDF uploads &rarr; Batch-64 release surge &rarr; high-entropy incident synthesis &rarr; 10M-QPS ERP/billing MCP 504 storm).</li>
             <li>Click <strong>Switches 1 to 5</strong> right above this diagram to turn optimizations ON or OFF as bottleneck alerts appear.</li>
-            <li>Watch for two regime traps: switch <strong>W4A16 &rarr; FP8</strong> once Batch &ge; 64, and turn <strong>EAGLE OFF</strong> when acceptance &alpha; drops to 0.31.</li>
+            <li>Watch for two regime crossovers: flip <strong>W4A16 &rarr; FP8</strong> and disable <strong>EAGLE</strong> once Batch &ge; 64 or acceptance &alpha; drops below 0.45.</li>
           </ol>
           <div class="lab-card-actions">
             <button type="button" class="btn-solid" id="qpsOverlayStartBtn">Start 90-Second Simulation</button>
@@ -202,14 +203,77 @@ keywords: ["10M QPS LLM and GPU serving simulator", "chunked prefill P99 latency
       <p>Weight-only W4A16 INT4 reduces HBM reads at low concurrency. Past Batch 64, kernels become compute-bound and on-the-fly INT4 &rarr; FP16 dequantization adds latency compared to native FP8 Tensor Cores.</p>
     </article>
     <article class="lab-takeaway-card">
-      <h3>Speculative Decoding Below &alpha; = 0.45</h3>
-      <p>Draft verification trades idle FLOPs for fewer memory reads on structured code and JSON (&alpha; &approx; 0.79). During open-ended reasoning spikes (&alpha; &lt; 0.45), discarding rejected draft tokens slows end-to-end throughput.</p>
+      <h3>2D Speculative Decoding Envelope</h3>
+      <p>Draft verification trades idle FLOPs for fewer HBM reads on structured code/JSON (&alpha; &approx; 0.79, Batch &lt; 48). Under high-entropy synthesis (&alpha; &lt; 0.45) or compute saturation (Batch &ge; 64), parallel verification slows throughput.</p>
     </article>
     <article class="lab-takeaway-card">
       <h3>Chunked Prefill &amp; MCP Circuit Caps</h3>
       <p>Unchunked 2,048-token multimodal prompts stall co-scheduled decode batches by 6x. Downstream, unguarded MCP tool calls turn transient 504 gateway timeouts into recursive token and margin meltdowns.</p>
     </article>
   </div>
+
+  <details class="lab-ref-drawer">
+    <summary class="lab-ref-summary">Governing Serving Equations &amp; Negative Crossover Matrix ("When NOT to Use")</summary>
+    <div class="lab-ref-body tex2jax_process">
+      <div class="lab-eq-grid">
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">3-Tier 10M-QPS Pod Load &amp; Precision Step Time</span>
+          <div class="lab-eq-math">$$Q_{\text{pod}} = \frac{Q_{\text{global}}(1 - r_{\text{tier0}})(1 - r_{\text{slm}}) M_{\text{retry}}}{N_{\text{pods}}}, \quad t_{\text{step}}(B) \approx \max\!\left(\frac{W_b + B \cdot KV_b}{\text{BW}_{\text{HBM}}},\; \frac{2 B P + B \cdot \phi_{\text{unpack}}}{F_{\text{TC}}}\right)$$</div>
+          <p class="lab-eq-note">At 10.0M global QPS with 98.5% Tier-0 cache/SQL deflection and 85% 15 ms 3B SLM routing across 250 8x H100 pods, each pod serves ~90 complex QPS steady-state (spiking past 360 QPS/pod when unrouted or multiplied by \(M_{\text{retry}}\)).</p>
+        </div>
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">2D Speculative Speedup &amp; Retry Amplification</span>
+          <div class="lab-eq-math">$$S(\alpha, \gamma, B) = \frac{1 - \alpha^{\gamma + 1}}{(1 - \alpha)\,\bigl(\psi_{\text{verify}}(B, \gamma) + \gamma c\bigr)}, \quad Q_{\text{eff}} = Q_{\text{in}} \sum_{k=0}^{R} p_{\text{504}}^{k}$$</div>
+          <p class="lab-eq-note">Verifying \(\gamma + 1\) tokens multiplies active Tensor Core FLOPs; once \(B \ge 64\) (\(\psi_{\text{verify}} \gt 1.4\)) or \(\alpha \lt 0.45\), \(S(\alpha, \gamma, B) \lt 1\) and drafting must auto-disable.</p>
+        </div>
+      </div>
+      <h3 class="lab-table-heading">Negative Crossover Matrix: When Each Optimization Hurts</h3>
+      <div class="lab-table-wrap" tabindex="0" role="region" aria-label="Serving optimization negative crossover matrix">
+        <table class="lab-crossover-table">
+          <thead>
+            <tr>
+              <th scope="col">Switch / Mechanism</th>
+              <th scope="col">Winning Regime</th>
+              <th scope="col">Negative Crossover ("When NOT to Use")</th>
+              <th scope="col">Production Guardrail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">1. 15 ms 3B SLM Router</th>
+              <td data-label="Winning Regime">Skewed traffic where 70%-85% of requests are Tier-1 schema, lookup, or classification tasks.</td>
+              <td data-label="Negative Crossover">Homogeneous frontier reasoning (&lt;25% simple share) where router false-negatives force double inference (+15 ms overhead).</td>
+              <td data-label="Production Guardrail">Gate via calibrated conformal threshold so routed task pass rate stays &ge;98.0%.</td>
+            </tr>
+            <tr>
+              <th scope="row">2. 256-Tok Chunked Prefill</th>
+              <td data-label="Winning Regime">Mixed long-context / 2K multimodal prefill sharing GPUs with interactive decode streams.</td>
+              <td data-label="Negative Crossover">Offline batch summarization or disaggregated prefill-only pools where small 256-tok chunks reduce GEMM tile efficiency by 8%-14%.</td>
+              <td data-label="Production Guardrail">Use 256-512 tok chunks on co-located pods, or disaggregate prefill and decode past 50K tok/s.</td>
+            </tr>
+            <tr>
+              <th scope="row">3. W4A16 INT4 vs. Native FP8</th>
+              <td data-label="Winning Regime">Low-concurrency memory-bound decode (Batch &lt; 48 on Hopper) or single-GPU VRAM-constrained deployments.</td>
+              <td data-label="Negative Crossover">Continuous batching at Batch &ge; 58-64 on H100/H200/B200 where SRAM INT4-to-FP16 unpacking loses to native FP8 Tensor Cores by 18%-28%.</td>
+              <td data-label="Production Guardrail">Serve high-throughput Hopper/Blackwell pools in W8A8 FP8 + FP8 KV.</td>
+            </tr>
+            <tr>
+              <th scope="row">4. EAGLE Draft Head</th>
+              <td data-label="Winning Regime">Low-entropy code, SQL, or JSON generation (&alpha; &ge; 0.65) at low-to-moderate batch (Batch &lt; 48).</td>
+              <td data-label="Negative Crossover">Open-ended incident synthesis (&alpha; &lt; 0.45) OR high-concurrency saturation (Batch &ge; 64) where parallel verification steals Tensor Core FLOPs.</td>
+              <td data-label="Production Guardrail">Auto-bypass draft heads dynamically in the scheduler whenever active batch crosses 48-64.</td>
+            </tr>
+            <tr>
+              <th scope="row">5. MCP Idempotency &amp; Retry Cap</th>
+              <td data-label="Winning Regime">External billing, ERP, search, or ticketing MCP tools prone to transient tail timeouts.</td>
+              <td data-label="Negative Crossover">Non-idempotent write mutations without deterministic idempotency keys (blind retries duplicate side effects; zero-retry fail-fast drops recoverable reads).</td>
+              <td data-label="Production Guardrail">Attach <code>H(trace_id, tool, canon_args)</code> keys, cap retries at 1 with jitter, and shed load on circuit open.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
 
   <section class="lab-editorial-callout" aria-label="Reference Pack and Advisory">
     <div class="lab-editorial-callout-copy">

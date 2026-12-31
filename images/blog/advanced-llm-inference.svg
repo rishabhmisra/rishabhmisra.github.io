@@ -1,67 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Multi-GPU sharding physics: Tensor Parallelism vs. Pipeline Parallelism</tspan></text>
-
-  <rect x="24" y="54" width="360" height="334" fill="#EEF4FA" />
-  <text x="40" y="82" font-size="14.5" fill="#111111"><tspan font-weight="600">(a) Tensor Parallelism (intra-node NVLink)</tspan></text>
-  <text x="40" y="104" font-size="12.5" fill="#27272A">Pools HBM bandwidth across GPUs to cut token latency</text>
-
-  <rect x="40" y="122" width="144" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="112" y="145" font-size="13" fill="#111111" text-anchor="middle">GPU 0: Col shard</text>
-  <text x="112" y="163" font-size="11.5" fill="#52525B" text-anchor="middle">3.35 TB/s HBM3e</text>
-
-  <rect x="220" y="122" width="148" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="294" y="145" font-size="13" fill="#111111" text-anchor="middle">GPU 1..7: Shards</text>
-  <text x="294" y="163" font-size="11.5" fill="#52525B" text-anchor="middle">Parallel GEMM</text>
-
-  <path d="M 112 174 L 112 198 L 194 198" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
-  <path d="M 294 174 L 294 198 L 214 198" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
-
-  <rect x="56" y="206" width="296" height="58" fill="#18181B" stroke="#111111" stroke-width="1.4" />
-  <text x="204" y="231" font-size="13.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">2x all-reduce sync per layer</tspan></text>
-  <text x="204" y="251" font-size="12" fill="#E4E4E7" text-anchor="middle">160 syncs/tok on 70B -&gt; requires 900 GB/s NVLink</text>
-
-  <rect x="40" y="284" width="328" height="86" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
-  <text x="54" y="310" font-size="13" fill="#111111"><tspan font-weight="600">Attention &amp; runtime co-design:</tspan></text>
-  <text x="54" y="332" font-size="12.5" fill="#27272A">GQA-8 cuts KV traffic <tspan font-weight="600">8x</tspan>; serve via vLLM</text>
-  <text x="54" y="352" font-size="12.5" fill="#27272A">(Paged KV) or TensorRT-LLM (fused FP8)</text>
-
-  <rect x="404" y="54" width="372" height="334" fill="#F6F5F3" />
-  <text x="420" y="82" font-size="14.5" fill="#111111"><tspan font-weight="600">(b) Pipeline Parallelism (cross-node stages)</tspan></text>
-  <text x="420" y="104" font-size="12.5" fill="#27272A">Point-to-point activations; scales 100B-400B+ throughput</text>
-
-  <rect x="420" y="122" width="340" height="68" fill="#F9ECE8" stroke="#111111" stroke-width="1.4" />
-  <text x="434" y="146" font-size="13" fill="#9A3412"><tspan font-weight="600">Unbatched (p = 4 stages, m = 1):</tspan> 75% idle bubble</text>
-  <rect x="434" y="158" width="68" height="20" fill="#dc8969" stroke="#111111" stroke-width="1" />
-  <text x="468" y="173" font-size="11" fill="#111111" text-anchor="middle">Stage 1</text>
-  <text x="630" y="173" font-size="12" fill="#52525B" text-anchor="middle">Stages 2-4 waiting idle</text>
-
-  <rect x="420" y="206" width="340" height="78" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="434" y="230" font-size="13" fill="#1b76d2"><tspan font-weight="600">1F1B micro-batching (m = 16):</tspan> 15.8% bubble</text>
-  <rect x="434" y="244" width="46" height="24" fill="#1b76d2" />
-  <rect x="484" y="244" width="46" height="24" fill="#1b76d2" />
-  <rect x="534" y="244" width="46" height="24" fill="#1b76d2" />
-  <rect x="584" y="244" width="46" height="24" fill="#1b76d2" />
-  <rect x="634" y="244" width="46" height="24" fill="#1b76d2" />
-  <rect x="684" y="244" width="62" height="24" fill="#E4E4E7" />
-  <text x="715" y="260" font-size="11" fill="#27272A" text-anchor="middle">bubble</text>
-
-  <rect x="420" y="300" width="340" height="70" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
-  <text x="590" y="326" font-size="13.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">Bubble = (p - 1) / (m + p - 1)</text>
-  <text x="590" y="350" font-size="12.5" fill="#27272A" text-anchor="middle">Keep TP inside 1 NVLink node; use PP across nodes.</text>
-
-  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">70B FP16 decode streams ~140 GB HBM/token; match parallelism topology strictly to interconnect bandwidth.</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Multi-GPU sharding physics: Tensor Parallelism vs. Pipeline Parallelism</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">$15K-$18K/mo 8x H100 Node Economics: Match Sharding Strictly to 900 GB/s NVLink vs. Inter-Node Bandwidth</text>
+  <rect x="24" y="62" width="364" height="268" fill="#EEF4FA" />
+  <text x="40" y="86" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">(a) Tensor Parallelism (intra-node NVLink)</tspan></text>
+  <rect x="40" y="102" width="154" height="54" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="117" y="125" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">GPU 0: Col shard</tspan></text>
+  <text x="117" y="144" font-size="12" fill="#52525B" text-anchor="middle">3.35 TB/s HBM3e</text>
+  <rect x="218" y="102" width="154" height="54" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="295" y="125" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">GPU 1..7: Shards</tspan></text>
+  <text x="295" y="144" font-size="12" fill="#52525B" text-anchor="middle">Parallel GEMM</text>
+  <path d="M 117 156 L 117 172 L 206 172" fill="none" stroke="#111111" stroke-width="1.4" />
+  <path d="M 295 156 L 295 172 L 206 172" fill="none" stroke="#111111" stroke-width="1.4" />
+  <line x1="206" y1="172" x2="206" y2="186" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="40" y="188" width="332" height="56" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="206" y="211" font-size="13" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">2x all-reduce sync per layer</tspan></text>
+  <text x="206" y="231" font-size="12" fill="#E4E4E7" text-anchor="middle">160 syncs/tok on 70B -&gt; requires 900 GB/s NVLink</text>
+  <rect x="40" y="256" width="332" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="54" y="278" font-size="12" fill="#111111" text-anchor="start">Pools HBM bandwidth across 2-8 GPUs to cut ITL;</text>
+  <text x="54" y="298" font-size="12" fill="#27272A" text-anchor="start">pair GQA-8 (8x smaller KV) + Paged FP8 runtime.</text>
+  <rect x="404" y="62" width="372" height="268" fill="#F6F5F3" />
+  <text x="420" y="86" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">(b) Pipeline Parallelism (cross-node stages)</tspan></text>
+  <rect x="420" y="102" width="340" height="72" fill="#F9ECE8" stroke="#111111" stroke-width="1.3" />
+  <text x="434" y="124" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Low concurrency (p = 4, m = 1): 75% idle bubble</tspan></text>
+  <rect x="434" y="136" width="76" height="26" fill="#dc8969" stroke="#111111" stroke-width="1" />
+  <text x="472" y="153" font-size="12" fill="#111111" text-anchor="middle"><tspan font-weight="600">Stage 1</tspan></text>
+  <text x="634" y="153" font-size="12" fill="#52525B" text-anchor="middle">Stages 2-4 idle (50%-75% waste)</text>
+  <rect x="420" y="186" width="340" height="74" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="434" y="208" font-size="12.5" fill="#1b76d2" text-anchor="start"><tspan font-weight="600">1F1B micro-batching (m = 16 subset): 15.8% bubble</tspan></text>
+  <rect x="434" y="222" width="46" height="26" fill="#1b76d2" />
+  <rect x="484" y="222" width="46" height="26" fill="#1b76d2" />
+  <rect x="534" y="222" width="46" height="26" fill="#1b76d2" />
+  <rect x="584" y="222" width="46" height="26" fill="#1b76d2" />
+  <rect x="634" y="222" width="46" height="26" fill="#1b76d2" />
+  <rect x="684" y="222" width="62" height="26" fill="#E4E4E7" stroke="#111111" stroke-width="0.8" />
+  <text x="715" y="239" font-size="12" fill="#27272A" text-anchor="middle">bubble</text>
+  <rect x="420" y="270" width="340" height="48" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="590" y="291" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Bubble = (p - 1) / (m + p - 1)</tspan></text>
+  <text x="590" y="309" font-size="12" fill="#52525B" text-anchor="middle">Intra-node TP; cross-node PP for 100B-400B+ models</text>
+  <rect x="24" y="342" width="752" height="94" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="364" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers - When multi-GPU sharding degrades tokens/sec/$ or P99:</tspan></text>
+  <text x="38" y="385" font-size="12" fill="#111111" text-anchor="start">1. Checkpoint + KV fits 1 GPU (8B-32B FP8) -&gt; skip TP; 4x TP=1 Data-Parallel replicas yield +25%-35% tok/s/$</text>
+  <text x="38" y="405" font-size="12" fill="#111111" text-anchor="start">2. Cross-node 12.5-25 GB/s Ethernet/PCIe -&gt; never span TP across nodes (13-25 ms/tok TCP stalls); avoid PP at B = 1-4</text>
 </svg>

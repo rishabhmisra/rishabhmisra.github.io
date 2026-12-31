@@ -1,66 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Breaking the visual cold-start trap via contrastive behavioral alignment</tspan></text>
-
-  <rect x="24" y="64" width="228" height="310" fill="#F6F5F3" stroke="#111111" stroke-width="1.5" />
-  <text x="138" y="96" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Frozen vision encoder</tspan></text>
-  <text x="138" y="118" font-size="12.5" fill="#52525B" text-anchor="middle">Off-the-shelf CLIP / ViT pixels</text>
-
-  <rect x="42" y="142" width="192" height="96" fill="#F9ECE8" stroke="#111111" stroke-width="1.2" />
-  <circle cx="94" cy="182" r="16" fill="#dc8969" opacity="0.5" stroke="#9A3412" stroke-width="1.4" />
-  <circle cx="118" cy="194" r="16" fill="#dc8969" opacity="0.5" stroke="#9A3412" stroke-width="1.4" />
-  <text x="178" y="184" font-size="11.5" fill="#9A3412" text-anchor="middle">White-bg</text>
-  <text x="178" y="200" font-size="11.5" fill="#9A3412" text-anchor="middle">studio bias</text>
-  <text x="138" y="226" font-size="11.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">pixel cos != co-buy</text>
-
-  <text x="40" y="274" font-size="12.5" fill="#27272A">Clusters red mugs with red</text>
-  <text x="40" y="294" font-size="12.5" fill="#27272A">sneakers; warm ID towers</text>
-  <text x="40" y="314" font-size="12.5" fill="#9A3412">ignore visual weights (0-click).</text>
-
-  <line x1="252" y1="219" x2="284" y2="219" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
-
-  <rect x="286" y="84" width="228" height="270" fill="#18181B" stroke="#111111" stroke-width="1.5" />
-  <text x="400" y="118" font-size="14.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Contrastive adapter</tspan></text>
-  <text x="400" y="142" font-size="12.5" fill="#E4E4E7" text-anchor="middle">2-layer MLP trained on</text>
-  <text x="400" y="162" font-size="12.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">co-purchase InfoNCE loss</tspan></text>
-
-  <rect x="306" y="186" width="188" height="64" fill="#27272A" />
-  <text x="400" y="212" font-size="12.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">+ Modality dropout (30%)</tspan></text>
-  <text x="400" y="234" font-size="11.5" fill="#E4E4E7" text-anchor="middle">Masks item_id during training</text>
-
-  <text x="400" y="286" font-size="12.5" fill="#E4E4E7" text-anchor="middle">Fuses visual + taxonomy into</text>
-  <text x="400" y="306" font-size="12.5" fill="#FFFFFF" text-anchor="middle">collaborative embedding space</text>
-
-  <line x1="514" y1="219" x2="546" y2="219" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
-
-  <rect x="548" y="64" width="228" height="310" fill="#EEF4FA" stroke="#111111" stroke-width="1.5" />
-  <text x="662" y="96" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Day-0 cold-start recall</tspan></text>
-  <text x="662" y="118" font-size="12.5" fill="#52525B" text-anchor="middle">Pre-indexed into live ANN</text>
-
-  <rect x="566" y="142" width="192" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
-  <circle cx="612" cy="176" r="9" fill="#1b76d2" />
-  <circle cx="634" cy="192" r="9" fill="#1b76d2" />
-  <circle cx="618" cy="206" r="9" fill="#1b76d2" />
-  <circle cx="708" cy="184" r="9" fill="#483e8c" />
-  <circle cx="724" cy="202" r="9" fill="#483e8c" />
-  <text x="662" y="228" font-size="11.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">True style &amp; occasion clusters</tspan></text>
-
-  <text x="566" y="274" font-size="13" fill="#111111"><tspan font-weight="600">0 ms</tspan> online ViT latency tax</text>
-  <text x="566" y="296" font-size="12.5" fill="#27272A">Fresh zero-click catalog SKUs</text>
-  <text x="566" y="316" font-size="12.5" fill="#27272A">rank immediately on launch day.</text>
-
-  <text x="400" y="420" font-size="13" fill="#3F3F46" text-anchor="middle">Raw visual similarity measures lighting and framing; align vision embeddings against real shopper co-engagement.</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Breaking visual cold-start: 25% ID dropout &amp; top-50 patch cross-attention</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">80% of new SKUs flatline in 72h under ID-only rankers (N = 275,334 ModCloth/RTR); B_hyd(R) = R * P * d * b</text>
+  <rect x="24" y="62" width="228" height="266" fill="#F6F5F3" stroke="#111111" stroke-width="1.4" />
+  <text x="138" y="86" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">1. Fragile vision default</tspan></text>
+  <text x="138" y="106" font-size="12" fill="#52525B" text-anchor="middle">Generic ViT + naive ID concat</text>
+  <rect x="38" y="120" width="200" height="92" fill="#F9ECE8" stroke="#111111" stroke-width="1.2" />
+  <circle cx="80" cy="154" r="14" fill="#dc8969" opacity="0.5" stroke="#9A3412" stroke-width="1.4" />
+  <circle cx="102" cy="164" r="14" fill="#dc8969" opacity="0.5" stroke="#9A3412" stroke-width="1.4" />
+  <text x="172" y="152" font-size="12" fill="#9A3412" text-anchor="middle">Studio lighting</text>
+  <text x="172" y="170" font-size="12" fill="#9A3412" text-anchor="middle">background bias</text>
+  <text x="138" y="198" font-size="12" fill="#111111" text-anchor="middle"><tspan font-weight="600">pixel cos != co-purchase</tspan></text>
+  <text x="138" y="240" font-size="12" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">Raw FP16 patches: ~300 MB/req</tspan></text>
+  <text x="138" y="261" font-size="12" fill="#27272A" text-anchor="middle">Warm item_id starves visual</text>
+  <text x="138" y="280" font-size="12" fill="#27272A" text-anchor="middle">weights -&gt; 0-click SKUs buried</text>
+  <line x1="252" y1="195" x2="284" y2="195" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="286" y="62" width="228" height="266" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="400" y="86" font-size="14" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">2. Behavioral alignment</tspan></text>
+  <text x="400" y="108" font-size="12" fill="#E4E4E7" text-anchor="middle">Domain SigLIP/CLIP adapter</text>
+  <text x="400" y="127" font-size="12" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">trained on co-purchase InfoNCE</tspan></text>
+  <rect x="302" y="148" width="196" height="68" fill="#27272A" />
+  <text x="400" y="174" font-size="12.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">+ 25% ID Modality Dropout</tspan></text>
+  <text x="400" y="197" font-size="12" fill="#E4E4E7" text-anchor="middle">Masks item_id (p = 0.25)</text>
+  <text x="400" y="246" font-size="12" fill="#E4E4E7" text-anchor="middle">Forces ranker to rely on</text>
+  <text x="400" y="266" font-size="12" fill="#FFFFFF" text-anchor="middle">aligned visual + attribute</text>
+  <text x="400" y="286" font-size="12" fill="#E4E4E7" text-anchor="middle">features on Day-0 inventory</text>
+  <line x1="514" y1="195" x2="546" y2="195" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="548" y="62" width="228" height="266" fill="#EEF4FA" stroke="#111111" stroke-width="1.4" />
+  <text x="662" y="86" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">3. Two serving regimes</tspan></text>
+  <text x="662" y="106" font-size="12" fill="#52525B" text-anchor="middle">Pre-indexed offline features</text>
+  <rect x="562" y="120" width="200" height="86" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+  <text x="662" y="145" font-size="12" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">&lt;10K QPS discovery:</tspan></text>
+  <text x="662" y="165" font-size="12" fill="#111111" text-anchor="middle">Top-50 FP8/INT8 patch attn</text>
+  <text x="662" y="185" font-size="12" fill="#27272A" text-anchor="middle">(800 KB/req, &lt;22 ms, ~$0.06/1K)</text>
+  <rect x="562" y="218" width="200" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+  <text x="662" y="244" font-size="12" fill="#111111" text-anchor="middle"><tspan font-weight="600">&gt;20K QPS CPU-capped:</tspan></text>
+  <text x="662" y="264" font-size="12" fill="#27272A" text-anchor="middle">Pooled SigLIP vector only</text>
+  <text x="662" y="284" font-size="12" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">(0 ms ViT tax, ~75%-80% lift)</tspan></text>
+  <rect x="24" y="342" width="752" height="94" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="364" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers - When NOT to serve online patch cross-attention:</tspan></text>
+  <text x="38" y="385" font-size="12" fill="#111111" text-anchor="start">1. Part-number, B2B API, or commodity replenishables -&gt; lexical BM25; &gt;20K QPS feeds -&gt; pooled vector + 25% ID dropout</text>
+  <text x="38" y="405" font-size="12" fill="#111111" text-anchor="start">2. High-churn sequential catalogs -&gt; keep Dense-SASRec cold path alongside Hybrid Collab-SID (arXiv:2612.42339)</text>
 </svg>

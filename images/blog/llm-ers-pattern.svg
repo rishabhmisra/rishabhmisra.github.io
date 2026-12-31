@@ -1,55 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">The LLM-ERS pattern: offline semantic enrichment with sub-50 ms online ranking</tspan></text>
-
-  <rect x="24" y="58" width="242" height="320" fill="#F6F5F3" />
-  <text x="145" y="86" font-size="13.5" fill="#52525B" text-anchor="middle">Offline asynchronous batch</text>
-  <rect x="40" y="104" width="210" height="248" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-  <text x="145" y="134" font-size="15" fill="#111111" text-anchor="middle"><tspan font-weight="600">1. Enrich (LLM)</tspan></text>
-  <text x="145" y="162" font-size="13" fill="#27272A" text-anchor="middle">Extracts structured taxonomy,</text>
-  <text x="145" y="182" font-size="13" fill="#27272A" text-anchor="middle">use-case tags, hard negatives</text>
-  <text x="145" y="202" font-size="13" fill="#27272A" text-anchor="middle">&amp; dense semantic vectors</text>
-  <rect x="56" y="226" width="178" height="44" fill="#F6F5F3" stroke="#111111" stroke-width="1.1" />
-  <text x="145" y="253" font-size="12.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">Feature &amp; ANN store</text>
-  <text x="145" y="314" font-size="13.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">0 ms live serving tax</tspan></text>
-
-  <line x1="250" y1="248" x2="298" y2="248" stroke="#111111" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr)" />
-
-  <rect x="284" y="58" width="492" height="320" fill="#EEF4FA" />
-  <text x="530" y="86" font-size="13.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Online real-time request path (&lt;50 ms p99 budget)</tspan></text>
-
-  <rect x="300" y="104" width="212" height="248" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-  <text x="406" y="134" font-size="15" fill="#111111" text-anchor="middle"><tspan font-weight="600">2. Retrieve (ANN)</tspan></text>
-  <text x="406" y="162" font-size="13" fill="#27272A" text-anchor="middle">Hybrid Two-Tower + lexical</text>
-  <text x="406" y="182" font-size="13" fill="#27272A" text-anchor="middle">candidate generation over</text>
-  <text x="406" y="202" font-size="13" fill="#27272A" text-anchor="middle">LLM-enriched embeddings</text>
-  <rect x="318" y="226" width="176" height="44" fill="#EEF4FA" stroke="#111111" stroke-width="1.1" />
-  <text x="406" y="253" font-size="12.5" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">10M -&gt; 500 items</text>
-  <text x="406" y="314" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">~8-12 ms</tspan> HNSW scan</text>
-
-  <line x1="512" y1="228" x2="546" y2="228" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
-
-  <rect x="548" y="104" width="212" height="248" fill="#18181B" stroke="#111111" stroke-width="1.5" />
-  <text x="654" y="134" font-size="15" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">3. Score (Ranker)</tspan></text>
-  <text x="654" y="162" font-size="13" fill="#E4E4E7" text-anchor="middle">Multi-task neural cross-ranker</text>
-  <text x="654" y="182" font-size="13" fill="#E4E4E7" text-anchor="middle">fuses real-time engagement</text>
-  <text x="654" y="202" font-size="13" fill="#E4E4E7" text-anchor="middle">with distilled LLM features</text>
-  <rect x="566" y="226" width="176" height="44" fill="#27272A" />
-  <text x="654" y="253" font-size="12.5" fill="#FFFFFF" text-anchor="middle" font-family="Menlo, monospace">500 -&gt; Top-K slate</text>
-  <text x="654" y="314" font-size="13.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Calibrated CTR / CVR</tspan></text>
-
-  <text x="400" y="420" font-size="13" fill="#3F3F46" text-anchor="middle">Keep billion-parameter world knowledge asynchronous; let low-latency retrievers and calibrated rankers own live QPS.</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">The 3-layer LLM-ERS pattern: &lt;150 ms P99 vs. &gt;305 ms sync 70B wall</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">Sync 70B (500 items, 20.5K tok): &gt;305 ms prefill (~$2.10/1K) vs. LLM-ERS: 35-95 ms P99 (~$0.02-$0.05/1K)</text>
+  <rect x="24" y="62" width="236" height="266" fill="#F6F5F3" />
+  <text x="142" y="84" font-size="13" fill="#52525B" text-anchor="middle"><tspan font-weight="600">Offline async batch plane</tspan></text>
+  <rect x="38" y="98" width="208" height="216" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="142" y="124" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">1. Enrich (7B-70B LLM)</tspan></text>
+  <text x="142" y="148" font-size="12.5" fill="#27272A" text-anchor="middle">Extracts taxonomy, intent</text>
+  <text x="142" y="167" font-size="12.5" fill="#27272A" text-anchor="middle">attributes, hard negatives</text>
+  <text x="142" y="186" font-size="12.5" fill="#27272A" text-anchor="middle">&amp; dense semantic vectors</text>
+  <rect x="52" y="212" width="180" height="38" fill="#F6F5F3" stroke="#111111" stroke-width="1.1" />
+  <text x="142" y="236" font-size="12" fill="#111111" text-anchor="middle"><tspan font-weight="600">Feature &amp; ANN vector store</tspan></text>
+  <text x="142" y="286" font-size="13" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">0 ms live serving tax</tspan></text>
+  <line x1="246" y1="190" x2="288" y2="190" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)" />
+  <rect x="276" y="62" width="500" height="266" fill="#EEF4FA" />
+  <text x="526" y="84" font-size="13" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Online request path (&lt;150 ms P99 SLA; 35-95 ms measured)</tspan></text>
+  <rect x="290" y="98" width="218" height="216" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="399" y="124" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">2. Retrieve &amp; Rank</tspan></text>
+  <text x="399" y="148" font-size="12.5" fill="#27272A" text-anchor="middle">Two-Tower HNSW + BM25</text>
+  <text x="399" y="167" font-size="12.5" fill="#27272A" text-anchor="middle">followed by calibrated</text>
+  <text x="399" y="186" font-size="12.5" fill="#27272A" text-anchor="middle">DCNv2 / MMoE cross-ranker</text>
+  <rect x="306" y="212" width="186" height="38" fill="#EEF4FA" stroke="#111111" stroke-width="1.1" />
+  <text x="399" y="236" font-size="12" fill="#111111" text-anchor="middle"><tspan font-weight="600">10M -&gt; 500 -&gt; Top-5 (&lt;35 ms)</tspan></text>
+  <text x="399" y="286" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">Calibrated CTR / CVR</tspan></text>
+  <line x1="508" y1="190" x2="542" y2="190" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="544" y="98" width="218" height="216" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="653" y="124" font-size="14" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">3. Gated SLM Post-Rank</tspan></text>
+  <text x="653" y="148" font-size="12.5" fill="#E4E4E7" text-anchor="middle">Fail-open 1B-8B FP8 SLM</text>
+  <text x="653" y="167" font-size="12.5" fill="#E4E4E7" text-anchor="middle">reranks or synthesizes</text>
+  <text x="653" y="186" font-size="12.5" fill="#E4E4E7" text-anchor="middle">top-5 slate rationales</text>
+  <rect x="560" y="212" width="186" height="38" fill="#27272A" />
+  <text x="653" y="236" font-size="12" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">50-80 ms cap (fail-open)</tspan></text>
+  <text x="653" y="286" font-size="13" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">0% invalid catalog IDs</tspan></text>
+  <rect x="24" y="342" width="752" height="94" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="364" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers - When NOT to deploy the full 3-layer LLM-ERS pipeline:</tspan></text>
+  <text x="38" y="385" font-size="12" fill="#111111" text-anchor="start">1. &lt;1K SKUs, &lt;50 QPS &amp; &gt;2 s async SLA -&gt; score directly with 3B-8B FP8; omit Layer-3 SLM on &lt;20 ms RTB auctions</text>
+  <text x="38" y="405" font-size="12" fill="#111111" text-anchor="start">2. Dense sequential feeds -&gt; benchmark Hybrid Collab-SID vs. Two-Tower + DCNv2 under churn (arXiv:2612.42339)</text>
 </svg>

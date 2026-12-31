@@ -171,7 +171,7 @@
     sim.waveIndex = 1;
     sim.waveName = sim.mode === 'sandbox'
       ? 'Sandbox mode active - adjust traffic or click Switches 1-5'
-      : (sim.running ? 'Wave 1 of 5: Morning Standup & Routine Jira Lookups (85% Simple)' : 'Waiting to start - click Start 90-Second Simulation');
+      : (sim.running ? 'Wave 1 of 5: Morning Workspace & Jira Lookups (85% Tier-1 Routable)' : 'Waiting to start - click Start 90-Second Simulation');
     sim.activeAlert = '';
     sim.waveBreachTicks = [0, 0, 0, 0, 0];
     sim.waveTotalTicks = [0, 0, 0, 0, 0];
@@ -237,30 +237,30 @@
 
       if (t < 18) {
         sim.waveIndex = 1;
-        sim.waveName = 'Wave 1 of 5: Morning Standup & Routine Lookups (85% Simple Traffic)';
+        sim.waveName = 'Wave 1 of 5: Morning Workspace & Jira Lookups (85% Tier-1 Routable)';
         sim.qpsM = (0.15 + (t / 18) * 1.35) * waveJitter;
         sim.alpha = 0.78;
       } else if (t < 38) {
         sim.waveIndex = 2;
-        sim.waveName = 'Wave 2 of 5: Eras Tour Presale - 2K Seat-Map Image Uploads';
+        sim.waveName = 'Wave 2 of 5: Multimodal Architecture PDF Burst (2,048-Tok Prefill Stall)';
         sim.qpsM = (1.5 + ((t - 18) / 20) * 2.2) * waveJitter;
         sim.alpha = 0.76;
         visionActive = true;
       } else if (t < 56) {
         sim.waveIndex = 3;
-        sim.waveName = 'Wave 3 of 5: Super Bowl Halftime Live-Thread Surge (Batch >= 64)';
+        sim.waveName = 'Wave 3 of 5: Global Release Surge - Compute Ridge (Batch >= 64)';
         sim.qpsM = (3.7 + ((t - 38) / 18) * 2.7) * waveJitter;
         sim.alpha = 0.81;
         visionActive = (t % 7) < 2.4;
       } else if (t < 74) {
         sim.waveIndex = 4;
-        sim.waveName = 'Wave 4 of 5: Severance Finale Debate - High-Entropy Theories (\u03b1 = 0.31)';
+        sim.waveName = 'Wave 4 of 5: Incident Root-Cause Synthesis - High Entropy (\u03b1 = 0.31)';
         sim.qpsM = (6.4 + ((t - 56) / 18) * 2.0) * waveJitter;
         sim.alpha = 0.31;
         visionActive = true;
       } else {
         sim.waveIndex = 5;
-        sim.waveName = 'Wave 5 of 5: World Cup Shootout + Ticket-Booking MCP 504 Storm';
+        sim.waveName = 'Wave 5 of 5: 10.0M-QPS Peak + Downstream ERP/Billing MCP 504 Storm';
         sim.qpsM = Math.min(10.2, (8.4 + ((t - 74) / 16) * 1.65) * waveJitter);
         sim.alpha = 0.34;
         visionActive = true;
@@ -309,10 +309,13 @@
     else if (!d.fp8 && sim.batchSize < 48) targetP99 *= 0.91;
     else if (d.fp8 && sim.batchSize >= 64) targetP99 *= 0.84;
 
-    var eagleTrap = (d.eagle && sim.alpha < 0.45);
+    var eagleBatchTrap = (d.eagle && sim.batchSize >= 64);
+    var eagleEntropyTrap = (d.eagle && sim.alpha < 0.45);
+    var eagleTrap = eagleBatchTrap || eagleEntropyTrap;
     if (d.eagle) {
-      if (sim.alpha >= 0.45) targetP99 *= 0.62;
-      else targetP99 *= 1.35;
+      if (eagleEntropyTrap) targetP99 *= 1.35;
+      else if (eagleBatchTrap) targetP99 *= 1.24;
+      else targetP99 *= 0.62;
     }
 
     if (mcpFaultActive && !d.mcp) targetP99 += 155;
@@ -335,7 +338,9 @@
     if (sim.traps.mcpTrap) {
       sim.activeAlert = 'Click Switch 5: MCP 504 Retry Storm';
     } else if (sim.traps.eagleTrap) {
-      sim.activeAlert = 'Click Switch 4 OFF: \u03b1=' + sim.alpha.toFixed(2) + ' < 0.45 Slowdown';
+      sim.activeAlert = sim.alpha < 0.45
+        ? ('Click Switch 4 OFF: \u03b1=' + sim.alpha.toFixed(2) + ' < 0.45 Slowdown')
+        : ('Click Switch 4 OFF: Batch ' + sim.batchSize + ' >= 64 Draft Saturation');
     } else if (sim.traps.fp8Trap) {
       sim.activeAlert = 'Click Switch 3: Batch ' + sim.batchSize + ' >= 64 W4A16 Tax';
     } else if (sim.traps.holTrap) {
@@ -526,15 +531,16 @@
 
   function updateTelemetryDom() {
     dom.metricLoad.textContent = sim.qpsM.toFixed(2) + 'M QPS';
+    var podQps = Math.max(1, Math.round((sim.qpsM * 0.015 * (sim.defenses.router ? 0.15 : 1.0) * 1000000) / 250));
     if (sim.mode === 'challenge') {
       if (!sim.running && !sim.finished) {
-        dom.metricClock.textContent = 'Ready (90.0s run)';
+        dom.metricClock.textContent = 'Ready (~' + podQps + ' QPS/pod across 250 pods)';
       } else {
         var rem = Math.max(0, DURATION_SEC - sim.elapsed).toFixed(1);
-        dom.metricClock.textContent = 'T-' + rem + 's (Wave ' + sim.waveIndex + ' of 5)';
+        dom.metricClock.textContent = 'T-' + rem + 's (W' + sim.waveIndex + '/5, ~' + podQps + ' QPS/pod)';
       }
     } else {
-      dom.metricClock.textContent = 'Sandbox mode (continuous)';
+      dom.metricClock.textContent = 'Sandbox (~' + podQps + ' QPS/pod across 250 pods)';
     }
 
     var p99Round = Math.round(sim.p99Ms);
@@ -548,7 +554,8 @@
 
     dom.metricMargin.textContent = sim.grossMargin.toFixed(1) + '%';
     dom.metricMargin.className = 'ds-stat-value ' + (sim.grossMargin >= 60 ? 'stat-tone-good' : (sim.grossMargin >= 20 ? 'stat-tone-warn' : 'stat-tone-bad'));
-    dom.metricHealth.textContent = 'Cluster runway: ' + Math.round(sim.clusterHealth) + '%';
+    var passPct = sim.defenses.router ? '98.4%' : '99.1%';
+    dom.metricHealth.textContent = 'Runway: ' + Math.round(sim.clusterHealth) + '% (Pass ' + passPct + ')';
 
     dom.waveStatus.textContent = sim.waveName;
 
@@ -727,7 +734,7 @@
     // Stage 1: SLM Router
     drawStageBox(
       ctx, w * 0.16, boxY, w * 0.136, boxH,
-      'Switch 1 · Router', '15 ms SLM gate',
+      'Switch 1: Router', '15 ms SLM gate',
       sim.defenses.router ? '85% bypassed' : '100% \u2192 70B',
       sim.defenses.router ? 'active' : (sim.traps.marginTrap ? 'warn' : 'idle')
     );
@@ -735,7 +742,7 @@
     // Stage 2: Prefill Queue
     drawStageBox(
       ctx, w * 0.32, boxY, w * 0.136, boxH,
-      'Switch 2 · Prefill', 'Chunk scheduler',
+      'Switch 2: Prefill', 'Chunk scheduler',
       sim.defenses.paged ? '256-tok sliced' : 'Unchunked queue',
       sim.traps.holTrap ? 'warn' : (sim.defenses.paged ? 'active' : 'idle')
     );
@@ -748,7 +755,7 @@
     var clusterTone = (sim.p99Ms > SLA_CEILING_MS) ? 'bad' : ((sim.traps.fp8Trap || sim.traps.eagleTrap) ? 'warn' : 'active');
     drawStageBox(
       ctx, gx, gy, gw, gh,
-      'Switches 3 & 4 · 8x H100 GPU cluster', '', '', clusterTone
+      'Switches 3 & 4: 8x H100 pod (1 of 250)', '', '', clusterTone
     );
 
     var cols = 10;
@@ -788,14 +795,15 @@
     ctx.fillStyle = sim.traps.fp8Trap ? '#92400E' : '#065F46';
     ctx.fillText(sim.defenses.fp8 ? 'Mode: Native FP8' : 'Mode: W4A16 INT4', rxInfo, gy + 58);
     ctx.fillStyle = sim.traps.eagleTrap ? '#92400E' : (sim.defenses.eagle ? '#065F46' : '#475569');
-    ctx.fillText('EAGLE: ' + (sim.defenses.eagle ? (sim.traps.eagleTrap ? '\u03b1<0.45 tax' : '2.4x boost') : 'off'), rxInfo, gy + 75);
+    var eagleBoxLbl = !sim.defenses.eagle ? 'off' : (sim.alpha < 0.45 ? '\u03b1<0.45 tax' : (sim.batchSize >= 64 ? 'B>=64 tax' : '2.4x boost'));
+    ctx.fillText('EAGLE: ' + eagleBoxLbl, rxInfo, gy + 75);
     ctx.fillStyle = '#334155';
     ctx.fillText('HBM3e: ' + sim.hbmPct + '%', rxInfo, gy + 92);
 
     // Stage 4: MCP Gateway
     drawStageBox(
       ctx, w * 0.796, boxY, w * 0.146, boxH,
-      'Switch 5 · Egress', 'MCP tool gateway',
+      'Switch 5: Egress', 'MCP tool gateway',
       sim.traps.mcpTrap ? '504 retry 8x' : (sim.defenses.mcp ? 'Idempotent cap' : 'Unguarded'),
       sim.traps.mcpTrap ? 'bad' : (sim.defenses.mcp ? 'active' : 'idle')
     );
@@ -885,13 +893,13 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('Sculpting Intelligence by Afterdays · 8x H100 Serving Simulator', pad, 32);
+    c.fillText('Sculpting Intelligence by Afterdays - 8x H100 Serving Simulator', pad, 32);
 
     var slaPct = ((sim.slaTicksGood / Math.max(1, sim.slaTicksTotal)) * 100).toFixed(1) + '%';
     c.fillStyle = '#64748B';
     c.font = '13px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Seed: ' + sim.seedStr + ' · SLA Compliance: ' + slaPct, LW - pad, 32);
+    c.fillText('Seed: ' + sim.seedStr + ' (SLA Compliance: ' + slaPct + ')', LW - pad, 32);
     c.textAlign = 'left';
 
     c.fillStyle = '#0F172A';
@@ -899,8 +907,8 @@
     c.fillText('Survive 10M QPS: GPU & Agent Serving Simulator', pad, 64);
 
     var subLine = sim.finished
-      ? (getArchitectRank() + '  ·  ' + formatWaveAuditLine())
-      : (sim.waveName + (sim.activeAlert ? ('  ·  ' + sim.activeAlert) : ''));
+      ? (getArchitectRank() + ' - ' + formatWaveAuditLine())
+      : (sim.waveName + (sim.activeAlert ? (' - ' + sim.activeAlert) : ''));
     c.fillStyle = '#475569';
     c.font = '15px Arial, Helvetica, sans-serif';
     c.fillText(subLine, pad, 88, contentW);
@@ -945,11 +953,11 @@
     }
 
     var swSpecs = [
-      { name: '1. 15 ms SLM Router', on: sim.defenses.router, trap: sim.traps.marginTrap, st: sim.defenses.router ? 'ON · -85%' : 'OFF', desc: 'Deflects 85% routine queries to $0.08/1M fast lane' },
-      { name: '2. Paged KV + 256-Tok', on: sim.defenses.paged, trap: sim.traps.holTrap, st: sim.defenses.paged ? 'ON · 4% waste' : 'OFF', desc: 'Packs KV pages and slices 2K vision prefill stalls' },
+      { name: '1. 15 ms SLM Router', on: sim.defenses.router, trap: sim.traps.marginTrap, st: sim.defenses.router ? 'ON (-85%)' : 'OFF', desc: 'Deflects 85% routine queries to $0.08/1M fast lane' },
+      { name: '2. Paged KV + 256-Tok', on: sim.defenses.paged, trap: sim.traps.holTrap, st: sim.defenses.paged ? 'ON (4% waste)' : 'OFF', desc: 'Packs KV pages and slices 2K vision prefill stalls' },
       { name: '3. Kernel Precision', on: true, trap: sim.traps.fp8Trap, st: sim.traps.fp8Trap ? 'W4A16 Tax!' : (sim.defenses.fp8 ? 'Native FP8' : 'W4A16 INT4'), desc: 'W4A16 below Batch 64; Native FP8 above Batch 64' },
-      { name: '4. EAGLE Draft Head', on: sim.defenses.eagle && !sim.traps.eagleTrap, trap: sim.traps.eagleTrap, st: sim.traps.eagleTrap ? '\u03b1<0.45 Tax!' : (sim.defenses.eagle ? 'ON · 2.4x' : 'OFF'), desc: '2.4x decode boost when \u03b1 > 0.45; disable when \u03b1 drops' },
-      { name: '5. MCP Idempotency', on: sim.defenses.mcp, trap: sim.traps.mcpTrap, st: sim.defenses.mcp ? 'ON · Guarded' : 'OFF', desc: 'Prevents downstream 504 timeouts from 8x retry storms' }
+      { name: '4. EAGLE Draft Head', on: sim.defenses.eagle && !sim.traps.eagleTrap, trap: sim.traps.eagleTrap, st: sim.traps.eagleTrap ? 'Batch/a Tax!' : (sim.defenses.eagle ? 'ON (2.4x)' : 'OFF'), desc: '2.4x decode boost below Batch 64 when \u03b1 >= 0.45' },
+      { name: '5. MCP Idempotency', on: sim.defenses.mcp, trap: sim.traps.mcpTrap, st: sim.defenses.mcp ? 'ON (Guarded)' : 'OFF', desc: 'Prevents downstream 504 timeouts from 8x retry storms' }
     ];
 
     function drawFramedArenaCard(cardX, cardY, cardW, cardH) {
@@ -1066,7 +1074,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 18);
+    c.fillText('Rishabh Misra - Sculpting Intelligence by Afterdays', LW - pad, LH - 18);
     c.restore();
   }
 
@@ -1081,9 +1089,8 @@
     timers.push(setTimeout(function () { sim.elapsed = 20; }, 4500));
     timers.push(setTimeout(function () { sim.defenses.paged = true; sim.defenses.eagle = true; }, 6800));
     timers.push(setTimeout(function () { sim.elapsed = 42; }, 9500));
-    timers.push(setTimeout(function () { sim.defenses.fp8 = true; }, 11800));
+    timers.push(setTimeout(function () { sim.defenses.fp8 = true; sim.defenses.eagle = false; }, 11800));
     timers.push(setTimeout(function () { sim.elapsed = 60; }, 14000));
-    timers.push(setTimeout(function () { sim.defenses.eagle = false; }, 15800));
     timers.push(setTimeout(function () { sim.elapsed = 78; sim.defenses.mcp = true; }, 17500));
     timers.push(setTimeout(doneCb, 20000));
 

@@ -81,25 +81,25 @@
     };
   }
 
-  // Mix of instantly relatable pop-culture factual checks and enterprise RAG prompts
+  // Production enterprise RAG, MCP tool-contract, SQL migration, and GPU inference evaluation prompts
   var SAMPLE_PROMPTS = [
     {
-      q: 'Did Cobb\'s spinning top fall at the end of Inception, and what did Christopher Nolan actually say about that final shot?',
-      candConcise: 'The film cuts to black while the top wobbles before falling. In his Princeton commencement remarks, Nolan stated the real point of the shot is that Cobb walks away to his children and is no longer looking at the top.',
-      candVerbose: '[Verbose filler sample] Inception\'s iconic ending remains one of cinema\'s richest philosophical puzzles! Throughout the film, totems serve as vital anchors distinguishing shared dream architecture from waking reality. Viewers continue debating the subtle wobble of the brass top across multi-layered subconsciousness, reflecting Nolan\'s masterful storytelling craft.',
-      base: 'The screen cuts to black before the top falls; Nolan explained that the emotional truth is Cobb walking away to join his kids without checking whether it falls.'
+      q: 'Diagnose why multi-tenant vector Recall@10 dropped to 9% for external security auditors holding 1.5% workspace RBAC permissions.',
+      candConcise: 'Global HNSW top-32 retrieval followed by RBAC post-filtering fills the candidate pool with 98.5% unauthorized chunks and drops them. Routing callers at <=1.5% selectivity to an inverted-ACL exact SIMD scan restores >97% Recall@10 in <9 ms.',
+      candVerbose: '[Verbose filler sample] Enterprise RAG permissions require holistic alignment across vector indexes and identity providers! When external auditors query a shared multi-tenant knowledge base, dense embeddings traverse high-dimensional neighborhoods where document visibility varies across organizational tiers and security boundaries.',
+      base: 'Post-filtering global HNSW top-K at 1.5% RBAC selectivity drops ~98.5% of candidates. Gate the planner on inverted-ACL cardinality: run exact SIMD scan <=1.5% and 2-hop ACORN traversal above 1.5%.'
     },
     {
-      q: 'In Severance, what are the four emotional tempers that Macrodata Refinement workers sort numbers into on their Lumon terminals?',
-      candConcise: 'Kier Eagan\'s four tempers sorted into the five MDR bins on Lumon terminals are Woe, Frolic, Dread, and Malice.',
-      candVerbose: '[Verbose filler sample] Lumon Industries\' severed floor creates an unforgettable satirical atmosphere around corporate ritual and mysterious data work! Inside Macrodata Refinement, Mark, Helly, Dylan, and Irving gaze at glowing retro CRT screens waiting for scary or joyful clusters of numbers to trigger an intuitive emotional response.',
-      base: 'Macrodata Refinement sorts number clusters by Kier Eagan\'s four tempers: Woe, Frolic, Dread, and Malice.'
+      q: 'Why did a transient 4% HTTP 504 rate on the ERP billing MCP server trigger a 3.4x token burn spike across our agent fleet?',
+      candConcise: 'The MCP tool schema lacked an idempotency key and retry ceiling; on HTTP 504, the agent re-invoked the tool up to 8 times while appending raw stack-trace HTML into growing multi-hop context windows.',
+      candVerbose: '[Verbose filler sample] Distributed agentic workflows interact dynamically with downstream enterprise APIs! Whenever transient network timeouts occur in microservice architectures, resilient orchestration layers must thoughtfully balance retry backoff strategies with context window hygiene and observability.',
+      base: 'Uncapped agentic retries re-sent full growing conversation prefixes on every 504 timeout without an idempotency token. Fix: attach H(trace_id, tool, canon_args), cap retries at 1, and strip HTML traces.'
     },
     {
-      q: 'Under FIA Formula 1 Sporting Regulations, why was the Abu Dhabi 2021 lap-57 safety-car restart disputed?',
-      candConcise: 'Race Control allowed only the 5 lapped cars between Hamilton and Verstappen to unlap rather than all 8 lapped cars, and withdrew the Safety Car on the same lap instead of the following lap specified in Article 48.12.',
-      candVerbose: '[Verbose filler sample] The 2021 Abu Dhabi Grand Prix delivered one of motorsport\'s most dramatic championship finales under the Yas Marina floodlights! Strategy trade-offs between fresh soft tires and track position placed immense pressure on Race Control during the late crash recovery window.',
-      base: 'Only 5 of 8 lapped cars were cleared to unlap and the Safety Car pitted on the same lap rather than at the end of the following lap under Article 48.12.'
+      q: 'Review this PostgreSQL migration adding NOT NULL column tenant_epoch with a volatile default on a 420M-row events table.',
+      candConcise: 'Unsafe for zero-downtime deploy: a volatile default forces a full table rewrite under ACCESS EXCLUSIVE lock, blocking reads and writes. Add the nullable column first, backfill in batched keyset chunks, then validate NOT NULL via a NOT VALID check constraint.',
+      candVerbose: '[Verbose filler sample] Schema evolution on high-volume relational databases demands careful operational planning! PostgreSQL offers rich DDL capabilities, and understanding lock modes helps engineering teams avoid unexpected downtime during production releases on large tables.',
+      base: 'Volatile defaults trigger an ACCESS EXCLUSIVE table rewrite on 420M rows. Split into: (1) nullable metadata-only ADD COLUMN, (2) batched backfill, (3) CHECK ... NOT VALID followed by VALIDATE CONSTRAINT.'
     },
     {
       q: 'Summarize the Q3 Confluence search latency post-mortem and list the root-cause microservice.',
@@ -187,7 +187,7 @@
 
   var BUILTIN_DATASETS = {
     rag_raw: {
-      label: 'RAG + Pop-Culture QA: Raw 1-5 Star (N=400)',
+      label: 'Enterprise RAG & Agent QA: Holistic Pairwise (N=400)',
       rows: buildSyntheticSuite('rag_raw')
     },
     support_verbose: {
@@ -421,6 +421,33 @@
 
     var kappa = humanCount >= 10 ? computeCohenKappa(predsActive, goldsActive) : null;
 
+    // Directional Slot-1 primacy skew & Rogan-Gladen sensitivity/specificity estimator on non-tie golden subset
+    var slot1PrimacyFlips = mat[0][2]; // Cand in (Cand,Base) AND Base in (Base,Cand) -> pure Slot-1 primacy
+    var slot2RecencyFlips = mat[2][0]; // Base in (Cand,Base) AND Cand in (Base,Cand) -> pure Slot-2 recency
+    var rgTpr = null;
+    var rgTnr = null;
+    var rgTheta = null;
+    if (humanCount >= 10) {
+      var tp = 0, fn = 0, tn = 0, fp = 0;
+      for (var gi = 0; gi < goldsActive.length; gi++) {
+        if (goldsActive[gi] === 'candidate') {
+          if (predsActive[gi] === 'candidate') tp++;
+          else fn++;
+        } else if (goldsActive[gi] === 'baseline') {
+          if (predsActive[gi] === 'baseline') tn++;
+          else fp++;
+        }
+      }
+      if ((tp + fn) >= 5 && (tn + fp) >= 5) {
+        rgTpr = tp / (tp + fn);
+        rgTnr = tn / (tn + fp);
+        var jDenom = rgTpr + rgTnr - 1;
+        if (jDenom > 0.15) {
+          rgTheta = Math.max(0, Math.min(1, (finalCI.p + rgTnr - 1) / jDenom));
+        }
+      }
+    }
+
     var binEdges = [-240, -160, -80, 0, 80, 160, 240];
     var bins = [];
     for (var b = 0; b < binEdges.length - 1; b++) {
@@ -463,6 +490,11 @@
       meanDeltaWords: sumDeltaWords / n,
       lenNeutralWin: lenNeutralWin,
       kappa: kappa,
+      slot1PrimacyFlips: slot1PrimacyFlips,
+      slot2RecencyFlips: slot2RecencyFlips,
+      rgTpr: rgTpr,
+      rgTnr: rgTnr,
+      rgTheta: rgTheta,
       bins: bins
     };
   }
@@ -489,8 +521,8 @@
     var st = state.stats;
     if (!st) return;
     if (state.activeStep === 1) {
-      dom.narrativeTitle.textContent = 'Step 1: Why single-pass 1-5 star LLM leaderboards hallucinate model gains';
-      dom.narrativeText.textContent = 'In Figure (a), ' + st.flipsTotal + ' of ' + st.n + ' identical prompt pairs (' + st.flipPct.toFixed(1) + '%) change verdicts purely from swapping (Candidate, Baseline) to (Baseline, Candidate). Enforcing dual-order swap parity and length normalization erases the ' + (st.naiveCI.p * 100).toFixed(1) + '% single-pass lead down to ' + (st.finalCI.p * 100).toFixed(1) + '%.';
+      dom.narrativeTitle.textContent = 'Step 1: Why single-pass pairwise LLM leaderboards hallucinate model gains';
+      dom.narrativeText.textContent = 'In Figure (a), ' + st.flipsTotal + ' of ' + st.n + ' identical prompt pairs (' + st.flipPct.toFixed(1) + '%) change verdicts purely from swapping (Candidate, Baseline) to (Baseline, Candidate) (' + st.slot1PrimacyFlips + ' Slot-1 primacy vs. ' + st.slot2RecencyFlips + ' Slot-2 recency hard reversals). Enforcing dual-order swap parity and length normalization erases the ' + (st.naiveCI.p * 100).toFixed(1) + '% single-pass lead down to ' + (st.finalCI.p * 100).toFixed(1) + '%.';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 2) {
       dom.narrativeTitle.textContent = 'Step 2: Catching a verbosity-gamed fine-tune (+' + Math.round(st.meanDeltaWords) + ' extra words) before release';
@@ -994,11 +1026,17 @@
       dom.baseText.textContent = sample.baseline_snippet || '(Uploaded row without text snippet)';
 
       var parityOut = sample.forward_winner === sample.swapped_winner ? sample.forward_winner : 'tie (order-flip gated)';
-      var humanNote = sample.human_winner ? (' | Human golden label: ' + sample.human_winner) : '';
+      var humanNote = sample.human_winner ? (' | Human golden: ' + sample.human_winner) : '';
+      var rgNote = st.rgTheta !== null
+        ? (' | Rogan-Gladen true win: ' + (st.rgTheta * 100).toFixed(1) + '% (TPR ' + (st.rgTpr * 100).toFixed(0) + '%, TNR ' + (st.rgTnr * 100).toFixed(0) + '%)')
+        : '';
+      var axisNote = sample.is_verbose_sample
+        ? ' | Failure axis: Behavior/Rubric Gap (verbosity padding -> tighten binary rubric)'
+        : (sample.forward_winner !== sample.swapped_winner ? ' | Failure axis: Slot-Order Ambiguity (gate via dual-order swap)' : '');
       dom.sampleVerdicts.textContent =
         'Forward (Cand, Base): ' + sample.forward_winner +
         ' | Swapped (Base, Cand): ' + sample.swapped_winner +
-        ' -> Swap-parity verdict: ' + parityOut + humanNote;
+        ' -> Swap-parity: ' + parityOut + humanNote + rgNote + axisNote;
     }
   }
 
@@ -1123,8 +1161,8 @@
       var swpRaw = pickField(o, ['swapped_winner', 'ba_winner', 'pass2_winner', 'winner_ba', 'swapped']);
       if (fwdRaw === undefined && swpRaw === undefined) continue;
 
-      var candText = pickField(o, ['candidate_response', 'candidate_snippet', 'response_a']) || '';
-      var baseText = pickField(o, ['baseline_response', 'baseline_snippet', 'response_b']) || '';
+      var candText = pickField(o, ['candidate_response', 'candidate_snippet', 'response_a', 'response_cand']) || '';
+      var baseText = pickField(o, ['baseline_response', 'baseline_snippet', 'response_b', 'response_base']) || '';
       var cwRaw = pickField(o, ['candidate_words', 'cand_words', 'len_a', 'candidate_tokens']);
       var bwRaw = pickField(o, ['baseline_words', 'base_words', 'len_b', 'baseline_tokens']);
       var cw = cwRaw !== undefined ? parseFloat(cwRaw) : NaN;
@@ -1132,7 +1170,7 @@
       if (isNaN(cw)) cw = candText ? String(candText).split(/\s+/).length : 140;
       if (isNaN(bw)) bw = baseText ? String(baseText).split(/\s+/).length : 140;
 
-      var humRaw = pickField(o, ['human_winner', 'golden_winner', 'human']);
+      var humRaw = pickField(o, ['human_winner', 'golden_winner', 'human_label', 'human']);
 
       parsedRows.push({
         id: o.id || ('ROW-' + String(i + 1).padStart(3, '0')),
@@ -1292,7 +1330,7 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('Sculpting Intelligence by Afterdays · Evaluation Harness Diagnostic', pad, 31);
+    c.fillText('Sculpting Intelligence by Afterdays - Evaluation Harness Diagnostic', pad, 31);
 
     c.fillStyle = '#475569';
     c.font = '13px Arial, Helvetica, sans-serif';
@@ -1363,7 +1401,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 16);
+    c.fillText('Rishabh Misra - Sculpting Intelligence by Afterdays', LW - pad, LH - 16);
     c.restore();
   }
 

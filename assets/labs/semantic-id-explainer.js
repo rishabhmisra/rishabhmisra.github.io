@@ -246,7 +246,7 @@
       dom.narrativeText.textContent = 'Refitting the codebook at T8 lowered collisions slightly, yet mutated "' + activeItem.title.slice(0, 44) + '..." from ' + formatSid(frozenSid) + ' to ' + formatSid(activeSid) + '. Because the sequence ranker still expects the old T4 tuple, accuracy collapses unless you run a joint refresh.';
     } else if (state.activeTourStep === 4 || state.customQuery) {
       dom.narrativeTitle.textContent = 'Step 4: Zero-interaction Day-0 cold item quantized into ' + formatSid(activeSid);
-      dom.narrativeText.textContent = 'Even with zero historical clicks, "' + activeItem.title.slice(0, 56) + '" maps directly onto coarse prefix [' + pad2(activeSid[0]) + ', ' + pad2(activeSid[1]) + '] from text features alone - inheriting recommendation traffic immediately on Day 0. Edit the title below to test any item.';
+      dom.narrativeText.textContent = 'With zero historical clicks, "' + activeItem.title.slice(0, 52) + '" maps onto coarse prefix [' + pad2(activeSid[0]) + ', ' + pad2(activeSid[1]) + '] from content features alone (beating atomic IDs). Per arXiv:2612.42339, pair generative SIDs (2.1x head/repeat win) with continuous Dense-SASRec ANN for sub-1M Day-0 recall.';
     } else if (state.policy === 'jointT8' && state.window >= 8) {
       dom.narrativeTitle.textContent = 'Joint T8 codebook + warm-start ranker refresh (' + dom.metricLifecycleImpact.textContent + ')';
       dom.narrativeText.textContent = 'Pairing the T8 codebook refit with a warm-start sequence-model refresh aligns the ranker with updated token tuples and recovers full downstream ranking accuracy.';
@@ -1385,12 +1385,12 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('DriftSID-Bench · Generative Recommender Systems', pad, 32);
+    c.fillText('DriftSID-Bench (arXiv:2612.42339) - Generative Recommender Systems', pad, 32);
 
     c.fillStyle = '#64748B';
     c.font = '13px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText(DOMAIN_LABELS[state.domain] + ' · ' + TOKENIZER_META[state.tokenizer].fullLabel, LW - pad, 32);
+    c.fillText(DOMAIN_LABELS[state.domain] + ' - ' + TOKENIZER_META[state.tokenizer].fullLabel, LW - pad, 32);
     c.textAlign = 'left';
 
     c.fillStyle = '#0F172A';
@@ -1473,7 +1473,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 18);
+    c.fillText('Rishabh Misra - Sculpting Intelligence by Afterdays', LW - pad, LH - 18);
     c.restore();
   }
 

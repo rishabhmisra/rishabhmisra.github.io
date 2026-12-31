@@ -3,13 +3,14 @@ layout: default
 title: "Enterprise RAG: ACL-Filtered HNSW & Multi-Tenant KV Cache Explorer"
 description: "Interactive simulation of multi-tenant RBAC vector search and LLM prefix caching: visualize why post-filtering HNSW collapses to ~0% recall below 2% selectivity, how two-hop ACORN and inverted-ACL SIMD scans restore 98% recall, and how prompt block ordering preserves Copy-on-Write KV prefix isolation."
 permalink: /labs/acl-rag-hnsw-explorer/
-last_modified_at: 2026-12-26
+mathjax: true
+last_modified_at: 2026-12-31
 keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collapse", "multi-tenant KV prefix-cache salting", "over-fetched HNSW post-filtering", "permission-aware enterprise search simulator"]
 ---
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
 
-<div class="labs-page" id="aclLabRoot">
+<div class="labs-page tex2jax_ignore" id="aclLabRoot">
   <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
     <a href="{{ site.baseurl }}/">Home</a>
     <span aria-hidden="true">/</span>
@@ -22,7 +23,7 @@ keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collap
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">Enterprise RAG: ACL-Filtered HNSW &amp; KV Prefix-Cache Lab</h1>
-        <p class="labs-lead">Imagine a localization contractor cleared for 1.5% of a studio &amp; engineering workspace (Dune subtitle specs and Confluence RFCs) while 98.5% of the shared 10M-chunk index holds restricted Severance finale vaults and M&amp;A memos. Under naive ANN post-filtering, global top-K returns zero authorized chunks - and putting RBAC headers at token 0 destroys PagedAttention KV prefix reuse. Step through the 4-part walkthrough or click anywhere on the HNSW graph to relocate query q.</p>
+        <p class="labs-lead">Consider an external security auditor or partner contractor cleared for 1.5% of a 10M-chunk enterprise workspace (Confluence architecture RFCs and vendor mTLS specs) while 98.5% of the shared index holds restricted M&amp;A deal rooms, executive board memos, and SOC-2 KMS runbooks. Under naive ANN post-filtering, global top-K returns almost zero authorized chunks - while unsalted KV caches leak confidential document existence via 10x TTFT timing side-channels. Step through the 4-part walkthrough or click anywhere on the HNSW graph to relocate query q.</p>
         <div class="labs-actions-row">
           <button type="button" class="btn-solid" id="aclShareBtn">Share or Record Clip</button>
           <a href="{{ site.baseurl }}/labs/gpu-roofline-margin-calculator/" class="btn-outline">Prefix-Cache Margin Lab</a>
@@ -61,7 +62,7 @@ keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collap
       <button type="button" class="lab-tour-btn is-active" id="aclStep1" data-step="1" aria-pressed="true">
         <span class="lab-tour-step-tag">Step 1: Post-Filter Cliff</span>
         <span class="lab-tour-title">0-Chunk Recall Collapse</span>
-        <span class="lab-tour-desc">At 1.5% RBAC access, global top-K hits restricted Severance/GTA vaults and gets dropped.</span>
+        <span class="lab-tour-desc">At 1.5% RBAC access, global top-K hits restricted M&amp;A / SOC-2 vaults and gets dropped.</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="aclStep2" data-step="2" aria-pressed="false">
@@ -199,9 +200,9 @@ keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collap
       <div class="lab-field">
         <label class="lab-label" for="aclPromptSelect"><span>Prompt &amp; KV cache layout</span></label>
         <select id="aclPromptSelect" class="lab-select">
-          <option value="canonical_salted" selected>Tool Prefix First + Tenant-Salted KV (Safe)</option>
+          <option value="canonical_salted" selected>Two-Tier Prefix + Tenant-Salted KV (Safe)</option>
           <option value="acl_token0">Dynamic RBAC Header @ Token 0 (0% Hit)</option>
-          <option value="unsalted_shared">Unsalted Global Cache (Spoiler Bleed!)</option>
+          <option value="unsalted_shared">Unsalted Global Cache (10x TTFT Oracle!)</option>
         </select>
       </div>
     </div>
@@ -234,6 +235,63 @@ keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collap
       <p>Place immutable system instructions and MCP tool definitions in blocks <code>0..K</code> for fleet-wide Copy-on-Write sharing, then salt every retrieved RAG block hash with <code>(tenant_id, acl_epoch)</code>.</p>
     </article>
   </div>
+
+  <details class="lab-ref-drawer">
+    <summary class="lab-ref-summary">Governing RBAC Vector &amp; Salted KV Equations + Negative Crossover Matrix ("When NOT to Use")</summary>
+    <div class="lab-ref-body tex2jax_process">
+      <div class="lab-eq-grid">
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">Post-Filter Recall Collapse &amp; Exact SIMD Selectivity Gate</span>
+          <div class="lab-eq-math">$$\mathbb{E}[|\text{Top-}K_{\text{global}} \cap \mathcal{A}_u|] = K_{\text{ef}} \cdot s_u, \quad \text{Planner}(s_u) = \begin{cases} \text{Exact Inverted-ACL SIMD} & s_u \le 0.015 \\ \text{ACORN 2-Hop Traversal} & 0.015 \lt s_u \le 0.35 \\ \text{Predicate-Aware HNSW} & s_u \gt 0.35 \end{cases}$$</div>
+          <p class="lab-eq-note">At \(s_u = 1.5\%\) and \(\text{efSearch} = 32\), global ANN yields \(\mathbb{E} = 0.48\) surviving authorized chunks; scanning the 150K-vector inverted ACL posting list directly via AVX-512/NEON SIMD finishes in ~5-8 ms at 100% exact recall.</p>
+        </div>
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">Two-Tier Salted PagedAttention Block Hash</span>
+          <div class="lab-eq-math">$$h_k = \begin{cases} H(h_{k-1},\; T_k) & k \le K_{\text{tools}} \;\text{(Global CoW)} \\ H(h_{k-1},\; T_k,\; \tau_{\text{tenant}},\; e_{\text{acl}},\; \sigma_{\text{deal}}) & k \gt K_{\text{tools}} \end{cases}$$</div>
+          <p class="lab-eq-note">Blocks \(0..K_{\text{tools}}\) share immutable system/MCP schemas globally; RAG blocks append tenant ID \(\tau_{\text{tenant}}\) and ACL epoch \(e_{\text{acl}}\) (plus session salt \(\sigma_{\text{deal}}\) on &lt;2% deal rooms) to eliminate 49 ms vs. 242 ms TTFT existence-oracle timing leaks.</p>
+        </div>
+      </div>
+      <h3 class="lab-table-heading">Negative Crossover Matrix: Enterprise Vector &amp; KV Isolation</h3>
+      <div class="lab-table-wrap" tabindex="0" role="region" aria-label="Enterprise RAG ACL negative crossover matrix">
+        <table class="lab-crossover-table">
+          <thead>
+            <tr>
+              <th scope="col">Architecture Pattern</th>
+              <th scope="col">Winning Regime</th>
+              <th scope="col">Negative Crossover ("When NOT to Use")</th>
+              <th scope="col">Production Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Global HNSW + Post-Filter</th>
+              <td data-label="Winning Regime">Coarse org-wide filters where caller selectivity \(s_u \ge 40\%\).</td>
+              <td data-label="Negative Crossover">Contractor, auditor, or need-to-know RBAC (\(s_u \lt 5\%\)): Recall@10 collapses below 20% even at 4x over-fetch.</td>
+              <td data-label="Production Fix">Dispatch dynamically on inverted-ACL cardinality before launching graph search.</td>
+            </tr>
+            <tr>
+              <th scope="row">ACORN 2-Hop Graph Expansion</th>
+              <td data-label="Winning Regime">Moderate selectivity (\(1.5\% \lt s_u \le 35\%\)) across multi-group enterprise ACLs.</td>
+              <td data-label="Negative Crossover">Ultra-sparse predicates (\(s_u \le 1.5\%\)), where 2-hop neighbor fan-out visits more random HBM pointers than a linear contiguous SIMD scan.</td>
+              <td data-label="Production Fix">Switch to contiguous inverted-ACL posting list SIMD + BM25 scan below 1.5%.</td>
+            </tr>
+            <tr>
+              <th scope="row">Per-Tenant Physical Index Shards</th>
+              <td data-label="Winning Regime">Strict single-tenant SaaS silos with zero cross-group document sharing.</td>
+              <td data-label="Negative Crossover">Document-level Zanzibar/Google-Drive ACLs where 50,000 overlapping group combinations would cause 15x-40x vector duplication.</td>
+              <td data-label="Production Fix">Maintain shared shard + compressed Roaring Bitmap ACLs + cardinality-gated planner.</td>
+            </tr>
+            <tr>
+              <th scope="row">Unsalted Prefix KV Caching</th>
+              <td data-label="Winning Regime">100% public documentation assistants with zero private context.</td>
+              <td data-label="Negative Crossover">Multi-tenant or role-tiered workspaces: shared RAG KV hashes create cross-role cache hits and a 5x-10x TTFT timing side-channel.</td>
+              <td data-label="Production Fix">Use Two-Tier Salted KV Topology (global tool prefix + tenant/ACL-epoch salted RAG blocks).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
 
   <section class="lab-editorial-callout" aria-label="Enterprise RAG and Search Advisory">
     <div class="lab-editorial-callout-copy">

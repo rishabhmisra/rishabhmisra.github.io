@@ -3,13 +3,14 @@ layout: default
 title: "Semantic-ID, Prefix-Trie & Catalog-Drift Explorer"
 description: "Guided interactive walkthrough of 3D RQ-VAE and SRQ-VAE Semantic-ID quantization, constrained Prefix-Trie decoding, and longitudinal catalog churn powered by DriftSID-Bench."
 permalink: /labs/semantic-id-explainer/
-last_modified_at: 2026-12-25
+mathjax: true
+last_modified_at: 2026-12-31
 keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie beam search", "generative recommender catalog drift", "Day-0 cold-start item tokenization", "Sinkhorn balanced codebook quantization"]
 ---
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
 
-<div class="labs-page" id="sidLabRoot">
+<div class="labs-page tex2jax_ignore" id="sidLabRoot">
   <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
     <a href="{{ site.baseurl }}/">Home</a>
     <span aria-hidden="true">/</span>
@@ -22,10 +23,11 @@ keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie 
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">Semantic-ID, Prefix-Trie &amp; Catalog-Drift Explorer</h1>
-        <p class="labs-lead">Generative recommenders replace millions of arbitrary item IDs with short 3-token Semantic IDs quantized from content embeddings. Step through the 4-part guided tour below to see how 3-hop quantization works, why brand-new items inherit traffic on Day 0, and how mid-stream codebook updates break frozen rankers.</p>
+        <p class="labs-lead">Generative recommenders replace millions of arbitrary item IDs with compact 3-token Semantic IDs quantized from multimodal content embeddings. Powered by empirical trajectories from <strong>DriftSID-Bench</strong> (<a href="https://arxiv.org/abs/2612.42339" target="_blank" rel="noopener"><b>arXiv:2612.42339 ↗</b></a>), step through 3-hop residual quantization, mid-stream T8 codebook-mutation failures (-68% NDCG@10), and the architectural crossover between Head-Repeat generative ranking and continuous Dense-SASRec cold retrieval.</p>
         <div class="labs-actions-row">
           <button type="button" class="btn-solid" id="sidShareBtn">Share or Record Clip</button>
-          <a href="{{ site.baseurl }}/datasets/driftsid-bench/" class="btn-outline">Read DriftSID-Bench Paper</a>
+          <a href="{{ site.baseurl }}/datasets/driftsid-bench/" class="btn-outline">DriftSID-Bench Hub</a>
+          <a href="https://arxiv.org/abs/2612.42339" target="_blank" rel="noopener" class="btn-outline">arXiv:2612.42339 ↗</a>
           <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-outline">Next Lab: Survive 10M QPS</a>
         </div>
       </div>
@@ -241,8 +243,8 @@ keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie 
   </div>
   <div class="lab-takeaways-grid">
     <article class="lab-takeaway-card">
-      <h3>Why Day-0 Arrivals Inherit Traffic</h3>
-      <p>Atomic item IDs initialize unseen arrivals with zero gradients. Quantizing content features into <code>[c1, c2, c3]</code> maps a Day-0 arrival onto a calibrated coarse <code>[c1, c2]</code> prefix immediately, while Prefix-Trie masking guarantees zero out-of-stock hallucinations.</p>
+      <h3>2x2 Head-Repeat vs. Day-0 Crossover</h3>
+      <p>Semantic IDs beat atomic IDs on Day-0 arrivals via coarse <code>[c1, c2]</code> prefix sharing and 0% out-of-stock hallucinations. Yet below ~1M items, continuous <code>Dense-SASRec</code> leads zero-shot cold recall (1.9x-6.7x) while <code>Hybrid Collab-SID</code> wins head/repeat ranking (2.1x).</p>
     </article>
     <article class="lab-takeaway-card">
       <h3>The T8 Token-ID Mutation Trap</h3>
@@ -253,6 +255,57 @@ keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie 
       <p>Vanilla RQ-VAE exhibits inter-level residual collinearity (|cos| = 0.08 to 0.18), wasting fine-level codebook capacity. Orthogonal projection drives coupling down to 0.0125 and sustains the lowest cumulative collision curve through T12.</p>
     </article>
   </div>
+
+  <details class="lab-ref-drawer">
+    <summary class="lab-ref-summary">Governing Quantization Equations (arXiv:2612.42339) &amp; Negative Crossover Matrix ("When NOT to Use")</summary>
+    <div class="lab-ref-body tex2jax_process">
+      <div class="lab-eq-grid">
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">Scale-Aware Orthogonal Residual Quantization (SRQ-VAE)</span>
+          <div class="lab-eq-math">$$r_1 = Q_1 z, \quad c_\ell = \arg\min_{k \in \{1..K\}} \| r_\ell - e_{\ell, k} \|_2^2, \quad r_{\ell+1} = P_{\perp}(r_\ell - e_{\ell, c_\ell})$$</div>
+          <p class="lab-eq-note">Projecting inter-level residuals orthogonally reduces cross-level cosine coupling from \(|\cos| \in [0.08, 0.18]\) (vanilla RQ-VAE) down to \(0.0127\), bounding 12-month OOD collision drift without mid-stream refits.</p>
+        </div>
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">Constrained Prefix-Trie Logit Masking</span>
+          <div class="lab-eq-math">$$P(c_\ell \mid c_{1:\ell-1}, h_t) = \frac{\exp(s_\ell(c_\ell) + m_{\mathcal{T}_w}(c_{1:\ell}))}{\sum_{k=1}^{K} \exp(s_\ell(k) + m_{\mathcal{T}_w}(c_{1:\ell-1}, k))}, \quad m_{\mathcal{T}_w} \in \{0, -\infty\}$$</div>
+          <p class="lab-eq-note">Dynamic time-window trie \(\mathcal{T}_w\) sets \(m = -\infty\) on retired or unpublished prefixes in O(1) lookup, guaranteeing 0% dead-link generation at 4.7 ms p99 beam search.</p>
+        </div>
+      </div>
+      <h3 class="lab-table-heading">Negative Crossover Matrix: Generative Semantic IDs vs. Continuous Dense Retrieval</h3>
+      <div class="lab-table-wrap" tabindex="0" role="region" aria-label="Semantic ID negative crossover matrix">
+        <table class="lab-crossover-table">
+          <thead>
+            <tr>
+              <th scope="col">Tokenizer / Architecture</th>
+              <th scope="col">Winning Regime</th>
+              <th scope="col">Negative Crossover ("When NOT to Use")</th>
+              <th scope="col">Recommended Production Topology</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Pure Content Semantic IDs (RQ / SRQ)</th>
+              <td data-label="Winning Regime">10M-1B+ catalogs where embedding tables exceed HBM and constrained autoregressive beam search is required.</td>
+              <td data-label="Negative Crossover">Sub-1M catalogs with heavy Day-0 cold churn: quantization discretization loses fine geometry, trailing continuous <code>Dense-SASRec</code> by 1.9x-6.7x on strict cold NDCG@10.</td>
+              <td data-label="Recommended Topology">Run dual-path candidate generation: continuous two-tower ANN for Day-0 cold + generative SID for personalized sequence ranking.</td>
+            </tr>
+            <tr>
+              <th scope="row">Hybrid Collab-SID (L1-L2 Content + L3 Graph)</th>
+              <td data-label="Winning Regime">Head &amp; repeat-consumption ranking (2.1x higher NDCG@10 than continuous dense baselines on Knowledge/Fashion).</td>
+              <td data-label="Negative Crossover">Zero-interaction Day-0 items lack collaborative edges at Level 3 until their first interaction batch arrives.</td>
+              <td data-label="Recommended Topology">Backfill Level-3 leaf code from content nearest-neighbor centroid until item accumulates &ge;5 interactions.</td>
+            </tr>
+            <tr>
+              <th scope="row">Mid-Stream Codebook Refits (Naive T8)</th>
+              <td data-label="Winning Regime">Offline research re-indexing from scratch when all downstream models retrain simultaneously.</td>
+              <td data-label="Negative Crossover">Live production serving with frozen sequence rankers: token-ID mutation crashes downstream NDCG@10 by 34%-68% overnight.</td>
+              <td data-label="Recommended Topology">Freeze orthogonal <code>SRQ-VAE</code> codebooks across quarters, and execute joint warm-start ranker refreshes when re-fitting.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
 
   <section class="lab-editorial-callout" aria-label="Next Interactive Lab and Advisory">
     <div class="lab-editorial-callout-copy">

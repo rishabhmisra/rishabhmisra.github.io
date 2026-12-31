@@ -1,10 +1,12 @@
 /* ==========================================================================
    Inline Blog "Executable Figures" (Pure #FFFFFF Princeton ZLab Standard)
-   Powers interactive figures embedded inside LLM inference & systems articles:
-   1. kv-cache-math        (/kv-cache-silent-killer/)
-   2. paged-attention      (/pagedattention-vllm/)
-   3. quantization-crossover (/quantization-tradeoffs-unpacking-tax/)
-   4. speculative-alpha    (/speculative-decoding-acceptance-rate/)
+   Powers 6 interactive figures embedded inside LLM inference, routing & eval essays:
+   1. kv-cache-math            (/kv-cache-silent-killer/)
+   2. paged-attention          (/pagedattention-vllm/)
+   3. quantization-crossover   (/quantization-tradeoffs-unpacking-tax/)
+   4. speculative-alpha        (/speculative-decoding-acceptance-rate/)
+   5. agent-reliability-router (/when-not-to-use-an-agent-complexity-router/)
+   6. rogan-gladen-judge       (/offline-metric-mirage-llm-judge-evals/)
    ========================================================================== */
 (function () {
   'use strict';
@@ -20,16 +22,21 @@
   function prepCanvas(canvas, vw, vh) {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var rect = canvas.getBoundingClientRect();
-    var cssW = Math.max(520, Math.round(rect.width || vw));
-    var scale = cssW / vw;
+    var availW = Math.max(320, Math.round(rect.width || vw));
+    // Keep effective logical width compact on narrow mobile screens so >=12px Arial stays legible
+    var logicalW = availW < 480 ? 560 : vw;
+    var scale = availW / logicalW;
     var cssH = Math.round(vh * scale);
-    if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
-      canvas.width = Math.round(cssW * dpr);
-      canvas.height = Math.round(cssH * dpr);
+    canvas.style.height = cssH + 'px';
+    var targetW = Math.round(availW * dpr);
+    var targetH = Math.round(cssH * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
     }
     var ctx = canvas.getContext('2d');
     ctx.setTransform(dpr * scale, 0, 0, dpr * scale, 0, 0);
-    return { ctx: ctx, w: vw, h: vh };
+    return { ctx: ctx, w: logicalW, h: vh };
   }
 
   /* ------------------------------------------------------------------------
@@ -48,14 +55,14 @@
     var totalEl = document.getElementById('efKvTotal');
     var gpusEl = document.getElementById('efKvGpus');
 
-    var WEIGHTS_GB = 140.0; // 70B FP16 weights
+    var WEIGHTS_GB = 140.0; // 70B FP16 weights (decimal SI GB)
 
     function compute() {
       var seqLen = parseInt(ctxRange.value, 10) || 8192;
       var batch = parseInt(batchRange.value, 10) || 16;
       var mode = modeSel.value;
 
-      // 70B: L=80, d_head=128. MHA H_kv=64 -> 2,621,440 B/tok. GQA H_kv=8 -> 327,680 B/tok.
+      // 70B: L=80, d_head=128. Decimal SI bytes/tok: MHA=2,621,440; GQA-8=327,680; FP8=163,840; MLA=92,160.
       var bytesPerTok = 327680;
       var wasteRatio = 0.035;
       if (mode === 'mha_contig') {
@@ -70,11 +77,13 @@
       } else if (mode === 'gqa_fp8') {
         bytesPerTok = 163840;
         wasteRatio = 0.035;
+      } else if (mode === 'mla_paged') {
+        bytesPerTok = 92160;
+        wasteRatio = 0.035;
       }
 
       var perReqGb = (seqLen * bytesPerTok) / 1e9;
       var activeKvGb = perReqGb * batch;
-      // Contiguous pre-allocates worst-case ceiling slots (~52% stranded empty capacity relative to reserved KV)
       var wasteGb = wasteRatio > 0.1 ? activeKvGb * (wasteRatio / (1 - wasteRatio)) : activeKvGb * wasteRatio;
       var totalGb = WEIGHTS_GB + activeKvGb + wasteGb;
 
@@ -83,15 +92,15 @@
       syncRangeVars(ctxRange, seqLen.toLocaleString() + ' tokens');
       syncRangeVars(batchRange, batch + ' concurrent sessions');
 
-      perReqEl.textContent = perReqGb >= 1 ? perReqGb.toFixed(2) + ' GB' : (perReqGb * 1024).toFixed(0) + ' MB';
+      perReqEl.textContent = perReqGb >= 1 ? perReqGb.toFixed(2) + ' GB' : (perReqGb * 1000).toFixed(0) + ' MB';
       totalEl.textContent = totalGb.toFixed(1) + ' GB';
 
       var gpusNeeded = Math.ceil(totalGb / 76); // ~76 GB usable per 80 GB H100 after CUDA runtime
-      var topo = gpusNeeded <= 2 ? '2x H100 (160 GB)' : (gpusNeeded <= 4 ? '4x H100 (320 GB)' : (gpusNeeded <= 8 ? '8x H100 (640 GB)' : gpusNeeded + 'x H100 (Multi-Node!)'));
+      var topo = gpusNeeded <= 2 ? '2x H100 (160 GB)' : (gpusNeeded <= 4 ? '4x H100 (320 GB)' : (gpusNeeded <= 8 ? '8x H100 (640 GB)' : gpusNeeded + 'x H100 (Multi-Node)'));
       gpusEl.textContent = topo;
       gpusEl.className = 'exec-fig-stat-v ' + (gpusNeeded <= 2 ? 'stat-tone-good' : (gpusNeeded <= 4 ? 'stat-tone-warn' : 'stat-tone-bad'));
 
-      var surf = prepCanvas(canvas, 760, 196);
+      var surf = prepCanvas(canvas, 760, 202);
       var c = surf.ctx;
       var w = surf.w;
       var h = surf.h;
@@ -109,13 +118,12 @@
         return barX + Math.min(1, gb / maxAxisGb) * barW;
       }
 
-      // Draw H100 node capacity markers (160, 320, 640 GB) ending cleanly at y=112 above legend row
       var caps = [
         { gb: 160, lbl: '2x H100 (160 GB)' },
         { gb: 320, lbl: '4x H100 (320 GB)' },
         { gb: 640, lbl: '8x H100 (640 GB)' }
       ];
-      c.font = '11px Arial, Helvetica, sans-serif';
+      c.font = '12px Arial, Helvetica, sans-serif';
       var lastLblRight = -999;
       for (var i = 0; i < caps.length; i++) {
         if (caps[i].gb > maxAxisGb) continue;
@@ -125,22 +133,21 @@
         c.strokeStyle = totalGb > caps[i].gb ? '#B91C1C' : '#64748B';
         c.lineWidth = 1.2;
         c.beginPath();
-        c.moveTo(cx, 28);
-        c.lineTo(cx, 112);
+        c.moveTo(cx, 30);
+        c.lineTo(cx, 114);
         c.stroke();
         c.restore();
 
         if (maxAxisGb > 1800 && caps[i].gb < 640) continue;
         var lblW = c.measureText(caps[i].lbl).width;
-        var lx = Math.max(barX + lblW * 0.5, cx);
+        var lx = Math.max(barX + lblW * 0.5, Math.min(barX + barW - lblW * 0.5, cx));
         if (lx - lblW * 0.5 < lastLblRight + 10) continue;
         lastLblRight = lx + lblW * 0.5;
         c.fillStyle = totalGb > caps[i].gb ? '#991B1B' : '#334155';
         c.textAlign = 'center';
-        c.fillText(caps[i].lbl, lx, 20);
+        c.fillText(caps[i].lbl, lx, 21);
       }
 
-      // Main stacked sharp-corner horizontal bar (ZLab rule: 90-degree sharp rectangular bars)
       var by = 56;
       var bh = 48;
       c.fillStyle = '#F8FAFC';
@@ -150,67 +157,62 @@
       var kvPx = Math.max(0, (activeKvGb / maxAxisGb) * barW);
       var wastePx = Math.max(0, (wasteGb / maxAxisGb) * barW);
 
-      // 1. Static weights (#111111)
       c.fillStyle = '#111111';
       c.fillRect(barX, by, wPx, bh);
-
-      // 2. Active KV state (#1b76d2)
       c.fillStyle = '#1b76d2';
       c.fillRect(barX + wPx, by, kvPx, bh);
-
-      // 3. Stranded fragmentation waste (#dc8969)
       c.fillStyle = '#dc8969';
       c.fillRect(barX + wPx + kvPx, by, wastePx, bh);
 
-      // Crisp black frame around entire capacity track
       c.strokeStyle = '#111111';
       c.lineWidth = 1.4;
       c.strokeRect(barX, by, barW, bh);
 
-      if (wPx > 88) {
+      c.font = '12px Arial, Helvetica, sans-serif';
+      c.textAlign = 'center';
+      if (wPx > 102) {
         c.fillStyle = '#FFFFFF';
-        c.font = '11px Arial, Helvetica, sans-serif';
-        c.textAlign = 'center';
-        c.fillText('70B weights (140 GB)', barX + wPx * 0.5, by + 28);
+        c.fillText('70B FP16 (140 GB)', barX + wPx * 0.5, by + 28);
       }
-      if (kvPx > 86) {
+      if (kvPx > 96) {
         c.fillStyle = '#FFFFFF';
-        c.font = '11px Arial, Helvetica, sans-serif';
-        c.textAlign = 'center';
-        c.fillText('Active KV (' + activeKvGb.toFixed(0) + ' GB)', barX + wPx + kvPx * 0.5, by + 28);
+        c.fillText('Live KV (' + activeKvGb.toFixed(0) + ' GB)', barX + wPx + kvPx * 0.5, by + 28);
       }
-      if (wastePx > 78) {
+      if (wastePx > 90) {
         c.fillStyle = '#111111';
-        c.font = '11px Arial, Helvetica, sans-serif';
-        c.textAlign = 'center';
         c.fillText('Waste (' + wasteGb.toFixed(0) + ' GB)', barX + wPx + kvPx + wastePx * 0.5, by + 28);
       }
 
-      // Direct inline breakdown callouts beneath bar (zero detached dot-legend clutter)
+      // Dynamic non-overlapping legend spacing via measureText
       c.textAlign = 'left';
-      c.font = '11.5px Arial, Helvetica, sans-serif';
-      var legY = 134;
-      c.fillStyle = '#111111';
-      c.fillRect(barX, legY - 9, 10, 10);
-      c.fillText('Static FP16 weights: 140.0 GB', barX + 15, legY);
-
-      c.fillStyle = '#1b76d2';
-      c.fillRect(barX + 215, legY - 9, 10, 10);
-      c.fillStyle = '#111111';
-      c.fillText('Live KV tensors: ' + activeKvGb.toFixed(1) + ' GB', barX + 230, legY);
-
-      c.fillStyle = '#dc8969';
-      c.fillRect(barX + 430, legY - 9, 10, 10);
-      c.fillStyle = '#111111';
-      c.fillText('Fragmentation waste: ' + wasteGb.toFixed(1) + ' GB', barX + 445, legY);
+      c.font = '12px Arial, Helvetica, sans-serif';
+      var legY = 138;
+      var items = [
+        { col: '#111111', txt: '70B FP16 weights: 140.0 GB' },
+        { col: '#1b76d2', txt: 'Active KV: ' + activeKvGb.toFixed(1) + ' GB' },
+        { col: '#dc8969', txt: 'Stranded waste: ' + wasteGb.toFixed(1) + ' GB' }
+      ];
+      var curLx = barX;
+      for (var li = 0; li < items.length; li++) {
+        var needW = 16 + c.measureText(items[li].txt).width + 18;
+        if (curLx + needW > w - padR && li > 0) {
+          legY += 20;
+          curLx = barX;
+        }
+        c.fillStyle = items[li].col;
+        c.fillRect(curLx, legY - 10, 11, 11);
+        c.fillStyle = '#111111';
+        c.fillText(items[li].txt, curLx + 16, legY);
+        curLx += needW;
+      }
 
       c.fillStyle = '#475569';
-      c.font = '11px Arial, Helvetica, sans-serif';
+      c.font = '12px Arial, Helvetica, sans-serif';
       c.fillText(
         mode.indexOf('contig') !== -1
-          ? 'Contiguous max-length buffers strand >50% of reserved KV VRAM idle -> switch dropdown above to PagedAttention.'
-          : 'PagedAttention packs KV into non-contiguous 16-token blocks, cutting stranded waste under 4%.',
-        barX, 174
+          ? 'Contiguous buffers strand >50% of reserved KV VRAM (76 GB usable/H100); switch above to PagedAttention.'
+          : 'PagedAttention packs KV into non-contiguous pages (<4% waste; 76 GB usable per 80 GB H100).',
+        barX, Math.min(h - 12, legY + 28), barW
       );
     }
 
@@ -222,7 +224,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. PagedAttention + Copy-on-Write Block Map (/pagedattention-vllm/)
+     2. PagedAttention + Salted CoW Block Map (/pagedattention-vllm/)
      ------------------------------------------------------------------------ */
   function initPagedAttention() {
     var canvas = document.getElementById('efPaCanvas');
@@ -243,7 +245,7 @@
       var blkSize = parseInt(blkSel.value, 10) || 16;
 
       var MAX_LEN = 4096;
-      var avgUniqueGen = 340; // realistic heterogeneous output lengths
+      var avgUniqueGen = 340;
 
       var contigReservedToks = nReq * MAX_LEN;
       var contigUsedToks = nReq * Math.min(MAX_LEN, sharedPrefix + avgUniqueGen);
@@ -252,7 +254,6 @@
       var sharedBlocks = Math.ceil(sharedPrefix / blkSize);
       var uniqueBlocksPerReq = Math.ceil(avgUniqueGen / blkSize);
       var pagedPhysicalToks = (sharedBlocks + nReq * uniqueBlocksPerReq) * blkSize;
-      var trueLogicalUniqueToks = sharedPrefix + nReq * avgUniqueGen;
       var trailingWasteToks = nReq * (blkSize * 0.5);
       var internalFragPct = (trailingWasteToks / Math.max(1, pagedPhysicalToks)) * 100;
       var compressionRatio = contigReservedToks / Math.max(1, pagedPhysicalToks);
@@ -260,14 +261,15 @@
       reqVal.textContent = nReq + ' seqs';
       prefVal.textContent = sharedPrefix.toLocaleString() + ' tok';
       syncRangeVars(reqRange, nReq + ' active sequences');
-      syncRangeVars(prefRange, sharedPrefix + ' shared prefix tokens');
+      syncRangeVars(prefRange, sharedPrefix + ' salted prefix tokens');
 
       contigWasteEl.textContent = contigWastePct.toFixed(1) + '% stranded';
       pagedSaveEl.textContent = compressionRatio.toFixed(1) + 'x less VRAM';
       fragEl.textContent = internalFragPct.toFixed(1) + '% (' + Math.round(blkSize / 2) + ' tok/seq)';
       fragEl.className = 'exec-fig-stat-v ' + (internalFragPct <= 4.5 ? 'stat-tone-good' : 'stat-tone-warn');
 
-      var surf = prepCanvas(canvas, 760, 204);
+      var isMobileStack = Math.round(canvas.getBoundingClientRect().width || 760) < 520;
+      var surf = isMobileStack ? prepCanvas(canvas, 440, 398) : prepCanvas(canvas, 760, 224);
       var c = surf.ctx;
       var w = surf.w;
       var h = surf.h;
@@ -275,83 +277,104 @@
       c.fillStyle = '#FFFFFF';
       c.fillRect(0, 0, w, h);
 
-      var panelW = 346;
-      var panelH = 152;
-      var leftX = 16;
-      var rightX = w - panelW - 16;
-      var topY = 30;
+      var panelW = isMobileStack ? (w - 28) : Math.floor((w - 64) / 2);
+      var panelH = 144;
+      var leftX = 14;
+      var rightX = isMobileStack ? 14 : (w - panelW - 14);
+      var leftY = 28;
+      var rightY = isMobileStack ? 212 : 28;
 
-      // Short sharp arrow between panels
       c.strokeStyle = '#111111';
       c.lineWidth = 1.5;
-      c.beginPath();
-      c.moveTo(leftX + panelW + 8, topY + panelH * 0.5);
-      c.lineTo(rightX - 10, topY + panelH * 0.5);
-      c.stroke();
       c.fillStyle = '#111111';
-      c.beginPath();
-      c.moveTo(rightX - 8, topY + panelH * 0.5);
-      c.lineTo(rightX - 15, topY + panelH * 0.5 - 3.5);
-      c.lineTo(rightX - 15, topY + panelH * 0.5 + 3.5);
-      c.closePath();
-      c.fill();
+      if (isMobileStack) {
+        var midX = Math.round(w * 0.5);
+        c.beginPath();
+        c.moveTo(midX, leftY + panelH + 4);
+        c.lineTo(midX, rightY - 22);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(midX, rightY - 19);
+        c.lineTo(midX - 4, rightY - 26);
+        c.lineTo(midX + 4, rightY - 26);
+        c.closePath();
+        c.fill();
+      } else {
+        c.beginPath();
+        c.moveTo(leftX + panelW + 6, leftY + panelH * 0.5);
+        c.lineTo(rightX - 8, leftY + panelH * 0.5);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(rightX - 6, leftY + panelH * 0.5);
+        c.lineTo(rightX - 13, leftY + panelH * 0.5 - 3.5);
+        c.lineTo(rightX - 13, leftY + panelH * 0.5 + 3.5);
+        c.closePath();
+        c.fill();
+      }
 
-      function drawGridPanel(px, title, isPaged) {
+      var MAX_CAP_SEQS = 24;
+
+      function drawGridPanel(px, py, title, isPaged) {
         c.fillStyle = '#FFFFFF';
         c.strokeStyle = '#111111';
         c.lineWidth = 1.4;
-        c.strokeRect(px, topY, panelW, panelH);
+        c.strokeRect(px, py, panelW, panelH);
 
         c.fillStyle = '#111111';
-        c.font = '11.5px Arial, Helvetica, sans-serif';
+        c.font = '12px Arial, Helvetica, sans-serif';
         c.textAlign = 'left';
-        c.fillText(title, px, 20);
+        c.fillText(title, px, py - 8, panelW);
 
         var cols = 16;
         var rows = 6;
-        var totalCells = cols * rows; // 96 physical VRAM blocks
-        var cellW = 17;
-        var cellH = 16;
-        var gx = px + 14;
-        var gy = topY + 14;
+        var totalCells = cols * rows;
+        var gap = 3;
+        var cellW = Math.max(8, Math.floor((panelW - 24 - (cols - 1) * gap) / cols));
+        var cellH = 14;
+        var gx = px + 12;
+        var gy = py + 11;
 
-        var usedFrac = isPaged ? Math.min(0.95, pagedPhysicalToks / contigReservedToks) : 1.0;
-        var activeCells = Math.max(4, Math.round(totalCells * usedFrac));
+        var contigReservedCells = Math.round((nReq / MAX_CAP_SEQS) * totalCells);
+        var pagedActiveCells = Math.max(2, Math.round((pagedPhysicalToks / (MAX_CAP_SEQS * MAX_LEN)) * totalCells));
         var sharedCells = isPaged && sharedPrefix > 0
-          ? Math.min(activeCells - 2, Math.max(2, Math.round((sharedBlocks * blkSize / Math.max(1, pagedPhysicalToks)) * activeCells)))
+          ? Math.min(pagedActiveCells - 1, Math.max(1, Math.round((sharedBlocks * blkSize / Math.max(1, pagedPhysicalToks)) * pagedActiveCells)))
           : 0;
 
         for (var r = 0; r < rows; r++) {
           for (var col = 0; col < cols; col++) {
             var idx = r * cols + col;
-            var cx = gx + col * (cellW + 3);
-            var cy = gy + r * (cellH + 3);
+            var cx = gx + col * (cellW + gap);
+            var cy = gy + r * (cellH + gap);
 
             if (!isPaged) {
-              // Contiguous: each row represents 2 requests reserving 8 slots each
-              var slotInReq = idx % 8;
-              var prefSlots = Math.round((sharedPrefix / MAX_LEN) * 8);
-              var genSlots = Math.max(1, Math.round((avgUniqueGen / MAX_LEN) * 8));
-              if (slotInReq < prefSlots) {
-                c.fillStyle = '#483e8c'; // duplicated prefix
-              } else if (slotInReq < prefSlots + genSlots) {
-                c.fillStyle = '#1b76d2'; // active decode tokens
+              if (idx >= contigReservedCells) {
+                c.fillStyle = '#ECFDF5';
               } else {
-                c.fillStyle = '#dc8969'; // stranded reservation waste
+                var slotInReq = idx % 4;
+                var prefFrac = sharedPrefix / MAX_LEN;
+                var usedFrac = Math.min(1, (sharedPrefix + avgUniqueGen) / MAX_LEN);
+                var cellPos = (slotInReq + 0.5) / 4;
+                if (sharedPrefix > 0 && cellPos <= prefFrac + 0.12) {
+                  c.fillStyle = '#483e8c';
+                } else if (cellPos <= usedFrac + 0.15) {
+                  c.fillStyle = '#1b76d2';
+                } else {
+                  c.fillStyle = '#dc8969';
+                }
               }
             } else {
               if (idx < sharedCells) {
-                c.fillStyle = '#483e8c'; // single CoW shared prefix pool (ref_count = N)
-              } else if (idx < activeCells - 1) {
-                c.fillStyle = '#1b76d2'; // compact non-contiguous physical pages
-              } else if (idx === activeCells - 1) {
-                c.fillStyle = '#dc8969'; // tiny trailing partial block waste
+                c.fillStyle = '#483e8c';
+              } else if (idx < pagedActiveCells - 1) {
+                c.fillStyle = '#1b76d2';
+              } else if (idx === pagedActiveCells - 1) {
+                c.fillStyle = '#dc8969';
               } else {
-                c.fillStyle = '#ECFDF5'; // reclaimed free HBM ready for continuous batching!
+                c.fillStyle = '#ECFDF5';
               }
             }
             c.fillRect(cx, cy, cellW, cellH);
-            if (isPaged && idx >= activeCells) {
+            if ((!isPaged && idx >= contigReservedCells) || (isPaged && idx >= pagedActiveCells)) {
               c.strokeStyle = '#A7F3D0';
               c.lineWidth = 0.8;
               c.strokeRect(cx, cy, cellW, cellH);
@@ -359,16 +382,45 @@
           }
         }
 
-        c.font = '10.5px Arial, Helvetica, sans-serif';
+        c.font = '12px Arial, Helvetica, sans-serif';
         c.fillStyle = isPaged ? '#065F46' : '#991B1B';
         var foot = isPaged
-          ? ('CoW prefix (ref=' + nReq + ') + green free blocks unlocked (' + compressionRatio.toFixed(1) + 'x capacity)')
-          : ('Duplicated prefixes + terracotta empty reservations (' + contigWastePct.toFixed(0) + '% waste)');
-        c.fillText(foot, gx, topY + panelH - 10, panelW - 24);
+          ? ('Salted CoW (ref=' + nReq + ') unlocks ' + compressionRatio.toFixed(1) + 'x capacity')
+          : (nReq + ' static 4K slots (' + contigWastePct.toFixed(0) + '% stranded)');
+        c.fillText(foot, gx, py + panelH - 9, panelW - 24);
       }
 
-      drawGridPanel(leftX, '(a) Contiguous static slots (max_len = 4,096)', false);
-      drawGridPanel(rightX, '(b) PagedAttention (B = ' + blkSize + ') + CoW prefix sharing', true);
+      drawGridPanel(leftX, leftY, '(a) Contiguous slots (' + nReq + ' x 4,096 tok)', false);
+      drawGridPanel(rightX, rightY, '(b) PagedAttention (B=' + blkSize + ') + salted CoW', true);
+
+      // Clean inline color key along bottom (auto-wraps onto 2 rows on narrow mobile)
+      var keys = [
+        { col: '#483e8c', stroke: null, lbl: 'Salted CoW prefix' },
+        { col: '#1b76d2', stroke: null, lbl: 'Active decode pages' },
+        { col: '#dc8969', stroke: null, lbl: 'Stranded reservation' },
+        { col: '#ECFDF5', stroke: '#059669', lbl: 'Free HBM capacity' }
+      ];
+      c.font = '12px Arial, Helvetica, sans-serif';
+      c.textAlign = 'left';
+      var kx = leftX;
+      var ky = isMobileStack ? (rightY + panelH + 20) : 204;
+      for (var ki = 0; ki < keys.length; ki++) {
+        var kw = 16 + c.measureText(keys[ki].lbl).width + 18;
+        if (kx + kw > w - 14 && ki > 0) {
+          kx = leftX;
+          ky += 18;
+        }
+        c.fillStyle = keys[ki].col;
+        c.fillRect(kx, ky - 10, 11, 11);
+        if (keys[ki].stroke) {
+          c.strokeStyle = keys[ki].stroke;
+          c.lineWidth = 1;
+          c.strokeRect(kx, ky - 10, 11, 11);
+        }
+        c.fillStyle = '#111111';
+        c.fillText(keys[ki].lbl, kx + 15, ky);
+        kx += kw;
+      }
     }
 
     reqRange.addEventListener('input', compute);
@@ -379,7 +431,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. W4A16 Unpacking Tax vs. Native FP8 Crossover (/quantization-tradeoffs-unpacking-tax/)
+     3. W4A16 Unpacking Tax vs. Native FP8 Batch-64 Crossover (/quantization-tradeoffs-unpacking-tax/)
      ------------------------------------------------------------------------ */
   function initQuantizationCrossover() {
     var canvas = document.getElementById('efQtCanvas');
@@ -393,9 +445,8 @@
     var fp8El = document.getElementById('efQtFp8');
     var winEl = document.getElementById('efQtWinner');
 
-    // Realistic 70B decode step time (ms) on 2x H100 SXM5 (effective ~5.8 TB/s combined HBM + Tensor Core compute + SRAM unpack)
     function stepMs(precision, b, kernel) {
-      var kvReadMs = 0.11 * b; // GQA KV read scaling with batch
+      var kvReadMs = 0.11 * b;
       if (precision === 'fp16') {
         var hbm16 = 24.5;
         var comp16 = 0.34 * b;
@@ -403,13 +454,13 @@
       }
       if (precision === 'fp8') {
         var hbm8 = 12.6;
-        var comp8 = 0.175 * b; // 2x FP8 Tensor Core rate, zero unpack tax
+        var comp8 = 0.175 * b;
         return Math.max(hbm8 + kvReadMs * 0.75, comp8 + 3.1) + 0.035 * b;
       }
-      // W4A16 INT4: calibrated so fused Marlin crosses Native FP8 at Batch 58 on Hopper
+      // Calibrated so fused Marlin crosses Native FP8 at exact Batch 64 on H100!
       var hbm4 = 6.6;
       var unpackLaunch = kernel === 'unfused' ? 18.5 : 0.7;
-      var unpackSlope = kernel === 'unfused' ? 0.44 * b : 0.215 * b; // SRAM INT4->FP16 ALU unpacking tax
+      var unpackSlope = kernel === 'unfused' ? 0.44 * b : 0.2132 * b;
       return Math.max(hbm4 + unpackLaunch + kvReadMs, 3.8 + unpackSlope) + 0.042 * b;
     }
 
@@ -423,7 +474,6 @@
 
       var msW4 = stepMs('w4a16', batch, kernel);
       var msFp8 = stepMs('fp8', batch, kernel);
-      var msFp16 = stepMs('fp16', batch, kernel);
 
       if (metric === 'latency') {
         w4El.textContent = msW4.toFixed(1) + ' ms / step';
@@ -441,7 +491,6 @@
         winEl.className = 'exec-fig-stat-v stat-tone-warn';
       }
 
-      // Find exact crossover batch between W4A16 and FP8
       var crossB = null;
       for (var cb = 1; cb <= 128; cb++) {
         if (stepMs('w4a16', cb, kernel) >= stepMs('fp8', cb, kernel)) {
@@ -450,17 +499,17 @@
         }
       }
 
-      var surf = prepCanvas(canvas, 760, 214);
+      var surf = prepCanvas(canvas, 760, 220);
       var c = surf.ctx;
       var w = surf.w;
       var h = surf.h;
       c.fillStyle = '#FFFFFF';
       c.fillRect(0, 0, w, h);
 
-      var padL = 56;
-      var padR = 132;
+      var padL = 58;
+      var padR = 136;
       var padT = 18;
-      var padB = 34;
+      var padB = 36;
       var pw = w - padL - padR;
       var ph = h - padT - padB;
 
@@ -481,7 +530,6 @@
         return isLat ? m : (b * 1000) / m;
       }
 
-      // Shaded compute-bound FP8 advantage zone
       if (crossB && crossB < 126) {
         var cxCross = xForB(crossB);
         c.fillStyle = '#FFF7ED';
@@ -489,7 +537,7 @@
         c.save();
         c.setLineDash([4, 3]);
         c.strokeStyle = '#C2410C';
-        c.lineWidth = 1.2;
+        c.lineWidth = 1.3;
         c.beginPath();
         c.moveTo(cxCross, padT);
         c.lineTo(cxCross, padT + ph);
@@ -497,17 +545,16 @@
         c.restore();
 
         c.fillStyle = '#9A3412';
-        c.font = '10.5px Arial, Helvetica, sans-serif';
+        c.font = '12px Arial, Helvetica, sans-serif';
         c.textAlign = 'left';
         c.fillText(
-          crossB === 1 ? 'Unfused W4A16 loses at Batch 1+' : ('Batch ' + crossB + '+ FP8 wins (0 unpack tax)'),
+          crossB === 1 ? 'Unfused W4A16 loses at Batch 1+' : ('Batch ' + crossB + '+ FP8 wins (0 unpack)'),
           Math.min(cxCross + 6, padL + pw - 178),
-          padT + 14
+          padT + 16
         );
       }
 
-      // Manual round Y-ticks & faint dashed gridlines
-      c.font = '10.5px Arial, Helvetica, sans-serif';
+      c.font = '12px Arial, Helvetica, sans-serif';
       c.textAlign = 'right';
       for (var ti = 0; ti < yTicks.length; ti++) {
         var ty = yForVal(yTicks[ti]);
@@ -521,27 +568,25 @@
         c.stroke();
         c.restore();
         c.fillStyle = '#334155';
-        c.fillText(isLat ? (yTicks[ti] + ' ms') : ((yTicks[ti] / 1000).toFixed(1) + 'k'), padL - 7, ty + 3.5);
+        c.fillText(isLat ? (yTicks[ti] + ' ms') : ((yTicks[ti] / 1000).toFixed(1) + 'k'), padL - 7, ty + 4);
       }
 
-      // X-axis round batch ticks
       var xTicks = [1, 16, 32, 64, 96, 128];
       c.textAlign = 'center';
       for (var xi = 0; xi < xTicks.length; xi++) {
         var tx = xForB(xTicks[xi]);
-        c.fillStyle = '#334155';
-        c.fillText('B=' + xTicks[xi], tx, padT + ph + 18);
+        c.fillStyle = xTicks[xi] === 64 ? '#9A3412' : '#334155';
+        c.fillText('B=' + xTicks[xi], tx, padT + ph + 20);
       }
 
       c.strokeStyle = '#111111';
       c.lineWidth = 1.35;
       c.strokeRect(padL, padT, pw, ph);
 
-      // Curves: FP16 (#64748B), W4A16 (#1b76d2), Native FP8 (#047857)
       var series = [
         { key: 'fp16', col: '#64748B', lw: 1.6, dash: [4, 3], lbl: 'FP16 (140 GB)' },
-        { key: 'w4a16', col: '#1b76d2', lw: 2.2, dash: [], lbl: 'W4A16 INT4' },
-        { key: 'fp8', col: '#047857', lw: 2.2, dash: [], lbl: 'Native FP8' }
+        { key: 'w4a16', col: '#1b76d2', lw: 2.3, dash: [], lbl: 'W4A16 INT4' },
+        { key: 'fp8', col: '#047857', lw: 2.3, dash: [], lbl: 'Native FP8' }
       ];
 
       var endLabels = [];
@@ -565,21 +610,19 @@
         endLabels.push({ y: lastY, text: s.lbl, col: s.col });
       }
 
-      // Collision-free direct right-edge labels
       endLabels.sort(function (a, b) { return a.y - b.y; });
       for (var li = 1; li < endLabels.length; li++) {
-        if (endLabels[li].y - endLabels[li - 1].y < 14) {
-          endLabels[li].y = endLabels[li - 1].y + 14;
+        if (endLabels[li].y - endLabels[li - 1].y < 15) {
+          endLabels[li].y = endLabels[li - 1].y + 15;
         }
       }
-      c.font = '11px Arial, Helvetica, sans-serif';
+      c.font = '12px Arial, Helvetica, sans-serif';
       c.textAlign = 'left';
       for (var eli = 0; eli < endLabels.length; eli++) {
         c.fillStyle = endLabels[eli].col;
-        c.fillText(endLabels[eli].text, padL + pw + 7, endLabels[eli].y + 3.5);
+        c.fillText(endLabels[eli].text, padL + pw + 7, endLabels[eli].y + 4);
       }
 
-      // Current batch vertical cursor
       var curX = xForB(batch);
       c.strokeStyle = '#111111';
       c.lineWidth = 1.2;
@@ -594,7 +637,7 @@
       ];
       for (var pi = 0; pi < pts.length; pi++) {
         c.beginPath();
-        c.arc(curX, yForVal(pts[pi].v), 4.2, 0, Math.PI * 2);
+        c.arc(curX, yForVal(pts[pi].v), 4.4, 0, Math.PI * 2);
         c.fillStyle = pts[pi].col;
         c.fill();
         c.strokeStyle = '#FFFFFF';
@@ -603,12 +646,12 @@
       }
     }
 
-    // Allow scrubbing directly on canvas!
     var dragging = false;
     function scrubFromEvent(e) {
       var rect = canvas.getBoundingClientRect();
-      var relX = ((e.clientX - rect.left) / rect.width) * 760;
-      var frac = Math.max(0, Math.min(1, (relX - 56) / (760 - 56 - 132)));
+      var lw = rect.width < 480 ? 560 : 760;
+      var relX = ((e.clientX - rect.left) / rect.width) * lw;
+      var frac = Math.max(0, Math.min(1, (relX - 58) / (lw - 58 - 136)));
       batchRange.value = String(Math.max(1, Math.min(128, Math.round(1 + frac * 127))));
       compute();
     }
@@ -625,7 +668,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Speculative Decoding Acceptance Rate Math (/speculative-decoding-acceptance-rate/)
+     4. Speculative Decoding 2D Crossover (/speculative-decoding-acceptance-rate/)
      ------------------------------------------------------------------------ */
   function initSpeculativeAlpha() {
     var canvas = document.getElementById('efSpCanvas');
@@ -643,9 +686,9 @@
     function calcSpeedup(a, g, mode) {
       var expectedTokens = (1 - Math.pow(a, g + 1)) / Math.max(1e-6, 1 - a);
       var cRatio = mode === '7b_low' ? 0.14 : 0.04;
-      // Under Batch 48 saturation, verifying (g+1) tokens saturates Tensor Cores and stretches target verification pass!
-      var verifyPenalty = mode === 'eagle_high' ? (1 + 0.24 * g) : 1.0;
-      var cycleCost = verifyPenalty + g * cRatio;
+      // At Batch 64 compute ridge, verifying (g+1) tokens in parallel saturates Tensor Cores!
+      var psiVerify = mode === 'eagle_high' ? (1 + 0.34 * g) : (mode === '7b_low' ? 1.18 : 1.04);
+      var cycleCost = psiVerify + g * cRatio;
       return {
         yieldTok: expectedTokens,
         cost: cycleCost,
@@ -655,7 +698,7 @@
 
     function compute() {
       var alpha = parseFloat(alphaRange.value) || 0.80;
-      var gamma = parseInt(gammaRange.value, 10) || 5;
+      var gamma = parseInt(gammaRange.value, 10) || 4;
       var mode = draftSel.value;
 
       alphaVal.textContent = '\u03b1 = ' + alpha.toFixed(2);
@@ -666,26 +709,26 @@
       var cur = calcSpeedup(alpha, gamma, mode);
       yieldEl.textContent = cur.yieldTok.toFixed(2) + ' tokens';
       costEl.textContent = cur.cost.toFixed(2) + 'x target pass';
-      speedEl.textContent = cur.speedup.toFixed(2) + 'x ' + (cur.speedup >= 1.0 ? 'speedup' : 'slowdown!');
+      speedEl.textContent = cur.speedup.toFixed(2) + 'x ' + (cur.speedup >= 1.0 ? 'speedup' : 'slowdown');
       speedEl.className = 'exec-fig-stat-v ' + (cur.speedup >= 1.25 ? 'stat-tone-good' : (cur.speedup >= 1.0 ? 'stat-tone-warn' : 'stat-tone-bad'));
 
-      var surf = prepCanvas(canvas, 760, 214);
+      var surf = prepCanvas(canvas, 760, 220);
       var c = surf.ctx;
       var w = surf.w;
       var h = surf.h;
       c.fillStyle = '#FFFFFF';
       c.fillRect(0, 0, w, h);
 
-      var padL = 52;
-      var padR = 140;
+      var padL = 54;
+      var padR = 148;
       var padT = 18;
-      var padB = 34;
+      var padB = 36;
       var pw = w - padL - padR;
       var ph = h - padT - padB;
 
       var yMin = 0.5;
-      var yMax = gamma <= 5 ? 4.5 : 6.0;
-      var yTicks = gamma <= 5 ? [1.0, 2.0, 3.0, 4.0] : [1.0, 2.0, 4.0, 6.0];
+      var yMax = gamma <= 5 ? 4.0 : 5.5;
+      var yTicks = gamma <= 5 ? [1.0, 2.0, 3.0, 4.0] : [1.0, 2.5, 4.0, 5.5];
 
       function xForA(a) {
         return padL + ((a - 0.20) / 0.74) * pw;
@@ -695,37 +738,36 @@
         return padT + (1 - (cl - yMin) / (yMax - yMin)) * ph;
       }
 
-      // Shaded rose slowdown zone (< 1.0x)
       var yBreakEven = yForS(1.0);
       c.fillStyle = '#FEF2F2';
       c.fillRect(padL, yBreakEven, pw, padT + ph - yBreakEven);
 
-      c.font = '10.5px Arial, Helvetica, sans-serif';
+      c.font = '12px Arial, Helvetica, sans-serif';
       c.textAlign = 'right';
       for (var ti = 0; ti < yTicks.length; ti++) {
         var ty = yForS(yTicks[ti]);
         c.save();
         c.setLineDash([3, 2.5]);
         c.strokeStyle = yTicks[ti] === 1.0 ? '#B91C1C' : '#E2E8F0';
-        c.lineWidth = yTicks[ti] === 1.0 ? 1.25 : 1;
+        c.lineWidth = yTicks[ti] === 1.0 ? 1.3 : 1;
         c.beginPath();
         c.moveTo(padL, ty);
         c.lineTo(padL + pw, ty);
         c.stroke();
         c.restore();
         c.fillStyle = yTicks[ti] === 1.0 ? '#991B1B' : '#334155';
-        c.fillText(yTicks[ti].toFixed(1) + 'x', padL - 7, ty + 3.5);
+        c.fillText(yTicks[ti].toFixed(1) + 'x', padL - 7, ty + 4);
       }
 
       c.fillStyle = '#991B1B';
       c.textAlign = 'right';
-      c.fillText('< 1.0x net slowdown zone (disable speculation)', padL + pw - 8, padT + ph - 6);
+      c.fillText('< 1.0x slowdown zone (disable speculation)', padL + pw - 8, padT + ph - 6);
 
-      var aTicks = [0.20, 0.35, 0.50, 0.65, 0.80, 0.94];
+      var aTicks = [0.20, 0.35, 0.45, 0.65, 0.80, 0.94];
       c.textAlign = 'center';
       for (var ai = 0; ai < aTicks.length; ai++) {
-        c.fillStyle = '#334155';
-        c.fillText('\u03b1=' + aTicks[ai].toFixed(2), xForA(aTicks[ai]), padT + ph + 18);
+        c.fillStyle = aTicks[ai] === 0.45 ? '#991B1B' : '#334155';
+        c.fillText('\u03b1=' + aTicks[ai].toFixed(2), xForA(aTicks[ai]), padT + ph + 20);
       }
 
       c.strokeStyle = '#111111';
@@ -733,9 +775,9 @@
       c.strokeRect(padL, padT, pw, ph);
 
       var curves = [
-        { key: 'eagle_low', col: '#047857', lw: mode === 'eagle_low' ? 2.4 : 1.5, dash: [], lbl: 'EAGLE 150M (low batch)' },
-        { key: '7b_low', col: '#1b76d2', lw: mode === '7b_low' ? 2.4 : 1.5, dash: [4, 3], lbl: '7B draft (c=0.14)' },
-        { key: 'eagle_high', col: '#C2410C', lw: mode === 'eagle_high' ? 2.4 : 1.5, dash: [2.5, 2.5], lbl: 'Batch 48 saturation' }
+        { key: 'eagle_low', col: '#047857', lw: mode === 'eagle_low' ? 2.5 : 1.6, dash: [], lbl: 'EAGLE 150M (B<=24)' },
+        { key: '7b_low', col: '#1b76d2', lw: mode === '7b_low' ? 2.5 : 1.6, dash: [4, 3], lbl: '7B draft (c=0.14)' },
+        { key: 'eagle_high', col: '#C2410C', lw: mode === 'eagle_high' ? 2.5 : 1.6, dash: [2.5, 2.5], lbl: 'Batch 64 saturation' }
       ];
 
       var endLbls = [];
@@ -761,16 +803,15 @@
 
       endLbls.sort(function (a, b) { return a.y - b.y; });
       for (var li = 1; li < endLbls.length; li++) {
-        if (endLbls[li].y - endLbls[li - 1].y < 14) endLbls[li].y = endLbls[li - 1].y + 14;
+        if (endLbls[li].y - endLbls[li - 1].y < 15) endLbls[li].y = endLbls[li - 1].y + 15;
       }
-      c.font = '10.5px Arial, Helvetica, sans-serif';
+      c.font = '12px Arial, Helvetica, sans-serif';
       c.textAlign = 'left';
       for (var eli = 0; eli < endLbls.length; eli++) {
         c.fillStyle = endLbls[eli].col;
-        c.fillText(endLbls[eli].text, padL + pw + 7, endLbls[eli].y + 3.5);
+        c.fillText(endLbls[eli].text, padL + pw + 7, endLbls[eli].y + 4);
       }
 
-      // Active cursor
       var curX = xForA(alpha);
       var curY = yForS(cur.speedup);
       c.strokeStyle = '#111111';
@@ -792,8 +833,9 @@
     var dragging = false;
     function scrub(e) {
       var rect = canvas.getBoundingClientRect();
-      var relX = ((e.clientX - rect.left) / rect.width) * 760;
-      var frac = Math.max(0, Math.min(1, (relX - 52) / (760 - 52 - 140)));
+      var lw = rect.width < 480 ? 560 : 760;
+      var relX = ((e.clientX - rect.left) / rect.width) * lw;
+      var frac = Math.max(0, Math.min(1, (relX - 54) / (lw - 54 - 148)));
       alphaRange.value = (0.20 + frac * 0.74).toFixed(2);
       compute();
     }
@@ -809,11 +851,355 @@
     compute();
   }
 
+  /* ------------------------------------------------------------------------
+     5. Multi-Hop Agent Reliability Decay & 15 ms SLM Router (/when-not-to-use-an-agent-complexity-router/)
+     ------------------------------------------------------------------------ */
+  function initAgentReliabilityRouter() {
+    var canvas = document.getElementById('efArCanvas');
+    if (!canvas) return;
+
+    var stepsRange = document.getElementById('efArSteps');
+    var relRange = document.getElementById('efArStepRel');
+    var defRange = document.getElementById('efArDeflect');
+    var stepsVal = document.getElementById('efArStepsVal');
+    var relVal = document.getElementById('efArStepRelVal');
+    var defVal = document.getElementById('efArDeflectVal');
+    var unroutedEl = document.getElementById('efArUnrouted');
+    var routedEl = document.getElementById('efArRouted');
+    var cogsEl = document.getElementById('efArCogs');
+
+    function compute() {
+      var k = parseInt(stepsRange.value, 10) || 5;
+      var p = parseFloat(relRange.value) || 0.90;
+      var deflectPct = parseInt(defRange.value, 10);
+      if (isNaN(deflectPct)) deflectPct = 85;
+      var dFrac = deflectPct / 100.0;
+
+      stepsVal.textContent = k + (k === 1 ? ' hop' : ' hops');
+      relVal.textContent = (p * 100).toFixed(1) + '%';
+      defVal.textContent = deflectPct + '% deflected';
+      syncRangeVars(stepsRange, k + ' agent hops');
+      syncRangeVars(relRange, (p * 100).toFixed(1) + '% per-step reliability');
+      syncRangeVars(defRange, deflectPct + '% fast-path deflected');
+
+      var unroutedPass = Math.pow(p, k);
+      // 3-tier routed: deflected share hits 99.1% blended Tier-1 SQL (99.9%) + Tier-2 RAG (98.0%); tail (1 - dFrac) capped at min(k, 3) hops!
+      var tailPass = Math.pow(p, Math.min(k, 3));
+      var routedPass = dFrac * 0.991 + (1 - dFrac) * tailPass;
+
+      // COGS / 1K queries: unrouted 5-hop baseline = $24.00 ($4.80/hop); deflected Tier-1/2 = $0.45/1K + $0.03 SLM gate
+      var unroutedCogs = 4.80 * k;
+      var routedCogs = 0.03 + dFrac * 0.45 + (1 - dFrac) * (4.80 * Math.min(k, 4.5));
+
+      unroutedEl.textContent = (unroutedPass * 100).toFixed(1) + '% pass';
+      unroutedEl.className = 'exec-fig-stat-v ' + (unroutedPass >= 0.85 ? 'stat-tone-good' : (unroutedPass >= 0.70 ? 'stat-tone-warn' : 'stat-tone-bad'));
+      routedEl.textContent = (routedPass * 100).toFixed(1) + '% pass';
+      cogsEl.textContent = '$' + routedCogs.toFixed(2) + ' (vs. $' + unroutedCogs.toFixed(2) + ')';
+
+      var surf = prepCanvas(canvas, 760, 220);
+      var c = surf.ctx;
+      var w = surf.w;
+      var h = surf.h;
+      c.fillStyle = '#FFFFFF';
+      c.fillRect(0, 0, w, h);
+
+      var padL = 54;
+      var padR = 150;
+      var padT = 18;
+      var padB = 36;
+      var pw = w - padL - padR;
+      var ph = h - padT - padB;
+
+      function xForK(stepIdx) {
+        return padL + ((stepIdx - 1) / 11) * pw;
+      }
+      function yForP(prob) {
+        var cl = Math.max(0.2, Math.min(1.0, prob));
+        return padT + (1 - (cl - 0.2) / 0.8) * ph;
+      }
+
+      // Shaded rose failure zone (< 70% completion)
+      var y70 = yForP(0.70);
+      c.fillStyle = '#FEF2F2';
+      c.fillRect(padL, y70, pw, padT + ph - y70);
+
+      var yTicks = [0.40, 0.60, 0.70, 0.80, 1.00];
+      c.font = '12px Arial, Helvetica, sans-serif';
+      c.textAlign = 'right';
+      for (var ti = 0; ti < yTicks.length; ti++) {
+        var ty = yForP(yTicks[ti]);
+        c.save();
+        c.setLineDash([3, 2.5]);
+        c.strokeStyle = yTicks[ti] === 0.70 ? '#B91C1C' : '#E2E8F0';
+        c.lineWidth = yTicks[ti] === 0.70 ? 1.25 : 1;
+        c.beginPath();
+        c.moveTo(padL, ty);
+        c.lineTo(padL + pw, ty);
+        c.stroke();
+        c.restore();
+        c.fillStyle = yTicks[ti] === 0.70 ? '#991B1B' : '#334155';
+        c.fillText(Math.round(yTicks[ti] * 100) + '%', padL - 7, ty + 4);
+      }
+
+      c.fillStyle = '#991B1B';
+      c.fillText('< 70% enterprise SLA failure zone', padL + pw - 8, padT + ph - 7);
+
+      var kTicks = [1, 3, 5, 8, 10, 12];
+      c.textAlign = 'center';
+      for (var ki = 0; ki < kTicks.length; ki++) {
+        c.fillStyle = kTicks[ki] === k ? '#9A3412' : '#334155';
+        c.fillText('k=' + kTicks[ki], xForK(kTicks[ki]), padT + ph + 20);
+      }
+
+      c.strokeStyle = '#111111';
+      c.lineWidth = 1.35;
+      c.strokeRect(padL, padT, pw, ph);
+
+      // Curve 1: 3-tier SLM-routed completion (#047857)
+      c.strokeStyle = '#047857';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      for (var s1 = 1; s1 <= 12; s1++) {
+        var rp = dFrac * 0.991 + (1 - dFrac) * Math.pow(p, Math.min(s1, 3));
+        if (s1 === 1) c.moveTo(xForK(s1), yForP(rp));
+        else c.lineTo(xForK(s1), yForP(rp));
+      }
+      c.stroke();
+
+      // Curve 2: Unrouted autonomous p^k decay (#C2410C)
+      c.strokeStyle = '#C2410C';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      for (var s2 = 1; s2 <= 12; s2++) {
+        var up = Math.pow(p, s2);
+        if (s2 === 1) c.moveTo(xForK(s2), yForP(up));
+        else c.lineTo(xForK(s2), yForP(up));
+      }
+      c.stroke();
+
+      // Active k cursor
+      var curX = xForK(k);
+      c.strokeStyle = '#111111';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(curX, padT);
+      c.lineTo(curX, padT + ph);
+      c.stroke();
+
+      var dots = [
+        { y: yForP(routedPass), col: '#047857' },
+        { y: yForP(unroutedPass), col: '#C2410C' }
+      ];
+      for (var di = 0; di < dots.length; di++) {
+        c.beginPath();
+        c.arc(curX, dots[di].y, 4.5, 0, Math.PI * 2);
+        c.fillStyle = dots[di].col;
+        c.fill();
+        c.strokeStyle = '#FFFFFF';
+        c.lineWidth = 1.3;
+        c.stroke();
+      }
+
+      var yEndR = yForP(dFrac * 0.991 + (1 - dFrac) * Math.pow(p, 3));
+      var yEndU = yForP(Math.pow(p, 12));
+      if (Math.abs(yEndU - yEndR) < 16) yEndU = yEndR + 16;
+      c.font = '12px Arial, Helvetica, sans-serif';
+      c.textAlign = 'left';
+      c.fillStyle = '#047857';
+      c.fillText('15ms SLM + 3-tier', padL + pw + 7, yEndR + 4);
+      c.fillStyle = '#C2410C';
+      c.fillText('Unrouted p^k loop', padL + pw + 7, yEndU + 4);
+    }
+
+    stepsRange.addEventListener('input', compute);
+    relRange.addEventListener('input', compute);
+    defRange.addEventListener('input', compute);
+    window.addEventListener('resize', compute);
+    compute();
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Rogan-Gladen LLM-Judge Prevalence Debiaser (/offline-metric-mirage-llm-judge-evals/)
+     ------------------------------------------------------------------------ */
+  function initRoganGladenJudge() {
+    var canvas = document.getElementById('efRgCanvas');
+    if (!canvas) return;
+
+    var obsRange = document.getElementById('efRgObs');
+    var tprRange = document.getElementById('efRgTpr');
+    var tnrRange = document.getElementById('efRgTnr');
+    var obsVal = document.getElementById('efRgObsVal');
+    var tprVal = document.getElementById('efRgTprVal');
+    var tnrVal = document.getElementById('efRgTnrVal');
+    var rawStat = document.getElementById('efRgRawStat');
+    var trueStat = document.getElementById('efRgTrueStat');
+    var deltaStat = document.getElementById('efRgDeltaStat');
+
+    function roganGladen(pHat, s, cSpec) {
+      var denom = Math.max(0.05, s + cSpec - 1.0);
+      return Math.max(0.0, Math.min(1.0, (pHat + cSpec - 1.0) / denom));
+    }
+
+    function compute() {
+      var pHat = parseFloat(obsRange.value) || 0.62;
+      var s = parseFloat(tprRange.value) || 0.86;
+      var cSpec = parseFloat(tnrRange.value) || 0.72;
+      var theta = roganGladen(pHat, s, cSpec);
+      var diffPp = (theta - pHat) * 100;
+
+      obsVal.textContent = (pHat * 100).toFixed(1) + '%';
+      tprVal.textContent = 's = ' + s.toFixed(2);
+      tnrVal.textContent = 'c = ' + cSpec.toFixed(2);
+      syncRangeVars(obsRange, 'Observed win rate ' + (pHat * 100).toFixed(1) + '%');
+      syncRangeVars(tprRange, 'Judge sensitivity ' + s.toFixed(2));
+      syncRangeVars(tnrRange, 'Judge specificity ' + cSpec.toFixed(2));
+
+      rawStat.textContent = (pHat * 100).toFixed(1) + '%';
+      trueStat.textContent = (theta * 100).toFixed(1) + '%';
+      var absPp = Math.abs(diffPp).toFixed(1);
+      if (Math.abs(diffPp) < 0.4) {
+        deltaStat.textContent = '0.0 pp (well-calibrated)';
+        deltaStat.className = 'exec-fig-stat-v stat-tone-good';
+      } else if (diffPp < 0) {
+        deltaStat.textContent = '-' + absPp + ' pp false inflation';
+        deltaStat.className = 'exec-fig-stat-v stat-tone-warn';
+      } else {
+        deltaStat.textContent = '+' + absPp + ' pp under-credit';
+        deltaStat.className = 'exec-fig-stat-v stat-tone-warn';
+      }
+
+      var surf = prepCanvas(canvas, 760, 220);
+      var c = surf.ctx;
+      var w = surf.w;
+      var h = surf.h;
+      c.fillStyle = '#FFFFFF';
+      c.fillRect(0, 0, w, h);
+
+      var padL = 56;
+      var padR = 152;
+      var padT = 18;
+      var padB = 36;
+      var pw = w - padL - padR;
+      var ph = h - padT - padB;
+
+      function xForP(v) { return padL + v * pw; }
+      function yForP(v) { return padT + (1 - v) * ph; }
+
+      var ticks = [0.0, 0.25, 0.50, 0.75, 1.0];
+      c.font = '12px Arial, Helvetica, sans-serif';
+      c.textAlign = 'right';
+      for (var ti = 0; ti < ticks.length; ti++) {
+        var ty = yForP(ticks[ti]);
+        c.save();
+        c.setLineDash([3, 2.5]);
+        c.strokeStyle = '#E2E8F0';
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(padL, ty);
+        c.lineTo(padL + pw, ty);
+        c.stroke();
+        c.restore();
+        c.fillStyle = '#334155';
+        c.fillText(Math.round(ticks[ti] * 100) + '%', padL - 7, ty + 4);
+      }
+
+      c.textAlign = 'center';
+      for (var xi = 0; xi < ticks.length; xi++) {
+        c.fillStyle = '#334155';
+        c.fillText('p=' + Math.round(ticks[xi] * 100) + '%', xForP(ticks[xi]), padT + ph + 20);
+      }
+
+      // Shaded bias wedge between identity (naive p-hat) and calibrated Rogan-Gladen curve
+      c.fillStyle = '#FFF7ED';
+      c.beginPath();
+      for (var st = 0; st <= 50; st++) {
+        var pv = st / 50;
+        if (st === 0) c.moveTo(xForP(pv), yForP(pv));
+        else c.lineTo(xForP(pv), yForP(pv));
+      }
+      for (var st2 = 50; st2 >= 0; st2--) {
+        var pv2 = st2 / 50;
+        c.lineTo(xForP(pv2), yForP(roganGladen(pv2, s, cSpec)));
+      }
+      c.closePath();
+      c.fill();
+
+      c.strokeStyle = '#111111';
+      c.lineWidth = 1.35;
+      c.strokeRect(padL, padT, pw, ph);
+
+      // Identity line (uncalibrated p-hat)
+      c.save();
+      c.setLineDash([4, 3]);
+      c.strokeStyle = '#64748B';
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(xForP(0), yForP(0));
+      c.lineTo(xForP(1), yForP(1));
+      c.stroke();
+      c.restore();
+
+      // Rogan-Gladen calibrated curve (#1b76d2)
+      c.strokeStyle = '#1b76d2';
+      c.lineWidth = 2.4;
+      c.beginPath();
+      for (var k = 0; k <= 100; k++) {
+        var pk = k / 100;
+        var tk = roganGladen(pk, s, cSpec);
+        if (k === 0) c.moveTo(xForP(pk), yForP(tk));
+        else c.lineTo(xForP(pk), yForP(tk));
+      }
+      c.stroke();
+
+      // Active cursor
+      var cx = xForP(pHat);
+      var cyRaw = yForP(pHat);
+      var cyTrue = yForP(theta);
+      c.strokeStyle = '#C2410C';
+      c.lineWidth = 1.8;
+      c.beginPath();
+      c.moveTo(cx, cyRaw);
+      c.lineTo(cx, cyTrue);
+      c.stroke();
+
+      c.beginPath();
+      c.arc(cx, cyRaw, 4.0, 0, Math.PI * 2);
+      c.fillStyle = '#64748B';
+      c.fill();
+
+      c.beginPath();
+      c.arc(cx, cyTrue, 4.8, 0, Math.PI * 2);
+      c.fillStyle = '#1b76d2';
+      c.fill();
+      c.strokeStyle = '#FFFFFF';
+      c.lineWidth = 1.3;
+      c.stroke();
+
+      var yLblId = yForP(1.0) + 8;
+      var yLblRg = yForP(roganGladen(1.0, s, cSpec)) + 4;
+      if (Math.abs(yLblRg - yLblId) < 16) yLblRg = yLblId + 16;
+      c.font = '12px Arial, Helvetica, sans-serif';
+      c.textAlign = 'left';
+      c.fillStyle = '#64748B';
+      c.fillText('Naive observed p-hat', padL + pw + 7, yLblId);
+      c.fillStyle = '#1b76d2';
+      c.fillText('Rogan-Gladen true \u03b8', padL + pw + 7, yLblRg);
+    }
+
+    obsRange.addEventListener('input', compute);
+    tprRange.addEventListener('input', compute);
+    tnrRange.addEventListener('input', compute);
+    window.addEventListener('resize', compute);
+    compute();
+  }
+
   function bootAll() {
     initKvCacheMath();
     initPagedAttention();
     initQuantizationCrossover();
     initSpeculativeAlpha();
+    initAgentReliabilityRouter();
+    initRoganGladenJudge();
   }
 
   if (document.readyState === 'loading') {

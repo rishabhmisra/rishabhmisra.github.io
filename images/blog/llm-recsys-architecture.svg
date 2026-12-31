@@ -1,49 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Production LLM-powered recommendation stack: four integration layers</tspan></text>
-
-  <rect x="24" y="58" width="360" height="150" fill="#F6F5F3" stroke="#111111" stroke-width="1.5" />
-  <text x="42" y="88" font-size="14.5" fill="#111111"><tspan font-weight="600">1. Offline semantic enrichment</tspan></text>
-  <text x="42" y="114" font-size="13" fill="#27272A">Async LLM attribute extraction, dense item</text>
-  <text x="42" y="134" font-size="13" fill="#27272A">vectors &amp; validated hard negatives</text>
-  <text x="42" y="172" font-size="12.5" fill="#1b76d2"><tspan font-weight="600">Solves Day-0 cold-start at 0 ms live latency</tspan></text>
-
-  <line x1="384" y1="133" x2="414" y2="133" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
-
-  <rect x="416" y="58" width="360" height="150" fill="#EEF4FA" stroke="#111111" stroke-width="1.5" />
-  <text x="434" y="88" font-size="14.5" fill="#111111"><tspan font-weight="600">2. Hybrid conversational retrieval</tspan></text>
-  <text x="434" y="114" font-size="13" fill="#27272A">Structured query rewrite + dense HNSW</text>
-  <text x="434" y="134" font-size="13" fill="#27272A">&amp; lexical BM25 candidate fusion</text>
-  <text x="434" y="172" font-size="12.5" fill="#111111" font-family="Menlo, monospace">10M catalog -&gt; Top-200 (&lt;20 ms)</text>
-
-  <line x1="596" y1="208" x2="596" y2="236" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
-
-  <rect x="416" y="238" width="360" height="150" fill="#18181B" stroke="#111111" stroke-width="1.5" />
-  <text x="434" y="268" font-size="14.5" fill="#FFFFFF"><tspan font-weight="600">3. Sequence ranking &amp; top-5 UX</tspan></text>
-  <text x="434" y="294" font-size="13" fill="#E4E4E7">Chronological intent cross-ranker +</text>
-  <text x="434" y="314" font-size="13" fill="#E4E4E7">Semantic IDs &amp; bounded top-5 rationales</text>
-  <text x="434" y="352" font-size="12.5" fill="#FFFFFF">Preserves sequential purchase grammar</text>
-
-  <line x1="416" y1="313" x2="386" y2="313" stroke="#111111" stroke-width="1.6" marker-end="url(#arr)" />
-
-  <rect x="24" y="238" width="360" height="150" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-  <text x="42" y="268" font-size="14.5" fill="#111111"><tspan font-weight="600">4. Evaluation &amp; serving guardrails</tspan></text>
-  <text x="42" y="294" font-size="13" fill="#27272A">Gate launches on NDCG@K paired with</text>
-  <text x="42" y="314" font-size="13" fill="#27272A">slate diversity (ILD), novelty &amp; p99 timeouts</text>
-  <text x="42" y="352" font-size="12.5" fill="#9A3412">Prevents echo-chamber slate collapse</text>
-
-  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">Architectural blueprint from Building LLM-Powered Recommendation Systems (LinkedIn Learning).</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">LLM-RecSys production stack: async enrichment, hybrid retrieval &amp; gated SLM</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">T_P99 = T_ANN(M-&gt;K) + T_rank(K-&gt;R) + alpha * T_SLM(S) &lt;= 150 ms (~$0.02 vs. &gt;$1.80 / 1K sync 70B)</text>
+  <rect x="24" y="62" width="360" height="122" fill="#F6F5F3" stroke="#111111" stroke-width="1.4" />
+  <text x="40" y="88" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">1. Offline semantic enrichment</tspan></text>
+  <text x="40" y="111" font-size="12.5" fill="#27272A" text-anchor="start">Async LLM taxonomy, dense item vectors &amp;</text>
+  <text x="40" y="130" font-size="12.5" fill="#27272A" text-anchor="start">validated hard negatives (0 ms live tax)</text>
+  <text x="40" y="158" font-size="12" fill="#1b76d2" text-anchor="start"><tspan font-weight="600">20%-25% ID Modality Dropout fixes 72h cold-start</tspan></text>
+  <line x1="384" y1="123" x2="414" y2="123" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="416" y="62" width="360" height="122" fill="#EEF4FA" stroke="#111111" stroke-width="1.4" />
+  <text x="432" y="88" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">2. Hybrid ANN + lexical retrieval</tspan></text>
+  <text x="432" y="111" font-size="12.5" fill="#27272A" text-anchor="start">Structured query rewrite + Two-Tower HNSW</text>
+  <text x="432" y="130" font-size="12.5" fill="#27272A" text-anchor="start">fused with exact BM25 lexical recall</text>
+  <text x="432" y="158" font-size="12" fill="#111111" text-anchor="start"><tspan font-weight="600">M (&gt;1M SKUs) -&gt; Top-K candidates (&lt;15 ms)</tspan></text>
+  <line x1="596" y1="184" x2="596" y2="206" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="416" y="208" width="360" height="122" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="432" y="234" font-size="14" fill="#FFFFFF" text-anchor="start"><tspan font-weight="600">3. DCNv2/MMoE ranker + gated SLM</tspan></text>
+  <text x="432" y="257" font-size="12.5" fill="#E4E4E7" text-anchor="start">Cross-ranker scores K -&gt; R (&lt;20 ms); fail-open</text>
+  <text x="432" y="276" font-size="12.5" fill="#E4E4E7" text-anchor="start">1B-8B SLM reranks/explains top 3-5 items</text>
+  <text x="432" y="304" font-size="12" fill="#FFFFFF" text-anchor="start"><tspan font-weight="600">50-80 ms bounded budget (alpha-gated &lt;1K QPS)</tspan></text>
+  <line x1="416" y1="269" x2="386" y2="269" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="24" y="208" width="360" height="122" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="40" y="234" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">4. Evaluation &amp; serving guardrails</tspan></text>
+  <text x="40" y="257" font-size="12.5" fill="#27272A" text-anchor="start">Gate launches on NDCG@K + intra-list diversity</text>
+  <text x="40" y="276" font-size="12.5" fill="#27272A" text-anchor="start">(ILD), IPS debiasing &amp; 0% invalid catalog IDs</text>
+  <text x="40" y="304" font-size="12" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Circuit breaker falls back to Layer-3 slate &lt;150 ms</tspan></text>
+  <rect x="24" y="344" width="752" height="92" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="366" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers - When NOT to add LLM layers to a recommender:</tspan></text>
+  <text x="38" y="387" font-size="12" fill="#111111" text-anchor="start">1. &lt;500 static SKUs -&gt; contextual bandits or GBDT (&lt;2 ms CPU); &lt;15 ms RTB auctions -&gt; zero live SLM surface</text>
+  <text x="38" y="407" font-size="12" fill="#111111" text-anchor="start">2. High-churn sequential catalogs -&gt; benchmark Dense-SASRec vs. SRQ-VAE Semantic IDs (arXiv:2612.42339)</text>
 </svg>

@@ -303,6 +303,7 @@ def right_roofline_plot(img: Image.Image, draw: ImageDraw.ImageDraw) -> None:
     draw.text((knee_x + 16 * S, knee_y + 18 * S), "Compute ceiling", font=f_bld, fill=BLACK)
     draw.text((knee_x + 16 * S, knee_y + 44 * S), "295 FLOPs/Byte (H100)", font=f_ax, fill=ZLAB_BLUE)
     draw.text((knee_x + 16 * S, knee_y + 72 * S), "FP8 wins >=Batch 64", font=f_ax, fill=MUTED)
+    draw.text((knee_x + 16 * S, knee_y + 98 * S), "$110.80 COGS on $40 seat", font=f_ax, fill=ACCENT)
 
     # X-axis round ticks & label
     for tx, tlbl in ((px0 + 40 * S, "32"), (knee_x, "295"), (px1 - 44 * S, "512")):
@@ -333,7 +334,8 @@ def right_acl_recall_plot(img: Image.Image, draw: ImageDraw.ImageDraw) -> None:
 
     # Two-hop ACORN pre-filter (ZLab blue #1b76d2)
     draw.line([(px0 + 16 * S, py0 + 36 * S), (px1 - 16 * S, py0 + 30 * S)], fill=ZLAB_BLUE, width=int(3.8 * S))
-    draw.text((px0 + 24 * S, py0 + 50 * S), "2-hop ACORN pre-filter (98% recall)", font=f_bld, fill=ZLAB_BLUE)
+    draw.text((px0 + 24 * S, py0 + 50 * S), "2-hop ACORN (<2% ACL: 98% recall)", font=f_bld, fill=ZLAB_BLUE)
+    draw.text((px0 + 24 * S, py0 + 76 * S), "+ salted KV closes 49 ms TTFT leak", font=f_ax, fill=BLACK)
 
     # Naive HNSW post-filter collapse (terracotta #C2410C)
     pts = [
@@ -561,22 +563,22 @@ CARDS: list[dict] = [
         "filename": "lab-survive-10m-qps.png",
         "bg": WHITE,
         "title": "Survive 10M QPS: GPU Serving Simulator",
-        "summary": "Defend an 8x H100 cluster across five multimodal and MCP tool-burst shocks using 15ms SLM routing, chunked prefill, and circuit breakers.",
+        "summary": "Defend a 250-pod 8x H100 fleet across five multimodal and MCP 504 shock waves using <15ms SLM routing, chunked prefill, and Batch-64 FP8.",
         "route": "rishabhmisra.github.io/labs/survive-10m-qps",
         "right": right_zlab_mechanism(
             [
-                ("10.0M QPS multimodal + MCP surge", "2,048-token vision uploads & retries", False),
-                ("15ms SLM complexity router", "Routes ~85% traffic off multi-hop agents", True),
-                ("256-token chunked prefill + paged KV", "Holds p99 < 100 ms with zero HBM OOM", False),
+                ("10.0M QPS -> Tier-0 + <15ms SLM funnel", "80-85% routine queries deflected off 70B", True),
+                ("256-tok chunked prefill + Paged KV", "Holds P99 < 100 ms (<4% HBM waste)", False),
+                ("Batch >= 64 FP8 + MCP idempotency", "Disables EAGLE saturation & 504 storms", False),
             ],
-            "Interactive 90-second drill and free-play sandbox.",
+            "Interactive 90-second production drill and free-play sandbox.",
         ),
     },
     {
         "filename": "lab-gpu-roofline-margin.png",
         "bg": WHITE,
-        "title": "GPU Roofline & Gross-Margin Simulator",
-        "summary": "Model H100, H200, B200, and L40S Ops/Byte bottlenecks, Batch-64 quantization crossovers, prefix caching, and AI SaaS unit economics.",
+        "title": "GPU Roofline & Seat-Margin Simulator",
+        "summary": "Audit local JSONL token logs against H100/H200/B200 Ops/Byte limits, Batch-64 W4A16-to-FP8 crossovers, and $40/mo SaaS seat margins.",
         "route": "rishabhmisra.github.io/labs/gpu-roofline-margin-calculator",
         "right": right_roofline_plot,
     },
@@ -584,22 +586,22 @@ CARDS: list[dict] = [
         "filename": "lab-semantic-id-drift.png",
         "bg": WHITE,
         "title": "Semantic-ID & Catalog-Drift Explorer",
-        "summary": "Walk through 3D RQ-VAE residual quantization, constrained Prefix-Trie beam decoding, and catalog churn powered by DriftSID-Bench.",
+        "summary": "Inspect RQ-VAE vs. SRQ-VAE collisions, prefix-trie beam search, T8 refit collapse (-68%), and the Cold vs. Head-Repeat crossover.",
         "route": "rishabhmisra.github.io/labs/semantic-id-explainer",
         "right": right_zlab_mechanism(
             [
-                ("384-d content vector (Day-0 item)", "Zero interaction history required", False),
-                ("3-level RQ-VAE -> [14, 82, 09]", ">100x softmax vocabulary compression", True),
-                ("Constrained prefix-trie beam search", "0% invalid IDs + Sinkhorn drift repair", False),
+                ("Head/Repeat sequential -> Collab-SID", "2.1x NDCG@10 win + 0% invalid trie IDs", True),
+                ("Sub-1M Day-0 cold -> Dense-SASRec", "1.9x-6.7x higher cold recall vs. RQ-VAE", False),
+                ("Mid-stream T8 refit without warm-start", "Mutates tokens -> -34% to -68% NDCG drop", False),
             ],
-            "Companion interactive model for DriftSID-Bench.",
+            "Interactive companion to DriftSID-Bench (arXiv:2612.42339).",
         ),
     },
     {
         "filename": "lab-acl-rag-hnsw.png",
         "bg": WHITE,
         "title": "ACL-Filtered HNSW & RAG Cache Lab",
-        "summary": "Visualize why post-filtered HNSW collapses below 2% tenant ACL selectivity and how two-hop ACORN plus salted KV prefixes restore recall.",
+        "summary": "See why post-filtered HNSW collapses below 2% RBAC selectivity while two-hop ACORN restores recall and salted KV closes 49 ms TTFT leaks.",
         "route": "rishabhmisra.github.io/labs/acl-rag-hnsw-explorer",
         "right": right_acl_recall_plot,
     },
@@ -607,14 +609,14 @@ CARDS: list[dict] = [
         "filename": "lab-llm-judge-bias.png",
         "bg": WHITE,
         "title": "Pairwise LLM-Judge Bias Auditor",
-        "summary": "Measure (A, B) vs. (B, A) position-swap flip rates, verbosity slopes, and Rogan-Gladen true win rates privately in your browser.",
+        "summary": "Audit (A, B) vs. (B, A) position-swap flips, verbosity slopes, and Rogan-Gladen true win rates locally on CSV/JSONL eval logs.",
         "route": "rishabhmisra.github.io/labs/llm-judge-bias-auditor",
         "right": right_booktabs_table(
-            "Drop in your own CSV or JSONL evaluation logs locally.",
+            "Drop in a local CSV or JSONL eval log (0% server egress, N = 500).",
             ("Evaluation protocol", "Flip / bias rate"),
             [
-                ("Raw 1-5 star direct score", "31.4% score flip", False),
-                ("Single-order (A, B) judge", "+14.2% Slot-1 bias", False),
+                ("Pointwise 1-5 Likert score", "31.4% band compression", False),
+                ("Single-order (A, B) judge", "32.0% swap flip rate", False),
                 ("Unpenalized verbosity", "+18.6% length tilt", False),
                 ("Swap-and-tie + Rogan-Gladen", "2.1% calibrated error", True),
             ],
@@ -624,16 +626,16 @@ CARDS: list[dict] = [
         "filename": "dataset-driftsid-bench.png",
         "bg": WHITE,
         "title": "DriftSID-Bench: Codebook Drift Suite",
-        "summary": "Open benchmark measuring longitudinal RQ-VAE codebook collisions, head-vs-cold recall, and prefix-trie serving latency under catalog churn.",
+        "summary": "Open benchmark (arXiv:2612.42339) measuring longitudinal RQ-VAE/SRQ collisions, Cold vs. Head-Repeat recall, and T8 refit stability.",
         "route": "rishabhmisra.github.io/datasets/driftsid-bench",
         "right": right_booktabs_table(
-            "Includes open Python suite, preprint PDF, and BibTeX.",
+            "Open Python harness, Hugging Face parquet, and BibTeX.",
             ("Benchmark dimension", "Specification"),
             [
-                ("Quantizers evaluated", "RQ-VAE & Sinkhorn SRQ", True),
-                ("Decoding constraint", "Exact prefix-trie beam", False),
-                ("Longitudinal stress", "Multi-epoch item churn", False),
-                ("Metrics", "Recall@K, collisions, p99", False),
+                ("arXiv preprint", "arXiv:2612.42339 (v1.1.0)", True),
+                ("Quantizers & baseline", "RQ, SRQ, Collab-SID, SASRec", False),
+                ("Longitudinal stress", "12-month churn & T8 refit", False),
+                ("Regime crossover", "2.1x Head vs. Day-0 Cold", False),
             ],
         ),
     },
@@ -692,13 +694,13 @@ CARDS: list[dict] = [
         "filename": "dataset-clothing-fit.png",
         "bg": WHITE,
         "title": "Clothing Fit & Size RecSys Datasets",
-        "summary": "275,385 ModCloth and RentTheRunway transactions with body measurements, catalog sizing, and ordinal small / fit / large feedback.",
+        "summary": "275,334 ModCloth and RentTheRunway transactions with body measurements, catalog sizing, and ordinal small / fit / large feedback.",
         "route": "rishabhmisra.github.io/datasets/clothing-fit-dataset",
         "right": right_booktabs_table(
             "Published at WSDM 2018 and ACM RecSys 2018 (UC San Diego).",
             ("Dataset property", "Value"),
             [
-                ("Total transactions", "275,385 fit records", True),
+                ("Total transactions", "275,334 fit records", True),
                 ("ModCloth split", "82,790 transactions", False),
                 ("RentTheRunway split", "192,544 transactions", False),
                 ("Published venues", "WSDM & RecSys 2018", False),
@@ -744,6 +746,31 @@ def main() -> None:
         final.save(out_path, format="PNG", optimize=True)
         kb = out_path.stat().st_size / 1024.0
         print(f"[og-v2] {label:34s} -> 1200x630 ({kb:5.1f} KB)")
+
+    # Auto-sync any updated images/blog/*.svg -> images/blog/og/*.png (+ raster mirrors)
+    blog_dir = ROOT / "images" / "blog"
+    blog_og_dir = blog_dir / "og"
+    blog_og_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        import resvg_py  # type: ignore
+        from io import BytesIO
+        for svg_p in sorted(blog_dir.glob("*.svg")):
+            og_p = blog_og_dir / f"{svg_p.stem}.png"
+            if (not og_p.exists()) or (svg_p.stat().st_mtime > og_p.stat().st_mtime):
+                raw_png = resvg_py.svg_to_bytes(svg_string=svg_p.read_text(encoding="utf-8"), width=1600, height=900)
+                im16 = Image.open(BytesIO(raw_png)).convert("RGB")
+                canv = Image.new("RGB", (1200, 630), (255, 255, 255))
+                canv.paste(im16.resize((1120, 630), Image.Resampling.LANCZOS), (40, 0))
+                canv.save(og_p, format="PNG", optimize=True)
+                print(f"[blog-og-sync] {svg_p.name:30s} -> images/blog/og/{og_p.name}")
+    except ImportError:
+        stale = [
+            s.name for s in sorted(blog_dir.glob("*.svg"))
+            if not (blog_og_dir / f"{s.stem}.png").exists()
+            or s.stat().st_mtime > (blog_og_dir / f"{s.stem}.png").stat().st_mtime
+        ]
+        if stale:
+            print(f"[blog-og-sync] WARNING: install resvg-py to sync stale blog OGs: {stale}")
 
 
 if __name__ == "__main__":

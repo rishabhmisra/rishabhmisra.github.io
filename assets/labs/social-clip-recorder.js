@@ -62,7 +62,7 @@
       }
       opts.drawFrame(compCtx, dim.w, dim.h);
       var elapsed = ((performance.now() - startTs) / 1000).toFixed(1);
-      setStatus('Recording 60 FPS · ' + elapsed + 's');
+      setStatus('Recording 60 FPS (' + elapsed + 's)');
       rafId = requestAnimationFrame(renderCompositeLoop);
     }
 

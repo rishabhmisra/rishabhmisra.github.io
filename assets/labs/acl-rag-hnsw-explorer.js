@@ -68,18 +68,18 @@
   }
 
   var CLEARED_TITLES = [
-    'Localization Spec: Dune Part Two IMAX Subtitles',
-    'Confluence RFC-104: Rovo Search L2 Reranker',
-    'Audio Stems Runbook: Stranger Things S5 Mix',
-    'Jira INFRA-418: vLLM PagedAttention Quota',
-    'Delivery Guide: Cannes Festival DCP Checksums'
+    'Confluence RFC-104: Hybrid Lexical-Vector Reranker',
+    'Vendor Security Spec: OAuth2 Webhook mTLS Contract',
+    'Jira INFRA-418: vLLM PagedAttention Quota Runbook',
+    'Partner API Guide: Idempotent Billing Event Schema',
+    'Architecture ADR-089: Multi-Region Read-Replica Failover'
   ];
 
   var RESTRICTED_TITLES = [
-    '[Restricted Vault] Severance S3 Finale Twist Outline',
-    '[Embargoed] GTA VI Launch Trailer Master Cut',
-    '[Exec Only] Studio FY27 Talent & M&A Deal Memo',
-    '[Confidential] Unannounced Marvel Phase-7 Slate'
+    '[Restricted Deal Room] FY27 Acquisition Target Valuation',
+    '[Exec Board Only] Q4 Gross Margin & Pricing Memo',
+    '[SOC-2 Confidential] Production KMS Root Key Rotation',
+    '[Legal Privilege] Pending Regulatory & IP Audit'
   ];
 
   function buildHnswGraph() {
@@ -459,10 +459,10 @@
       return {
         hitPct: 84.0,
         ttftMs: 49,
-        secLabel: 'BLEED RISK!',
+        secLabel: 'TIMING ORACLE!',
         secTone: 'stat-tone-bad',
         secHex: '#B91C1C',
-        secSub: 'Unsalted global KV hashes risk cross-tenant spoiler leaks'
+        secSub: '49 ms vs 242 ms TTFT side-channel leaks vault doc existence'
       };
     }
     return {
@@ -925,7 +925,7 @@
     ctx.fillStyle = isUnsalted ? '#991B1B' : '#065F46';
     ctx.fillText(
       isUnsalted
-        ? 'Hazard mode selected: Unsalted global KV cache shares restricted vault blocks across tenants -> cross-tenant spoiler/cache bleed!'
+        ? 'Hazard mode selected: Unsalted global KV cache exposes a 49 ms vs 242 ms TTFT timing existence oracle across RBAC roles!'
         : 'Production blueprint: Immutable system + MCP tool schemas at token 0 (CoW ref_count = N) -> tenant-salted ACL chunk blocks (56 ms TTFT)',
       18, row2Y - 9
     );
@@ -993,7 +993,7 @@
       tr.plannerMode + ' -> ' + sh.recallPct.toFixed(1) + '% Recall@10 (' + sh.p99Ms.toFixed(1) + ' ms p99)';
     dom.inspectorSub.textContent = topDocTitles.length > 0
       ? ('Authorized slate sample: ' + topDocTitles.join(' | '))
-      : '0 authorized documents survived post-filtering! Global top-K hit restricted Severance/GTA vaults and dropped every result.';
+      : '0 authorized documents survived post-filtering! Global top-K hit restricted M&A and SOC-2 vault chunks and dropped every result.';
 
     dom.inspectorBox.textContent =
       'Visual 2D subgraph audit: ' + tr.retrievedIds.length + '/5 local authorized hits found' +
@@ -1134,12 +1134,12 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('Sculpting Intelligence by Afterdays · Multi-Tenant Enterprise Search & RAG', pad, 31);
+    c.fillText('Sculpting Intelligence by Afterdays - Multi-Tenant Enterprise Search & RAG', pad, 31);
 
     c.fillStyle = '#475569';
     c.font = '13px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('RBAC Selectivity: ' + state.selPct.toFixed(1) + '% · efSearch = ' + state.efSearch, LW - pad, 31, LW * 0.45);
+    c.fillText('RBAC Selectivity: ' + state.selPct.toFixed(1) + '% (efSearch = ' + state.efSearch + ')', LW - pad, 31, LW * 0.45);
     c.textAlign = 'left';
 
     c.fillStyle = '#0F172A';
@@ -1205,7 +1205,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 16);
+    c.fillText('Rishabh Misra - Sculpting Intelligence by Afterdays', LW - pad, LH - 16);
     c.restore();
   }
 

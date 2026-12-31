@@ -1,66 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
-  <defs>
-    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
-    </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
-  </defs>
-
-<text x="200" y="32" font-size="15.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) Point-wise accuracy vs. 30d retention</tspan></text>
-  <line x1="66" y1="74" x2="358" y2="74" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
-  <line x1="66" y1="146" x2="358" y2="146" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
-  <line x1="66" y1="218" x2="358" y2="218" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
-  <line x1="66" y1="290" x2="358" y2="290" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
-  <line x1="66" y1="62" x2="66" y2="334" stroke="#111111" stroke-width="1.6" />
-  <line x1="66" y1="334" x2="364" y2="334" stroke="#111111" stroke-width="1.6" />
-
-  <text x="56" y="79" font-size="12.5" fill="#111111" text-anchor="end">+20%</text>
-  <text x="56" y="151" font-size="12.5" fill="#111111" text-anchor="end">+10%</text>
-  <text x="56" y="223" font-size="12.5" fill="#111111" text-anchor="end">0%</text>
-  <text x="56" y="295" font-size="12.5" fill="#111111" text-anchor="end">-15%</text>
-
-  <text x="86" y="356" font-size="12.5" fill="#111111" text-anchor="middle">Diverse</text>
-  <text x="212" y="356" font-size="12.5" fill="#111111" text-anchor="middle">3x clones</text>
-  <text x="338" y="356" font-size="12.5" fill="#111111" text-anchor="middle">6x navy tees</text>
-  <text x="212" y="382" font-size="13" fill="#27272A" text-anchor="middle">Top-K slate redundancy (greedy CTR sort)</text>
-
-  <polyline points="86,218 212,132 338,82" fill="none" stroke="#1b76d2" stroke-width="2.8" />
-  <circle cx="86" cy="218" r="3.8" fill="#1b76d2" />
-  <circle cx="212" cy="132" r="3.8" fill="#1b76d2" />
-  <circle cx="338" cy="82" r="4.2" fill="#1b76d2" stroke="#111111" stroke-width="1" />
-  <text x="244" y="76" font-size="13" fill="#1b76d2" text-anchor="end"><tspan font-weight="600">Offline Hit@10 (95%)</tspan></text>
-
-  <polyline points="86,218 212,246 338,298" fill="none" stroke="#dc8969" stroke-width="2.8" />
-  <circle cx="86" cy="218" r="3.8" fill="#dc8969" />
-  <circle cx="212" cy="246" r="3.8" fill="#dc8969" />
-  <circle cx="338" cy="298" r="4.2" fill="#dc8969" stroke="#111111" stroke-width="1" />
-  <text x="86" y="316" font-size="13" fill="#9A3412"><tspan font-weight="600">30d user retention (-15%)</tspan></text>
-
-  <text x="594" y="32" font-size="15.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Judge flip rate on (A, B) vs. (B, A) swap</tspan></text>
-  <rect x="418" y="64" width="356" height="320" fill="#F6F5F3" />
-
-  <text x="436" y="104" font-size="14" fill="#111111">Raw 1-5 star LLM-as-a-Judge prompt</text>
-  <text x="436" y="124" font-size="12.5" fill="#52525B">Position &amp; verbosity bias reward padded answers</text>
-  <rect x="436" y="138" width="316" height="34" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
-  <rect x="437" y="139" width="248" height="32" fill="#dc8969" />
-  <text x="694" y="160" font-size="14" fill="#111111"><tspan font-weight="600">31.4%</tspan></text>
-
-  <text x="436" y="218" font-size="14" fill="#111111">Binary rubric + dual-order swap gate</text>
-  <text x="436" y="238" font-size="12.5" fill="#52525B">Discards order-inconsistent ties + length norm</text>
-  <rect x="436" y="252" width="316" height="34" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
-  <rect x="437" y="253" width="34" height="32" fill="#1b76d2" />
-  <text x="482" y="274" font-size="14" fill="#1b76d2"><tspan font-weight="600">4.1% flips</tspan></text>
-
-  <rect x="436" y="310" width="316" height="56" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
-  <text x="450" y="334" font-size="13" fill="#111111">Release gate: pair NDCG with <tspan font-weight="600">ILD + novelty</tspan>,</text>
-  <text x="450" y="354" font-size="13" fill="#27272A">and audit judges on swapped (A, B) / (B, A) pairs.</text>
-
-  <text x="400" y="422" font-size="13.5" fill="#3F3F46" text-anchor="middle">Models optimize whatever proxy you score; uncalibrated offline wins routinely mask online retention loss.</text>
+  <text x="204" y="28" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) Relative lift vs. 30-day user retention</tspan></text>
+  <line x1="68" y1="78" x2="362" y2="78" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="68" y1="130" x2="362" y2="130" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="68" y1="182" x2="362" y2="182" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,3" />
+  <line x1="68" y1="234" x2="362" y2="234" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="68" y1="286" x2="362" y2="286" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="68" y1="66" x2="68" y2="296" stroke="#111111" stroke-width="1.5" />
+  <line x1="68" y1="296" x2="366" y2="296" stroke="#111111" stroke-width="1.5" />
+  <text x="58" y="82" font-size="12" fill="#111111" text-anchor="end">+20%</text>
+  <text x="58" y="134" font-size="12" fill="#111111" text-anchor="end">+10%</text>
+  <text x="58" y="186" font-size="12" fill="#111111" text-anchor="end"><tspan font-weight="600">0%</tspan></text>
+  <text x="58" y="238" font-size="12" fill="#111111" text-anchor="end">-10%</text>
+  <text x="58" y="290" font-size="12" fill="#111111" text-anchor="end">-20%</text>
+  <text x="90" y="314" font-size="12" fill="#111111" text-anchor="middle">Diverse</text>
+  <text x="214" y="314" font-size="12" fill="#111111" text-anchor="middle">3x clones</text>
+  <text x="338" y="314" font-size="12" fill="#111111" text-anchor="middle">6x navy tees</text>
+  <text x="214" y="334" font-size="12" fill="#27272A" text-anchor="middle">Top-K slate redundancy (greedy CTR sort)</text>
+  <polyline points="90,182 214,122 338,83.2" fill="none" stroke="#1b76d2" stroke-width="2.6" />
+  <circle cx="90" cy="182" r="3.8" fill="#1b76d2" />
+  <circle cx="214" cy="122" r="3.8" fill="#1b76d2" />
+  <circle cx="338" cy="83.2" r="4.2" fill="#1b76d2" stroke="#111111" stroke-width="1" />
+  <text x="284" y="73" font-size="12" fill="#1b76d2" text-anchor="end"><tspan font-weight="600">Offline Hit@10 lift (+19% -&gt; 95% abs)</tspan></text>
+  <polyline points="90,182 214,218 338,260" fill="none" stroke="#dc8969" stroke-width="2.6" />
+  <circle cx="90" cy="182" r="3.8" fill="#dc8969" />
+  <circle cx="214" cy="218" r="3.8" fill="#dc8969" />
+  <circle cx="338" cy="260" r="4.2" fill="#dc8969" stroke="#111111" stroke-width="1" />
+  <text x="94" y="274" font-size="12" fill="#9A3412" text-anchor="start"><tspan font-weight="600">30-day retention (-15.0%)</tspan></text>
+  <text x="596" y="28" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Pairwise (A, B)/(B, A) flip rate &amp; debiasing</tspan></text>
+  <rect x="416" y="46" width="360" height="292" fill="#F6F5F3" />
+  <text x="432" y="72" font-size="13" fill="#111111" text-anchor="start"><tspan font-weight="600">Raw 1-5 star / single-order LLM judge</tspan></text>
+  <text x="432" y="90" font-size="12" fill="#52525B" text-anchor="start">Primacy &amp; verbosity bias reward padded text</text>
+  <rect x="432" y="100" width="300" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+  <rect x="433" y="101" width="235.5" height="26" fill="#dc8969" />
+  <text x="656" y="119" font-size="12" fill="#111111" text-anchor="end"><tspan font-weight="600">31.4% flips</tspan></text>
+  <text x="432" y="154" font-size="13" fill="#111111" text-anchor="start"><tspan font-weight="600">Binary rubric + dual-order swap gate</tspan></text>
+  <text x="432" y="172" font-size="12" fill="#52525B" text-anchor="start">Ties order-inconsistent pairs + length penalty</text>
+  <rect x="432" y="182" width="300" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+  <rect x="433" y="183" width="30.8" height="26" fill="#1b76d2" />
+  <text x="474" y="201" font-size="12" fill="#1b76d2" text-anchor="start"><tspan font-weight="600">4.1% flips</tspan></text>
+  <line x1="432" y1="218" x2="732" y2="218" stroke="#111111" stroke-width="1" />
+  <text x="432" y="233" font-size="12" fill="#111111" text-anchor="middle">0%</text>
+  <text x="507" y="233" font-size="12" fill="#111111" text-anchor="middle">10%</text>
+  <text x="582" y="233" font-size="12" fill="#111111" text-anchor="middle">20%</text>
+  <text x="657" y="233" font-size="12" fill="#111111" text-anchor="middle">30%</text>
+  <text x="732" y="233" font-size="12" fill="#111111" text-anchor="middle">40%</text>
+  <rect x="432" y="246" width="328" height="78" fill="#FFFFFF" stroke="#111111" stroke-width="1.2" />
+  <text x="444" y="268" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">Rogan-Gladen true win-rate estimator:</tspan></text>
+  <text x="444" y="288" font-size="12" fill="#1b76d2" text-anchor="start"><tspan font-weight="600">theta_hat = clip((p_hat + c - 1) / (s + c - 1))</tspan></text>
+  <text x="444" y="308" font-size="12" fill="#27272A" text-anchor="start">Golden gate: N = 500 pairs (&lt;$2.50, &lt;90 s CI)</text>
+  <rect x="24" y="350" width="752" height="88" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="372" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers (Optimization loops exploit uncalibrated proxies; never use LLM judges everywhere):</tspan></text>
+  <text x="38" y="393" font-size="12" fill="#111111" text-anchor="start">1. Deterministic SQL, JSON, or code execution -&gt; &lt;5 ms AST / unit-test / regex check ($0 GPU, 0% position bias)</text>
+  <text x="38" y="413" font-size="12" fill="#111111" text-anchor="start">2. Inline P99 &lt;800 ms traffic -&gt; async 1%-5% trace sample; high-churn RecSys -&gt; SNIPS + DriftSID-Bench (arXiv:2612.42339)</text>
 </svg>

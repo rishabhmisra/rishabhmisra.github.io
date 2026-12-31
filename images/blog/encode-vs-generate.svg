@@ -1,60 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Choosing the right recommender paradigm: Encode vs. Generate</tspan></text>
-
-  <rect x="24" y="56" width="356" height="330" fill="#F6F5F3" />
-  <text x="42" y="84" font-size="15" fill="#111111"><tspan font-weight="600">(a) Encode path (Two-Tower + ANN)</tspan></text>
-  <text x="42" y="106" font-size="12.5" fill="#52525B">Embeds users &amp; items independently into R^d</text>
-
-  <rect x="42" y="124" width="142" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="113" y="147" font-size="13" fill="#111111" text-anchor="middle">User tower u_x</text>
-  <text x="113" y="165" font-size="11.5" fill="#52525B" text-anchor="middle">Live request</text>
-
-  <rect x="218" y="124" width="144" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="290" y="147" font-size="13" fill="#111111" text-anchor="middle">Item index v_i</text>
-  <text x="290" y="165" font-size="11.5" fill="#52525B" text-anchor="middle">Offline pre-computed</text>
-
-  <path d="M 113 176 L 113 204 L 188 204" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
-  <path d="M 290 176 L 290 204 L 216 204" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#arr)" />
-
-  <rect x="58" y="214" width="288" height="56" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-  <text x="202" y="239" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">MIPS / HNSW ANN (&lt;15 ms p99)</tspan></text>
-  <text x="202" y="259" font-size="12" fill="#27272A" text-anchor="middle">10M-100M catalog @ sub-cent / 1K calls</text>
-
-  <text x="42" y="306" font-size="13" fill="#111111"><tspan font-weight="600">Best fit:</tspan> First-stage retrieval at 100K+ QPS.</text>
-  <text x="42" y="330" font-size="12.5" fill="#52525B">Limit: late dot-product misses fine cross-item</text>
-  <text x="42" y="350" font-size="12.5" fill="#52525B">interactions and whole-slate diversity logic.</text>
-
-  <rect x="400" y="56" width="376" height="330" fill="#EEF4FA" />
-  <text x="418" y="84" font-size="15" fill="#111111"><tspan font-weight="600">(b) Generate path (RQ-VAE Semantic IDs)</tspan></text>
-  <text x="418" y="106" font-size="12.5" fill="#52525B">Autoregressive decoding over hierarchical item codes</text>
-
-  <rect x="418" y="124" width="340" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="588" y="147" font-size="13" fill="#111111" text-anchor="middle">RQ-VAE tokenizer (&gt;100x vocab compression)</text>
-  <text x="588" y="165" font-size="12" fill="#1b76d2" text-anchor="middle" font-family="Menlo, monospace">Item_8491 -&gt; [c1: 12, c2: 47, c3: 05]</text>
-
-  <line x1="588" y1="176" x2="588" y2="210" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
-
-  <rect x="418" y="214" width="340" height="56" fill="#18181B" stroke="#111111" stroke-width="1.5" />
-  <text x="588" y="239" font-size="13.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Causal Transformer + prefix-trie beam</tspan></text>
-  <text x="588" y="259" font-size="12" fill="#E4E4E7" text-anchor="middle">Zero invalid IDs; shares prefixes on Day-0 cold items</text>
-
-  <text x="418" y="306" font-size="13" fill="#111111"><tspan font-weight="600">Best fit:</tspan> Sequential intent, cold-start &amp; K ≤ 30</text>
-  <text x="418" y="330" font-size="12.5" fill="#27272A">conversational slates where row-tiled CUDA</text>
-  <text x="418" y="350" font-size="12.5" fill="#27272A">beam search clears 30-50 ms GPU latency budgets.</text>
-
-  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">Never prompt a raw LLM over text item titles at high QPS; combine dense retrieval or discrete Semantic-ID tries.</text>
+  <text x="400" y="28" font-size="16" fill="#111111" text-anchor="middle"><tspan font-weight="600">Recommender paradigm boundary: Encode (Two-Tower) vs. Generate (Semantic IDs)</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">100M Flat Softmax Floor: 204.8 GB FP16 (~61 ms H100 HBM3) vs. D = 4, K = 4,096 Prefix-Trie Beam</text>
+  <rect x="24" y="62" width="364" height="266" fill="#F6F5F3" />
+  <text x="40" y="86" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">(a) Encode path (Two-Tower + INT8 ANN)</tspan></text>
+  <rect x="40" y="102" width="154" height="54" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="117" y="125" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">User tower u_x</tspan></text>
+  <text x="117" y="144" font-size="12" fill="#52525B" text-anchor="middle">Live session vector</text>
+  <rect x="218" y="102" width="154" height="54" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="295" y="125" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">Item tower v_i</tspan></text>
+  <text x="295" y="144" font-size="12" fill="#52525B" text-anchor="middle">Offline pre-indexed</text>
+  <path d="M 117 156 L 117 170 L 206 170" fill="none" stroke="#111111" stroke-width="1.4" />
+  <path d="M 295 156 L 295 170 L 206 170" fill="none" stroke="#111111" stroke-width="1.4" />
+  <line x1="206" y1="170" x2="206" y2="184" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="40" y="186" width="332" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="206" y="210" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">MIPS / HNSW ANN (&lt;12 ms CPU P99)</tspan></text>
+  <text x="206" y="230" font-size="12" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">&lt;50K SKUs, &lt;=2 clicks: $0.04 vs. $0.28/1K (7x cheaper)</tspan></text>
+  <text x="40" y="270" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">Wins: 100K+ QPS retrieval &amp; Day-0 cold recall.</tspan></text>
+  <text x="40" y="292" font-size="12" fill="#27272A" text-anchor="start">Dense-SASRec beats pure content SID 1.9x-6.7x</text>
+  <text x="40" y="310" font-size="12" fill="#52525B" text-anchor="start">on strict zero-shot Day-0 items (&lt;1M catalog).</text>
+  <rect x="404" y="62" width="372" height="266" fill="#EEF4FA" />
+  <text x="420" y="86" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">(b) Generate path (SRQ-VAE + Collab-SID)</tspan></text>
+  <rect x="420" y="102" width="340" height="54" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="590" y="125" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">SRQ-VAE D=4, K=4,096 (&gt;100x compression)</tspan></text>
+  <text x="590" y="144" font-size="12" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Item_8491 -&gt; [12, 47, 05, 88]</tspan></text>
+  <line x1="590" y1="156" x2="590" y2="184" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="420" y="186" width="340" height="58" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="590" y="210" font-size="13" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Causal Transformer + prefix-trie beam</tspan></text>
+  <text x="590" y="230" font-size="12" fill="#E4E4E7" text-anchor="middle">0% invalid IDs; row-tiled 30-50 ms GPU SLA</text>
+  <text x="420" y="270" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">Wins: 2.1x Head/Repeat sequential NDCG@10.</tspan></text>
+  <text x="420" y="292" font-size="12" fill="#27272A" text-anchor="start">Best for multi-hop sequential intent &amp; K &lt;= 30</text>
+  <text x="420" y="310" font-size="12" fill="#27272A" text-anchor="start">slates paired with a continuous Day-0 dual path.</text>
+  <rect x="24" y="342" width="752" height="94" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="364" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">DriftSID-Bench (arXiv:2612.42339) Negative Crossovers &amp; Dual-Path Law:</tspan></text>
+  <text x="38" y="385" font-size="12" fill="#111111" text-anchor="start">1. Sub-1M Day-0 cold items -&gt; pure content RQ-VAE hits 36%-41% leaf collisions; route Day-0 via Dense-SASRec</text>
+  <text x="38" y="405" font-size="12" fill="#111111" text-anchor="start">2. &gt;15% monthly SKU churn -&gt; naive T8 codebook refits drop frozen ranker NDCG@10 by -34% to -68% without warm-start</text>
 </svg>

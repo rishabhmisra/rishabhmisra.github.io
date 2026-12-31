@@ -1,73 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
-  <defs>
-    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
-    </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
-  </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">The multimodal vision tax: unchunked head-of-line stall vs. chunked prefill</tspan></text>
-
-  <rect x="24" y="54" width="752" height="156" fill="#F6F5F3" />
-  <text x="42" y="80" font-size="14.5" fill="#111111"><tspan font-weight="600">(a) Unchunked continuous batching:</tspan> 1 image upload stalls 500 text streams (12x p99 spike)</text>
-
-  <rect x="42" y="98" width="104" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-  <text x="94" y="125" font-size="13" fill="#111111" text-anchor="middle">Text decode</text>
-  <text x="94" y="145" font-size="12.5" fill="#52525B" text-anchor="middle">18 ms</text>
-
-  <rect x="154" y="98" width="434" height="62" fill="#F9ECE8" stroke="#111111" stroke-width="1.5" />
-  <text x="371" y="125" font-size="14" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">High-res image prefill (2,048 ViT patch tokens)</tspan></text>
-  <text x="371" y="146" font-size="12.5" fill="#111111" text-anchor="middle">~850 ms compute-bound Tensor Core lock across all SMs</text>
-
-  <rect x="596" y="98" width="162" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" stroke-dasharray="5,3" />
-  <text x="677" y="125" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">500 text streams</tspan></text>
-  <text x="677" y="145" font-size="12.5" fill="#9A3412" text-anchor="middle">Frozen waiting</text>
-
-  <text x="42" y="190" font-size="13" fill="#27272A">Dense ViT + LLM prefill monopolizes compute while memory-bound decodes wait ~1 second for 1 token.</text>
-
-  <rect x="24" y="230" width="752" height="164" fill="#EEF4FA" />
-  <text x="42" y="256" font-size="14.5" fill="#111111"><tspan font-weight="600">(b) Chunked prefill</tspan> (<tspan font-family="Menlo, monospace" font-size="13">max_num_batched_tokens = 1024</tspan>): flat streaming ITL (&lt;60 ms p99)</text>
-
-  <rect x="42" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
-  <text x="83" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C1</text>
-  <text x="83" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
-
-  <rect x="132" y="276" width="82" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="173" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
-  <text x="173" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
-
-  <rect x="222" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
-  <text x="263" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C2</text>
-  <text x="263" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
-
-  <rect x="312" y="276" width="82" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="353" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
-  <text x="353" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
-
-  <rect x="402" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
-  <text x="443" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C3</text>
-  <text x="443" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
-
-  <rect x="492" y="276" width="82" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="533" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
-  <text x="533" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
-
-  <rect x="582" y="276" width="82" height="62" fill="#18181B" stroke="#111111" stroke-width="1.4" />
-  <text x="623" y="303" font-size="12.5" fill="#FFFFFF" text-anchor="middle">Img C4</text>
-  <text x="623" y="323" font-size="12" fill="#E4E4E7" text-anchor="middle">256 tok</text>
-
-  <rect x="672" y="276" width="86" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="715" y="303" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">Decode</tspan></text>
-  <text x="715" y="323" font-size="12" fill="#27272A" text-anchor="middle">500chat</text>
-
-  <text x="42" y="370" font-size="13" fill="#27272A">Slices heavy vision prefills into 256-token tiles and piggybacks memory-bound decodes onto every step.</text>
-
-  <text x="400" y="426" font-size="13" fill="#3F3F46" text-anchor="middle">Disaggregate ViT encoding onto dedicated pools above 20% vision share so text SLAs stay decoupled.</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">The multimodal vision tax: unchunked head-of-line stall vs. chunked prefill</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">4x H100-80GB (70B FP8): T_ITL &lt;= T_ViT * I_sync + T_chunk(256 tok) + T_decode(500 text streams)</text>
+  <rect x="24" y="60" width="752" height="132" fill="#F6F5F3" />
+  <text x="40" y="83" font-size="13.5" fill="#111111" text-anchor="start"><tspan font-weight="600">(a) Unchunked continuous batching: 1 image upload spikes P99 ITL 12x (~70 ms -&gt; &gt;850 ms)</tspan></text>
+  <rect x="40" y="96" width="132" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="106" y="120" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Baseline ITL</tspan></text>
+  <text x="106" y="140" font-size="12" fill="#52525B" text-anchor="middle">~70 ms P99</text>
+  <rect x="182" y="96" width="406" height="58" fill="#F9ECE8" stroke="#111111" stroke-width="1.4" />
+  <text x="385" y="120" font-size="13.5" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">Monolithic image prefill (2,048 ViT patch tokens)</tspan></text>
+  <text x="385" y="140" font-size="12" fill="#111111" text-anchor="middle">&gt;850 ms compute-bound Tensor Core lock across all SMs</text>
+  <rect x="598" y="96" width="162" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" stroke-dasharray="5,3" />
+  <text x="679" y="120" font-size="13" fill="#111111" text-anchor="middle"><tspan font-weight="600">500 text streams</tspan></text>
+  <text x="679" y="140" font-size="12" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">Frozen waiting</tspan></text>
+  <text x="40" y="178" font-size="12.5" fill="#27272A" text-anchor="start">Synchronous ViT + 2,048-tok LLM prefill monopolizes SMs while 500 chat decodes stall ~1 s for 1 token.</text>
+  <rect x="24" y="202" width="752" height="132" fill="#EEF4FA" />
+  <text x="40" y="225" font-size="13.5" fill="#111111" text-anchor="start"><tspan font-weight="600">(b) Async ViT + 8 x 256-tok chunked prefill (max_num_batched_tokens = 1024): &lt;75 ms P99 ITL</tspan></text>
+  <rect x="40" y="240" width="110" height="58" fill="#18181B" stroke="#111111" stroke-width="1.3" />
+  <text x="95" y="264" font-size="12.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">ViT Chunk 1</tspan></text>
+  <text x="95" y="284" font-size="12" fill="#E4E4E7" text-anchor="middle">256 / 2,048</text>
+  <rect x="158" y="240" width="114" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="215" y="264" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">+ Piggyback</tspan></text>
+  <text x="215" y="284" font-size="12" fill="#27272A" text-anchor="middle">500 streams</text>
+  <rect x="280" y="240" width="110" height="58" fill="#18181B" stroke="#111111" stroke-width="1.3" />
+  <text x="335" y="264" font-size="12.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">ViT Chunk 2</tspan></text>
+  <text x="335" y="284" font-size="12" fill="#E4E4E7" text-anchor="middle">256 / 2,048</text>
+  <rect x="398" y="240" width="114" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="455" y="264" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">+ Piggyback</tspan></text>
+  <text x="455" y="284" font-size="12" fill="#27272A" text-anchor="middle">500 streams</text>
+  <rect x="520" y="240" width="116" height="58" fill="#18181B" stroke="#111111" stroke-width="1.3" />
+  <text x="578" y="264" font-size="12.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">Chunks 3..8</tspan></text>
+  <text x="578" y="284" font-size="12" fill="#E4E4E7" text-anchor="middle">6 x 256 left</text>
+  <rect x="644" y="240" width="116" height="58" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="702" y="264" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">756 &lt;= 1,024</tspan></text>
+  <text x="702" y="284" font-size="12" fill="#27272A" text-anchor="middle">step budget</text>
+  <text x="40" y="320" font-size="12.5" fill="#27272A" text-anchor="start">Each step fuses 256 prefill tokens + 500 decode tokens (756 &lt;= 1,024 cap), keeping streaming ITL flat.</text>
+  <rect x="24" y="344" width="752" height="94" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="366" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers - Disaggregation &amp; Chunk-Sizing Traps:</tspan></text>
+  <text x="38" y="387" font-size="12" fill="#111111" text-anchor="start">1. Disaggregate prefill/decode ONLY above &gt;25% visual tokens on 400 Gb/s RDMA (&lt;10% on 12.5 GB/s Eth adds 27-54 ms)</text>
+  <text x="38" y="407" font-size="12" fill="#111111" text-anchor="start">2. Isolate ViT async on 4-12 tile VLMs (stops 120-300 ms SM locks); skip 512-tok chunks on batch OCR (+20%-35% pages/s)</text>
 </svg>

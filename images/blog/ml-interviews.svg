@@ -1,54 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">End-to-end production ML system design loop (avoiding interview anti-patterns)</tspan></text>
-
-  <rect x="32" y="68" width="220" height="106" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-  <text x="142" y="98" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">1. Business -&gt; ML frame</tspan></text>
-  <text x="142" y="124" font-size="12.5" fill="#27272A" text-anchor="middle">Align proxy training loss</text>
-  <text x="142" y="144" font-size="12.5" fill="#52525B" text-anchor="middle">with product retention &amp; cost</text>
-
-  <line x1="252" y1="121" x2="288" y2="121" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
-
-  <rect x="290" y="68" width="220" height="106" fill="#F6F5F3" stroke="#111111" stroke-width="1.5" />
-  <text x="400" y="98" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">2. Data &amp; leakage audit</tspan></text>
-  <text x="400" y="124" font-size="12.5" fill="#9A3412" text-anchor="middle">Point-in-time feature joins,</text>
-  <text x="400" y="144" font-size="12.5" fill="#27272A" text-anchor="middle">class skew &amp; selection bias</text>
-
-  <line x1="510" y1="121" x2="546" y2="121" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
-
-  <rect x="548" y="68" width="220" height="106" fill="#FFFFFF" stroke="#111111" stroke-width="1.5" />
-  <text x="658" y="98" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">3. Tiered modeling</tspan></text>
-  <text x="658" y="124" font-size="12.5" fill="#27272A" text-anchor="middle">Logistic / GBDT baseline</text>
-  <text x="658" y="144" font-size="12.5" fill="#52525B" text-anchor="middle">before deep / LLM towers</text>
-
-  <path d="M 658 174 L 658 228" fill="none" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
-
-  <rect x="434" y="230" width="334" height="114" fill="#18181B" stroke="#111111" stroke-width="1.5" />
-  <text x="601" y="262" font-size="14.5" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">4. Production serving physics</tspan></text>
-  <text x="601" y="288" font-size="13" fill="#E4E4E7" text-anchor="middle">Size QPS, p99 latency budget, feature</text>
-  <text x="601" y="310" font-size="13" fill="#FFFFFF" text-anchor="middle">freshness, cache hit rate &amp; safe fallback</text>
-
-  <line x1="434" y1="287" x2="374" y2="287" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
-
-  <rect x="32" y="230" width="340" height="114" fill="#EEF4FA" stroke="#111111" stroke-width="1.5" />
-  <text x="202" y="262" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">5. Online A/B &amp; drift feedback</tspan></text>
-  <text x="202" y="288" font-size="13" fill="#27272A" text-anchor="middle">Bridge offline AUC/NDCG to online</text>
-  <text x="202" y="310" font-size="13" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">guardrails, IPS debiasing &amp; retraining</tspan></text>
-
-  <line x1="142" y1="230" x2="142" y2="176" stroke="#111111" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr)" />
-
-  <text x="400" y="408" font-size="13" fill="#3F3F46" text-anchor="middle">Jumping straight to transformer blocks before scoping data leakage, baselines, and p99 latency is the #1 Staff+ fail mode.</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Staff+ ML system design loop vs. negative foundation-model crossovers</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">Net Value: Delta_V = R * (rho * Delta_M * v - (c * tau) / (B * eta)) - lambda * Pr(L &gt; T)</text>
+  <rect x="24" y="62" width="228" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="138" y="86" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">1. Business-to-ML frame</tspan></text>
+  <text x="138" y="108" font-size="12.5" fill="#27272A" text-anchor="middle">Tie proxy loss to retention,</text>
+  <text x="138" y="128" font-size="12.5" fill="#52525B" text-anchor="middle">margin &amp; P99 SLA budget</text>
+  <line x1="252" y1="108" x2="284" y2="108" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="286" y="62" width="228" height="92" fill="#F6F5F3" stroke="#111111" stroke-width="1.4" />
+  <text x="400" y="86" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">2. Data &amp; leakage audit</tspan></text>
+  <text x="400" y="108" font-size="12.5" fill="#9A3412" text-anchor="middle">Point-in-time feature joins,</text>
+  <text x="400" y="128" font-size="12.5" fill="#27272A" text-anchor="middle">position &amp; selection bias</text>
+  <line x1="514" y1="108" x2="546" y2="108" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="548" y="62" width="228" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="662" y="86" font-size="13.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">3. Tiered baseline ladder</tspan></text>
+  <text x="662" y="108" font-size="12.5" fill="#27272A" text-anchor="middle">GBDT / Two-Tower baseline</text>
+  <text x="662" y="128" font-size="12.5" fill="#52525B" text-anchor="middle">before 7B-70B LLM towers</text>
+  <line x1="662" y1="154" x2="662" y2="184" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="424" y="186" width="352" height="94" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="600" y="212" font-size="14" fill="#FFFFFF" text-anchor="middle"><tspan font-weight="600">4. Production serving physics</tspan></text>
+  <text x="600" y="236" font-size="12.5" fill="#E4E4E7" text-anchor="middle">Size QPS, P99 latency (&lt;12-50 ms), KV/feature</text>
+  <text x="600" y="256" font-size="12.5" fill="#FFFFFF" text-anchor="middle">hydration, 15 ms SLM gate &amp; fail-open cache</text>
+  <line x1="424" y1="233" x2="380" y2="233" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="24" y="186" width="354" height="94" fill="#EEF4FA" stroke="#111111" stroke-width="1.4" />
+  <text x="201" y="212" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">5. Debiased evals &amp; online A/B</tspan></text>
+  <text x="201" y="236" font-size="12.5" fill="#27272A" text-anchor="middle">Pair NDCG with IPS/SNIPS debiasing,</text>
+  <text x="201" y="256" font-size="12.5" fill="#1b76d2" text-anchor="middle"><tspan font-weight="600">slate diversity &amp; online guardrail metrics</tspan></text>
+  <line x1="138" y1="186" x2="138" y2="156" stroke="#111111" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#arr)" />
+  <rect x="24" y="296" width="752" height="96" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="318" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">When NOT to propose heavy foundation models (Delta_V &lt;= 0 crossover regimes):</tspan></text>
+  <text x="38" y="339" font-size="12" fill="#111111" text-anchor="start">1. &gt;100K QPS / &lt;50 ms: Two-Tower + GBDT (&gt;25x cheaper)</text>
+  <text x="408" y="339" font-size="12" fill="#111111" text-anchor="start">2. &lt;50K tabular rows: GBDT (&lt;2 ms CPU, +4%-7% PR-AUC)</text>
+  <text x="38" y="359" font-size="12" fill="#111111" text-anchor="start">3. &gt;10% daily SKU churn: async offline LLM (0 ms live)</text>
+  <text x="408" y="359" font-size="12" fill="#111111" text-anchor="start">4. Multi-hop (0.90^5 = 59.0%): 15 ms SLM (&gt;85% tok cut)</text>
+  <text x="400" y="422" font-size="12.5" fill="#3F3F46" text-anchor="middle">Across 500+ Staff/Principal loops, jumping to transformers before leakage, baselines, and P99 math is the #1 fail mode.</text>
 </svg>

@@ -3,13 +3,14 @@ layout: default
 title: "GPU Roofline, Prefix-Cache & Agent Gross-Margin Simulator"
 description: "Interactive hardware roofline and unit-economics simulator across H100, H200, B200, and L40S GPUs: model Ops/Byte bottlenecks, Batch-60 W4A16-to-FP8 crossovers, KV-cache OOM limits, Copy-on-Write prefix caching, and 15ms SLM query routing."
 permalink: /labs/gpu-roofline-margin-calculator/
-last_modified_at: 2026-12-26
+mathjax: true
+last_modified_at: 2026-12-31
 keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin calculator", "W4A16 vs FP8 batch-64 crossover", "KV prefix-cache COGS simulator", "15ms SLM agent routing unit economics"]
 ---
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/labs/labs.css">
 
-<div class="labs-page" id="grcLabRoot">
+<div class="labs-page tex2jax_ignore" id="grcLabRoot">
   <nav class="dataset-breadcrumb" aria-label="Breadcrumb">
     <a href="{{ site.baseurl }}/">Home</a>
     <span aria-hidden="true">/</span>
@@ -22,11 +23,12 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">GPU Roofline, Prefix-Cache &amp; Agent Gross-Margin Simulator</h1>
-        <p class="labs-lead">Connect low-level GPU silicon physics directly to AI product gross margins. Step through the 4-part walkthrough below - from HBM bandwidth starvation on 70B decode to why viral "Spotify-Wrapped / Roast-My-Letterboxd" weekend agent launches burn negative gross margins unless backed by Copy-on-Write prefix caching and a 15 ms SLM complexity router.</p>
+        <p class="labs-lead">Connect low-level GPU silicon physics directly to AI SaaS seat margins. Step through the 4-part walkthrough below - from HBM bandwidth starvation on 70B decode to why power-user multi-hop enterprise agent seats ($40/mo subscription ceiling) invert into -177% gross margins unless backed by Copy-on-Write prefix caching and a 15 ms SLM complexity router - or drop your own API / LiteLLM usage JSONL locally in your browser.</p>
         <div class="labs-actions-row">
           <button type="button" class="btn-solid" id="grcShareBtn">Share Preset or Record Clip</button>
+          <button type="button" class="btn-outline" id="grcJumpUploadBtn">Audit Usage JSONL / CSV</button>
           <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-outline">10M-QPS Serving Lab</a>
-          <a href="{{ site.baseurl }}/collaborate/#advisory" class="btn-outline" data-collab-track="grc_hero_advisory">Inference &amp; VC Margin Advisory</a>
+          <a href="{{ site.baseurl }}/collaborate/#advisory" class="btn-outline" data-collab-track="grc_hero_advisory">Inference &amp; Margin Advisory</a>
           <a href="{{ site.baseurl }}/labs/llm-judge-bias-auditor/" class="btn-outline">Next Lab: LLM-Judge Auditor</a>
         </div>
       </div>
@@ -71,9 +73,9 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
       </button>
 
       <button type="button" class="lab-tour-btn" id="grcStep3" data-step="3" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 3: Viral Launch Burn</span>
-        <span class="lab-tour-title">"Wrapped" 5-Hop Loop (-177%)</span>
-        <span class="lab-tour-desc">Unrouted 5-step agent over 11K+ contexts forces 4x H100 and burns $49.86 / 1K vs. $18 ceiling.</span>
+        <span class="lab-tour-step-tag">Step 3: Power-Seat Burn</span>
+        <span class="lab-tour-title">5-Hop Power Seat (-177%)</span>
+        <span class="lab-tour-desc">Unrouted 5-step agent at 101 runs/day ($40/mo seat) burns $110.80/mo ($49.86 / 1K vs. $18 cap).</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="grcStep4" data-step="4" aria-pressed="false">
@@ -94,6 +96,20 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
       <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="grcQuickFixBtn">Apply Full Production Stack (+90% Margin)</button>
     </div>
   </div>
+
+  <!-- Client-Side Zero-Egress API / LiteLLM Usage-Log Dropzone -->
+  <section class="lab-byod-card" id="grcDropzone" aria-label="Local API or LiteLLM Usage Log Upload">
+    <div class="lab-byod-copy">
+      <span class="lab-byod-title" id="grcUploadTitle">Audit your own API, LiteLLM, or vLLM token logs (100% local in-browser computation)</span>
+      <p class="lab-byod-sub" id="grcUploadStatus">Drop a <code>.jsonl</code> or <code>.csv</code> with <code>input_tokens</code> (or <code>prompt_tokens</code>), <code>cache_read_input_tokens</code>, <code>output_tokens</code>, and optional <code>hops</code> or <code>workflow_id</code>. Zero bytes leave your browser.</p>
+    </div>
+    <div class="lab-byod-actions">
+      <input type="file" id="grcFileInput" class="visually-hidden" accept=".jsonl,.json,.csv,.tsv">
+      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="grcBrowseFileBtn">Choose JSONL / CSV</button>
+      <button type="button" class="lab-chip-btn" id="grcDownloadTemplateBtn">Download Sample JSONL</button>
+      <button type="button" class="lab-chip-btn" id="grcResetBuiltinBtn" hidden>Reset Preset</button>
+    </div>
+  </section>
 
   <!-- 4-Column Editorial Telemetry Strip -->
   <dl class="dataset-stats-strip" aria-live="polite">
@@ -241,6 +257,24 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
         <input type="range" id="grcRouterRange" class="lab-range" min="0" max="90" step="5" value="0" aria-valuetext="0 percent SLM routing">
       </div>
     </div>
+
+    <div class="lab-controls-grid-row2">
+      <div class="lab-field">
+        <label class="lab-label" for="grcSeatRange">
+          <span>SaaS subscription seat price</span>
+          <span class="lab-label-accent" id="grcSeatVal">$40 / mo</span>
+        </label>
+        <input type="range" id="grcSeatRange" class="lab-range" min="20" max="200" step="5" value="40" aria-valuetext="40 dollars per month">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcTasksDayRange">
+          <span>Power-user workflows / workday (22 d/mo)</span>
+          <span class="lab-label-accent" id="grcTasksDayVal">101 / day (2,222 / mo)</span>
+        </label>
+        <input type="range" id="grcTasksDayRange" class="lab-range" min="10" max="150" step="1" value="101" aria-valuetext="101 workflows per workday">
+      </div>
+    </div>
   </section>
 
   <!-- Detailed Silicon & Cluster Sizing Readout -->
@@ -263,7 +297,7 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
     </article>
     <article class="lab-takeaway-card">
       <h3>Multi-Hop Loops Multiply Prefill Quadratically</h3>
-      <p>A viral 5-step consumer or enterprise agent appending tool JSON on every hop re-reads growing histories 5 times. Ordering immutable tool schemas first unlocks 70%-85% Copy-on-Write prefix-cache hits.</p>
+      <p>A 5-step enterprise copilot appending tool JSON on every hop re-reads growing histories 5 times. Ordering immutable tool schemas first unlocks 70%-85% Copy-on-Write prefix-cache hits and clears the 21.7% cache write-fee breakeven.</p>
     </article>
     <article class="lab-takeaway-card">
       <h3>Gate Autonomy Behind a 15ms SLM</h3>
@@ -271,13 +305,70 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
     </article>
   </div>
 
-  <section class="lab-editorial-callout" aria-label="Unit Economics Advisory and Technical Diligence">
+  <details class="lab-ref-drawer">
+    <summary class="lab-ref-summary">Governing Roofline &amp; Unit-Economics Equations + Negative Crossover Matrix ("When NOT to Use")</summary>
+    <div class="lab-ref-body tex2jax_process">
+      <div class="lab-eq-grid">
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">Silicon Operational Intensity &amp; Multi-Hop Quadratic Prefill</span>
+          <div class="lab-eq-math">$$I(B) = \frac{2 B P_{\text{act}} + 4 B L_{\text{ctx}} d L}{P_{\text{read}} b_w + B_{\text{eff}} L_{\text{ctx}} b_{kv}}, \quad T_{\text{prefill}}(H) = \sum_{h=1}^{H} \bigl((1 - \eta_{\text{cache}}) L_0 + (h - 1)\Delta L_{\text{tool}}\bigr)$$</div>
+          <p class="lab-eq-note">For MoE architectures, \(P_{\text{read}}(B)\) grows with expert-union activation \(1 - (1 - p_e)^B\), pushing multi-user MoE batches toward expert-weight HBM limits faster than active-FLOP estimates predict.</p>
+        </div>
+        <div class="lab-eq-item">
+          <span class="lab-eq-title">SaaS Power-Seat Margin &amp; 21.7% Cache Write-Fee Cliff</span>
+          <div class="lab-eq-math">$$\text{GM}_{\text{seat}} = 1 - \frac{22 \cdot N_{\text{day}} \cdot C_{\text{task}}}{P_{\text{seat}}}, \quad \eta_{\text{breakeven}} = \frac{c_{\text{write}} - 1}{c_{\text{write}} - c_{\text{read}}} = \frac{1.25 - 1.00}{1.25 - 0.10} = 21.7\%$$</div>
+          <p class="lab-eq-note">On commercial APIs charging 1.25x for cache writes and 0.10x for cache reads, enabling ephemeral prompt caching on mutating prefixes with &lt;21.7% reuse increases total token COGS.</p>
+        </div>
+      </div>
+      <h3 class="lab-table-heading">Negative Crossover Matrix: Silicon Precision, Prefix Caching &amp; Routing</h3>
+      <div class="lab-table-wrap" tabindex="0" role="region" aria-label="GPU roofline and margin negative crossover matrix">
+        <table class="lab-crossover-table">
+          <thead>
+            <tr>
+              <th scope="col">Lever</th>
+              <th scope="col">Winning Regime</th>
+              <th scope="col">Negative Crossover ("When NOT to Use")</th>
+              <th scope="col">Architectural Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">W4A16 Weight-Only INT4</th>
+              <td data-label="Winning Regime">Memory-bound low concurrency (Batch &lt; 55 on Hopper) or fitting 70B on a single 48-80 GB GPU.</td>
+              <td data-label="Negative Crossover">High-concurrency continuous batching (Batch &ge; 55-64 on H100/H200/B200): SRAM INT4 unpacking caps throughput below native FP8.</td>
+              <td data-label="Mitigation">Serve high-QPS Hopper/Blackwell tiers in native W8A8 FP8 + FP8 KV.</td>
+            </tr>
+            <tr>
+              <th scope="row">Prompt Prefix Caching</th>
+              <td data-label="Winning Regime">Canonical tool-first prompts with &ge;50% multi-turn or fleet-wide prefix stability.</td>
+              <td data-label="Negative Crossover">Dynamic timestamps/UUIDs at token 0 or single-shot ephemeral prefixes with &lt;21.7% hit rate (1.25x write surcharge loses money on APIs and thrashing evicts hot vLLM pages).</td>
+              <td data-label="Mitigation">Freeze system + MCP tool schemas in blocks <code>0..K</code> and append dynamic state strictly at the tail.</td>
+            </tr>
+            <tr>
+              <th scope="row">235B Sparse MoE vs. 70B Dense</th>
+              <td data-label="Winning Regime">Low-batch reasoning or large multi-node EP clusters with high KV compression (MLA).</td>
+              <td data-label="Negative Crossover">Moderate-batch single-node serving (Batch 24-64) where coupon-collector expert union touches ~100% of total MoE weights per step, erasing active-parameter bandwidth savings.</td>
+              <td data-label="Mitigation">Size VRAM and HBM bandwidth for total expert-union bytes read at target P95 batch size.</td>
+            </tr>
+            <tr>
+              <th scope="row">Flat Unlimited Seat Pricing</th>
+              <td data-label="Winning Regime">1-hop RAG or 80% SLM-routed copilots where P90 seat COGS stays &le;20% of seat price.</td>
+              <td data-label="Negative Crossover">Unrouted 4-6 hop coding/research agents where top-decile power seats (&gt;80 runs/day) burn \$90-\$150/mo on a \$40/mo plan.</td>
+              <td data-label="Mitigation">Gate frontier hops behind a 15 ms SLM router and align enterprise tiers to verified outcome/compute pools.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <section class="lab-editorial-callout" aria-label="Unit Economics Advisory and Architecture Reviews">
     <div class="lab-editorial-callout-copy">
       <h3>Auditing AI Inference Margins or Scaling Multi-GPU Serving?</h3>
-      <p>Through Afterdays, I partner with engineering leaders and venture funds on <a href="{{ site.baseurl }}/collaborate/#advisory" data-collab-track="grc_lab_advisory"><b>GPU unit-economics advisory and pre-term-sheet VC technical due diligence</b></a>, plus <a href="{{ site.baseurl }}/collaborate/#media-kit" data-collab-track="grc_lab_gtm"><b>reproducible inference benchmarks</b></a>.</p>
+      <p>Through Afterdays, I partner with engineering teams and portfolio companies on <a href="{{ site.baseurl }}/collaborate/#advisory" data-collab-track="grc_lab_advisory"><b>GPU unit-economics diagnostics, virtual team intensives, and post-investment portfolio architecture bootcamps</b></a>, plus <a href="{{ site.baseurl }}/collaborate/#media-kit" data-collab-track="grc_lab_gtm"><b>reproducible inference benchmarks</b></a>.</p>
     </div>
     <div class="lab-card-actions">
-      <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=lab_gpu_roofline" target="_blank" rel="noopener" class="btn-solid" data-collab-track="grc_lab_tally">Book Architecture / Diligence Review ↗</a>
+      <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=lab_gpu_roofline" target="_blank" rel="noopener" class="btn-solid" data-collab-track="grc_lab_tally">Book Architecture Review ↗</a>
       <a href="{{ site.substack_url | default: 'https://byafterdays.substack.com' }}?utm_source=website&amp;utm_medium=grc_lab" target="_blank" rel="noopener" class="btn-outline" data-collab-track="grc_lab_substack">Get 3-Page Reference PDF ↗</a>
     </div>
   </section>

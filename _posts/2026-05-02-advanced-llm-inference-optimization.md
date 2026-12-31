@@ -7,19 +7,19 @@ mathjax: true
 summary: "How Tensor Parallelism vs. Pipeline Parallelism micro-batches, Grouped-Query Attention, and serving engines (vLLM, TensorRT-LLM, Triton) resolve the GPU Memory Wall."
 image: "/images/blog/advanced-llm-inference.svg"
 show_hero: true
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-31
 keywords: ["Tensor Parallelism vs Pipeline Parallelism", "vLLM vs TensorRT-LLM vs Triton", "NVLink multi-GPU LLM serving", "Udacity LLM inference optimization", "production GPU cluster sizing"]
 ---
 
-Open-weight foundation models such as Llama-3 and Qwen have inverted the engineering bottleneck of enterprise AI. Fine-tuning a strong 70B checkpoint now takes days and a few thousand dollars; serving that same checkpoint at sub-second P99 latency across thousands of concurrent users can burn tens of thousands of dollars per month in underutilized silicon.
+Fine-tuning an open-weight 70B model now takes under 48 hours and a few thousand dollars of burst compute; serving that same checkpoint at sub-second P99 latency across thousands of concurrent users routinely burns \$15,000-\$18,000 per month *per `8x H100` node* while GPU compute cores sit over 80% idle.
 
 In my Udacity course, *Advanced LLM Inference Optimization Techniques*, I trace production serving from the hardware memory bus up through distributed sharding and runtime orchestration. Because autoregressive token generation is bounded by **High Bandwidth Memory (HBM) transfers** rather than compute FLOPs, scaling a multi-GPU cluster cleanly requires co-designing three distinct layers: **model parallelism**, **attention parameterization**, and **specialized serving engines**.
 
 ## Why Single-GPU Serving Hits the Memory Wall
 
-During autoregressive decoding, generating one output token requires streaming the model's entire weight matrix from HBM into on-chip compute cores. For a 70B model in FP16, that means reading ~140 GB of data across the memory bus for *every single token emitted*. Not only does 140 GB exceed a single 80 GB H100's physical VRAM capacity before a single user prompt arrives, but running on one GPU caps aggregate memory bandwidth at 3.35 TB/s - leaving Tensor Cores ~80% idle while waiting on weights.
+During autoregressive decoding, generating one output token requires streaming the model's entire weight matrix from HBM into on-chip compute cores. For a 70B model, that means reading ~140 GB in `FP16` (or ~70 GB in `FP8`) across the memory bus for *every single token emitted*. An unquantized `FP16` checkpoint exceeds a single 80 GB H100 SXM's physical VRAM capacity before a single prompt arrives, and even in `FP8` one GPU caps memory bandwidth at 3.35 TB/s against 989 TFLOPS (`FP16`) / 1,979 TFLOPS (`FP8`) of dense compute - a ~295 FLOPs/byte roofline ridge point that leaves Tensor Cores 80%-99% idle across typical live decode batch sizes (`B = 1-64`).
 
-Breaking past both VRAM capacity and single-chip bandwidth limits forces you to shard inference across multiple GPUs, where interconnect topology dictates which parallelism scheme wins.
+Breaking past both single-GPU VRAM capacity and the 3.35 TB/s HBM ceiling requires sharding inference across multiple GPUs, where interconnect topology dictates which parallelism scheme wins.
 
 ## Sharding Models Across GPUs: Tensor vs. Pipeline Parallelism
 
@@ -29,7 +29,11 @@ When a model outgrows one accelerator (or requires higher aggregate HBM bandwidt
 
 **Tensor Parallelism (TP)** splits individual linear weight matrices column-wise and row-wise across $p$ GPUs so every device computes a partial shard of each Transformer layer simultaneously. By pooling the HBM bandwidth of 4 or 8 GPUs on a single decode step, TP directly reduces per-token latency.
 
-The constraint is communication: combining partial matrix products requires synchronous **`all-reduce` collective operations twice per Transformer layer** (once after self-attention and once after the MLP block - 160 `all-reduce` syncs per token on an 80-layer 70B model). TP therefore scales cleanly **only within a single node connected by high-speed NVLink** (~900 GB/s bidirectional on H100 NVSwitch). Stretching TP across nodes over slower Ethernet or PCIe causes communication wait time to erase the bandwidth speedup.
+The constraint is communication: combining partial matrix products requires synchronous **`all-reduce` collective operations twice per Transformer layer** (once after self-attention and once after the MLP block - 160 `all-reduce` syncs per token on an 80-layer 70B model):
+
+<div>$$T_{\text{decode}}(p) = \frac{M_{\text{weights}} + B \cdot S \cdot M_{\text{KV}}}{p \cdot \text{BW}_{\text{HBM}}} + 2L \left( \alpha_{\text{link}} + 2 \cdot \frac{p - 1}{p} \cdot \frac{B \cdot d_{\text{model}} \cdot b_{\text{act}}}{\text{BW}_{\text{link}}} \right)$$</div>
+
+Inside a single NVSwitch node (`alpha_link ~ 5 us`, `BW_link ~ 450 GB/s` unidirectional), 160 collectives add under 1.5 ms/token; across standard cloud Ethernet (`alpha_link ~ 80 us`, `BW_link ~ 12.5 GB/s`), barrier stalls alone add 13+ ms/token and erase the pooled HBM speedup. TP therefore scales cleanly **only within a single node connected by high-speed NVLink** (~900 GB/s bidirectional on H100 NVSwitch).
 
 ### 2. Pipeline Parallelism (Inter-Layer Sharding for Cross-Node Scale)
 
@@ -46,8 +50,8 @@ With $p = 4$ stages and $m = 1$ (no micro-batching), 75% of cluster time sits id
 Sharding weights solves static capacity, yet dynamic KV-cache state and Python runtime overhead quickly dominate once concurrency rises. Two final layers complete a production stack:
 
 *   **Grouped-Query Attention (GQA):** Standard Multi-Head Attention caches a separate Key and Value vector per Query head. By sharing one KV pair across groups of 4 to 8 Query heads, GQA compresses KV-cache VRAM and decode memory traffic by $4\times$ to $8\times$ with minimal accuracy loss, unlocking larger concurrent batch sizes and longer context windows on identical GPUs.
-*   **vLLM (Dynamic Open-Source Serving):** Pioneers **PagedAttention** virtual block tables, Copy-on-Write prefix sharing, continuous batching, and chunked prefill - making it the fastest path to high utilization for multi-tenant, rapidly iterating LLM workloads.
-*   **TensorRT-LLM (Static Compiled Kernel Performance):** NVIDIA's C++/TensorRT compiler fuses layers, optimizes FP8/INT4 GEMM kernels, and builds a static execution plan tailored to your exact GPU SKU (e.g., H100 SXM vs. L40S), typically squeezing out the lowest tail latency when model architectures are stable and pinned to NVIDIA silicon.
+*   **vLLM and SGLang (Dynamic Open-Source Serving):** Combine **PagedAttention** virtual block tables, Copy-on-Write / **RadixAttention** prefix trees, zero-overhead continuous batching, and chunked prefill - making them the fastest path to high utilization for multi-tenant, rapidly iterating LLM workloads.
+*   **TensorRT-LLM (Static Compiled Kernel Performance):** NVIDIA's C++/TensorRT compiler fuses layers, optimizes `FP8` and `INT4` (`W4A16`) GEMM kernels, and builds a static execution plan tailored to the target GPU SKU (e.g., H100 SXM vs. B200 vs. L40S), squeezing out the lowest tail latency when model architectures are stable and pinned to NVIDIA silicon.
 *   **Triton Inference Server (Fleet Orchestration):** Sits above vLLM or TensorRT-LLM backends to manage multi-model routing, ensemble pipelines (e.g., embedding encoder -> retriever -> reranker -> LLM), dynamic batching, and standardized health telemetry.
 
 <div tabindex="0" role="region" aria-labelledby="llm-opt-table-caption" class="table-wrapper">
@@ -65,7 +69,7 @@ Sharding weights solves static capacity, yet dynamic KV-cache state and Python r
       <tr>
         <th scope="row">Tensor Parallelism (TP)</th>
         <td>Single-GPU VRAM and per-token latency</td>
-        <td>2x all-reduce/layer; degrades across nodes without NVLink</td>
+        <td>2L all-reduce syncs/token (160 on 70B); stalls off-NVLink (&lt; 900 GB/s)</td>
         <td>Latency-sensitive 70B+ serving inside an 8-GPU NVLink node</td>
       </tr>
       <tr>
@@ -81,10 +85,10 @@ Sharding weights solves static capacity, yet dynamic KV-cache state and Python r
         <td>High-concurrency RAG and 32K+ context serving</td>
       </tr>
       <tr>
-        <th scope="row">vLLM (PagedAttention)</th>
+        <th scope="row">vLLM / SGLang (Paged + Radix KV)</th>
         <td>50%+ KV-cache fragmentation and static batching</td>
-        <td>Slightly higher kernel overhead than static TRT plans</td>
-        <td>Fast-moving multi-tenant fleets and mixed prompt workloads</td>
+        <td>Slightly higher Python/kernel overhead than static TRT plans</td>
+        <td>Fast-moving multi-tenant fleets and prefix-heavy workloads</td>
       </tr>
       <tr>
         <th scope="row">TensorRT-LLM + Triton</th>
@@ -96,6 +100,17 @@ Sharding weights solves static capacity, yet dynamic KV-cache state and Python r
   </table>
 </div>
 
+## When NOT to Shard Across GPUs: Negative Crossover &amp; Decision Matrix
+
+Distributed sharding and ahead-of-time engine compilation pay off only after single-GPU memory capacity or HBM bandwidth saturates. Applying multi-GPU Tensor Parallelism to checkpoints that already fit on one accelerator in `FP8`, stretching synchronous `all-reduce` collectives across non-NVLink Ethernet, or enabling Pipeline Parallelism under low live concurrency introduces collective barriers and pipeline bubbles that degrade throughput per dollar - trade-offs quantifiable across hardware SKUs in the [GPU Roofline and Margin Calculator](/labs/gpu-roofline-margin-calculator/).
+
+| Operating Regime | Fragile Default | Production Architecture | Measured Latency / Cost Impact |
+| :--- | :--- | :--- | :--- |
+| Checkpoint + KV fit on 1 GPU in `FP8` (8B-32B on 80 GB H100, or 70B `FP8` on 141 GB H200) with P99 ITL &gt; 35 ms | `TP = 4` intra-node sharding across 4 GPUs | 4 independent `TP = 1` data-parallel replicas behind KV-aware routing | Eliminates 160 `all-reduce` syncs/token; +25%-35% higher tokens/sec/\$ |
+| Multi-node 70B-405B deployment over cloud Ethernet or PCIe (`12.5-25 GB/s`, no NVLink / RDMA) | Cross-node Tensor Parallelism (`TP = 8` or `16` across hosts) | Intra-node `TP <= 8` on NVLink + cross-node `PP` (`m >= 16`) or single-node `W4A16` | Avoids 13-25 ms/token TCP collective stalls; 2.8x-4.0x lower P99 decode latency |
+| Low-concurrency serving (`B = 1-4` active streams) on giant checkpoints | 4-stage Pipeline Parallelism (`PP = 4`) without micro-batch saturation | Single-node `TP = 8` in `FP8` / `W4A16` (`m = 1` leaves 75% bubble waste on `PP = 4`) | Reclaims 50%-75% bubble-idled GPU time; ~2x faster single-stream decode |
+| Rapidly iterating multi-LoRA fleets or weekly fine-tune rollouts | Static ahead-of-time TensorRT-LLM engine compiles per SKU | vLLM or SGLang with dynamic `FP8` PagedAttention / RadixAttention | Cuts 25-45 min AOT build cycles to 0 min hot-swap for &lt; 8% latency delta |
+
 ## Conclusion and Architectural Trade-offs
 
-Production LLM serving is a co-design problem across model architecture, interconnect topology, and runtime scheduling. Default to the simplest topology that clears your SLA: keep **Tensor Parallelism strictly within a single NVLink node** (`TP = 2, 4, or 8`), introduce **Pipeline Parallelism only when a checkpoint genuinely exceeds one node's aggregate VRAM**, choose **GQA-native models** (see the [KV-cache byte math breakdown](/kv-cache-silent-killer/)) from Day 1, and start on **vLLM** for operational velocity - graduating hot, stable model endpoints to **TensorRT-LLM** only once [GPU roofline profiling](/gpu-profiling-inference-architect/) confirms kernel overhead is your dominant latency contributor. You can benchmark these exact trade-offs interactively in the [GPU roofline and margin calculator](/labs/gpu-roofline-margin-calculator/) and across the [News Category Dataset](/datasets/news-category-dataset/) powering my Udacity capstone.
+Production LLM serving is a co-design problem across model architecture, interconnect topology, and runtime scheduling. Default to the simplest topology that clears the target Service-Level Agreement (SLA): keep **Tensor Parallelism strictly within a single NVLink node** (`TP = 2, 4, or 8`), introduce **Pipeline Parallelism only when a checkpoint exceeds one node's aggregate `FP8` VRAM**, choose **GQA-native models** (see the [KV-cache byte math breakdown](/kv-cache-silent-killer/)) from Day 1, and start on **vLLM or SGLang** for operational velocity - graduating stable, latency-pinned endpoints to **TensorRT-LLM** only once [GPU roofline profiling](/gpu-profiling-inference-architect/) confirms CUDA kernel overhead exceeds 15% of step latency. Interactive roofline, batch-size, and GPU margin trade-offs can be stress-tested directly in the [GPU Roofline and Margin Calculator](/labs/gpu-roofline-margin-calculator/).

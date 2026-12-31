@@ -21,7 +21,8 @@
     dense8b: { name: '8B Dense GQA-8', totalParamsB: 8.0, activeParamsB: 8.0, isMoe: false, kvFp16Kb: 131, layers: 32, dModel: 4096, outToks: 220 }
   };
 
-  var SAAS_REVENUE_PER_1K_USD = 18.00;
+  var DEFAULT_SEAT_USD = 40;
+  var DEFAULT_TASKS_PER_DAY = 101; // 101/workday * 22 workdays = 2,222 tasks/mo -> $18.00 / 1K tasks at $40/mo seat
   var SLM_FAST_PATH_PER_1K_USD = 0.24;
   var ONLINE_DUTY_UTILIZATION = 0.42; // Realistic p99 SLA burst headroom factor on production GPU fleets
 
@@ -36,6 +37,14 @@
     narrativeText: document.getElementById('grcNarrativeText'),
     narrativeActionWrap: document.getElementById('grcNarrativeActionWrap'),
     quickFixBtn: document.getElementById('grcQuickFixBtn'),
+    jumpUploadBtn: document.getElementById('grcJumpUploadBtn'),
+    dropzone: document.getElementById('grcDropzone'),
+    uploadTitle: document.getElementById('grcUploadTitle'),
+    uploadStatus: document.getElementById('grcUploadStatus'),
+    fileInput: document.getElementById('grcFileInput'),
+    browseFileBtn: document.getElementById('grcBrowseFileBtn'),
+    downloadTemplateBtn: document.getElementById('grcDownloadTemplateBtn'),
+    resetBuiltinBtn: document.getElementById('grcResetBuiltinBtn'),
     metricIntensity: document.getElementById('grcMetricIntensity'),
     metricRegime: document.getElementById('grcMetricRegime'),
     metricStep: document.getElementById('grcMetricStep'),
@@ -63,6 +72,10 @@
     cacheVal: document.getElementById('grcCacheVal'),
     routerRange: document.getElementById('grcRouterRange'),
     routerVal: document.getElementById('grcRouterVal'),
+    seatRange: document.getElementById('grcSeatRange'),
+    seatVal: document.getElementById('grcSeatVal'),
+    tasksDayRange: document.getElementById('grcTasksDayRange'),
+    tasksDayVal: document.getElementById('grcTasksDayVal'),
     inspectorTitle: document.getElementById('grcInspectorTitle'),
     inspectorSub: document.getElementById('grcInspectorSub'),
     inspectorBox: document.getElementById('grcInspectorBox'),
@@ -89,9 +102,21 @@
     hops: 1,
     cachePct: 0,
     routerPct: 0,
+    seatUsd: DEFAULT_SEAT_USD,
+    tasksPerDay: DEFAULT_TASKS_PER_DAY,
+    customOutToks: null,
+    uploadedLabel: '',
     activeStep: 1,
     calc: null
   };
+
+  function getMonthlyTasks() {
+    return Math.max(1, state.tasksPerDay * 22);
+  }
+
+  function getRevenuePer1K() {
+    return Math.round(((state.seatUsd / getMonthlyTasks()) * 1000) * 100) / 100;
+  }
 
   function syncRangeVars(el, text) {
     if (!el) return;
@@ -212,7 +237,8 @@
     for (var h = 1; h <= hops; h++) {
       totalPrefillToks += uncachedBasePrefix + (h - 1) * 1050;
     }
-    var totalDecodeToks = hops * mod.outToks;
+    var outPerHop = state.customOutToks || mod.outToks;
+    var totalDecodeToks = hops * outPerHop;
 
     var decodeCostPerTok = effectiveNodeCostPerSec / Math.max(1, pt.tokPerSec);
     var prefillThroughputTokSec = (pt.effPeakTflops * 1e12 * 0.56) / (2 * mod.activeParamsB * 1e9);
@@ -223,11 +249,13 @@
 
     var slmShare = routerPct / 100;
     var blendedPer1K = slmShare * SLM_FAST_PATH_PER_1K_USD + (1 - slmShare) * heavyPer1K;
+    var revCap = getRevenuePer1K();
     return {
       point: pt,
       heavyPer1K: heavyPer1K,
       blendedPer1K: blendedPer1K,
-      grossMarginPct: ((SAAS_REVENUE_PER_1K_USD - blendedPer1K) / SAAS_REVENUE_PER_1K_USD) * 100
+      seatMonthlyCogsUsd: (blendedPer1K / 1000) * getMonthlyTasks(),
+      grossMarginPct: ((revCap - blendedPer1K) / Math.max(0.01, revCap)) * 100
     };
   }
 
@@ -672,18 +700,19 @@
     var pw = w - padL - padR;
     var ph = h - padT - padB;
 
+    var revPer1K = getRevenuePer1K();
     var maxBarUsd = 0;
     for (var i = 0; i < cObj.waterfall.length; i++) {
       if (cObj.waterfall[i].usd > maxBarUsd) maxBarUsd = cObj.waterfall[i].usd;
     }
-    var xMax = Math.max(25, Math.ceil(Math.max(maxBarUsd * 1.08, SAAS_REVENUE_PER_1K_USD * 1.3) / 10) * 10);
+    var xMax = Math.max(25, Math.ceil(Math.max(maxBarUsd * 1.08, revPer1K * 1.3) / 10) * 10);
 
     function xForUsd(usd) {
       var cl = Math.max(0, Math.min(xMax, usd));
       return padL + (cl / xMax) * pw;
     }
 
-    var xRev = xForUsd(SAAS_REVENUE_PER_1K_USD);
+    var xRev = xForUsd(revPer1K);
     ctx.fillStyle = '#F0FDF4';
     ctx.fillRect(padL, padT, xRev - padL, ph);
     ctx.fillStyle = '#FEF2F2';
@@ -721,7 +750,7 @@
     ctx.fillStyle = '#111111';
     ctx.font = 'bold 11px Arial, Helvetica, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('$18 / 1K SaaS seat ceiling (negative margin right \u2192)', Math.min(padL + pw - 135, Math.max(padL + 135, xRev)), 16);
+    ctx.fillText('$' + revPer1K.toFixed(0) + ' / 1K ($' + state.seatUsd + '/mo seat ceiling, negative margin right \u2192)', Math.min(padL + pw - 155, Math.max(padL + 155, xRev)), 16);
 
     ctx.strokeStyle = '#111111';
     ctx.lineWidth = 1.35;
@@ -748,7 +777,7 @@
       ctx.lineWidth = 1.05;
       ctx.strokeRect(padL, cy - barH * 0.5, bw, barH);
 
-      var gm = ((SAAS_REVENUE_PER_1K_USD - r.usd) / SAAS_REVENUE_PER_1K_USD) * 100;
+      var gm = ((revPer1K - r.usd) / Math.max(0.01, revPer1K)) * 100;
       ctx.textAlign = 'left';
       ctx.fillStyle = gm >= 55 ? '#065F46' : (gm >= 0 ? '#92400E' : '#991B1B');
       ctx.font = ri === 3 ? 'bold 11.5px "JetBrains Mono", monospace' : '11px "JetBrains Mono", monospace';
@@ -780,17 +809,18 @@
       dom.narrativeText.textContent = 'In Figure (b), W4A16 (blue) beats FP8 at low concurrency, yet at Batch ' + state.batch + ' kernels cross into compute saturation and INT4-to-FP16 bit unpacking trails native Hopper FP8 Tensor Cores (emerald).';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 3) {
-      dom.narrativeTitle.textContent = 'Step 3: Viral "Spotify-Wrapped / Roast-My-Letterboxd" weekend launch burn (' + act.grossMarginPct.toFixed(0) + '% GM)';
-      dom.narrativeText.textContent = 'Every viral free-tier user triggers an unrouted 5-hop 70B loop over 11K+ uncached context tokens - burning $' + act.blendedPer1K.toFixed(2) + ' per 1,000 tasks against an $18 SaaS revenue ceiling.';
+      dom.narrativeTitle.textContent = 'Step 3: Power-user multi-hop SaaS seat inversion (' + act.grossMarginPct.toFixed(0) + '% GM on $' + state.seatUsd + '/mo seat)';
+      dom.narrativeText.textContent = 'A top-decile power user running ' + state.tasksPerDay + ' 5-hop workflows/workday (' + getMonthlyTasks().toLocaleString() + '/mo) over 11K+ uncached tokens burns $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/month ($' + act.blendedPer1K.toFixed(2) + '/1K vs. $' + getRevenuePer1K().toFixed(2) + '/1K seat ceiling).';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 4) {
       var cutX = (cObj.waterfall[0].usd / Math.max(0.05, act.blendedPer1K)).toFixed(1);
       dom.narrativeTitle.textContent = 'Step 4: 75% CoW prefix cache + Native FP8 + 15 ms SLM gate restores +' + act.grossMarginPct.toFixed(0) + '% gross margin';
-      dom.narrativeText.textContent = 'Keeping the exact same 5-hop workload (Row 1 still shows $' + cObj.waterfall[0].usd.toFixed(2) + '/1K naive burn), ordering tool schemas first, batching in FP8, and routing 80% routine queries via a 15 ms SLM cuts cost ' + cutX + 'x to $' + act.blendedPer1K.toFixed(2) + '/1K.';
+      dom.narrativeText.textContent = 'Keeping the exact same 5-hop power-seat workload (Row 1 still shows $' + cObj.waterfall[0].usd.toFixed(2) + '/1K naive burn), ordering tool schemas first, batching in FP8, and routing 80% routine queries via a 15 ms SLM cuts cost ' + cutX + 'x to $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/month ($' + act.blendedPer1K.toFixed(2) + '/1K).';
       dom.narrativeActionWrap.hidden = true;
     } else {
-      dom.narrativeTitle.textContent = 'Custom Preset: ' + pt.tp + 'x ' + cObj.gpu.short + ' · ' + cObj.mod.name + ' (' + state.prec.toUpperCase() + ', Batch ' + state.batch + ')';
-      dom.narrativeText.textContent = 'Operational intensity: ' + pt.intensity.toFixed(1) + ' Ops/Byte (' + pt.stepMs.toFixed(1) + ' ms/tok) | ' + state.hops + ' hop(s), ' + state.cachePct + '% CoW prefix cache, ' + state.routerPct + '% SLM deflection -> $' + act.blendedPer1K.toFixed(2) + '/1K (' + (act.grossMarginPct >= 0 ? '+' : '') + act.grossMarginPct.toFixed(1) + '% GM).';
+      var prefixLbl = state.uploadedLabel ? ('Uploaded Log (' + state.uploadedLabel + ') - ') : 'Custom Preset: ';
+      dom.narrativeTitle.textContent = prefixLbl + pt.tp + 'x ' + cObj.gpu.short + ', ' + cObj.mod.name + ' (' + state.prec.toUpperCase() + ', Batch ' + state.batch + ')';
+      dom.narrativeText.textContent = 'Intensity: ' + pt.intensity.toFixed(1) + ' Ops/Byte (' + pt.stepMs.toFixed(1) + ' ms/tok) | ' + state.hops + ' hop(s), ' + state.cachePct + '% prefix cache, ' + state.routerPct + '% SLM -> $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/mo ($' + act.blendedPer1K.toFixed(2) + '/1K, ' + (act.grossMarginPct >= 0 ? '+' : '') + act.grossMarginPct.toFixed(1) + '% GM).';
       dom.narrativeActionWrap.hidden = act.grossMarginPct >= 75;
     }
   }
@@ -805,12 +835,16 @@
     dom.hopsVal.textContent = state.hops + (state.hops === 1 ? ' hop (RAG)' : ' hops (Agent)');
     dom.cacheVal.textContent = state.cachePct + '% cached';
     dom.routerVal.textContent = state.routerPct + '% routed';
+    if (dom.seatVal) dom.seatVal.textContent = '$' + state.seatUsd + ' / mo';
+    if (dom.tasksDayVal) dom.tasksDayVal.textContent = state.tasksPerDay + ' / day (' + getMonthlyTasks().toLocaleString() + ' / mo)';
 
     syncRangeVars(dom.batchRange, 'Batch size ' + state.batch);
     syncRangeVars(dom.ctxRange, state.ctx + ' context tokens');
     syncRangeVars(dom.hopsRange, state.hops + ' agent reasoning hops');
     syncRangeVars(dom.cacheRange, state.cachePct + ' percent prefix cache');
     syncRangeVars(dom.routerRange, state.routerPct + ' percent SLM routing');
+    syncRangeVars(dom.seatRange, state.seatUsd + ' dollars per month');
+    syncRangeVars(dom.tasksDayRange, state.tasksPerDay + ' workflows per workday');
 
     dom.metricIntensity.textContent = pt.intensity.toFixed(1) + ' Ops/B';
     var isCompBound = pt.intensity >= pt.ridgePoint * 0.55 || (state.prec === 'w4a16' && cObj.crossBatch && state.batch >= cObj.crossBatch);
@@ -820,8 +854,9 @@
     dom.metricStep.textContent = pt.stepMs.toFixed(1) + ' ms / tok';
     dom.metricTput.textContent = Math.round(pt.tokPerSec).toLocaleString() + ' tok/s on ' + pt.tp + 'x ' + cObj.gpu.short + ' (' + pt.totalVramGb.toFixed(0) + ' GB)';
 
+    var revCap = getRevenuePer1K();
     dom.metricCost.textContent = '$' + act.blendedPer1K.toFixed(2) + ' / 1K';
-    dom.metricCost.className = 'ds-stat-value ' + (act.blendedPer1K <= 7.0 ? 'stat-tone-good' : (act.blendedPer1K <= SAAS_REVENUE_PER_1K_USD ? 'stat-tone-warn' : 'stat-tone-bad'));
+    dom.metricCost.className = 'ds-stat-value ' + (act.blendedPer1K <= revCap * 0.39 ? 'stat-tone-good' : (act.blendedPer1K <= revCap ? 'stat-tone-warn' : 'stat-tone-bad'));
     var naiveUsd = cObj.waterfall[0].usd;
     var cutFactor = naiveUsd / Math.max(0.05, act.blendedPer1K);
     dom.metricNaiveCost.textContent = cutFactor >= 1.15
@@ -831,7 +866,7 @@
     var gm = act.grossMarginPct;
     dom.metricMargin.textContent = (gm >= 0 ? '+' : '') + gm.toFixed(1) + '%';
     dom.metricMargin.className = 'ds-stat-value ' + (gm >= 65 ? 'stat-tone-good' : (gm >= 15 ? 'stat-tone-warn' : 'stat-tone-bad'));
-    dom.metricBudget.textContent = 'Against $' + SAAS_REVENUE_PER_1K_USD.toFixed(2) + ' / 1K SaaS budget';
+    dom.metricBudget.textContent = 'Seat COGS $' + act.seatMonthlyCogsUsd.toFixed(2) + '/mo vs $' + state.seatUsd + ' ($' + revCap.toFixed(2) + '/1K)';
 
     dom.roofMeta.textContent = pt.tp + 'x ' + cObj.gpu.short + ' (' + pt.effBwTbs.toFixed(1) + ' TB/s eff.)';
     dom.batchMeta.textContent = cObj.crossBatch ? ('FP8 overtakes W4A16 @ Batch ' + cObj.crossBatch) : 'W4A16 memory-bound across range';
@@ -859,6 +894,9 @@
       precAdvice = 'Bandwidth alert: Tensor Cores are >90% idle waiting on FP16 HBM reads. Switch to W4A16 INT4 or Native FP8 to shrink weight transfers 2x-4x.';
     } else {
       precAdvice = 'Precision fit: ' + state.prec.toUpperCase() + ' aligns cleanly with Batch ' + state.batch + ' operational intensity (' + pt.intensity.toFixed(1) + ' FLOP/Byte).';
+    }
+    if (state.cachePct > 0 && state.cachePct < 22) {
+      precAdvice += ' | Cache write-fee warning: ' + state.cachePct + '% hit rate sits below the 21.7% API prompt-cache write-fee breakeven (1.25x write vs 0.10x read).';
     }
     dom.inspectorSub.textContent = precAdvice;
 
@@ -893,10 +931,16 @@
     dom.hopsRange.value = String(state.hops);
     dom.cacheRange.value = String(state.cachePct);
     dom.routerRange.value = String(state.routerPct);
+    if (dom.seatRange) dom.seatRange.value = String(state.seatUsd);
+    if (dom.tasksDayRange) dom.tasksDayRange.value = String(state.tasksPerDay);
   }
 
   function applyStep(stepNum) {
     state.activeStep = stepNum;
+    state.customOutToks = null;
+    state.uploadedLabel = '';
+    state.seatUsd = DEFAULT_SEAT_USD;
+    state.tasksPerDay = DEFAULT_TASKS_PER_DAY;
 
     if (stepNum === 1) {
       state.gpu = 'h100';
@@ -1019,12 +1063,12 @@
     c.textBaseline = 'alphabetic';
     c.fillStyle = '#C2410C';
     c.font = 'bold 13px Arial, Helvetica, sans-serif';
-    c.fillText('Sculpting Intelligence by Afterdays · Silicon Roofline & Post-MCP Unit Economics', pad, 31);
+    c.fillText('Sculpting Intelligence by Afterdays - Silicon Roofline & Post-MCP Unit Economics', pad, 31);
 
     c.fillStyle = '#475569';
     c.font = '13px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText(pt.tp + 'x ' + cObj.gpu.name + ' · ' + cObj.mod.name + ' (' + state.prec.toUpperCase() + ')', LW - pad, 31, LW * 0.48);
+    c.fillText(pt.tp + 'x ' + cObj.gpu.name + ', ' + cObj.mod.name + ' (' + state.prec.toUpperCase() + ')', LW - pad, 31, LW * 0.48);
     c.textAlign = 'left';
 
     c.fillStyle = '#0F172A';
@@ -1090,7 +1134,7 @@
     c.fillStyle = '#0F172A';
     c.font = 'bold 13.5px Arial, Helvetica, sans-serif';
     c.textAlign = 'right';
-    c.fillText('Rishabh Misra · Sculpting Intelligence by Afterdays', LW - pad, LH - 16);
+    c.fillText('Rishabh Misra - Sculpting Intelligence by Afterdays', LW - pad, LH - 16);
     c.restore();
   }
 
@@ -1106,14 +1150,16 @@
     url.searchParams.set('hops', String(state.hops));
     url.searchParams.set('cache', String(state.cachePct));
     url.searchParams.set('router', String(state.routerPct));
+    url.searchParams.set('seat', String(state.seatUsd));
+    url.searchParams.set('tpd', String(state.tasksPerDay));
     url.searchParams.delete('record');
 
     return [
-      'GPU Roofline & Unit-Economics Audit (' + pt.tp + 'x ' + cObj.gpu.name + ' · ' + cObj.mod.name + ')',
+      'GPU Roofline & Unit-Economics Audit (' + pt.tp + 'x ' + cObj.gpu.name + ', ' + cObj.mod.name + ')',
       '- Precision & Concurrency: ' + state.prec.toUpperCase() + ' @ Batch ' + state.batch + ' (' + pt.intensity.toFixed(1) + ' Ops/Byte, ' + pt.stepMs.toFixed(1) + ' ms/tok)',
       '- Workload: ' + state.hops + ' hop(s) x ' + state.ctx.toLocaleString() + ' ctx | CoW prefix cache: ' + state.cachePct + '% | 15ms SLM router: ' + state.routerPct + '%',
-      '- Unit cost: $' + cObj.active.blendedPer1K.toFixed(2) + ' / 1K tasks (vs. $' + cObj.waterfall[0].usd.toFixed(2) + ' naive FP16)',
-      '- Implied AI Gross Margin (@ $18/1K SaaS ceiling): ' + (cObj.active.grossMarginPct >= 0 ? '+' : '') + cObj.active.grossMarginPct.toFixed(1) + '%',
+      '- Unit cost: $' + cObj.active.blendedPer1K.toFixed(2) + ' / 1K tasks ($' + cObj.active.seatMonthlyCogsUsd.toFixed(2) + '/seat/mo vs. $' + state.seatUsd + '/mo seat)',
+      '- Implied AI Gross Margin (@ $' + getRevenuePer1K().toFixed(2) + '/1K seat ceiling): ' + (cObj.active.grossMarginPct >= 0 ? '+' : '') + cObj.active.grossMarginPct.toFixed(1) + '%',
       'Reproducible preset: ' + url.toString()
     ].join('\n');
   }
@@ -1169,6 +1215,201 @@
   dom.hopsRange.addEventListener('input', onManualParamChange(function () { state.hops = parseInt(dom.hopsRange.value, 10) || 1; }));
   dom.cacheRange.addEventListener('input', onManualParamChange(function () { state.cachePct = parseInt(dom.cacheRange.value, 10) || 0; }));
   dom.routerRange.addEventListener('input', onManualParamChange(function () { state.routerPct = parseInt(dom.routerRange.value, 10) || 0; }));
+  if (dom.seatRange) {
+    dom.seatRange.addEventListener('input', onManualParamChange(function () { state.seatUsd = parseInt(dom.seatRange.value, 10) || DEFAULT_SEAT_USD; }));
+  }
+  if (dom.tasksDayRange) {
+    dom.tasksDayRange.addEventListener('input', onManualParamChange(function () { state.tasksPerDay = parseInt(dom.tasksDayRange.value, 10) || DEFAULT_TASKS_PER_DAY; }));
+  }
+
+  /* ------------------------------------------------------------------------
+     100% Client-Side API / LiteLLM / vLLM Token-Log Dropzone Parser
+     ------------------------------------------------------------------------ */
+  function pickNum(obj, keys) {
+    for (var i = 0; i < keys.length; i++) {
+      var v = obj[keys[i]];
+      if (v === undefined && obj.usage && obj.usage[keys[i]] !== undefined) v = obj.usage[keys[i]];
+      if (v !== undefined && v !== null && String(v).trim() !== '') {
+        var n = parseFloat(v);
+        if (!isNaN(n) && n >= 0) return n;
+      }
+    }
+    return null;
+  }
+
+  function parseUsageLogText(rawText, fileName) {
+    var trimmed = String(rawText || '').trim();
+    if (!trimmed) throw new Error('File is empty.');
+    var objs = [];
+    if (trimmed[0] === '[') {
+      objs = JSON.parse(trimmed);
+    } else if (trimmed[0] === '{') {
+      var lines = trimmed.split(/\r?\n/);
+      for (var j = 0; j < lines.length; j++) {
+        if (lines[j].trim()) objs.push(JSON.parse(lines[j]));
+      }
+    } else {
+      var cLines = trimmed.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+      if (cLines.length < 2) throw new Error('CSV needs a header row and at least 1 row.');
+      var delim = cLines[0].indexOf('\t') !== -1 && cLines[0].indexOf(',') === -1 ? '\t' : ',';
+      var hdrs = cLines[0].split(delim).map(function (h) { return h.trim().replace(/^"|"$/g, '').toLowerCase(); });
+      for (var r = 1; r < cLines.length; r++) {
+        var cols = cLines[r].split(delim);
+        var rowObj = {};
+        for (var c = 0; c < hdrs.length; c++) {
+          rowObj[hdrs[c]] = cols[c] !== undefined ? cols[c].trim().replace(/^"|"$/g, '') : '';
+        }
+        objs.push(rowObj);
+      }
+    }
+
+    var totalIn = 0;
+    var totalCached = 0;
+    var totalOut = 0;
+    var totalHops = 0;
+    var validCalls = 0;
+    var wfCounts = {};
+    var hasWfIds = false;
+
+    for (var i = 0; i < objs.length; i++) {
+      var o = objs[i];
+      var inTok = pickNum(o, ['input_tokens', 'prompt_tokens', 'total_input_tokens', 'context_tokens']);
+      var cacheRead = pickNum(o, ['cache_read_input_tokens', 'cached_tokens', 'prefix_cache_tokens', 'cache_hit_tokens']) || 0;
+      var cacheWrite = pickNum(o, ['cache_creation_input_tokens', 'cache_write_tokens']) || 0;
+      var outTok = pickNum(o, ['output_tokens', 'completion_tokens', 'generated_tokens']);
+      if (inTok === null && outTok === null) continue;
+
+      var fullIn = (inTok || 0) + (inTok !== null && inTok < cacheRead ? cacheRead : 0) + cacheWrite;
+      if (fullIn <= 0) fullIn = 2048;
+      validCalls++;
+      totalIn += fullIn;
+      totalCached += Math.min(fullIn, cacheRead);
+      totalOut += (outTok !== null ? outTok : 240);
+
+      var hopField = pickNum(o, ['hops', 'agent_hops', 'num_steps']);
+      if (hopField !== null && hopField >= 1) totalHops += hopField;
+
+      var wf = o.workflow_id || o.trace_id || o.session_id;
+      if (wf) {
+        hasWfIds = true;
+        wfCounts[wf] = (wfCounts[wf] || 0) + 1;
+      }
+    }
+
+    if (validCalls < 1) {
+      throw new Error('No rows found with input_tokens / prompt_tokens or output_tokens.');
+    }
+
+    var inferredHops = 1;
+    if (totalHops > 0) {
+      inferredHops = Math.round(totalHops / validCalls);
+    } else if (hasWfIds) {
+      var wfKeys = Object.keys(wfCounts);
+      inferredHops = Math.round(validCalls / Math.max(1, wfKeys.length));
+    }
+    inferredHops = Math.max(1, Math.min(6, inferredHops));
+
+    var meanInPerCall = totalIn / validCalls;
+    var snappedCtx = Math.max(1024, Math.min(32768, Math.round(meanInPerCall / 1024) * 1024));
+    var empiricalCachePct = Math.max(0, Math.min(90, Math.round(((totalCached / Math.max(1, totalIn)) * 100) / 5) * 5));
+    var meanOutPerCall = Math.max(32, Math.min(4096, Math.round(totalOut / validCalls)));
+
+    state.activeStep = 0;
+    state.ctx = snappedCtx;
+    state.hops = inferredHops;
+    state.cachePct = empiricalCachePct;
+    state.customOutToks = meanOutPerCall;
+    state.uploadedLabel = fileName + ', N=' + validCalls;
+
+    if (dom.resetBuiltinBtn) dom.resetBuiltinBtn.hidden = false;
+    if (dom.uploadTitle) {
+      dom.uploadTitle.textContent = 'Auditing ' + fileName + ' locally (' + validCalls + ' LLM calls -> ' + snappedCtx.toLocaleString() + ' ctx, ' + inferredHops + ' hop(s), ' + empiricalCachePct + '% cache hit)';
+    }
+    if (dom.uploadStatus) {
+      dom.uploadStatus.textContent = 'Mean output: ' + meanOutPerCall + ' tok/hop. Adjust precision, batch, 15 ms SLM deflection, or seat price below to simulate migration savings.';
+    }
+    syncControlsFromState();
+    renderAll();
+  }
+
+  function handleUsageFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        parseUsageLogText(ev.target.result, file.name);
+      } catch (err) {
+        if (dom.uploadStatus) dom.uploadStatus.textContent = 'Parse error: ' + err.message + ' Click Download Sample JSONL to view expected token fields.';
+      }
+      if (dom.fileInput) dom.fileInput.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  function downloadSampleUsageJsonl() {
+    var sampleRows = [];
+    for (var w = 1; w <= 5; w++) {
+      for (var h = 1; h <= 4; h++) {
+        sampleRows.push(JSON.stringify({
+          workflow_id: 'wf_enterprise_' + w,
+          hop: h,
+          input_tokens: 7800 + (h - 1) * 1150,
+          cache_read_input_tokens: h === 1 ? 1200 : 4800,
+          cache_creation_input_tokens: h === 1 ? 3600 : 0,
+          output_tokens: 255 + (w * 12)
+        }));
+      }
+    }
+    var blob = new Blob([sampleRows.join('\n') + '\n'], { type: 'application/jsonl;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'sample_agent_token_usage.jsonl';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  if (dom.jumpUploadBtn && dom.dropzone) {
+    dom.jumpUploadBtn.addEventListener('click', function () {
+      dom.dropzone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+  if (dom.browseFileBtn && dom.fileInput) {
+    dom.browseFileBtn.addEventListener('click', function () { dom.fileInput.click(); });
+    dom.fileInput.addEventListener('change', function () {
+      if (dom.fileInput.files && dom.fileInput.files[0]) handleUsageFile(dom.fileInput.files[0]);
+    });
+  }
+  if (dom.downloadTemplateBtn) {
+    dom.downloadTemplateBtn.addEventListener('click', downloadSampleUsageJsonl);
+  }
+  if (dom.resetBuiltinBtn) {
+    dom.resetBuiltinBtn.addEventListener('click', function () {
+      dom.resetBuiltinBtn.hidden = true;
+      if (dom.uploadTitle) dom.uploadTitle.textContent = 'Audit your own API, LiteLLM, or vLLM token logs (100% local in-browser computation)';
+      if (dom.uploadStatus) dom.uploadStatus.textContent = 'Drop a .jsonl or .csv with input_tokens (or prompt_tokens), cache_read_input_tokens, output_tokens, and optional hops or workflow_id. Zero bytes leave your browser.';
+      applyStep(1);
+    });
+  }
+  if (dom.dropzone) {
+    ['dragenter', 'dragover'].forEach(function (evName) {
+      dom.dropzone.addEventListener(evName, function (e) {
+        e.preventDefault();
+        dom.dropzone.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach(function (evName) {
+      dom.dropzone.addEventListener(evName, function (e) {
+        e.preventDefault();
+        dom.dropzone.classList.remove('is-dragover');
+      });
+    });
+    dom.dropzone.addEventListener('drop', function (e) {
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleUsageFile(e.dataTransfer.files[0]);
+      }
+    });
+  }
 
   var dragTarget = null;
   function scrubLogRoofFromCanvas(clientX) {
@@ -1244,6 +1485,8 @@
   if (qp.get('hops')) { state.hops = Math.max(1, Math.min(6, parseInt(qp.get('hops'), 10) || 1)); hasUrlPreset = true; }
   if (qp.get('cache')) { state.cachePct = Math.max(0, Math.min(90, parseInt(qp.get('cache'), 10) || 0)); hasUrlPreset = true; }
   if (qp.get('router')) { state.routerPct = Math.max(0, Math.min(90, parseInt(qp.get('router'), 10) || 0)); hasUrlPreset = true; }
+  if (qp.get('seat')) { state.seatUsd = Math.max(20, Math.min(200, parseInt(qp.get('seat'), 10) || DEFAULT_SEAT_USD)); hasUrlPreset = true; }
+  if (qp.get('tpd')) { state.tasksPerDay = Math.max(10, Math.min(150, parseInt(qp.get('tpd'), 10) || DEFAULT_TASKS_PER_DAY)); hasUrlPreset = true; }
 
   window.addEventListener('resize', renderAll);
 

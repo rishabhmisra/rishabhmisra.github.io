@@ -1,64 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
   <rect width="800" height="450" fill="#FFFFFF" />
-  
   <defs>
     <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
       <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#111111" />
     </marker>
-    <marker id="arrBlue" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#1b76d2" />
-    </marker>
-    <marker id="arrTerra" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 7.5 4 L 0 7 z" fill="#C2410C" />
-    </marker>
   </defs>
-
-<text x="400" y="32" font-size="17" fill="#111111" text-anchor="middle"><tspan font-weight="600">Speculative decoding: parallel target verification and acceptance-rate floor</tspan></text>
-
-  <rect x="24" y="56" width="352" height="330" fill="#F6F5F3" />
-  <text x="40" y="84" font-size="14.5" fill="#111111"><tspan font-weight="600">(a) Draft-then-verify step (gamma = 4)</tspan></text>
-
-  <rect x="40" y="104" width="320" height="86" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="54" y="128" font-size="13" fill="#111111">1. Draft model M_q emits 4 fast serial tokens</text>
-  <rect x="54" y="142" width="58" height="32" fill="#EEF4FA" stroke="#111111" stroke-width="1.2" /><text x="83" y="163" font-size="13" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">t1</text>
-  <rect x="122" y="142" width="58" height="32" fill="#EEF4FA" stroke="#111111" stroke-width="1.2" /><text x="151" y="163" font-size="13" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">t2</text>
-  <rect x="190" y="142" width="58" height="32" fill="#EEF4FA" stroke="#111111" stroke-width="1.2" /><text x="219" y="163" font-size="13" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">t3</text>
-  <rect x="258" y="142" width="84" height="32" fill="#F9ECE8" stroke="#111111" stroke-width="1.2" /><text x="300" y="163" font-size="13" fill="#9A3412" text-anchor="middle" font-family="Menlo, monospace">t4 (miss)</text>
-
-  <line x1="200" y1="190" x2="200" y2="216" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
-
-  <rect x="40" y="218" width="320" height="96" fill="#18181B" stroke="#111111" stroke-width="1.4" />
-  <text x="54" y="243" font-size="13" fill="#FFFFFF"><tspan font-weight="600">2. Target 70B M_p (1 parallel forward pass)</tspan></text>
-  <text x="54" y="266" font-size="12.5" fill="#E4E4E7">Checks min(1, p(x)/q(x)) simultaneously:</text>
-  <text x="54" y="292" font-size="12.5" fill="#FFFFFF" font-family="Menlo, monospace">Accept [t1, t2, t3] + sample exact t4'</text>
-
-  <text x="200" y="346" font-size="13" fill="#111111" text-anchor="middle" font-family="Menlo, monospace">E[tokens/step] = (1 - alpha^5) / (1 - alpha)</text>
-  <text x="200" y="370" font-size="12.5" fill="#52525B" text-anchor="middle">Mathematically lossless target distribution</text>
-
-  <text x="594" y="80" font-size="14.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Wall-clock speedup vs. acceptance (alpha)</tspan></text>
-  <rect x="448" y="256" width="316" height="94" fill="#F9ECE8" />
-  <line x1="448" y1="116" x2="764" y2="116" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
-  <line x1="448" y1="186" x2="764" y2="186" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
-  <line x1="448" y1="256" x2="764" y2="256" stroke="#111111" stroke-width="1.3" stroke-dasharray="5,3" />
-  <line x1="448" y1="98" x2="448" y2="350" stroke="#111111" stroke-width="1.6" />
-  <line x1="448" y1="350" x2="770" y2="350" stroke="#111111" stroke-width="1.6" />
-
-  <text x="438" y="121" font-size="12.5" fill="#111111" text-anchor="end">3.0x</text>
-  <text x="438" y="191" font-size="12.5" fill="#111111" text-anchor="end">2.0x</text>
-  <text x="438" y="261" font-size="12.5" fill="#111111" text-anchor="end">1.0x</text>
-  <text x="438" y="350" font-size="12.5" fill="#111111" text-anchor="end">0.5x</text>
-
-  <text x="466" y="372" font-size="12.5" fill="#111111" text-anchor="middle">0.2</text>
-  <text x="556" y="372" font-size="12.5" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">0.45</tspan></text>
-  <text x="646" y="372" font-size="12.5" fill="#111111" text-anchor="middle">0.7</text>
-  <text x="742" y="372" font-size="12.5" fill="#111111" text-anchor="middle">0.9</text>
-
-  <polyline points="466,304 556,256 646,192 742,126" fill="none" stroke="#1b76d2" stroke-width="2.8" />
-  <circle cx="556" cy="256" r="4.5" fill="#dc8969" stroke="#111111" stroke-width="1.1" />
-  <circle cx="704" cy="152" r="4.5" fill="#1b76d2" stroke="#111111" stroke-width="1.1" />
-
-  <text x="462" y="334" font-size="12.5" fill="#9A3412">Net slowdown (&lt;0.45)</text>
-  <text x="688" y="142" font-size="12.5" fill="#1b76d2" text-anchor="end"><tspan font-weight="600">2.4x @ alpha = 0.82</tspan></text>
-
-  <text x="400" y="422" font-size="13" fill="#3F3F46" text-anchor="middle">Disable draft speculation above Batch ~32-48 when parallel verification saturates compute FLOPs.</text>
+  <text x="400" y="28" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Speculative decoding: parallel target verification and 2D crossover bounds</tspan></text>
+  <text x="400" y="47" font-size="12" fill="#52525B" text-anchor="middle">Speedup(alpha, gamma, B) = ((1 - alpha^(gamma+1)) / (1 - alpha)) / (psi_verify(B, gamma) + gamma * c)</text>
+  <rect x="24" y="62" width="352" height="278" fill="#F6F5F3" />
+  <text x="40" y="86" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">(a) Draft-then-verify cycle (gamma = 4)</tspan></text>
+  <rect x="40" y="102" width="320" height="86" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="54" y="125" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">1. 150M EAGLE head emits 4 fast draft tokens</tspan></text>
+  <rect x="54" y="140" width="56" height="32" fill="#EEF4FA" stroke="#111111" stroke-width="1.2" />
+  <text x="82" y="161" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">t1</tspan></text>
+  <rect x="118" y="140" width="56" height="32" fill="#EEF4FA" stroke="#111111" stroke-width="1.2" />
+  <text x="146" y="161" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">t2</tspan></text>
+  <rect x="182" y="140" width="56" height="32" fill="#EEF4FA" stroke="#111111" stroke-width="1.2" />
+  <text x="210" y="161" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">t3</tspan></text>
+  <rect x="246" y="140" width="98" height="32" fill="#F9ECE8" stroke="#111111" stroke-width="1.2" />
+  <text x="295" y="161" font-size="12" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">t4 (reject)</tspan></text>
+  <line x1="200" y1="188" x2="200" y2="212" stroke="#111111" stroke-width="1.5" marker-end="url(#arr)" />
+  <rect x="40" y="214" width="320" height="86" fill="#18181B" stroke="#111111" stroke-width="1.3" />
+  <text x="54" y="238" font-size="12.5" fill="#FFFFFF" text-anchor="start"><tspan font-weight="600">2. Target 70B (1 parallel verify forward pass)</tspan></text>
+  <text x="54" y="259" font-size="12" fill="#E4E4E7" text-anchor="start">Checks min(1, p(x) / q(x)) across all 4 slots:</text>
+  <text x="54" y="281" font-size="12" fill="#FFFFFF" text-anchor="start"><tspan font-weight="600">Accept [t1..t3] + sample exact residual t4&#x27;</tspan></text>
+  <text x="200" y="324" font-size="12" fill="#27272A" text-anchor="middle">Lossless target distribution (0 quality drift)</text>
+  <text x="598" y="82" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Net speedup vs. acceptance rate (alpha)</tspan></text>
+  <rect x="456" y="266" width="298" height="40" fill="#F9ECE8" />
+  <line x1="456" y1="106" x2="754" y2="106" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="456" y1="186" x2="754" y2="186" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="456" y1="266" x2="754" y2="266" stroke="#9A3412" stroke-width="1.3" stroke-dasharray="5,3" />
+  <line x1="456" y1="98" x2="456" y2="306" stroke="#111111" stroke-width="1.5" />
+  <line x1="456" y1="306" x2="758" y2="306" stroke="#111111" stroke-width="1.5" />
+  <text x="448" y="110" font-size="12" fill="#111111" text-anchor="end">3.0x</text>
+  <text x="448" y="190" font-size="12" fill="#111111" text-anchor="end">2.0x</text>
+  <text x="448" y="270" font-size="12" fill="#9A3412" text-anchor="end"><tspan font-weight="600">1.0x</tspan></text>
+  <text x="448" y="306" font-size="12" fill="#111111" text-anchor="end">0.5x</text>
+  <text x="456" y="323" font-size="12" fill="#111111" text-anchor="middle">0.20</text>
+  <text x="561" y="323" font-size="12" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">0.45</tspan></text>
+  <text x="666" y="323" font-size="12" fill="#111111" text-anchor="middle">0.70</text>
+  <text x="750" y="323" font-size="12" fill="#111111" text-anchor="middle">0.90</text>
+  <text x="605" y="340" font-size="12" fill="#27272A" text-anchor="middle">Draft token acceptance rate (alpha)</text>
+  <polyline points="456.0,262.7 477.0,257.2 498.0,251.0 519.0,244.0 540.0,236.0 561.0,227.0 582.0,216.8 603.0,205.3 624.0,192.3 645.0,177.6 666.0,161.1 687.0,142.6 708.0,121.9 729.0,98.8 750.0,98.0" fill="none" stroke="#047857" stroke-width="2.6" />
+  <polyline points="456.0,288.5 477.0,284.8 498.0,280.5 519.0,275.6 540.0,270.2 561.0,263.9 582.0,256.9 603.0,249.0 624.0,240.0 645.0,229.9 666.0,218.5 687.0,205.7 708.0,191.4 729.0,175.5 750.0,157.7" fill="none" stroke="#1b76d2" stroke-width="2.4" stroke-dasharray="5,3" />
+  <circle cx="708.0" cy="121.9" r="4.4" fill="#047857" stroke="#111111" stroke-width="1.1" />
+  <circle cx="561.0" cy="263.9" r="4.4" fill="#dc8969" stroke="#111111" stroke-width="1.1" />
+  <text x="708" y="128" font-size="12" fill="#047857" text-anchor="end"><tspan font-weight="600">EAGLE 150M (2.7x @ 0.80)</tspan></text>
+  <text x="748" y="212" font-size="12" fill="#1b76d2" text-anchor="end">7B draft (c=0.14, +16 GB)</text>
+  <text x="462" y="294" font-size="12" fill="#9A3412" text-anchor="start"><tspan font-weight="600">&lt;1.0x slowdown zone</tspan></text>
+  <rect x="24" y="350" width="752" height="88" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="372" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">2D Negative Crossovers - Disable speculative drafting immediately when:</tspan></text>
+  <text x="38" y="393" font-size="12" fill="#111111" text-anchor="start">1. Concurrent Batch &gt;= 32-64 -&gt; parallel (gamma + 1) verify saturates Tensor Cores (+25%-45% P99 tail latency)</text>
+  <text x="38" y="413" font-size="12" fill="#111111" text-anchor="start">2. Low acceptance (alpha &lt; 0.45 on 7B draft or &lt; 0.31 on EAGLE) -&gt; wasted draft passes yield 0.89x (-11%) slowdown</text>
 </svg>
