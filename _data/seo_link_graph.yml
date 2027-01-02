@@ -2,6 +2,33 @@
 generated_by: scripts/seo_link_tier_audit.py
 architecture: Strict Tier-3 -> Tier-2 -> Tier-1 Semantic Equity DAG (Zero Downward Tier Leaks)
 posts:
+  /2027-ai-gross-margin-post-mcp-moat-audit/:
+    silo: inference_unit_economics
+    related_posts:
+    - url: /when-not-to-use-an-agent-complexity-router/
+      title: 'When NOT to Use an Agent: The 15ms SLM Complexity Router'
+      cosine: 0.342
+    - url: /notebook-demo-to-enterprise-production/
+      title: 'From Notebook Demo to Enterprise Production: Four Systems Gaps'
+      cosine: 0.318
+    - url: /128k-context-windows-memory-routing/
+      title: 128K Context Windows Didn't Kill Memory Routing
+      cosine: 0.289
+    tier2_pills:
+    - url: /labs/gpu-roofline-margin-calculator/?preset=post-mcp-40-seat
+      anchor: Post-MCP $40 Seat & GPU Roofline Calculator
+    - url: /labs/acl-rag-hnsw-explorer/
+      anchor: ACL-Filtered HNSW & Salted KV Prefix Lab
+    - url: /labs/survive-10m-qps/
+      anchor: 10M-QPS SLM Gate & MCP Retry Storm Simulator
+    tier1_pills:
+    - url: /collaborate/#advisory
+      anchor: Post-Investment Portfolio AI Architecture Bootcamps
+    - url: /collaborate/#media-kit
+      anchor: Reproducible Inference & Unit-Economics Benchmarks
+    b2b_prompt: Auditing agentic gross margins, sticky-KV queue stalls, or post-MCP enterprise defensibility?
+    b2b_url: /collaborate/?ref=2027-ai-gross-margin-post-mcp-moat-audit#advisory
+    b2b_anchor: Post-Investment Portfolio Bootcamps & Architecture Audits
   /128k-context-windows-memory-routing/:
     silo: inference_unit_economics
     related_posts:

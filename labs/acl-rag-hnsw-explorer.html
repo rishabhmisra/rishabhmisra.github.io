@@ -23,13 +23,10 @@ keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collap
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">Enterprise RAG: ACL-Filtered HNSW &amp; KV Prefix-Cache Lab</h1>
-        <p class="labs-lead">Consider an external security auditor or partner contractor cleared for 1.5% of a 10M-chunk enterprise workspace (Confluence architecture RFCs and vendor mTLS specs) while 98.5% of the shared index holds restricted M&amp;A deal rooms, executive board memos, and SOC-2 KMS runbooks. Under naive ANN post-filtering, global top-K returns almost zero authorized chunks - while unsalted KV caches leak confidential document existence via 10x TTFT timing side-channels. Step through the 4-part walkthrough or click anywhere on the HNSW graph to relocate query q.</p>
-        <div class="labs-actions-row">
-          <button type="button" class="btn-solid" id="aclShareBtn">Share or Record Clip</button>
-          <a href="{{ site.baseurl }}/labs/gpu-roofline-margin-calculator/" class="btn-outline">Prefix-Cache Margin Lab</a>
-          <a href="{{ site.baseurl }}/collaborate/#advisory" class="btn-outline" data-collab-track="acl_hero_advisory">Enterprise RAG Advisory</a>
-          <a href="{{ site.baseurl }}/labs/semantic-id-explainer/" class="btn-outline">Next Lab: Semantic-ID Drift</a>
-        </div>
+        <p class="labs-lead">Inspect why global ANN post-filtering collapses below 2% RBAC selectivity across a 10M-chunk workspace, how 2-hop ACORN + exact SIMD scans restore 97%+ recall, and how Two-Tier Salted KV blocks 10x TTFT timing leaks.</p>
+      </div>
+      <div class="labs-intro-actions">
+        <button type="button" class="btn-solid" id="aclShareBtn">Share or Export</button>
       </div>
     </div>
   </section>
@@ -52,49 +49,84 @@ keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collap
     </div>
   </div>
 
-  <!-- START HERE: Zero-Knowledge 4-Step Guided Interactive Walkthrough -->
-  <section class="lab-guided-section" aria-label="Guided Interactive Walkthrough">
-    <div class="lab-guided-header">
-      <span class="lab-guided-kicker">Start here: click Steps 1 to 4 to inspect RBAC vector retrieval &amp; KV isolation</span>
-      <span class="lab-guided-hint">Click anywhere inside Figure (a) to relocate the live query vector q</span>
-    </div>
-    <div class="lab-tour-grid" role="group" aria-label="Guided Enterprise RAG Scenarios">
+  <!-- Unified Scenario Preset Strip + Active Scenario Readout -->
+  <section class="lab-scenario-deck" aria-label="Guided Enterprise RAG Scenarios">
+    <div class="lab-tour-strip" role="group" aria-label="Guided Enterprise RAG Scenarios">
       <button type="button" class="lab-tour-btn is-active" id="aclStep1" data-step="1" aria-pressed="true">
-        <span class="lab-tour-step-tag">Step 1: Post-Filter Cliff</span>
-        <span class="lab-tour-title">0-Chunk Recall Collapse</span>
-        <span class="lab-tour-desc">At 1.5% RBAC access, global top-K hits restricted M&amp;A / SOC-2 vaults and gets dropped.</span>
+        <span class="lab-tour-step-tag">Preset 1</span>
+        <span class="lab-tour-title">Post-Filter Cliff (9.8%)</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="aclStep2" data-step="2" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 2: Broken Bridges</span>
-        <span class="lab-tour-title">Naive Bitmask Dead-Ends</span>
-        <span class="lab-tour-desc">Skipping unauthorized hubs during HNSW search severs Layer-1 highways (~37% recall).</span>
+        <span class="lab-tour-step-tag">Preset 2</span>
+        <span class="lab-tour-title">Severed HNSW Bridges</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="aclStep3" data-step="3" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 3: Hybrid Planner</span>
-        <span class="lab-tour-title">ACORN + &le;1.5% SIMD Scan</span>
-        <span class="lab-tour-desc">2-hop bridge expansion + inverted-ACL exact scan at &le;1.5% restores 97% recall in 8.7 ms.</span>
+        <span class="lab-tour-step-tag">Preset 3</span>
+        <span class="lab-tour-title">ACORN + &le;1.5% SIMD (97%)</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="aclStep4" data-step="4" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 4: KV Cache Leak</span>
-        <span class="lab-tour-title">Prompt Prefix Isolation</span>
-        <span class="lab-tour-desc">Move immutable tool schemas ahead of tenant-salted RAG blocks for 78% safe CoW reuse.</span>
+        <span class="lab-tour-step-tag">Preset 4</span>
+        <span class="lab-tour-title">Salted KV Isolation</span>
       </button>
+    </div>
+
+    <div class="lab-narrative-banner" role="status" aria-live="polite">
+      <div class="lab-narrative-copy">
+        <span class="lab-narrative-title" id="aclNarrativeTitle">Preset 1: Why global ANN search followed by permission post-filtering fails</span>
+        <p class="lab-narrative-text" id="aclNarrativeText">When a contractor holds permission to 1.5% of a shared workspace, global HNSW hops straight to query q yet fills its top-K slate with restricted vault docs nearby (red crosses in Figure a). Post-filtering drops every forbidden hit, starving the LLM of authorized context.</p>
+      </div>
+      <div class="lab-card-actions" id="aclNarrativeActionWrap">
+        <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="aclQuickFixBtn">Enable Selectivity-Gated Hybrid Planner (97% Recall)</button>
+      </div>
     </div>
   </section>
 
-  <!-- Live Plain-English Narrative Banner -->
-  <div class="lab-narrative-banner" role="status" aria-live="polite">
-    <div class="lab-narrative-copy">
-      <span class="lab-narrative-title" id="aclNarrativeTitle">Step 1: Why global ANN search followed by permission post-filtering fails</span>
-      <p class="lab-narrative-text" id="aclNarrativeText">When a contractor holds permission to 1.5% of a shared workspace, global HNSW hops straight to query q yet fills its top-K slate with restricted vault docs nearby (red crosses in Figure a). Post-filtering drops every forbidden hit, starving the LLM of authorized context.</p>
+  <!-- Above-the-Fold Enterprise RAG & KV Controls -->
+  <section class="lab-controls-card lab-controls-card--above" aria-label="Enterprise RAG and KV Controls">
+    <div class="lab-figure-bar">
+      <h2 class="lab-figure-title">RBAC Selectivity, HNSW Query Planner &amp; Prompt Prefix Controls</h2>
+      <span class="lab-figure-meta">Click anywhere on Figure (a) to move query vector q</span>
     </div>
-    <div class="lab-card-actions" id="aclNarrativeActionWrap">
-      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="aclQuickFixBtn">Enable Selectivity-Gated Hybrid Planner (97% Recall)</button>
+
+    <div class="lab-controls-grid">
+      <div class="lab-field">
+        <label class="lab-label" for="aclStrategySelect"><span>Vector ACL strategy</span></label>
+        <select id="aclStrategySelect" class="lab-select">
+          <option value="post_filter" selected>Global ANN &rarr; Post-Filter</option>
+          <option value="naive_bitmask">Naive In-Graph Bitmask</option>
+          <option value="hybrid_acorn">ACORN + &le;1.5% Exact SIMD</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="aclSelectivityRange">
+          <span>Caller RBAC selectivity</span>
+          <span class="lab-label-accent" id="aclSelectivityVal">1.5% access</span>
+        </label>
+        <input type="range" id="aclSelectivityRange" class="lab-range" min="0" max="100" step="1" value="31" aria-valuetext="1.5 percent corpus access">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="aclEfRange">
+          <span>HNSW beam width (efSearch)</span>
+          <span class="lab-label-accent" id="aclEfVal">ef = 32</span>
+        </label>
+        <input type="range" id="aclEfRange" class="lab-range" min="16" max="128" step="16" value="32" aria-valuetext="efSearch 32">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="aclPromptSelect"><span>Prompt &amp; KV cache layout</span></label>
+        <select id="aclPromptSelect" class="lab-select">
+          <option value="canonical_salted" selected>Two-Tier + Salted KV (Safe)</option>
+          <option value="acl_token0">RBAC @ Token 0 (0% Hit)</option>
+          <option value="unsalted_shared">Unsalted Cache (Timing Leak)</option>
+        </select>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- 4-Column Editorial Telemetry Strip -->
   <dl class="dataset-stats-strip" aria-live="polite">
@@ -163,50 +195,6 @@ keywords: ["ACL-filtered HNSW vector search", "enterprise RBAC RAG recall collap
       </figcaption>
     </figure>
   </div>
-
-  <!-- Custom Enterprise RAG & KV Controls -->
-  <section class="lab-controls-card" style="margin-block-start: 1rem;" aria-label="Enterprise RAG and KV Controls">
-    <div class="lab-figure-bar">
-      <h2 class="lab-figure-title">Custom RBAC Selectivity, HNSW Strategy &amp; Prompt Prefix Controls</h2>
-      <span class="lab-figure-meta">Simulate contractor, IC, and executive access profiles</span>
-    </div>
-
-    <div class="lab-controls-grid">
-      <div class="lab-field">
-        <label class="lab-label" for="aclStrategySelect"><span>Vector ACL strategy</span></label>
-        <select id="aclStrategySelect" class="lab-select">
-          <option value="post_filter" selected>Global ANN &rarr; Post-Filter (Prototype Trap)</option>
-          <option value="naive_bitmask">Naive In-Graph Bitmask (Bridge Drop)</option>
-          <option value="hybrid_acorn">ACORN 2-Hop + &le;1.5% Exact SIMD (Prod)</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="aclSelectivityRange">
-          <span>Caller RBAC selectivity</span>
-          <span class="lab-label-accent" id="aclSelectivityVal">1.5% access</span>
-        </label>
-        <input type="range" id="aclSelectivityRange" class="lab-range" min="0" max="100" step="1" value="31" aria-valuetext="1.5 percent corpus access">
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="aclEfRange">
-          <span>HNSW beam width (efSearch)</span>
-          <span class="lab-label-accent" id="aclEfVal">ef = 32</span>
-        </label>
-        <input type="range" id="aclEfRange" class="lab-range" min="16" max="128" step="16" value="32" aria-valuetext="efSearch 32">
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="aclPromptSelect"><span>Prompt &amp; KV cache layout</span></label>
-        <select id="aclPromptSelect" class="lab-select">
-          <option value="canonical_salted" selected>Two-Tier Prefix + Tenant-Salted KV (Safe)</option>
-          <option value="acl_token0">Dynamic RBAC Header @ Token 0 (0% Hit)</option>
-          <option value="unsalted_shared">Unsalted Global Cache (10x TTFT Oracle!)</option>
-        </select>
-      </div>
-    </div>
-  </section>
 
   <!-- Concrete Retrieved Slate Inspector -->
   <div class="lab-inspector-card">

@@ -521,19 +521,19 @@
     var st = state.stats;
     if (!st) return;
     if (state.activeStep === 1) {
-      dom.narrativeTitle.textContent = 'Step 1: Why single-pass pairwise LLM leaderboards hallucinate model gains';
+      dom.narrativeTitle.textContent = 'Preset 1: Why single-pass pairwise LLM leaderboards hallucinate model gains';
       dom.narrativeText.textContent = 'In Figure (a), ' + st.flipsTotal + ' of ' + st.n + ' identical prompt pairs (' + st.flipPct.toFixed(1) + '%) change verdicts purely from swapping (Candidate, Baseline) to (Baseline, Candidate) (' + st.slot1PrimacyFlips + ' Slot-1 primacy vs. ' + st.slot2RecencyFlips + ' Slot-2 recency hard reversals). Enforcing dual-order swap parity and length normalization erases the ' + (st.naiveCI.p * 100).toFixed(1) + '% single-pass lead down to ' + (st.finalCI.p * 100).toFixed(1) + '%.';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 2) {
-      dom.narrativeTitle.textContent = 'Step 2: Catching a verbosity-gamed fine-tune (+' + Math.round(st.meanDeltaWords) + ' extra words) before release';
+      dom.narrativeTitle.textContent = 'Preset 2: Catching a verbosity-gamed fine-tune (+' + Math.round(st.meanDeltaWords) + ' extra words) before release';
       dom.narrativeText.textContent = 'The Candidate model pads answers with confident filler, winning ' + (st.naiveCI.p * 100).toFixed(1) + '% raw single-pass judging. Figure (b) and Row 4 of Figure (c) expose that at equal length (\u0394L = 0), factual win rate actually dropped to ' + (st.finalCI.p * 100).toFixed(1) + '%.';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 3) {
-      dom.narrativeTitle.textContent = 'Step 3: Decomposed binary Yes/No rubrics + dual-order parity clear the release gate';
+      dom.narrativeTitle.textContent = 'Preset 3: Decomposed binary Yes/No rubrics + dual-order parity clear the release gate';
       dom.narrativeText.textContent = 'Replacing subjective 1-5 stars with atomic Yes/No checks collapses order-swap flips to ' + st.flipPct.toFixed(1) + '%, flattens verbosity bias to ' + st.slopePpPer100.toFixed(1) + ' pp/100w, and lifts human Cohen\'s kappa to ' + (st.kappa !== null ? st.kappa.toFixed(2) : 'N/A') + '.';
       dom.narrativeActionWrap.hidden = true;
     } else if (state.activeStep === 4) {
-      dom.narrativeTitle.textContent = 'Step 4: Drop your own pairwise evaluation CSV or JSONL below (100% browser-local)';
+      dom.narrativeTitle.textContent = 'Preset 4: Drop pairwise evaluation CSV or JSONL below (100% browser-local)';
       dom.narrativeText.textContent = 'Click "Download Sample CSV" to inspect the 9-column template, or drop any exported evaluation log from Braintrust, LangSmith, Arize, Promptfoo, or Python harnesses. Zero bytes leave your browser.';
       dom.narrativeActionWrap.hidden = true;
     } else {
@@ -1075,6 +1075,8 @@
       state.lenNorm = 'logistic';
       state.selectedCell = [0, 0];
     } else if (stepNum === 4) {
+      var drw = document.getElementById('jbaByodDrawer');
+      if (drw) { drw.hidden = false; drw.open = true; }
       dom.dropzone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
@@ -1204,6 +1206,8 @@
     state.selectedCell = [0, 2];
     state.sampleCursor = 0;
 
+    var drw2 = document.getElementById('jbaByodDrawer');
+    if (drw2) { drw2.hidden = false; drw2.open = true; }
     dom.uploadTitle.textContent = 'Auditing ' + fileName + ' locally (' + parsedRows.length + ' pairwise rows)';
     dom.uploadStatus.textContent = 'Parsed 100% in-browser. Click any cell in Figure (a) or bin in Figure (b) to inspect your uploaded rows.';
     renderAll();
@@ -1458,7 +1462,25 @@
   }
 
   dom.applyCalibBtn.addEventListener('click', function () { applyStep(3); });
-  dom.jumpUploadBtn.addEventListener('click', function () { applyStep(4); });
+  dom.jumpUploadBtn.addEventListener('click', function () {
+    var drw = document.getElementById('jbaByodDrawer');
+    if (drw && !drw.hidden && drw.open) {
+      drw.hidden = true;
+      return;
+    }
+    applyStep(4);
+  });
+  var jbaDrawerEl = document.getElementById('jbaByodDrawer');
+  if (jbaDrawerEl) {
+    jbaDrawerEl.addEventListener('toggle', function () {
+      if (!jbaDrawerEl.open && state.datasetKey !== 'custom_upload') {
+        jbaDrawerEl.hidden = true;
+      }
+    });
+  }
+  window.addEventListener('dragenter', function () {
+    if (jbaDrawerEl) { jbaDrawerEl.hidden = false; jbaDrawerEl.open = true; }
+  });
 
   dom.datasetSelect.addEventListener('change', function () {
     state.activeStep = 0;

@@ -23,13 +23,11 @@ keywords: ["LLM-as-a-judge bias auditor", "position bias swap-and-tie mitigation
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">Pairwise LLM-Judge Position &amp; Verbosity Bias Auditor</h1>
-        <p class="labs-lead">Uncalibrated pairwise LLM judges flip their declared winner ~32% of the time when presentation order swaps from (A, B) to (B, A), while holistic 1-5 star prompts compress around 4 and reward padded prose (+12.9 pp per +100 words) over concise factual accuracy. Step through three production evaluation suites below - or drop your own pairwise CSV/JSONL locally in your browser to compute swap-parity, length-neutral logistic, and Rogan-Gladen prevalence-adjusted win rates.</p>
-        <div class="labs-actions-row">
-          <button type="button" class="btn-solid" id="jbaShareBtn">Share or Record Clip</button>
-          <button type="button" class="btn-outline" id="jbaJumpUploadBtn">Audit Your CSV / JSONL</button>
-          <a href="{{ site.baseurl }}/collaborate/#advisory" class="btn-outline" data-collab-track="jba_hero_advisory">500-Case Eval Harness Audit</a>
-          <a href="{{ site.baseurl }}/labs/acl-rag-hnsw-explorer/" class="btn-outline">Next Lab: ACL-Filtered HNSW</a>
-        </div>
+        <p class="labs-lead">Measure (A, B) vs. (B, A) position-swap flip rates, verbosity padding slopes, and Rogan-Gladen prevalence-adjusted win rates across built-in evaluation suites or your own local CSV/JSONL logs.</p>
+      </div>
+      <div class="labs-intro-actions">
+        <button type="button" class="btn-outline" id="jbaJumpUploadBtn">Upload CSV / JSONL</button>
+        <button type="button" class="btn-solid" id="jbaShareBtn">Share or Export</button>
       </div>
     </div>
   </section>
@@ -52,61 +50,102 @@ keywords: ["LLM-as-a-judge bias auditor", "position bias swap-and-tie mitigation
     </div>
   </div>
 
-  <!-- START HERE: Zero-Knowledge 4-Step Guided Interactive Walkthrough -->
-  <section class="lab-guided-section" aria-label="Guided Interactive Walkthrough">
-    <div class="lab-guided-header">
-      <span class="lab-guided-kicker">Start here: click Steps 1 to 4 for a guided evaluation audit</span>
-      <span class="lab-guided-hint">Click any matrix cell or length bin in the figures to inspect real responses</span>
-    </div>
-    <div class="lab-tour-grid" role="group" aria-label="Guided Audit Scenarios">
+  <!-- Unified Scenario Preset Strip + Active Scenario Readout -->
+  <section class="lab-scenario-deck" aria-label="Guided Evaluation Audit Scenarios">
+    <div class="lab-tour-strip" role="group" aria-label="Guided Audit Scenarios">
       <button type="button" class="lab-tour-btn is-active" id="jbaStep1" data-step="1" aria-pressed="true">
-        <span class="lab-tour-step-tag">Step 1: Position Mirage</span>
+        <span class="lab-tour-step-tag">Preset 1</span>
         <span class="lab-tour-title">32.0% Order-Swap Flips</span>
-        <span class="lab-tour-desc">Holistic pairwise judge on 400 enterprise pairs: 60.9% naive lead collapses once (A, B) swaps.</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="jbaStep2" data-step="2" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 2: Verbosity Gaming</span>
-        <span class="lab-tour-title">Padded +123-Word Illusion</span>
-        <span class="lab-tour-desc">A verbose model wins 66.6% raw judging yet drops to 43.3% once normalized to equal length.</span>
+        <span class="lab-tour-step-tag">Preset 2</span>
+        <span class="lab-tour-title">Verbosity Padding (+123w)</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="jbaStep3" data-step="3" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 3: Production Fix</span>
+        <span class="lab-tour-step-tag">Preset 3</span>
         <span class="lab-tour-title">Binary Rubric + Swap Gate</span>
-        <span class="lab-tour-desc">Decomposed Yes/No checks + dual-order parity cut flips to 3.3% and clear the release gate.</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="jbaStep4" data-step="4" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 4: Bring Your Data</span>
+        <span class="lab-tour-step-tag">Preset 4</span>
         <span class="lab-tour-title">Audit Local CSV / JSONL</span>
-        <span class="lab-tour-desc">Drop your own pairwise judge logs (100% browser-local) or test the 1-click CSV template.</span>
       </button>
+    </div>
+
+    <div class="lab-narrative-banner" role="status" aria-live="polite">
+      <div class="lab-narrative-copy">
+        <span class="lab-narrative-title" id="jbaNarrativeTitle">Preset 1: Why single-pass pairwise LLM leaderboards hallucinate model gains</span>
+        <p class="lab-narrative-text" id="jbaNarrativeText">In Figure (a), 32.0% of identical prompt pairs change verdicts purely from swapping (Candidate, Baseline) to (Baseline, Candidate). Enforcing dual-order swap parity and length normalization erases the illusory 60.9% single-pass lead down to 46.3%.</p>
+      </div>
+      <div class="lab-card-actions" id="jbaNarrativeActionWrap">
+        <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="jbaApplyCalibBtn">Compare Calibrated Binary Rubric (3.3% Flips)</button>
+      </div>
     </div>
   </section>
 
-  <!-- Live Plain-English Narrative Banner -->
-  <div class="lab-narrative-banner" role="status" aria-live="polite">
-    <div class="lab-narrative-copy">
-      <span class="lab-narrative-title" id="jbaNarrativeTitle">Step 1: Why single-pass 1-5 star LLM leaderboards hallucinate model gains</span>
-      <p class="lab-narrative-text" id="jbaNarrativeText">In Figure (a), 32.0% of identical prompt pairs change verdicts purely from swapping (Candidate, Baseline) to (Baseline, Candidate). Enforcing dual-order swap parity and length normalization erases the illusory 60.9% single-pass lead down to 46.3%.</p>
-    </div>
-    <div class="lab-card-actions" id="jbaNarrativeActionWrap">
-      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="jbaApplyCalibBtn">Compare Calibrated Binary Rubric (3.3% Flips)</button>
-    </div>
-  </div>
+  <!-- Compact Collapsible Zero-PII CSV / JSONL Dropzone (revealed on Upload click, Preset 4, or file drag) -->
+  <details class="lab-byod-drawer" id="jbaByodDrawer" hidden>
+    <summary class="lab-byod-summary">
+      <span>Local zero-PII audit: drop your own pairwise judge <code>.csv</code> or <code>.jsonl</code> logs (100% in-browser)</span>
+      <span class="lab-byod-summary-cue">Hide Uploader</span>
+    </summary>
+    <section class="lab-byod-card" id="jbaDropzone" aria-label="Local CSV or JSONL Upload">
+      <div class="lab-byod-copy">
+        <span class="lab-byod-title" id="jbaUploadTitle">Audit your own pairwise judge logs (100% local in-browser computation)</span>
+        <p class="lab-byod-sub" id="jbaUploadStatus">Drop a <code>.csv</code> or <code>.jsonl</code> with <code>forward_winner</code>, <code>swapped_winner</code>, <code>candidate_words</code>, and <code>baseline_words</code> (optional: <code>human_winner</code>, <code>prompt</code>). Zero bytes leave your browser.</p>
+      </div>
+      <div class="lab-byod-actions">
+        <input type="file" id="jbaFileInput" class="visually-hidden" accept=".csv,.jsonl,.json,.tsv">
+        <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="jbaBrowseFileBtn">Choose CSV / JSONL</button>
+        <button type="button" class="lab-chip-btn" id="jbaDownloadTemplateBtn">Sample CSV</button>
+        <button type="button" class="lab-chip-btn" id="jbaResetBuiltinBtn" hidden>Back to Built-In Suite</button>
+      </div>
+    </section>
+  </details>
 
-  <!-- Client-Side BYOD CSV / JSONL Dropzone -->
-  <section class="lab-byod-card" id="jbaDropzone" aria-label="Local CSV or JSONL Upload">
-    <div class="lab-byod-copy">
-      <span class="lab-byod-title" id="jbaUploadTitle">Audit your own pairwise judge logs (100% local in-browser computation)</span>
-      <p class="lab-byod-sub" id="jbaUploadStatus">Drop a <code>.csv</code> or <code>.jsonl</code> with <code>forward_winner</code>, <code>swapped_winner</code>, <code>candidate_words</code>, and <code>baseline_words</code> (optional: <code>human_winner</code>, <code>prompt</code>). Zero bytes leave your browser.</p>
+  <!-- Above-the-Fold Evaluation Audit Controls -->
+  <section class="lab-controls-card lab-controls-card--above" aria-label="Evaluation Audit Controls">
+    <div class="lab-figure-bar">
+      <h2 class="lab-figure-title">Evaluation Dataset, Swap-Parity Policy &amp; Release Gate Controls</h2>
+      <span class="lab-figure-meta">Click any matrix cell or length bin below to inspect pairs</span>
     </div>
-    <div class="lab-byod-actions">
-      <input type="file" id="jbaFileInput" class="visually-hidden" accept=".csv,.jsonl,.json,.tsv">
-      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="jbaBrowseFileBtn">Choose CSV / JSONL</button>
-      <button type="button" class="lab-chip-btn" id="jbaDownloadTemplateBtn">Download Sample CSV</button>
-      <button type="button" class="lab-chip-btn" id="jbaResetBuiltinBtn" hidden>Back to Built-In Suite</button>
+    <div class="lab-controls-grid">
+      <div class="lab-field">
+        <label class="lab-label" for="jbaDatasetSelect"><span>Evaluation dataset</span></label>
+        <select id="jbaDatasetSelect" class="lab-select">
+          <option value="rag_raw" selected>RAG Holistic QA (N=400)</option>
+          <option value="support_verbose">Verbose Fine-Tune (N=400)</option>
+          <option value="binary_calibrated">Binary Yes/No Rubric (N=400)</option>
+          <option value="custom_upload" id="jbaCustomOpt" disabled>Uploaded CSV / JSONL</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="jbaFlipPolicySelect"><span>Order-flip policy</span></label>
+        <select id="jbaFlipPolicySelect" class="lab-select">
+          <option value="tie" selected>Dual-Order Tie (0.5)</option>
+          <option value="drop">Abstain on Flips</option>
+          <option value="naive_ab">Naive Single-Pass</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="jbaLenNormSelect"><span>Verbosity adjustment</span></label>
+        <select id="jbaLenNormSelect" class="lab-select">
+          <option value="logistic" selected>Logistic Length-Neutral</option>
+          <option value="none">Unadjusted Length</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="jbaKappaGateRange">
+          <span>Minimum release &kappa; threshold</span>
+          <span class="lab-label-accent" id="jbaKappaGateVal">&kappa; &ge; 0.70</span>
+        </label>
+        <input type="range" id="jbaKappaGateRange" class="lab-range" min="0.50" max="0.85" step="0.05" value="0.70" aria-valuetext="Kappa threshold 0.70">
+      </div>
     </div>
   </section>
 
@@ -177,50 +216,6 @@ keywords: ["LLM-as-a-judge bias auditor", "position bias swap-and-tie mitigation
       </figcaption>
     </figure>
   </div>
-
-  <!-- Custom Audit Controls -->
-  <section class="lab-controls-card" style="margin-block-start: 1rem;" aria-label="Evaluation Audit Controls">
-    <div class="lab-figure-bar">
-      <h2 class="lab-figure-title">Custom Harness &amp; Debiasing Policy Controls</h2>
-      <span class="lab-figure-meta">Simulate rubric decomposition, tie resolution, and length penalties</span>
-    </div>
-    <div class="lab-controls-grid">
-      <div class="lab-field">
-        <label class="lab-label" for="jbaDatasetSelect"><span>Evaluation dataset</span></label>
-        <select id="jbaDatasetSelect" class="lab-select">
-          <option value="rag_raw" selected>Enterprise RAG &amp; Agent QA: Holistic Pairwise (N=400)</option>
-          <option value="support_verbose">Verbose Assistant Fine-Tune (N=400)</option>
-          <option value="binary_calibrated">Decomposed Binary Yes/No Rubric (N=400)</option>
-          <option value="custom_upload" id="jbaCustomOpt" disabled>Uploaded CSV / JSONL (Drop file above)</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="jbaFlipPolicySelect"><span>Order-flip resolution policy</span></label>
-        <select id="jbaFlipPolicySelect" class="lab-select">
-          <option value="tie" selected>Treat flips as 0.5 tie (Dual-Order Parity)</option>
-          <option value="drop">Exclude inconsistent pairs (Abstain &amp; Route)</option>
-          <option value="naive_ab">Unadjusted single-pass (Candidate first)</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="jbaLenNormSelect"><span>Verbosity adjustment</span></label>
-        <select id="jbaLenNormSelect" class="lab-select">
-          <option value="logistic" selected>Logistic length-neutral (&Delta;L = 0 intercept)</option>
-          <option value="none">Unadjusted for output token length</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="jbaKappaGateRange">
-          <span>Minimum release &kappa; threshold</span>
-          <span class="lab-label-accent" id="jbaKappaGateVal">&kappa; &ge; 0.70</span>
-        </label>
-        <input type="range" id="jbaKappaGateRange" class="lab-range" min="0.50" max="0.85" step="0.05" value="0.70" aria-valuetext="Kappa threshold 0.70">
-      </div>
-    </div>
-  </section>
 
   <!-- Concrete Sample Pair Evidence Inspector -->
   <div class="lab-inspector-card" id="jbaInspectorCard">

@@ -23,13 +23,11 @@ keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie 
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">Semantic-ID, Prefix-Trie &amp; Catalog-Drift Explorer</h1>
-        <p class="labs-lead">Generative recommenders replace millions of arbitrary item IDs with compact 3-token Semantic IDs quantized from multimodal content embeddings. Powered by empirical trajectories from <strong>DriftSID-Bench</strong> (<a href="https://arxiv.org/abs/2612.42339" target="_blank" rel="noopener"><b>arXiv:2612.42339 ↗</b></a>), step through 3-hop residual quantization, mid-stream T8 codebook-mutation failures (-68% NDCG@10), and the architectural crossover between Head-Repeat generative ranking and continuous Dense-SASRec cold retrieval.</p>
-        <div class="labs-actions-row">
-          <button type="button" class="btn-solid" id="sidShareBtn">Share or Record Clip</button>
-          <a href="{{ site.baseurl }}/datasets/driftsid-bench/" class="btn-outline">DriftSID-Bench Hub</a>
-          <a href="https://arxiv.org/abs/2612.42339" target="_blank" rel="noopener" class="btn-outline">arXiv:2612.42339 ↗</a>
-          <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-outline">Next Lab: Survive 10M QPS</a>
-        </div>
+        <p class="labs-lead">Inspect 3-hop residual quantization, constrained Prefix-Trie beam search, and 12-month catalog-churn collision drift across empirical trajectories from <strong>DriftSID-Bench</strong> (<a href="https://arxiv.org/abs/2612.42339" target="_blank" rel="noopener"><b>arXiv:2612.42339 ↗</b></a>).</p>
+      </div>
+      <div class="labs-intro-actions">
+        <a href="{{ site.baseurl }}/datasets/driftsid-bench/" class="btn-outline">DriftSID-Bench Hub</a>
+        <button type="button" class="btn-solid" id="sidShareBtn">Share or Export</button>
       </div>
     </div>
   </section>
@@ -52,49 +50,104 @@ keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie 
     </div>
   </div>
 
-  <!-- START HERE: Zero-Knowledge 4-Step Guided Interactive Walkthrough -->
-  <section class="lab-guided-section" aria-label="Guided Interactive Walkthrough">
-    <div class="lab-guided-header">
-      <span class="lab-guided-kicker">Start here: click Steps 1 to 4 for a guided walkthrough</span>
-      <span class="lab-guided-hint">Or customize any parameter in the control bar below</span>
-    </div>
-    <div class="lab-tour-grid" role="group" aria-label="Guided Scenarios">
+  <!-- Unified Scenario Preset Strip + Active Scenario Readout -->
+  <section class="lab-scenario-deck" aria-label="Guided Interactive Walkthrough">
+    <div class="lab-tour-strip" role="group" aria-label="Guided Scenarios">
       <button type="button" class="lab-tour-btn is-active" id="tourStep1" data-step="1" aria-pressed="true">
-        <span class="lab-tour-step-tag">Step 1: Baseline at T4</span>
+        <span class="lab-tour-step-tag">Preset 1</span>
         <span class="lab-tour-title">3 Tokens Replace 5,191 IDs</span>
-        <span class="lab-tour-desc">See how BERT quantizes into 3 hops [21, 13, 16] and decodes along an in-stock Prefix Trie.</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="tourStep2" data-step="2" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 2: T4 &rarr; T12 Churn</span>
-        <span class="lab-tour-title">Watch 8 Months of New Arrivals</span>
-        <span class="lab-tour-desc">Animate 2,877 new papers entering the catalog and compare collision drift across tokenizers.</span>
+        <span class="lab-tour-step-tag">Preset 2</span>
+        <span class="lab-tour-title">T4 &rarr; T12 Catalog Churn</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="tourStep3" data-step="3" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 3: Lifecycle Failure</span>
-        <span class="lab-tour-title">Trigger the T8 Refit Trap (-68%)</span>
-        <span class="lab-tour-desc">Refit the codebook at T8 without retraining the ranker and watch token-ID mutation hit.</span>
+        <span class="lab-tour-step-tag">Preset 3</span>
+        <span class="lab-tour-title">T8 Refit Trap (-68% NDCG)</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="tourStep4" data-step="4" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 4: Friday Premiere</span>
-        <span class="lab-tour-title">Day-0 Blockbuster Drop</span>
-        <span class="lab-tour-desc">Drop "Dune: Part Two" into the IMDb catalog with 0 clicks and watch it share The Martian's prefix.</span>
+        <span class="lab-tour-step-tag">Preset 4</span>
+        <span class="lab-tour-title">Day-0 Cold Item Drop</span>
       </button>
+    </div>
+
+    <div class="lab-narrative-banner" role="status" aria-live="polite">
+      <div class="lab-narrative-copy">
+        <span class="lab-narrative-title" id="sidNarrativeTitle">Preset 1: Replacing 5,191 atomic IDs with a 3-hop Semantic ID [21, 13, 16]</span>
+        <p class="lab-narrative-text" id="sidNarrativeText">In Figure (a), the 384-d content vector for BERT is quantized in 3 residual steps into [21, 13, 16]. In Figure (b), constraining beam search to the Prefix Trie masks out-of-stock branches so the model only predicts valid items.</p>
+      </div>
+      <div class="lab-card-actions" id="sidNarrativeActionWrap" hidden>
+        <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="sidFixJointBtn">Fix With Joint T8 Refresh (+48.3%)</button>
+      </div>
     </div>
   </section>
 
-  <!-- Live Plain-English Narrative Explanation Banner -->
-  <div class="lab-narrative-banner" role="status" aria-live="polite">
-    <div class="lab-narrative-copy">
-      <span class="lab-narrative-title" id="sidNarrativeTitle">Step 1: How 3-hop Semantic IDs replace a 5,191-way atomic softmax</span>
-      <p class="lab-narrative-text" id="sidNarrativeText">In Figure (a), the 384-d content vector for BERT is quantized in 3 residual steps into [21, 13, 16]. In Figure (b), constraining beam search to the Prefix Trie masks out-of-stock branches so the model only predicts valid items.</p>
+  <!-- Above-the-Fold Interactive Domain, Tokenizer & Policy Controls -->
+  <section class="lab-controls-card lab-controls-card--above" aria-label="Custom Explorer Parameters">
+    <div class="lab-figure-bar">
+      <h2 class="lab-figure-title">Domain, Semantic Tokenizer, Codebook Policy &amp; Day-0 Controls</h2>
+      <span class="lab-figure-meta">Every control updates all three figures live</span>
     </div>
-    <div class="lab-card-actions" id="sidNarrativeActionWrap" hidden>
-      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="sidFixJointBtn">Fix With Joint T8 Refresh (+48.3%)</button>
+
+    <div class="lab-controls-grid">
+      <div class="lab-field">
+        <label class="lab-label" for="sidDomainSelect"><span>Benchmark domain</span></label>
+        <select id="sidDomainSelect" class="lab-select">
+          <option value="knowledge" selected>OpenAlex AI (K=24)</option>
+          <option value="fashion">ModCloth / RTR (K=24)</option>
+          <option value="media">IMDb Media (K=16)</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidTokenizerSelect"><span>Semantic tokenizer</span></label>
+        <select id="sidTokenizerSelect" class="lab-select">
+          <option value="srq_vae" selected>SRQ-VAE (Orthogonal)</option>
+          <option value="rq_vae">Vanilla RQ-VAE</option>
+          <option value="rq_kmeans">RQ-KMeans</option>
+          <option value="hybrid_sid">Hybrid Collab-SID</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidPolicySelect"><span>Codebook policy</span></label>
+        <select id="sidPolicySelect" class="lab-select">
+          <option value="frozenT4" selected>Frozen T4 Codebook</option>
+          <option value="naiveT8">Naive T8 Refit</option>
+          <option value="jointT8">Joint T8 Refresh</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidWindowRange">
+          <span>Time window</span>
+          <span class="lab-label-accent" id="sidWindowLabel">T4 (Freeze)</span>
+        </label>
+        <input type="range" id="sidWindowRange" class="lab-range" min="4" max="12" step="1" value="4" aria-valuetext="Window T4">
+      </div>
     </div>
-  </div>
+
+    <div class="lab-controls-grid-row2">
+      <div class="lab-field">
+        <label class="lab-label" for="sidItemSelect"><span>Inspect real catalog item</span></label>
+        <select id="sidItemSelect" class="lab-select"></select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="sidCustomInput">
+          <span>Or type any unseen Day-0 cold item</span>
+          <span class="lab-label-accent" id="sidCustomBadge">Content-only quantizer</span>
+        </label>
+        <div class="lab-input-group">
+          <input type="text" id="sidCustomInput" class="lab-input" placeholder="e.g., Dune: Part Two - Arrakis Sci-Fi Space Epic..." maxlength="110">
+          <button type="button" class="lab-chip-btn" id="sidClearCustomBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Native 4-Column Editorial Telemetry Strip -->
   <dl class="dataset-stats-strip" aria-live="polite">
@@ -163,70 +216,6 @@ keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie 
       </figcaption>
     </figure>
   </div>
-
-  <!-- Custom Parameter Workbench (Clear Labels for Free Exploration) -->
-  <section class="lab-controls-card" style="margin-block-start: 1rem;" aria-label="Custom Explorer Parameters">
-    <div class="lab-figure-bar">
-      <h2 class="lab-figure-title">Custom Parameters (Explore All 3 Domains &amp; 120 Sampled Items)</h2>
-      <span class="lab-figure-meta">Adjusting any control updates all three figures live</span>
-    </div>
-
-    <div class="lab-controls-grid">
-      <div class="lab-field">
-        <label class="lab-label" for="sidDomainSelect"><span>Benchmark domain</span></label>
-        <select id="sidDomainSelect" class="lab-select">
-          <option value="knowledge" selected>Knowledge: OpenAlex AI (K=24)</option>
-          <option value="fashion">Fashion: ModCloth / RTR (K=24)</option>
-          <option value="media">Media: IMDb Films &amp; Series (K=16)</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="sidTokenizerSelect"><span>Semantic tokenizer</span></label>
-        <select id="sidTokenizerSelect" class="lab-select">
-          <option value="srq_vae" selected>SRQ-VAE (SIGER Orthogonal)</option>
-          <option value="rq_vae">Vanilla RQ-VAE (lambda = 1)</option>
-          <option value="rq_kmeans">RQ-KMeans (Euclidean)</option>
-          <option value="hybrid_sid">Hybrid Collab-SID (L3 Graph)</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="sidPolicySelect"><span>Codebook update policy</span></label>
-        <select id="sidPolicySelect" class="lab-select">
-          <option value="frozenT4" selected>Frozen T4 Codebook (Stable IDs)</option>
-          <option value="naiveT8">Naive T8 Refit + Frozen Ranker</option>
-          <option value="jointT8">Joint T8 Codebook + Ranker Refresh</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="sidWindowRange">
-          <span>Time window</span>
-          <span class="lab-label-accent" id="sidWindowLabel">T4 (Freeze)</span>
-        </label>
-        <input type="range" id="sidWindowRange" class="lab-range" min="4" max="12" step="1" value="4" aria-valuetext="Window T4">
-      </div>
-    </div>
-
-    <div class="lab-controls-grid-row2">
-      <div class="lab-field">
-        <label class="lab-label" for="sidItemSelect"><span>Inspect real catalog item</span></label>
-        <select id="sidItemSelect" class="lab-select"></select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="sidCustomInput">
-          <span>Or type any unseen Day-0 cold item</span>
-          <span class="lab-label-accent" id="sidCustomBadge">Content-only quantizer</span>
-        </label>
-        <div class="lab-input-group">
-          <input type="text" id="sidCustomInput" class="lab-input" placeholder="e.g., Dune: Part Two - Arrakis Sci-Fi Space Epic..." maxlength="110">
-          <button type="button" class="lab-chip-btn" id="sidClearCustomBtn">Reset</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Selected Item Readout -->
   <div class="lab-inspector-card">
@@ -307,13 +296,13 @@ keywords: ["RQ-VAE Semantic ID interactive explainer", "constrained prefix-trie 
     </div>
   </details>
 
-  <section class="lab-editorial-callout" aria-label="Next Interactive Lab and Advisory">
+  <section class="lab-editorial-callout" aria-label="Generative RecSys Advisory and Architecture Reviews">
     <div class="lab-editorial-callout-copy">
-      <h3>Next Lab: Survive 10M QPS on an 8x H100 Cluster</h3>
-      <p>Toggle 15ms SLM complexity routers, 256-token chunked prefill, and Batch-64 W4A16-to-FP8 crossovers live - or explore <a href="{{ site.baseurl }}/collaborate/#advisory" data-collab-track="sid_lab_advisory"><b>generative recommender and foundation-model advisory</b></a> via Afterdays.</p>
+      <h3>Architecting Generative Recommenders, Semantic IDs, or Cold-Start Discovery?</h3>
+      <p>Through Afterdays, I partner with engineering teams on <a href="{{ site.baseurl }}/collaborate/#advisory" data-collab-track="sid_lab_advisory"><b>generative recommender architecture, catalog-drift diagnostics, and virtual team intensives</b></a>, plus <a href="{{ site.baseurl }}/collaborate/#media-kit" data-collab-track="sid_lab_gtm"><b>reproducible search and RecSys benchmarks</b></a>.</p>
     </div>
     <div class="lab-card-actions">
-      <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-solid">Open 10M-QPS Simulator</a>
+      <a href="{{ site.advisory_inquiry_url | default: 'https://tally.so/r/peVWpB' }}?ref=lab_semantic_id" target="_blank" rel="noopener" class="btn-solid" data-collab-track="sid_lab_tally">Book Architecture Review ↗</a>
       <a href="{{ site.substack_url | default: 'https://byafterdays.substack.com' }}?utm_source=website&amp;utm_medium=sid_lab" target="_blank" rel="noopener" class="btn-outline" data-collab-track="sid_lab_substack">Get Free PDF via Substack ↗</a>
     </div>
   </section>

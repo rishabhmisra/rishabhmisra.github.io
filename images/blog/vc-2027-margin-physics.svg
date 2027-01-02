@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF" />
+  <text x="400" y="27" font-size="16.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">The Agentic COGS Trap vs. production architecture above the MCP Line</tspan></text>
+  <text x="400" y="46" font-size="12" fill="#52525B" text-anchor="middle">Blended COGS: C_blend = C_route + alpha * C_SLM + (1 - alpha) * C_frontier(S) / p_step^S</text>
+  <rect x="24" y="60" width="356" height="270" fill="#F6F5F3" />
+  <text x="40" y="84" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">(a) Fragile 6-hop MCP wrapper</tspan></text>
+  <rect x="40" y="98" width="324" height="142" fill="#F9ECE8" stroke="#111111" stroke-width="1.4" />
+  <text x="202" y="126" font-size="18" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">18K-80K upfront MCP tokens</tspan></text>
+  <text x="202" y="152" font-size="12.5" fill="#111111" text-anchor="middle">50-274 raw tool schemas + 4K JSON logs/hop</text>
+  <text x="202" y="171" font-size="12.5" fill="#111111" text-anchor="middle">appended inline across 6 frontier turns</text>
+  <text x="202" y="196" font-size="12" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">Byte-0 timestamp → r_cache &lt; 21.7% write cliff</tspan></text>
+  <text x="202" y="216" font-size="12" fill="#52525B" text-anchor="middle">95% sticky-KV pinning → 19.6 s GPU queue stall</text>
+  <text x="40" y="266" font-size="13" fill="#9A3412" text-anchor="start"><tspan font-weight="600">$0.54 / task (-$121/mo on $40 seat, -305% GM)</tspan></text>
+  <text x="40" y="287" font-size="12" fill="#27272A" text-anchor="start">47.4% tools lack readOnlyHint (504 double-writes);</text>
+  <text x="40" y="306" font-size="12" fill="#27272A" text-anchor="start">Top-50 ANN post-filter drops to 2% recall @ 0.4% ACL.</text>
+  <rect x="396" y="60" width="380" height="270" fill="#EEF4FA" />
+  <text x="412" y="84" font-size="14" fill="#111111" text-anchor="start"><tspan font-weight="600">(b) Production stack above the MCP Line</tspan></text>
+  <rect x="412" y="98" width="348" height="48" fill="#18181B" stroke="#111111" stroke-width="1.4" />
+  <text x="426" y="118" font-size="12.5" fill="#FFFFFF" text-anchor="start"><tspan font-weight="600">1. &lt;15 ms 1.5B-4B router + pinned Byte-0 prefix</tspan></text>
+  <text x="426" y="136" font-size="12" fill="#E4E4E7" text-anchor="start">Deflects 80% routine intents; r_cache ≥ 80% (≤1.5 s TTFT)</text>
+  <rect x="412" y="153" width="348" height="46" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="426" y="173" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">2. Lazy top-5 MCP tools + K = 1 subagent isolation</tspan></text>
+  <text x="426" y="190" font-size="12" fill="#27272A" text-anchor="start">Prunes schemas ≤2,500 tok &amp; compresses logs → 250 tok</text>
+  <rect x="412" y="206" width="348" height="46" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="426" y="226" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">3. Out-of-band AST/WAL contracts + &lt;5 s edit diffs</tspan></text>
+  <text x="426" y="243" font-size="12" fill="#27272A" text-anchor="start">SHA256(ACL) caches, &lt;2% bitmap SIMD &amp; edit-diff SFT</text>
+  <text x="412" y="276" font-size="13" fill="#1b76d2" text-anchor="start"><tspan font-weight="600">$0.025 / task (-95.4%) → +$32.50/mo (+81.3% GM)</tspan></text>
+  <text x="412" y="297" font-size="12" fill="#27272A" text-anchor="start">Wins blind Monday-Morning Frontier-Swap evals &gt;15%;</text>
+  <text x="412" y="315" font-size="12" fill="#27272A" text-anchor="start">sustains 96% authorized recall down to 0.1% selectivity.</text>
+  <rect x="24" y="342" width="752" height="94" fill="#F6F5F3" stroke="#111111" stroke-width="1.2" />
+  <text x="38" y="363" font-size="12.5" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Negative Crossovers - Skip self-hosted GPU routers, paid cache writes, or post-training when:</tspan></text>
+  <text x="38" y="385" font-size="12" fill="#111111" text-anchor="start">1. &lt;500K calls/mo: cached flash API + regex beats $1,500/mo 2x L4</text>
+  <text x="424" y="385" font-size="12" fill="#111111" text-anchor="start">2. r_cache &lt; 21.74%: disable 1.25x paid cache writes</text>
+  <text x="38" y="406" font-size="12" fill="#111111" text-anchor="start">3. &gt;15K schemas + ≤10 s rebounds: prune before sticky KV</text>
+  <text x="424" y="406" font-size="12" fill="#111111" text-anchor="start">4. ≥70% missing-context errors: fix RAG before SFT/RLVR</text>
+  <text x="38" y="426" font-size="12" fill="#3F3F46" text-anchor="start">ROI sequence: Byte-0 &amp; schema prune → AST/WAL/ACL proxy → SHA-256 locked evals → &gt;1.5M router → edit-diff SFT.</text>
+</svg>

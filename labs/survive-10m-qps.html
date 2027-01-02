@@ -23,13 +23,12 @@ keywords: ["10M QPS LLM and GPU serving simulator", "chunked prefill P99 latency
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">Survive 10M QPS: GPU &amp; Agent Serving Simulator</h1>
-        <p class="labs-lead">Operate a Tier-2 8x H100 80GB SXM5 serving pod inside a 3-tier 10.0M-QPS production funnel (98.5% Tier-0 edge/cache/SQL + 85% Tier-1 15 ms 3B SLM fast-path &rarr; 250 GPU pods at ~90 QPS/pod steady-state, surging past 360 QPS/pod under multimodal bursts and MCP 504 retries). Toggle optimizations ON and OFF as workload regimes shift, and disable W4A16 INT4 or speculative draft heads once Batch &ge; 64 turns them into compute traps.</p>
-        <div class="labs-actions-row">
-          <button type="button" class="btn-solid" id="qpsStartBtn">Start 90-Second Simulation</button>
-          <button type="button" class="btn-outline" id="qpsModeToggleBtn">Explore Sandbox (No Timer)</button>
-          <button type="button" class="btn-outline" id="qpsOpenScoreBtn">Share or Record Clip</button>
-          <a href="{{ site.baseurl }}/labs/gpu-roofline-margin-calculator/" class="btn-outline">Next Lab: GPU Roofline</a>
-        </div>
+        <p class="labs-lead">Operate a Tier-2 8x H100 80GB SXM5 serving pod inside a 3-tier 10.0M-QPS production funnel across multimodal bursts, Batch-64 compute crossovers, and MCP 504 retry storms.</p>
+      </div>
+      <div class="labs-intro-actions">
+        <button type="button" class="btn-solid" id="qpsStartBtn">Start 90s Simulation</button>
+        <button type="button" class="btn-outline" id="qpsModeToggleBtn">Sandbox Mode</button>
+        <button type="button" class="btn-outline" id="qpsOpenScoreBtn">Share or Export</button>
       </div>
     </div>
   </section>

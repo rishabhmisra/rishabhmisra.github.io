@@ -508,19 +508,19 @@
     var selTxt = state.selPct < 10 ? state.selPct.toFixed(1) + '%' : Math.round(state.selPct) + '%';
 
     if (state.activeStep === 1) {
-      dom.narrativeTitle.textContent = 'Step 1: Why global ANN search followed by permission post-filtering fails';
+      dom.narrativeTitle.textContent = 'Preset 1: Why global ANN search followed by permission post-filtering fails';
       dom.narrativeText.textContent = 'When a contractor holds permission to 1.5% of a shared workspace, global HNSW hops straight to query q yet fills its top-K slate with restricted vault docs nearby (red crosses in Figure a). Post-filtering drops forbidden hits, collapsing Recall@10 to ' + sh.recallPct.toFixed(1) + '%.';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 2) {
-      dom.narrativeTitle.textContent = 'Step 2: Naive in-traversal bitmasking disconnects HNSW small-world bridges';
+      dom.narrativeTitle.textContent = 'Preset 2: Naive in-traversal bitmasking disconnects HNSW small-world bridges';
       dom.narrativeText.textContent = 'Filtering permissions strictly 1 hop at a time masks out intermediate Layer-1 bridge hubs (orange rings), severing cross-cluster highways and stranding greedy search at ' + sh.recallPct.toFixed(1) + '% recall.';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 3) {
-      dom.narrativeTitle.textContent = 'Step 3: Selectivity-gated ACORN 2-hop traversal + <=1.5% inverted-ACL SIMD scan';
+      dom.narrativeTitle.textContent = 'Preset 3: Selectivity-gated ACORN 2-hop traversal + <=1.5% inverted-ACL SIMD scan';
       dom.narrativeText.textContent = 'The production planner checks inverted-ACL cardinality upfront: above 1.5% it hops across masked bridges in 2-hop steps; at or below 1.5% it executes an exact SIMD cosine + BM25 scan directly over the caller\'s permitted list (' + sh.recallPct.toFixed(1) + '% recall in ' + sh.p99Ms.toFixed(1) + ' ms).';
       dom.narrativeActionWrap.hidden = true;
     } else if (state.activeStep === 4) {
-      dom.narrativeTitle.textContent = 'Step 4: Prompt block ordering dictates multi-tenant KV prefix-cache reuse';
+      dom.narrativeTitle.textContent = 'Preset 4: Prompt block ordering dictates multi-tenant KV prefix-cache reuse';
       dom.narrativeText.textContent = 'At 5.0% access, 2-hop ACORN hops cleanly across restricted bridge hubs in Figure (a) (' + sh.recallPct.toFixed(1) + '% recall). In Figure (c), placing caller RBAC claims at token 0 drops CoW KV reuse to 0% (242 ms TTFT) - click "Switch Prompt Layout" to restore 78% safe reuse.';
       dom.narrativeActionWrap.hidden = true;
     } else {

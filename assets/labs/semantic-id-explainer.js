@@ -236,16 +236,16 @@
     dom.narrativeActionWrap.hidden = !(state.policy === 'naiveT8' && state.window >= 8);
 
     if (state.activeTourStep === 1) {
-      dom.narrativeTitle.textContent = 'Step 1: Replacing 5,191 atomic IDs with a 3-hop Semantic ID ' + formatSid(activeSid);
+      dom.narrativeTitle.textContent = 'Preset 1: Replacing 5,191 atomic IDs with a 3-hop Semantic ID ' + formatSid(activeSid);
       dom.narrativeText.textContent = 'Figure (a) projects item embeddings in 3D and quantizes "' + activeItem.title.slice(0, 48) + '..." in 3 chained hops. Figure (b) constrains beam search to the in-stock Prefix Trie so the model never predicts an invalid or out-of-stock ID.';
     } else if (state.activeTourStep === 2) {
-      dom.narrativeTitle.textContent = 'Step 2: Catalog churn from T4 to T' + state.window + ' (' + dom.metricCollPct.textContent + ' cumulative collisions)';
-      dom.narrativeText.textContent = 'As 2,877 new post-cutoff papers arrive between T5 and T12, solid dots populate Figure (a) and collision rates climb in Figure (c). Notice SRQ-VAE (green curve) stays lowest because orthogonal projection prevents level collapse.';
+      dom.narrativeTitle.textContent = 'Preset 2: Catalog churn from T4 to T' + state.window + ' (' + dom.metricCollPct.textContent + ' cumulative collisions)';
+      dom.narrativeText.textContent = 'As 2,877 new post-cutoff papers arrive between T5 and T12, solid dots populate Figure (a) and collision rates climb in Figure (c). Notice SRQ-VAE stays lowest because orthogonal projection prevents level collapse.';
     } else if (state.activeTourStep === 3) {
-      dom.narrativeTitle.textContent = 'Step 3: Why naive mid-stream codebook refits break frozen recommenders (' + dom.metricLifecycleImpact.textContent + ')';
-      dom.narrativeText.textContent = 'Refitting the codebook at T8 lowered collisions slightly, yet mutated "' + activeItem.title.slice(0, 44) + '..." from ' + formatSid(frozenSid) + ' to ' + formatSid(activeSid) + '. Because the sequence ranker still expects the old T4 tuple, accuracy collapses unless you run a joint refresh.';
+      dom.narrativeTitle.textContent = 'Preset 3: Why naive mid-stream codebook refits break frozen recommenders (' + dom.metricLifecycleImpact.textContent + ')';
+      dom.narrativeText.textContent = 'Refitting the codebook at T8 lowered collisions slightly, yet mutated "' + activeItem.title.slice(0, 44) + '..." from ' + formatSid(frozenSid) + ' to ' + formatSid(activeSid) + '. Because the sequence ranker still expects the old T4 tuple, accuracy collapses without a joint refresh.';
     } else if (state.activeTourStep === 4 || state.customQuery) {
-      dom.narrativeTitle.textContent = 'Step 4: Zero-interaction Day-0 cold item quantized into ' + formatSid(activeSid);
+      dom.narrativeTitle.textContent = 'Preset 4: Zero-interaction Day-0 cold item quantized into ' + formatSid(activeSid);
       dom.narrativeText.textContent = 'With zero historical clicks, "' + activeItem.title.slice(0, 52) + '" maps onto coarse prefix [' + pad2(activeSid[0]) + ', ' + pad2(activeSid[1]) + '] from content features alone (beating atomic IDs). Per arXiv:2612.42339, pair generative SIDs (2.1x head/repeat win) with continuous Dense-SASRec ANN for sub-1M Day-0 recall.';
     } else if (state.policy === 'jointT8' && state.window >= 8) {
       dom.narrativeTitle.textContent = 'Joint T8 codebook + warm-start ranker refresh (' + dom.metricLifecycleImpact.textContent + ')';

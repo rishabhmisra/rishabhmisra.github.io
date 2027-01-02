@@ -4,7 +4,7 @@ title: "GPU Roofline, Prefix-Cache & Agent Gross-Margin Simulator"
 description: "Interactive hardware roofline and unit-economics simulator across H100, H200, B200, and L40S GPUs: model Ops/Byte bottlenecks, Batch-60 W4A16-to-FP8 crossovers, KV-cache OOM limits, Copy-on-Write prefix caching, and 15ms SLM query routing."
 permalink: /labs/gpu-roofline-margin-calculator/
 mathjax: true
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-02
 keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin calculator", "W4A16 vs FP8 batch-64 crossover", "KV prefix-cache COGS simulator", "15ms SLM agent routing unit economics"]
 ---
 
@@ -23,14 +23,11 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
     <div class="labs-intro-top">
       <div class="labs-intro-title-block">
         <h1 class="hero-headline">GPU Roofline, Prefix-Cache &amp; Agent Gross-Margin Simulator</h1>
-        <p class="labs-lead">Connect low-level GPU silicon physics directly to AI SaaS seat margins. Step through the 4-part walkthrough below - from HBM bandwidth starvation on 70B decode to why power-user multi-hop enterprise agent seats ($40/mo subscription ceiling) invert into -177% gross margins unless backed by Copy-on-Write prefix caching and a 15 ms SLM complexity router - or drop your own API / LiteLLM usage JSONL locally in your browser.</p>
-        <div class="labs-actions-row">
-          <button type="button" class="btn-solid" id="grcShareBtn">Share Preset or Record Clip</button>
-          <button type="button" class="btn-outline" id="grcJumpUploadBtn">Audit Usage JSONL / CSV</button>
-          <a href="{{ site.baseurl }}/labs/survive-10m-qps/" class="btn-outline">10M-QPS Serving Lab</a>
-          <a href="{{ site.baseurl }}/collaborate/#advisory" class="btn-outline" data-collab-track="grc_hero_advisory">Inference &amp; Margin Advisory</a>
-          <a href="{{ site.baseurl }}/labs/llm-judge-bias-auditor/" class="btn-outline">Next Lab: LLM-Judge Auditor</a>
-        </div>
+        <p class="labs-lead">Model how GPU memory bandwidth, Batch-64 quantization crossovers, MCP schema prefix caching, and 15 ms SLM query routing determine per-seat AI gross margins across H100, H200, B200, and L40S clusters.</p>
+      </div>
+      <div class="labs-intro-actions">
+        <button type="button" class="btn-outline" id="grcJumpUploadBtn">Upload MCP JSON / Log</button>
+        <button type="button" class="btn-solid" id="grcShareBtn">Share or Export</button>
       </div>
     </div>
   </section>
@@ -53,61 +50,157 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
     </div>
   </div>
 
-  <!-- START HERE: Zero-Knowledge 4-Step Guided Interactive Walkthrough -->
-  <section class="lab-guided-section" aria-label="Guided Interactive Walkthrough">
-    <div class="lab-guided-header">
-      <span class="lab-guided-kicker">Start here: click Steps 1 to 4 to walk from silicon roofline to unit economics</span>
-      <span class="lab-guided-hint">Or drag directly on Figures (a) and (b) to scrub batch size</span>
-    </div>
-    <div class="lab-tour-grid" role="group" aria-label="Guided Roofline Scenarios">
+  <!-- Unified Scenario Preset Strip + Active Scenario Readout -->
+  <section class="lab-scenario-deck" aria-label="Guided Roofline and Margin Scenarios">
+    <div class="lab-tour-strip lab-tour-strip--5" role="group" aria-label="Scenario Presets">
       <button type="button" class="lab-tour-btn is-active" id="grcStep1" data-step="1" aria-pressed="true">
-        <span class="lab-tour-step-tag">Step 1: Memory Wall</span>
-        <span class="lab-tour-title">97% Idle Tensor Cores</span>
-        <span class="lab-tour-desc">70B FP16 at Batch 8 on 2x H100 hits 8.0 Ops/Byte vs. the 295 Ops/Byte ridge point.</span>
+        <span class="lab-tour-step-tag">Preset 1</span>
+        <span class="lab-tour-title">Memory Wall (97% Idle)</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="grcStep2" data-step="2" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 2: Batch-64 Trap</span>
-        <span class="lab-tour-title">W4A16 Unpacking Crossover</span>
-        <span class="lab-tour-desc">At Batch 96, SRAM INT4 unpacking makes W4A16 slower than native FP8 Tensor Cores.</span>
+        <span class="lab-tour-step-tag">Preset 2</span>
+        <span class="lab-tour-title">Batch-64 Unpack Trap</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="grcStep3" data-step="3" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 3: Power-Seat Burn</span>
+        <span class="lab-tour-step-tag">Preset 3</span>
         <span class="lab-tour-title">5-Hop Power Seat (-177%)</span>
-        <span class="lab-tour-desc">Unrouted 5-step agent at 101 runs/day ($40/mo seat) burns $110.80/mo ($49.86 / 1K vs. $18 cap).</span>
       </button>
 
       <button type="button" class="lab-tour-btn" id="grcStep4" data-step="4" aria-pressed="false">
-        <span class="lab-tour-step-tag">Step 4: Production Stack</span>
-        <span class="lab-tour-title">75% Cache + 15ms SLM (+90%)</span>
-        <span class="lab-tour-desc">CoW prefix sharing + 80% SLM routing + FP8 cuts that exact 5-hop workload 26.6x to $1.87 / 1K.</span>
+        <span class="lab-tour-step-tag">Preset 4</span>
+        <span class="lab-tour-title">Production Stack (+90%)</span>
       </button>
+
+      <button type="button" class="lab-tour-btn" id="grcStep5" data-step="5" aria-pressed="false">
+        <span class="lab-tour-step-tag">Preset 5</span>
+        <span class="lab-tour-title">Post-MCP $40 Seat Trap</span>
+      </button>
+    </div>
+
+    <div class="lab-narrative-banner" role="status" aria-live="polite">
+      <div class="lab-narrative-copy">
+        <span class="lab-narrative-title" id="grcNarrativeTitle">Preset 1: Why 70B FP16 decode is starved by HBM bandwidth, not FLOPs</span>
+        <p class="lab-narrative-text" id="grcNarrativeText">At Batch 8 on 2x H100 SXM5, streaming 140 GB of FP16 weights yields an operational intensity of 8.0 FLOP/Byte vs. H100's 295 FLOP/Byte ridge point - leaving Tensor Cores ~97% idle.</p>
+      </div>
+      <div class="lab-card-actions" id="grcNarrativeActionWrap">
+        <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="grcQuickFixBtn">Apply Full Production Stack</button>
+      </div>
     </div>
   </section>
 
-  <!-- Live Plain-English Narrative Banner -->
-  <div class="lab-narrative-banner" role="status" aria-live="polite">
-    <div class="lab-narrative-copy">
-      <span class="lab-narrative-title" id="grcNarrativeTitle">Step 1: Why 70B FP16 decode is starved by HBM bandwidth, not FLOPs</span>
-      <p class="lab-narrative-text" id="grcNarrativeText">At Batch 8 on 2x H100 SXM5, streaming 140 GB of FP16 weights yields an operational intensity of 8.0 FLOP/Byte vs. H100's 295 FLOP/Byte ridge point - leaving Tensor Cores ~97% idle.</p>
-    </div>
-    <div class="lab-card-actions" id="grcNarrativeActionWrap">
-      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="grcQuickFixBtn">Apply Full Production Stack (+90% Margin)</button>
-    </div>
-  </div>
+  <!-- Compact Collapsible Zero-PII Local MCP Manifest / Token Log Dropzone (revealed on Upload click or file drag) -->
+  <details class="lab-byod-drawer" id="grcByodDrawer" hidden>
+    <summary class="lab-byod-summary">
+      <span>Local zero-PII audit: drop an MCP <code>tools/list</code> <code>.json</code> manifest or token usage <code>.jsonl</code> / <code>.csv</code> (100% in-browser)</span>
+      <span class="lab-byod-summary-cue">Hide Uploader</span>
+    </summary>
+    <section class="lab-byod-card" id="grcDropzone" aria-label="Local API Log or MCP Manifest Upload">
+      <div class="lab-byod-copy">
+        <span class="lab-byod-title" id="grcUploadTitle">Audit an MCP <code>tools/list</code> JSON manifest or API / LiteLLM / vLLM token log</span>
+        <p class="lab-byod-sub" id="grcUploadStatus">Drop an MCP <code>tools/list</code> <code>.json</code> (computes JSON schema token tax at 2.5 UTF-8 bytes/tok and missing <code>readOnlyHint</code> flags) or a <code>.jsonl</code>/<code>.csv</code> usage log. Zero bytes leave your browser.</p>
+      </div>
+      <div class="lab-byod-actions">
+        <input type="file" id="grcFileInput" class="visually-hidden" accept=".jsonl,.json,.csv,.tsv">
+        <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="grcBrowseFileBtn">Choose JSON / JSONL</button>
+        <button type="button" class="lab-chip-btn" id="grcDownloadTemplateBtn">Sample JSONL</button>
+        <button type="button" class="lab-chip-btn" id="grcResetBuiltinBtn" hidden>Reset Preset</button>
+      </div>
+    </section>
+  </details>
 
-  <!-- Client-Side Zero-Egress API / LiteLLM Usage-Log Dropzone -->
-  <section class="lab-byod-card" id="grcDropzone" aria-label="Local API or LiteLLM Usage Log Upload">
-    <div class="lab-byod-copy">
-      <span class="lab-byod-title" id="grcUploadTitle">Audit your own API, LiteLLM, or vLLM token logs (100% local in-browser computation)</span>
-      <p class="lab-byod-sub" id="grcUploadStatus">Drop a <code>.jsonl</code> or <code>.csv</code> with <code>input_tokens</code> (or <code>prompt_tokens</code>), <code>cache_read_input_tokens</code>, <code>output_tokens</code>, and optional <code>hops</code> or <code>workflow_id</code>. Zero bytes leave your browser.</p>
+  <!-- Above-the-Fold 2x5 Interactive Hardware, Precision & Routing Workbench -->
+  <section class="lab-controls-card lab-controls-card--above" aria-label="Hardware and Routing Parameters">
+    <div class="lab-figure-bar">
+      <h2 class="lab-figure-title">Hardware, Precision, MCP Context &amp; Seat Pricing Controls</h2>
+      <span class="lab-figure-meta">Drag any slider or scrub directly on Figures (a) and (b)</span>
     </div>
-    <div class="lab-byod-actions">
-      <input type="file" id="grcFileInput" class="visually-hidden" accept=".jsonl,.json,.csv,.tsv">
-      <button type="button" class="lab-chip-btn lab-chip-btn-accent" id="grcBrowseFileBtn">Choose JSONL / CSV</button>
-      <button type="button" class="lab-chip-btn" id="grcDownloadTemplateBtn">Download Sample JSONL</button>
-      <button type="button" class="lab-chip-btn" id="grcResetBuiltinBtn" hidden>Reset Preset</button>
+
+    <div class="lab-controls-grid-5">
+      <div class="lab-field">
+        <label class="lab-label" for="grcGpuSelect"><span>GPU accelerator</span></label>
+        <select id="grcGpuSelect" class="lab-select">
+          <option value="h100" selected>H100 SXM5 (80 GB)</option>
+          <option value="h200">H200 SXM (141 GB)</option>
+          <option value="b200">B200 SXM (192 GB)</option>
+          <option value="l40s">L40S PCIe (48 GB)</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcModelSelect"><span>Model architecture</span></label>
+        <select id="grcModelSelect" class="lab-select">
+          <option value="dense70b" selected>70B Dense GQA-8</option>
+          <option value="moe235b">235B MoE (22B Act)</option>
+          <option value="dense8b">8B Dense GQA-8</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcPrecSelect"><span>Precision</span></label>
+        <select id="grcPrecSelect" class="lab-select">
+          <option value="fp16" selected>FP16 + FP16 KV</option>
+          <option value="w4a16">W4A16 INT4</option>
+          <option value="fp8">Native FP8</option>
+        </select>
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcBatchRange">
+          <span>Decode batch</span>
+          <span class="lab-label-accent" id="grcBatchVal">Batch 8</span>
+        </label>
+        <input type="range" id="grcBatchRange" class="lab-range" min="1" max="160" step="1" value="8" aria-valuetext="Batch size 8">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcCtxRange">
+          <span>Context / hop</span>
+          <span class="lab-label-accent" id="grcCtxVal">3,072 tok</span>
+        </label>
+        <input type="range" id="grcCtxRange" class="lab-range" min="1024" max="32768" step="1024" value="3072" aria-valuetext="3072 context tokens">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcHopsRange">
+          <span>Agent hops</span>
+          <span class="lab-label-accent" id="grcHopsVal">1 hop (RAG)</span>
+        </label>
+        <input type="range" id="grcHopsRange" class="lab-range" min="1" max="6" step="1" value="1" aria-valuetext="1 reasoning hop">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcCacheRange">
+          <span>Prefix-cache hit</span>
+          <span class="lab-label-accent" id="grcCacheVal">0% cached</span>
+        </label>
+        <input type="range" id="grcCacheRange" class="lab-range" min="0" max="90" step="5" value="0" aria-valuetext="0 percent prefix cache">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcRouterRange">
+          <span>15ms SLM router</span>
+          <span class="lab-label-accent" id="grcRouterVal">0% routed</span>
+        </label>
+        <input type="range" id="grcRouterRange" class="lab-range" min="0" max="90" step="5" value="0" aria-valuetext="0 percent SLM routing">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcSeatRange">
+          <span>SaaS seat price</span>
+          <span class="lab-label-accent" id="grcSeatVal">$40 / mo</span>
+        </label>
+        <input type="range" id="grcSeatRange" class="lab-range" min="20" max="200" step="5" value="40" aria-valuetext="40 dollars per month">
+      </div>
+
+      <div class="lab-field">
+        <label class="lab-label" for="grcTasksDayRange">
+          <span>Runs / workday</span>
+          <span class="lab-label-accent" id="grcTasksDayVal">101/d (2.2k/mo)</span>
+        </label>
+        <input type="range" id="grcTasksDayRange" class="lab-range" min="10" max="150" step="1" value="101" aria-valuetext="101 workflows per workday">
+      </div>
     </div>
   </section>
 
@@ -147,7 +240,7 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
           <canvas id="grcRoofCanvas" class="lab-canvas lab-canvas-pointer" width="540" height="320" aria-label="Log-log hardware roofline plot showing HBM bandwidth slope, FP16, W4A16, and FP8 Tensor Core ceilings, and current operational batch point"></canvas>
         </div>
         <figcaption class="lab-figure-caption">
-          <strong>How to interact:</strong> Drag horizontally anywhere on the plot to sweep batch size along the logarithmic <code>Ops/Byte</code> axis toward the horizontal Tensor Core compute ceiling.
+          <strong>How to interact:</strong> Drag horizontally on the plot to sweep batch size along the logarithmic <code>Ops/Byte</code> axis toward the horizontal Tensor Core compute ceiling.
         </figcaption>
       </figure>
 
@@ -160,7 +253,7 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
           <canvas id="grcBatchCanvas" class="lab-canvas lab-canvas-pointer" width="540" height="320" aria-label="Per-token decode latency curves across Batch 1 to 160 comparing FP16, W4A16 INT4, and Native FP8 alongside KV-cache VRAM ceiling"></canvas>
         </div>
         <figcaption class="lab-figure-caption">
-          <strong>How to read:</strong> <code>W4A16</code> (blue) leads in low-batch memory-bound serving. Once concurrency crosses the shaded emerald crossover (~Batch 55-64 on Hopper), <code>Native FP8</code> wins with zero SRAM unpacking tax.
+          <strong>How to read:</strong> <code>W4A16</code> (terracotta) leads in low-batch memory-bound serving. Once concurrency crosses the shaded blue crossover (~Batch 55-68 on Hopper), <code>Native FP8</code> (blue) wins with zero SRAM unpacking tax.
         </figcaption>
       </figure>
     </div>
@@ -178,104 +271,6 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
       </figcaption>
     </figure>
   </div>
-
-  <!-- Hardware & Routing Parameter Workbench -->
-  <section class="lab-controls-card" style="margin-block-start: 1rem;" aria-label="Hardware and Routing Parameters">
-    <div class="lab-figure-bar">
-      <h2 class="lab-figure-title">Hardware, Precision &amp; Agent Routing Parameters</h2>
-      <span class="lab-figure-meta">Every slider updates all three figures and shareable URL preset</span>
-    </div>
-
-    <div class="lab-controls-grid">
-      <div class="lab-field">
-        <label class="lab-label" for="grcGpuSelect"><span>GPU accelerator</span></label>
-        <select id="grcGpuSelect" class="lab-select">
-          <option value="h100" selected>NVIDIA H100 SXM5 (80 GB, 3.35 TB/s)</option>
-          <option value="h200">NVIDIA H200 SXM (141 GB, 4.80 TB/s)</option>
-          <option value="b200">NVIDIA B200 SXM (192 GB, 8.00 TB/s)</option>
-          <option value="l40s">NVIDIA L40S PCIe (48 GB, 0.86 TB/s)</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="grcModelSelect"><span>Model architecture</span></label>
-        <select id="grcModelSelect" class="lab-select">
-          <option value="dense70b" selected>70B Dense GQA-8 (Llama-3.3 / Qwen 72B)</option>
-          <option value="moe235b">235B MoE / 22B Active (MLA Compressed KV)</option>
-          <option value="dense8b">8B Dense GQA-8 (Fast Tier-2 RAG Reader)</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="grcPrecSelect"><span>Weight &amp; KV precision</span></label>
-        <select id="grcPrecSelect" class="lab-select">
-          <option value="fp16" selected>FP16 Weights + FP16 KV (Baseline)</option>
-          <option value="w4a16">W4A16 INT4 (Marlin Fused) + FP16 KV</option>
-          <option value="fp8">Native FP8 (W8A8) + FP8 KV Cache</option>
-        </select>
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="grcBatchRange">
-          <span>Concurrent decode batch</span>
-          <span class="lab-label-accent" id="grcBatchVal">Batch 8</span>
-        </label>
-        <input type="range" id="grcBatchRange" class="lab-range" min="1" max="160" step="1" value="8" aria-valuetext="Batch size 8">
-      </div>
-    </div>
-
-    <div class="lab-controls-grid" style="padding-block-start: 0;">
-      <div class="lab-field">
-        <label class="lab-label" for="grcCtxRange">
-          <span>Context length / hop</span>
-          <span class="lab-label-accent" id="grcCtxVal">3,072 tok</span>
-        </label>
-        <input type="range" id="grcCtxRange" class="lab-range" min="1024" max="32768" step="1024" value="3072" aria-valuetext="3072 context tokens">
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="grcHopsRange">
-          <span>Agent reasoning hops</span>
-          <span class="lab-label-accent" id="grcHopsVal">1 hop (RAG)</span>
-        </label>
-        <input type="range" id="grcHopsRange" class="lab-range" min="1" max="6" step="1" value="1" aria-valuetext="1 reasoning hop">
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="grcCacheRange">
-          <span>CoW prefix-cache hit rate</span>
-          <span class="lab-label-accent" id="grcCacheVal">0% cached</span>
-        </label>
-        <input type="range" id="grcCacheRange" class="lab-range" min="0" max="90" step="5" value="0" aria-valuetext="0 percent prefix cache">
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="grcRouterRange">
-          <span>15ms SLM fast-path deflection</span>
-          <span class="lab-label-accent" id="grcRouterVal">0% routed</span>
-        </label>
-        <input type="range" id="grcRouterRange" class="lab-range" min="0" max="90" step="5" value="0" aria-valuetext="0 percent SLM routing">
-      </div>
-    </div>
-
-    <div class="lab-controls-grid-row2">
-      <div class="lab-field">
-        <label class="lab-label" for="grcSeatRange">
-          <span>SaaS subscription seat price</span>
-          <span class="lab-label-accent" id="grcSeatVal">$40 / mo</span>
-        </label>
-        <input type="range" id="grcSeatRange" class="lab-range" min="20" max="200" step="5" value="40" aria-valuetext="40 dollars per month">
-      </div>
-
-      <div class="lab-field">
-        <label class="lab-label" for="grcTasksDayRange">
-          <span>Power-user workflows / workday (22 d/mo)</span>
-          <span class="lab-label-accent" id="grcTasksDayVal">101 / day (2,222 / mo)</span>
-        </label>
-        <input type="range" id="grcTasksDayRange" class="lab-range" min="10" max="150" step="1" value="101" aria-valuetext="101 workflows per workday">
-      </div>
-    </div>
-  </section>
 
   <!-- Detailed Silicon & Cluster Sizing Readout -->
   <div class="lab-inspector-card">
@@ -297,7 +292,7 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
     </article>
     <article class="lab-takeaway-card">
       <h3>Multi-Hop Loops Multiply Prefill Quadratically</h3>
-      <p>A 5-step enterprise copilot appending tool JSON on every hop re-reads growing histories 5 times. Ordering immutable tool schemas first unlocks 70%-85% Copy-on-Write prefix-cache hits and clears the 21.7% cache write-fee breakeven.</p>
+      <p>A 5-6 step enterprise copilot appending tool JSON on every hop re-reads growing histories across turns. Ordering immutable tool schemas at Byte 0 unlocks 75%-85% Copy-on-Write prefix-cache hits and clears the 21.7% cache write-fee breakeven.</p>
     </article>
     <article class="lab-takeaway-card">
       <h3>Gate Autonomy Behind a 15ms SLM</h3>
@@ -353,7 +348,7 @@ keywords: ["H100 H200 B200 GPU roofline calculator", "AI startup gross margin ca
             <tr>
               <th scope="row">Flat Unlimited Seat Pricing</th>
               <td data-label="Winning Regime">1-hop RAG or 80% SLM-routed copilots where P90 seat COGS stays &le;20% of seat price.</td>
-              <td data-label="Negative Crossover">Unrouted 4-6 hop coding/research agents where top-decile power seats (&gt;80 runs/day) burn \$90-\$150/mo on a \$40/mo plan.</td>
+              <td data-label="Negative Crossover">Unrouted 4-6 hop coding/research agents where top-decile power seats (&gt;80 runs/day) burn $90-$150/mo on a $40/mo plan.</td>
               <td data-label="Mitigation">Gate frontier hops behind a 15 ms SLM router and align enterprise tiers to verified outcome/compute pools.</td>
             </tr>
           </tbody>

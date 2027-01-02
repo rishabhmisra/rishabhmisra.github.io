@@ -35,7 +35,7 @@ typography:
 layoutTokens:
   containerMax: "71rem"
   containerPaddingInline: "clamp(1rem, 3vw, 2rem)"
-  proseMax: "44rem"
+  proseMax: "71rem"
   breakpoints:
     mobile: "640px"
     tablet: "920px"
@@ -76,7 +76,7 @@ Machine- and human-readable design system specification (`styles.refero.design` 
 
 ## 4. Layout
 
-- **Shared Page Container (`.container`, `max-inline-size: 71rem`):** Subpage heroes (`.hero-split.hero-page`), callouts, and card grids must span the **full `71rem` container width** to the right edge. Do not add `62ch-68ch` width caps on subpage intro text; reserve the `44rem` reading measure strictly for `.post-article` and `.page-prose-shell`.
+- **Shared Page Container (`.container`, `max-inline-size: 71rem`):** Subpage heroes (`.hero-split.hero-page`), blog articles (`.post-article`, `.page-prose-shell`, `.post-comments-shell`), interactive labs, callouts, and card grids must all span the **full `71rem` container width** from left masthead edge to right masthead edge. Do not add narrow `44rem` or `62ch-68ch` width caps that pinch blog posts narrower than labs and regular pages; keep figure heights bounded (`object-fit: contain`) inside flush full-width `#FFFFFF` frames so wide `71rem` articles never balloon vertically.
 - **Symmetric Card Grids (Zero Trailing Orphans):** Multi-card grids must fill balanced rows (`2x2`, `3x2`, `4-up`) using CSS `subgrid` for equalized headers/footers. Never leave awkward `3+2+1` or `3+1` orphan cards on desktop.
 - **Mobile Viewport Proportion (`<= 640px`):** Keep headlines, credential tables, and action buttons compact so primary value propositions and CTAs remain visible above the fold on a `390x844` mobile screen without horizontal overflow.
 

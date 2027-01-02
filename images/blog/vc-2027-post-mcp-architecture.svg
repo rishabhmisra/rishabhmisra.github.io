@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 358" width="920" height="358" font-family="Arial, Helvetica, sans-serif">
+  <rect width="920" height="358" fill="#FFFFFF" />
+  <text x="238" y="27" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">(a) Crossing the MCP Line: 2027 defensibility stack</tspan></text>
+  <text x="238" y="45" font-size="12" fill="#52525B" text-anchor="middle">Moat lives above standardized vendor MCP connectors</text>
+  <text x="710" y="27" font-size="14" fill="#111111" text-anchor="middle"><tspan font-weight="600">(b) Authorized Top-10 recall vs. RBAC selectivity</tspan></text>
+  <text x="710" y="45" font-size="12" fill="#52525B" text-anchor="middle">20M-chunk index: switch HNSW to Roaring-Bitmap SIMD &lt;2%</text>
+  <rect x="24" y="60" width="428" height="184" fill="#EEF4FA" />
+  <text x="38" y="80" font-size="12.5" fill="#1b76d2" text-anchor="start"><tspan font-weight="600">Above the MCP Line (compounding enterprise moat)</tspan></text>
+  <rect x="38" y="90" width="400" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="50" y="108" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">1. &lt;5 s Human Edit-Diff Flywheel (SFT / DPO → Step RLVR)</tspan></text>
+  <text x="50" y="125" font-size="12" fill="#27272A" text-anchor="start">Dense expert artifact diffs win blind Frontier-Swap &gt;15%</text>
+  <rect x="38" y="141" width="400" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="50" y="159" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">2. Out-of-Band AST/DSL Contracts &amp; WAL Idempotency</tspan></text>
+  <text x="50" y="176" font-size="12" fill="#27272A" text-anchor="start">100% readOnlyHint + route auth + post-write readback on 504</text>
+  <rect x="38" y="192" width="400" height="44" fill="#FFFFFF" stroke="#111111" stroke-width="1.3" />
+  <text x="50" y="210" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">3. Domain Representations &amp; SHA256(ACL) Salted Memory</tspan></text>
+  <text x="50" y="227" font-size="12" fill="#27272A" text-anchor="start">Roaring-Bitmap &lt;2% SIMD scan + &lt;15 ms complexity router</text>
+  <line x1="24" y1="258" x2="452" y2="258" stroke="#9A3412" stroke-width="1.6" stroke-dasharray="6,4" />
+  <rect x="122" y="247" width="232" height="20" fill="#FFFFFF" />
+  <text x="238" y="261" font-size="12" fill="#9A3412" text-anchor="middle"><tspan font-weight="600">THE MCP LINE (20-min commodity)</tspan></text>
+  <rect x="24" y="274" width="428" height="68" fill="#F6F5F3" />
+  <text x="38" y="296" font-size="12.5" fill="#111111" text-anchor="start"><tspan font-weight="600">Below the line: swappable frontier APIs &amp; public SaaS MCPs</tspan></text>
+  <text x="38" y="315" font-size="12" fill="#52525B" text-anchor="start">Official Jira, Slack, Salesforce, Snowflake &amp; GitHub endpoints</text>
+  <text x="38" y="332" font-size="12" fill="#9A3412" text-anchor="start">(Zero switching cost; 79,652-tok unpruned 6-server schema tax)</text>
+  <rect x="716.4" y="64" width="171.6" height="232" fill="#FAF2EE" />
+  <line x1="716.4" y1="64" x2="716.4" y2="296" stroke="#C2410C" stroke-width="1.3" stroke-dasharray="4,3" />
+  <text x="523" y="300" font-size="12" fill="#27272A" text-anchor="end">0%</text>
+  <line x1="532" y1="238" x2="888" y2="238" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="3,3" />
+  <text x="523" y="242" font-size="12" fill="#27272A" text-anchor="end">25%</text>
+  <line x1="532" y1="180" x2="888" y2="180" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="3,3" />
+  <text x="523" y="184" font-size="12" fill="#27272A" text-anchor="end">50%</text>
+  <line x1="532" y1="122" x2="888" y2="122" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="3,3" />
+  <text x="523" y="126" font-size="12" fill="#27272A" text-anchor="end">75%</text>
+  <line x1="532" y1="64" x2="888" y2="64" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="3,3" />
+  <text x="523" y="68" font-size="12" fill="#27272A" text-anchor="end">100%</text>
+  <line x1="532" y1="60" x2="532" y2="296" stroke="#111111" stroke-width="1.5" />
+  <line x1="532" y1="296" x2="892" y2="296" stroke="#111111" stroke-width="1.5" />
+  <text x="532" y="315" font-size="12" fill="#27272A" text-anchor="middle">50%</text>
+  <text x="624.2" y="315" font-size="12" fill="#27272A" text-anchor="middle">10%</text>
+  <text x="716.4" y="315" font-size="12" fill="#27272A" text-anchor="middle">2%</text>
+  <text x="795.8" y="315" font-size="12" fill="#27272A" text-anchor="middle">0.5%</text>
+  <text x="888" y="315" font-size="12" fill="#27272A" text-anchor="middle">0.1%</text>
+  <text x="710" y="340" font-size="12.5" fill="#111111" text-anchor="middle"><tspan font-weight="600">Authorized RBAC corpus selectivity (tighter roles →)</tspan></text>
+  <text x="478" y="180" font-size="12.5" fill="#111111" text-anchor="middle" transform="rotate(-90 478 180)"><tspan font-weight="600">Authorized Top-10 recall</tspan></text>
+  <polyline fill="none" stroke="#1b76d2" stroke-width="2.7" points="532,66.3 624.2,68.6 716.4,72.1 795.8,73.3 888,74.4" />
+  <polyline fill="none" stroke="#18181B" stroke-width="2.3" points="532,71 624.2,101.1 716.4,175.4 795.8,210.2 888,247.3" />
+  <polyline fill="none" stroke="#C2410C" stroke-width="2.4" stroke-dasharray="5,3" points="532,77.9 624.2,198.6 716.4,275.1 795.8,291.4 888,294.8" />
+  <rect x="529" y="63.3" width="6" height="6" fill="#1b76d2" />
+  <rect x="621.2" y="65.6" width="6" height="6" fill="#1b76d2" />
+  <rect x="713.4" y="69.1" width="6" height="6" fill="#1b76d2" />
+  <rect x="792.8" y="70.3" width="6" height="6" fill="#1b76d2" />
+  <rect x="885" y="71.4" width="6" height="6" fill="#1b76d2" />
+  <circle cx="532" cy="71" r="3.6" fill="#18181B" />
+  <circle cx="624.2" cy="101.1" r="3.6" fill="#18181B" />
+  <circle cx="716.4" cy="175.4" r="3.6" fill="#18181B" />
+  <circle cx="795.8" cy="210.2" r="3.6" fill="#18181B" />
+  <circle cx="888" cy="247.3" r="3.6" fill="#18181B" />
+  <circle cx="532" cy="77.9" r="3.6" fill="#C2410C" />
+  <circle cx="624.2" cy="198.6" r="3.6" fill="#C2410C" />
+  <circle cx="716.4" cy="275.1" r="3.6" fill="#C2410C" />
+  <circle cx="795.8" cy="291.4" r="3.6" fill="#C2410C" />
+  <circle cx="888" cy="294.8" r="3.6" fill="#C2410C" />
+  <text x="726" y="92" font-size="12" fill="#1b76d2" text-anchor="start"><tspan font-weight="600">Bitmap → SIMD (96%)</tspan></text>
+  <text x="726" y="137" font-size="12" fill="#9A3412" text-anchor="start"><tspan font-weight="600">&lt;2% SIMD switch</tspan></text>
+  <text x="736" y="174" font-size="12" fill="#18181B" text-anchor="start"><tspan font-weight="600">Flat HNSW pre-filter (37%)</tspan></text>
+  <text x="726" y="274" font-size="12" fill="#9A3412" text-anchor="start"><tspan font-weight="600">Top-50 post-filter (2%)</tspan></text>
+</svg>

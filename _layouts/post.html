@@ -39,8 +39,7 @@ layout: default
   <div class="entry post-prose">
     <details class="post-outline" id="postOutline" hidden>
       <summary class="post-outline-summary">
-        <span class="post-outline-title">On this page</span>
-        <span class="post-outline-count" id="postOutlineCount"></span>
+        <span class="post-outline-title">Contents</span>
       </summary>
       <nav aria-label="Article sections">
         <ol class="post-outline-list" id="postOutlineList"></ol>
@@ -53,7 +52,8 @@ layout: default
   {% assign current_slug = page.url | downcase %}
   {% if current_slug contains 'llm-inference' or current_slug contains 'kv-cache' or current_slug contains
   'pagedattention' or current_slug contains 'quantization' or current_slug contains 'speculative' or current_slug
-  contains 'gpu-profiling' or current_slug contains 'vision-tax' or current_slug contains 'memory-routing' %}
+  contains 'gpu-profiling' or current_slug contains 'vision-tax' or current_slug contains 'memory-routing' or
+  current_slug contains 'gross-margin' or current_slug contains 'moat-audit' %}
   {% assign current_cluster = 'inference' %}
   {% elsif current_slug contains 'llm-ers' or current_slug contains 'cold-start' or current_slug contains 'recommender'
   or current_slug contains 'linkedin-learning' or current_slug contains 'advertising' or current_slug contains
@@ -358,18 +358,18 @@ layout: default
       wrap.appendChild(tbl);
     });
 
-    // 2. Auto-build compact collapsible "On this page" outline for articles with >= 4 h2 sections
+    // 2. Auto-build compact collapsible "Contents" outline for long-form articles (>= 5 h2 sections), stripping any leading section numbers to prevent "1. 1." double numbering
     var outline = document.getElementById('postOutline');
     var outlineList = document.getElementById('postOutlineList');
-    var outlineCount = document.getElementById('postOutlineCount');
     var headings = prose.querySelectorAll('h2');
-    if (outline && outlineList && headings.length >= 4) {
+    if (outline && outlineList && headings.length >= 5) {
       var usedIds = new Set();
       headings.forEach(function (h, idx) {
-        var label = (h.textContent || '').replace(/\s+/g, ' ').trim();
-        if (!label) return;
+        var rawLabel = (h.textContent || '').replace(/\s+/g, ' ').trim();
+        var cleanLabel = rawLabel.replace(/^\d+[\.\)]\s+/, '').trim();
+        if (!cleanLabel) return;
         if (!h.id) {
-          var base = label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('section-' + (idx + 1));
+          var base = cleanLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('section-' + (idx + 1));
           var slug = base;
           var n = 2;
           while (usedIds.has(slug) || document.getElementById(slug)) {
@@ -381,12 +381,11 @@ layout: default
         var li = document.createElement('li');
         var a = document.createElement('a');
         a.href = '#' + h.id;
-        a.textContent = label;
+        a.textContent = cleanLabel;
         li.appendChild(a);
         outlineList.appendChild(li);
       });
-      if (outlineList.children.length >= 4) {
-        if (outlineCount) outlineCount.textContent = outlineList.children.length + ' sections';
+      if (outlineList.children.length >= 5) {
         outline.hidden = false;
       }
     }

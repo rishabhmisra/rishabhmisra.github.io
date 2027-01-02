@@ -31,8 +31,10 @@
       document.getElementById('grcStep1'),
       document.getElementById('grcStep2'),
       document.getElementById('grcStep3'),
-      document.getElementById('grcStep4')
+      document.getElementById('grcStep4'),
+      document.getElementById('grcStep5')
     ],
+    byodDrawer: document.getElementById('grcByodDrawer'),
     narrativeTitle: document.getElementById('grcNarrativeTitle'),
     narrativeText: document.getElementById('grcNarrativeText'),
     narrativeActionWrap: document.getElementById('grcNarrativeActionWrap'),
@@ -106,6 +108,7 @@
     tasksPerDay: DEFAULT_TASKS_PER_DAY,
     customOutToks: null,
     uploadedLabel: '',
+    customPresetTitle: '',
     activeStep: 1,
     calc: null
   };
@@ -416,9 +419,9 @@
     var fp8Point = evalDecodePoint(cObj.gpu, cObj.mod, 'fp8', state.batch, state.ctx, state.cachePct, tp);
 
     var roofs = [
-      { key: 'fp8', peak: fp8Point.effPeakTflops, bw: fp8Point.effBwTbs, col: '#047857', dash: state.prec === 'fp8' ? [] : [4, 3], lbl: 'Native FP8 ceiling', dy: -5 },
+      { key: 'fp8', peak: fp8Point.effPeakTflops, bw: fp8Point.effBwTbs, col: '#1b76d2', dash: state.prec === 'fp8' ? [] : [4, 3], lbl: 'Native FP8 ceiling', dy: -5 },
       { key: 'fp16', peak: fp16Point.effPeakTflops, bw: fp16Point.effBwTbs, col: '#483e8c', dash: state.prec === 'fp16' ? [] : [4, 3], lbl: 'FP16 ceiling', dy: -4 },
-      { key: 'w4a16', peak: w4Point.effPeakTflops, bw: w4Point.effBwTbs, col: '#1b76d2', dash: state.prec === 'w4a16' ? [] : [3, 2.5], lbl: 'W4A16 (unpack cap)', dy: 12 }
+      { key: 'w4a16', peak: w4Point.effPeakTflops, bw: w4Point.effBwTbs, col: '#64748B', dash: state.prec === 'w4a16' ? [] : [3, 2.5], lbl: 'W4A16 (unpack cap)', dy: 12 }
     ];
 
     for (var ri = 0; ri < roofs.length; ri++) {
@@ -447,9 +450,14 @@
       ctx.fillText(rf.lbl, padL + pw - 6, lblY);
     }
 
+    // Despined open ZLab L-axes (left + bottom only)
     ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 1.35;
-    ctx.strokeRect(padL, padT, pw, ph);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + ph);
+    ctx.lineTo(padL + pw, padT + ph);
+    ctx.stroke();
 
     var ox = xForI(pt.intensity);
     var oy = yForT(pt.attainedTflops);
@@ -473,8 +481,8 @@
     ctx.stroke();
 
     var tag = 'Batch ' + state.batch + ': ' + Math.round(pt.attainedTflops) + ' TFLOP/s';
-    ctx.font = '11px Arial, Helvetica, sans-serif';
-    var tw = ctx.measureText(tag).width + 14;
+    ctx.font = 'bold 11px Arial, Helvetica, sans-serif';
+    var tw = ctx.measureText(tag).width + 10;
     var labelSafeRight = padL + pw - 134;
     var bx;
     if (ox + 10 + tw <= labelSafeRight) {
@@ -486,18 +494,15 @@
     }
     var minSafeY = bx + tw > labelSafeRight ? Math.max(padT + 16, yForT(w4Point.effPeakTflops) + 22) : padT + 16;
     var by = Math.max(minSafeY, Math.min(padT + ph - 30, oy + (bx + tw > labelSafeRight ? 10 : -11)));
-    ctx.fillStyle = '#FFF7ED';
-    ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 1.2;
-    ctx.fillRect(bx, by, tw, 21);
-    ctx.strokeRect(bx, by, tw, 21);
-    ctx.fillStyle = '#111111';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.fillRect(bx, by, tw, 19);
+    ctx.fillStyle = '#9A3412';
     ctx.textAlign = 'left';
-    ctx.fillText(tag, bx + 7, by + 14.5);
+    ctx.fillText(tag, bx + 5, by + 13.5);
 
     ctx.fillStyle = '#475569';
     ctx.font = '10.5px Arial, Helvetica, sans-serif';
-    ctx.fillText('HBM bandwidth slope', padL + 8, padT + ph - 9);
+    ctx.fillText('HBM bandwidth-bound (< ridge)', padL + 10, padT + 16);
   }
 
   /* ------------------------------------------------------------------------
@@ -540,11 +545,11 @@
 
     if (cObj.crossBatch && cObj.crossBatch > 2 && cObj.crossBatch < 156) {
       var xCross = xForB(cObj.crossBatch);
-      ctx.fillStyle = '#ECFDF5';
+      ctx.fillStyle = '#EEF4FA';
       ctx.fillRect(xCross, padT, padL + pw - xCross, ph);
       ctx.save();
       ctx.setLineDash([4, 3]);
-      ctx.strokeStyle = '#047857';
+      ctx.strokeStyle = '#1b76d2';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(xCross, padT);
@@ -552,10 +557,10 @@
       ctx.stroke();
       ctx.restore();
 
-      ctx.fillStyle = '#065F46';
-      ctx.font = '10.5px Arial, Helvetica, sans-serif';
+      ctx.fillStyle = '#1b76d2';
+      ctx.font = 'bold 10.5px Arial, Helvetica, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText('B\u2265' + cObj.crossBatch + ': FP8 beats W4A16', Math.min(xCross + 5, padL + pw - 124), padT + 15);
+      ctx.fillText('B\u2265' + cObj.crossBatch + ': FP8 beats W4A16', Math.min(xCross + 6, padL + pw - 124), padT + 15);
     }
 
     var maxB = cObj.active.point.maxBatchSameNode;
@@ -564,7 +569,7 @@
       xOom = xForB(Math.max(1, maxB));
       ctx.save();
       ctx.setLineDash([3, 2]);
-      ctx.strokeStyle = '#B91C1C';
+      ctx.strokeStyle = '#9A3412';
       ctx.lineWidth = 1.3;
       ctx.beginPath();
       ctx.moveTo(xOom, padT);
@@ -600,14 +605,19 @@
     ctx.font = '11px Arial, Helvetica, sans-serif';
     ctx.fillText('Concurrent active decode batch size', padL + pw * 0.5, h - 7);
 
+    // Despined open ZLab L-axes (left + bottom only)
     ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 1.35;
-    ctx.strokeRect(padL, padT, pw, ph);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + ph);
+    ctx.lineTo(padL + pw, padT + ph);
+    ctx.stroke();
 
     var curves = [
       { key: 'fp16', col: '#483e8c', dash: [4, 3], lbl: 'FP16' },
-      { key: 'w4a16', col: '#1b76d2', dash: [], lbl: 'W4A16 INT4' },
-      { key: 'fp8', col: '#047857', dash: [], lbl: 'Native FP8' }
+      { key: 'w4a16', col: '#C2410C', dash: [], lbl: 'W4A16 INT4' },
+      { key: 'fp8', col: '#1b76d2', dash: [], lbl: 'Native FP8' }
     ];
 
     var endLabels = [];
@@ -713,9 +723,7 @@
     }
 
     var xRev = xForUsd(revPer1K);
-    ctx.fillStyle = '#F0FDF4';
-    ctx.fillRect(padL, padT, xRev - padL, ph);
-    ctx.fillStyle = '#FEF2F2';
+    ctx.fillStyle = '#FAF2EE';
     ctx.fillRect(xRev, padT, padL + pw - xRev, ph);
 
     var stepUsd = xMax <= 30 ? 5 : (xMax <= 60 ? 10 : (xMax <= 120 ? 20 : 40));
@@ -752,14 +760,19 @@
     ctx.textAlign = 'center';
     ctx.fillText('$' + revPer1K.toFixed(0) + ' / 1K ($' + state.seatUsd + '/mo seat ceiling, negative margin right \u2192)', Math.min(padL + pw - 155, Math.max(padL + 155, xRev)), 16);
 
+    // Despined open ZLab L-axes (left + bottom only)
     ctx.strokeStyle = '#111111';
-    ctx.lineWidth = 1.35;
-    ctx.strokeRect(padL, padT, pw, ph);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + ph);
+    ctx.lineTo(padL + pw, padT + ph);
+    ctx.stroke();
 
     var rows = cObj.waterfall;
     var rowH = ph / rows.length;
     var barH = Math.min(19, rowH * 0.56);
-    var barColors = ['#dc8969', '#483e8c', '#1b76d2', cObj.active.grossMarginPct >= 55 ? '#047857' : (cObj.active.grossMarginPct >= 0 ? '#D97706' : '#B91C1C')];
+    var barColors = ['#dc8969', '#483e8c', '#64748B', cObj.active.grossMarginPct >= 55 ? '#1b76d2' : (cObj.active.grossMarginPct >= 0 ? '#D97706' : '#C2410C')];
 
     for (var ri = 0; ri < rows.length; ri++) {
       var r = rows[ri];
@@ -779,7 +792,7 @@
 
       var gm = ((revPer1K - r.usd) / Math.max(0.01, revPer1K)) * 100;
       ctx.textAlign = 'left';
-      ctx.fillStyle = gm >= 55 ? '#065F46' : (gm >= 0 ? '#92400E' : '#991B1B');
+      ctx.fillStyle = gm >= 55 ? '#1b76d2' : (gm >= 0 ? '#92400E' : '#9A3412');
       ctx.font = ri === 3 ? 'bold 11.5px "JetBrains Mono", monospace' : '11px "JetBrains Mono", monospace';
       ctx.fillText('$' + r.usd.toFixed(2) + ' (' + (gm >= 0 ? '+' : '') + gm.toFixed(0) + '% GM)', padL + pw + 10, cy + 4);
     }
@@ -801,26 +814,37 @@
     var act = cObj.active;
 
     if (state.activeStep === 1) {
-      dom.narrativeTitle.textContent = 'Step 1: Why 70B FP16 decode is starved by HBM bandwidth, not FLOPs';
+      dom.narrativeTitle.textContent = 'Preset 1: Why 70B FP16 decode is starved by HBM bandwidth, not FLOPs';
       dom.narrativeText.textContent = 'At Batch 8 on ' + pt.tp + 'x H100 SXM5, streaming 140 GB of FP16 weights yields an operational intensity of ' + pt.intensity.toFixed(1) + ' FLOP/Byte vs. H100\'s ' + Math.round(pt.ridgePoint) + ' FLOP/Byte ridge point - leaving Tensor Cores ~97% idle.';
+      dom.quickFixBtn.textContent = 'Apply Full Production Stack (+90% GM)';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 2) {
-      dom.narrativeTitle.textContent = 'Step 2: Past Batch ~' + (cObj.crossBatch || 64) + ', W4A16 SRAM unpacking loses to Native FP8';
-      dom.narrativeText.textContent = 'In Figure (b), W4A16 (blue) beats FP8 at low concurrency, yet at Batch ' + state.batch + ' kernels cross into compute saturation and INT4-to-FP16 bit unpacking trails native Hopper FP8 Tensor Cores (emerald).';
+      dom.narrativeTitle.textContent = 'Preset 2: Past Batch ~' + (cObj.crossBatch || 64) + ', W4A16 SRAM unpacking loses to Native FP8';
+      dom.narrativeText.textContent = 'In Figure (b), W4A16 (terracotta) beats FP8 at low concurrency, yet at Batch ' + state.batch + ' kernels cross into compute saturation and INT4-to-FP16 bit unpacking trails native Hopper FP8 Tensor Cores (blue).';
+      dom.quickFixBtn.textContent = 'Apply Full Production Stack (+90% GM)';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 3) {
-      dom.narrativeTitle.textContent = 'Step 3: Power-user multi-hop SaaS seat inversion (' + act.grossMarginPct.toFixed(0) + '% GM on $' + state.seatUsd + '/mo seat)';
+      dom.narrativeTitle.textContent = 'Preset 3: Power-user multi-hop SaaS seat inversion (' + act.grossMarginPct.toFixed(0) + '% GM on $' + state.seatUsd + '/mo seat)';
       dom.narrativeText.textContent = 'A top-decile power user running ' + state.tasksPerDay + ' 5-hop workflows/workday (' + getMonthlyTasks().toLocaleString() + '/mo) over 11K+ uncached tokens burns $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/month ($' + act.blendedPer1K.toFixed(2) + '/1K vs. $' + getRevenuePer1K().toFixed(2) + '/1K seat ceiling).';
+      dom.quickFixBtn.textContent = 'Apply Full Production Stack (+90% GM)';
       dom.narrativeActionWrap.hidden = false;
     } else if (state.activeStep === 4) {
       var cutX = (cObj.waterfall[0].usd / Math.max(0.05, act.blendedPer1K)).toFixed(1);
-      dom.narrativeTitle.textContent = 'Step 4: 75% CoW prefix cache + Native FP8 + 15 ms SLM gate restores +' + act.grossMarginPct.toFixed(0) + '% gross margin';
+      dom.narrativeTitle.textContent = 'Preset 4: 75% CoW prefix cache + Native FP8 + 15 ms SLM gate restores +' + act.grossMarginPct.toFixed(0) + '% gross margin';
       dom.narrativeText.textContent = 'Keeping the exact same 5-hop power-seat workload (Row 1 still shows $' + cObj.waterfall[0].usd.toFixed(2) + '/1K naive burn), ordering tool schemas first, batching in FP8, and routing 80% routine queries via a 15 ms SLM cuts cost ' + cutX + 'x to $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/month ($' + act.blendedPer1K.toFixed(2) + '/1K).';
       dom.narrativeActionWrap.hidden = true;
+    } else if (state.activeStep === 5) {
+      dom.narrativeTitle.textContent = 'Preset 5: Post-MCP $40/mo Seat Trap (18K upfront tool schemas x 6 reasoning hops @ 25% Byte-0 cache)';
+      dom.narrativeText.textContent = 'Unpruned 50-tool MCP prefix + 2,200 reasoning/output tokens per hop across ' + state.tasksPerDay + ' workflows/workday (' + getMonthlyTasks().toLocaleString() + '/mo) burns $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/mo (' + act.grossMarginPct.toFixed(0) + '% GM on a $' + state.seatUsd + ' seat). Click to prune to top-5 tools + 85% immutable Byte-0 cache + 80% 15 ms SLM gate.';
+      dom.quickFixBtn.textContent = 'Apply Above-the-MCP-Line Stack';
+      dom.narrativeActionWrap.hidden = false;
     } else {
-      var prefixLbl = state.uploadedLabel ? ('Uploaded Log (' + state.uploadedLabel + ') - ') : 'Custom Preset: ';
+      var prefixLbl = state.uploadedLabel
+        ? ('Uploaded Log (' + state.uploadedLabel + ') - ')
+        : (state.customPresetTitle ? (state.customPresetTitle + ': ') : 'Custom Configuration: ');
       dom.narrativeTitle.textContent = prefixLbl + pt.tp + 'x ' + cObj.gpu.short + ', ' + cObj.mod.name + ' (' + state.prec.toUpperCase() + ', Batch ' + state.batch + ')';
-      dom.narrativeText.textContent = 'Intensity: ' + pt.intensity.toFixed(1) + ' Ops/Byte (' + pt.stepMs.toFixed(1) + ' ms/tok) | ' + state.hops + ' hop(s), ' + state.cachePct + '% prefix cache, ' + state.routerPct + '% SLM -> $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/mo ($' + act.blendedPer1K.toFixed(2) + '/1K, ' + (act.grossMarginPct >= 0 ? '+' : '') + act.grossMarginPct.toFixed(1) + '% GM).';
+      dom.narrativeText.textContent = 'Intensity: ' + pt.intensity.toFixed(1) + ' Ops/Byte (' + pt.stepMs.toFixed(1) + ' ms/tok), ' + state.hops + ' hop(s), ' + state.cachePct + '% prefix cache, ' + state.routerPct + '% SLM -> $' + act.seatMonthlyCogsUsd.toFixed(2) + '/seat/mo ($' + act.blendedPer1K.toFixed(2) + '/1K, ' + (act.grossMarginPct >= 0 ? '+' : '') + act.grossMarginPct.toFixed(1) + '% GM).';
+      dom.quickFixBtn.textContent = 'Apply Full Production Stack';
       dom.narrativeActionWrap.hidden = act.grossMarginPct >= 75;
     }
   }
@@ -836,7 +860,7 @@
     dom.cacheVal.textContent = state.cachePct + '% cached';
     dom.routerVal.textContent = state.routerPct + '% routed';
     if (dom.seatVal) dom.seatVal.textContent = '$' + state.seatUsd + ' / mo';
-    if (dom.tasksDayVal) dom.tasksDayVal.textContent = state.tasksPerDay + ' / day (' + getMonthlyTasks().toLocaleString() + ' / mo)';
+    if (dom.tasksDayVal) dom.tasksDayVal.textContent = state.tasksPerDay + '/d (' + getMonthlyTasks().toLocaleString() + '/mo)';
 
     syncRangeVars(dom.batchRange, 'Batch size ' + state.batch);
     syncRangeVars(dom.ctxRange, state.ctx + ' context tokens');
@@ -939,6 +963,7 @@
     state.activeStep = stepNum;
     state.customOutToks = null;
     state.uploadedLabel = '';
+    state.customPresetTitle = '';
     state.seatUsd = DEFAULT_SEAT_USD;
     state.tasksPerDay = DEFAULT_TASKS_PER_DAY;
 
@@ -978,6 +1003,25 @@
       state.hops = 5;
       state.cachePct = 75;
       state.routerPct = 80;
+    } else if (stepNum === 5) {
+      state.gpu = 'h100';
+      state.model = 'dense70b';
+      state.prec = 'fp16';
+      state.batch = 8;
+      state.ctx = 18432;
+      state.hops = 6;
+      state.cachePct = 25;
+      state.routerPct = 0;
+      state.seatUsd = 40;
+      state.tasksPerDay = 20;
+      state.customOutToks = 2200;
+    }
+
+    if (window.history && window.history.replaceState) {
+      var u = new URL(window.location.href);
+      if (stepNum === 5) u.searchParams.set('preset', 'post-mcp-40-seat');
+      else u.searchParams.delete('preset');
+      window.history.replaceState({}, '', u.toString());
     }
 
     syncControlsFromState();
@@ -1197,11 +1241,29 @@
       }
     })(si + 1);
   }
-  dom.quickFixBtn.addEventListener('click', function () { applyStep(4); });
+  dom.quickFixBtn.addEventListener('click', function () {
+    if (state.activeStep === 5) {
+      state.activeStep = 0;
+      state.prec = 'fp8';
+      state.batch = 64;
+      state.ctx = 3072;
+      state.hops = 4;
+      state.cachePct = 85;
+      state.routerPct = 80;
+      state.customOutToks = 1100;
+      state.uploadedLabel = '';
+      state.customPresetTitle = 'Above-the-MCP-Line Stack (Top-5 lazy tools, 85% Byte-0 cache, 80% 15ms SLM)';
+      syncControlsFromState();
+      renderAll();
+      return;
+    }
+    applyStep(4);
+  });
 
   function onManualParamChange(fn) {
     return function () {
       state.activeStep = 0;
+      state.customPresetTitle = '';
       fn();
       renderAll();
     };
@@ -1240,6 +1302,52 @@
   function parseUsageLogText(rawText, fileName) {
     var trimmed = String(rawText || '').trim();
     if (!trimmed) throw new Error('File is empty.');
+
+    // Support zero-PII MCP tools/list JSON manifests directly (no raw prompt logs required)
+    if (trimmed[0] === '{' || trimmed[0] === '[') {
+      try {
+        var parsedJson = JSON.parse(trimmed);
+        var mcpTools = Array.isArray(parsedJson)
+          ? (parsedJson.length > 0 && parsedJson[0] && (parsedJson[0].inputSchema || parsedJson[0].input_schema) ? parsedJson : null)
+          : (parsedJson && Array.isArray(parsedJson.tools) ? parsedJson.tools : null);
+        if (mcpTools && mcpTools.length > 0) {
+          var serialized = JSON.stringify(mcpTools);
+          var utf8Bytes = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(serialized).length : serialized.length;
+          var estTokens = Math.max(256, Math.round(utf8Bytes / 2.5));
+          var naiveTokens = Math.max(1, Math.round(serialized.length / 4));
+          var missingRo = 0;
+          for (var t = 0; t < mcpTools.length; t++) {
+            var ann = mcpTools[t] && mcpTools[t].annotations;
+            if (!ann || !ann.readOnlyHint) missingRo++;
+          }
+          var snappedMcpCtx = Math.max(1024, Math.min(32768, Math.round(estTokens / 1024) * 1024));
+          var queueRisk = estTokens > 15000 ? 'HIGH (>15K sticky-KV queue pinning risk)' : (estTokens > 2500 ? 'MODERATE (prune to <=2.5K top-5 tools)' : 'LOW (<=2.5K pruned)');
+
+          state.activeStep = 0;
+          state.ctx = snappedMcpCtx;
+          state.hops = 6;
+          state.cachePct = 25;
+          state.routerPct = 0;
+          state.seatUsd = 40;
+          state.tasksPerDay = 20;
+          state.customOutToks = 2200;
+          state.uploadedLabel = fileName + ' (MCP manifest: ' + mcpTools.length + ' tools, ~' + estTokens.toLocaleString() + ' tok)';
+
+          if (dom.byodDrawer) { dom.byodDrawer.hidden = false; dom.byodDrawer.open = true; }
+          if (dom.resetBuiltinBtn) dom.resetBuiltinBtn.hidden = false;
+          if (dom.uploadTitle) {
+            dom.uploadTitle.textContent = 'MCP Manifest Audited Locally: ' + mcpTools.length + ' tools -> ~' + estTokens.toLocaleString() + ' upfront tokens (vs. ' + naiveTokens.toLocaleString() + ' naive chars/4) | ' + missingRo + '/' + mcpTools.length + ' missing readOnlyHint';
+          }
+          if (dom.uploadStatus) {
+            dom.uploadStatus.textContent = 'Sticky-KV Queue Risk: ' + queueRisk + '. Zero PII ingested. Click Apply Full Production Stack above or adjust SLM routing and prefix cache sliders below.';
+          }
+          syncControlsFromState();
+          renderAll();
+          return;
+        }
+      } catch (_) {}
+    }
+
     var objs = [];
     if (trimmed[0] === '[') {
       objs = JSON.parse(trimmed);
@@ -1321,6 +1429,7 @@
     state.customOutToks = meanOutPerCall;
     state.uploadedLabel = fileName + ', N=' + validCalls;
 
+    if (dom.byodDrawer) { dom.byodDrawer.hidden = false; dom.byodDrawer.open = true; }
     if (dom.resetBuiltinBtn) dom.resetBuiltinBtn.hidden = false;
     if (dom.uploadTitle) {
       dom.uploadTitle.textContent = 'Auditing ' + fileName + ' locally (' + validCalls + ' LLM calls -> ' + snappedCtx.toLocaleString() + ' ctx, ' + inferredHops + ' hop(s), ' + empiricalCachePct + '% cache hit)';
@@ -1371,9 +1480,30 @@
 
   if (dom.jumpUploadBtn && dom.dropzone) {
     dom.jumpUploadBtn.addEventListener('click', function () {
+      if (dom.byodDrawer) {
+        if (!dom.byodDrawer.hidden && dom.byodDrawer.open) {
+          dom.byodDrawer.hidden = true;
+          return;
+        }
+        dom.byodDrawer.hidden = false;
+        dom.byodDrawer.open = true;
+      }
       dom.dropzone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }
+  if (dom.byodDrawer) {
+    dom.byodDrawer.addEventListener('toggle', function () {
+      if (!dom.byodDrawer.open && !state.uploadedLabel) {
+        dom.byodDrawer.hidden = true;
+      }
+    });
+  }
+  window.addEventListener('dragenter', function () {
+    if (dom.byodDrawer) {
+      dom.byodDrawer.hidden = false;
+      dom.byodDrawer.open = true;
+    }
+  });
   if (dom.browseFileBtn && dom.fileInput) {
     dom.browseFileBtn.addEventListener('click', function () { dom.fileInput.click(); });
     dom.fileInput.addEventListener('change', function () {
@@ -1476,17 +1606,18 @@
   dom.downloadPngBtn.addEventListener('click', downloadScorecardPng);
 
   var qp = new URLSearchParams(window.location.search);
-  var hasUrlPreset = false;
-  if (qp.get('gpu') && GPUS[qp.get('gpu')]) { state.gpu = qp.get('gpu'); hasUrlPreset = true; }
-  if (qp.get('model') && MODELS[qp.get('model')]) { state.model = qp.get('model'); hasUrlPreset = true; }
-  if (qp.get('prec') && (qp.get('prec') === 'fp16' || qp.get('prec') === 'w4a16' || qp.get('prec') === 'fp8')) { state.prec = qp.get('prec'); hasUrlPreset = true; }
-  if (qp.get('batch')) { state.batch = Math.max(1, Math.min(160, parseInt(qp.get('batch'), 10) || 8)); hasUrlPreset = true; }
-  if (qp.get('ctx')) { state.ctx = Math.max(1024, Math.min(32768, parseInt(qp.get('ctx'), 10) || 3072)); hasUrlPreset = true; }
-  if (qp.get('hops')) { state.hops = Math.max(1, Math.min(6, parseInt(qp.get('hops'), 10) || 1)); hasUrlPreset = true; }
-  if (qp.get('cache')) { state.cachePct = Math.max(0, Math.min(90, parseInt(qp.get('cache'), 10) || 0)); hasUrlPreset = true; }
-  if (qp.get('router')) { state.routerPct = Math.max(0, Math.min(90, parseInt(qp.get('router'), 10) || 0)); hasUrlPreset = true; }
-  if (qp.get('seat')) { state.seatUsd = Math.max(20, Math.min(200, parseInt(qp.get('seat'), 10) || DEFAULT_SEAT_USD)); hasUrlPreset = true; }
-  if (qp.get('tpd')) { state.tasksPerDay = Math.max(10, Math.min(150, parseInt(qp.get('tpd'), 10) || DEFAULT_TASKS_PER_DAY)); hasUrlPreset = true; }
+  var hasExplicitParam = false;
+  var namedPreset = (qp.get('preset') || '').toLowerCase();
+  if (qp.get('gpu') && GPUS[qp.get('gpu')]) { state.gpu = qp.get('gpu'); hasExplicitParam = true; }
+  if (qp.get('model') && MODELS[qp.get('model')]) { state.model = qp.get('model'); hasExplicitParam = true; }
+  if (qp.get('prec') && (qp.get('prec') === 'fp16' || qp.get('prec') === 'w4a16' || qp.get('prec') === 'fp8')) { state.prec = qp.get('prec'); hasExplicitParam = true; }
+  if (qp.get('batch')) { state.batch = Math.max(1, Math.min(160, parseInt(qp.get('batch'), 10) || 8)); hasExplicitParam = true; }
+  if (qp.get('ctx')) { state.ctx = Math.max(1024, Math.min(32768, parseInt(qp.get('ctx'), 10) || 3072)); hasExplicitParam = true; }
+  if (qp.get('hops')) { state.hops = Math.max(1, Math.min(6, parseInt(qp.get('hops'), 10) || 1)); hasExplicitParam = true; }
+  if (qp.get('cache')) { state.cachePct = Math.max(0, Math.min(90, parseInt(qp.get('cache'), 10) || 0)); hasExplicitParam = true; }
+  if (qp.get('router')) { state.routerPct = Math.max(0, Math.min(90, parseInt(qp.get('router'), 10) || 0)); hasExplicitParam = true; }
+  if (qp.get('seat')) { state.seatUsd = Math.max(20, Math.min(200, parseInt(qp.get('seat'), 10) || DEFAULT_SEAT_USD)); hasExplicitParam = true; }
+  if (qp.get('tpd')) { state.tasksPerDay = Math.max(10, Math.min(150, parseInt(qp.get('tpd'), 10) || DEFAULT_TASKS_PER_DAY)); hasExplicitParam = true; }
 
   window.addEventListener('resize', renderAll);
 
@@ -1505,7 +1636,9 @@
     });
   }
 
-  if (hasUrlPreset) {
+  if (namedPreset === 'post-mcp-40-seat' && !hasExplicitParam) {
+    applyStep(5);
+  } else if (hasExplicitParam) {
     state.activeStep = 0;
     syncControlsFromState();
     renderAll();
